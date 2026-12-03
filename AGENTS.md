@@ -7,7 +7,8 @@ manuscript.
 Read first: `README.md` (overview), the README of the folder you work in,
 and `docs/DB_ACCESS.md` if you need OmniPath data. `RESTRUCTURING.md`
 records structural changes since the first preprint (tag `preprint_v0`)
-and the known issues.
+and the known issues. `docs/IMPLEMENTATION_PLAN.md` is the current work
+plan.
 
 ## Layout
 
@@ -79,14 +80,18 @@ folder.
 
 Details and commands: `docs/DB_ACCESS.md`. In short:
 
-- **Default for new work: the Parquet release** (`2026.11.19`), read-only
-  as one DuckDB database on beauty, or through the clients
-  `omnipath.client` (R) / `omnipath_client` (Python) from the `monorepo`
-  branch of saezlab/pypath, which is the ground truth for the API, the
-  clients and the release layout.
-- **Interim: dev5 Postgres** (`127.0.0.1:5405` on beauty) for the current
-  figure builds and for what Parquet does not have yet (listed in
-  `docs/DB_ACCESS.md`).
+- **Default for new work: the Parquet release** (`2026.11.27`), read
+  through the clients `omnipath.client` (R) / `omnipath_client` (Python)
+  in local mode, which open the release's DuckDB database on beauty in
+  place (data root from `OMNIPATH_DATA_ROOT`). The clients come from the
+  `monorepo` branch of saezlab/pypath, the ground truth for the API, the
+  clients and the release layout. Record the database identity
+  (`op_database_info()`) in each step's manifest.
+- **Postgres only where needed:** dev5 (`127.0.0.1:5405` on beauty) for
+  what Parquet does not have (listed in `docs/DB_ACCESS.md`) and for the
+  old figure builds until they are moved. Postgres is now built from the
+  Parquet release as a downstream product; the old build packages
+  (omnipath-build, omnipath-utils) are no longer used.
 - Do not use dev3/dev4 (empty), the old `dev.omnipathdb.org` API, or
   public hostnames such as `dev3.omnipathdb.org:5403`.
 - Backends live on beauty and listen on loopback only: work there or

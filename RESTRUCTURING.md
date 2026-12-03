@@ -301,6 +301,8 @@ checkouts use, so test runs install the branch into a private library
 
 ## Planned work
 
+The ordered work plan for the next preprint is `docs/IMPLEMENTATION_PLAN.md`.
+
 - **Environment (next step).** A Docker image as the reference environment:
   `rocker/r-ver` with a dated Posit Package Manager CRAN snapshot, a fixed
   Bioconductor release, GitHub packages at fixed commits, Python via
