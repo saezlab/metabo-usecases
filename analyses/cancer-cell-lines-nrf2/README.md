@@ -26,7 +26,7 @@ the files stay local and are not committed
 | Step | Notebook | Writes to `data/derived/cancer-cell-lines-nrf2/` |
 |---|---|---|
 | 01 | `01_import.Rmd`: reads EV1–EV3 unchanged; one row per injection and per ion, candidate annotations, intensity matrix | `01_injections.tsv`, `01_ions.tsv`, `01_ion_annotations.tsv`, `01_intensities.rds` (not in git) |
-| 02 | `02_cell_lines.Rmd`: Cellosaurus accession per line (EV1 RRID, EV1 name, or by hand), tissue of Shorthouse et al., DepMap model, lung histology | `02_cell_lines.tsv` |
+| 02 | `02_cell_lines.Rmd`: Cellosaurus accession per line (EV1 RRID, EV1 name, or by hand), tissue of Shorthouse et al., DepMap model, lung histology | `02_cell_lines.tsv` (not in git: carries the authors' tissue labels) |
 
 ## Inputs
 
