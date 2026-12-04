@@ -34,8 +34,15 @@ derived_dir <- here::here(config$derived_directory)
 
 injections <- readr::read_tsv(file.path(derived_dir, "01_injections.tsv"), show_col_types = FALSE)
 
-# Large downloads (Cellosaurus is about 400 MB) need more than the default 60 s.
+# Large downloads (Cellosaurus is about 120 MB) need more than the default 60 s.
 options(timeout = 3600)
+
+# On Windows, R's libcurl uses the Windows TLS stack (Schannel) by default,
+# which fails the TLS handshake with ftp.expasy.org ("SSL connect error").
+# Its OpenSSL backend works. The setting only takes effect before the first
+# download of the R session (restart R if a download was already tried).
+# Other systems ignore it.
+Sys.setenv(CURL_SSL_BACKEND = "openssl")
 ```
 
 ## Cell lines and the Cellosaurus fields of EV1
