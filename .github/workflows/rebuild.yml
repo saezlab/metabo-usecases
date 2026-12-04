@@ -83,16 +83,21 @@ jobs:
       - name: R CMD check
         run: Rscript -e 'devtools::check(error_on = "error", args = c("--no-manual", "--no-tests"), build_args = "--no-manual")'
 
-      # Each failing test becomes a GitHub annotation (file and test name).
+      # Each failing test becomes a GitHub annotation (file, test name and
+      # the first failure message), readable without a login.
       - name: testthat
         run: |
           Rscript -e '
-            res <- as.data.frame(devtools::test(reporter = "summary", stop_on_failure = FALSE))
-            bad <- res[res$failed > 0 | res$error, ]
-            for (i in seq_len(nrow(bad))) {
-                cat(sprintf("::error file=tests/testthat/%s::%s\n", bad$file[i], bad$test[i]))
+            results <- devtools::test(reporter = "summary", stop_on_failure = FALSE)
+            n_bad <- 0
+            for (test in results) {
+                problems <- Filter(function(r) inherits(r, c("expectation_failure", "expectation_error")), test$results)
+                if (length(problems) == 0) next
+                n_bad <- n_bad + 1
+                message_text <- gsub("[\r\n]+", " | ", conditionMessage(problems[[1]]))
+                cat(sprintf("::error file=tests/testthat/%s::%s: %s\n", test$file, test$test, substr(message_text, 1, 900)))
             }
-            if (nrow(bad) > 0) quit(status = 1)
+            if (n_bad > 0) quit(status = 1)
           '
 
       - name: Dry-run rebuild
