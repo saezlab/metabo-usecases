@@ -1,0 +1,287 @@
+---
+title: "NRF2 cancer cell lines 05: quality control"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+Quality checks on injections, samples and ions. This step flags; it
+removes nothing. The flags go to the sample selection step (06), where
+they are decided on.
+
+Flag rules (`docs/claims_to_support.md`, M7–M9):
+
+- low agreement (correlations): below the lower Tukey fence,
+  Q1 − 1.5 × IQR, of all values;
+- PCA outlier: squared score distance on the first five principal
+  components beyond the 99.9 % quantile of a χ² distribution with 5 degrees
+  of freedom;
+- noisy ion: coefficient of variation above 30 % over the MDA-MB-231
+  samples.
+
+MCF7 has no batch or sample labels (step 03) and is checked only at the
+injection level.
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+
+config <- yaml::read_yaml(here::here("analyses", "cancer-cell-lines-nrf2", "config", "config.yml"))
+derived_dir <- here::here(config$derived_directory)
+
+intensities <- readRDS(file.path(derived_dir, "01_intensities.rds"))
+ions <- readr::read_tsv(file.path(derived_dir, "01_ions.tsv"), show_col_types = FALSE)
+injections <- readr::read_tsv(file.path(derived_dir, "01_injections.tsv"), show_col_types = FALSE)
+cell_lines <- readr::read_tsv(file.path(derived_dir, "02_cell_lines.tsv"), show_col_types = FALSE)
+injection_samples <- readr::read_tsv(file.path(derived_dir, "03_injection_samples.tsv"), show_col_types = FALSE)
+
+# Lower Tukey fence, used for all agreement measures.
+lower_fence <- function(x) quantile(x, 0.25) - 1.5 * IQR(x)
+```
+
+## Injections: total intensity
+
+Sum of all intensities per injection. Shorthouse et al. removed injections
+with log2 total below 25 (S4).
+
+```{r tic}
+tic <- tibble(dsIdx = as.integer(rownames(intensities)), log2_total = log2(rowSums(intensities))) %>%
+    left_join(select(injections, dsIdx, cell_line), by = "dsIdx") %>%
+    left_join(select(injection_samples, dsIdx, batch), by = "dsIdx")
+
+summary(tic$log2_total)
+c(below_25 = sum(tic$log2_total < 25))
+```
+
+```{r tic-plot, fig.width = 7, fig.height = 3}
+ggplot(tic, aes(x = coalesce(batch, "MCF7 (no batch)"), y = log2_total)) +
+    geom_boxplot(outlier.size = 0.8) +
+    labs(x = NULL, y = "log2 total intensity") +
+    theme_minimal()
+```
+
+## Values used for the agreement checks
+
+Correlations and PCA need log2 values, so they use the ions with positive
+values in every injection of the mapped samples. How non-positive values
+are handled for the analysis is decided in the transform step.
+
+```{r qc-ions}
+mapped <- intensities[as.character(injection_samples$dsIdx), ]
+qc_ions <- colnames(mapped)[colSums(mapped <= 0) == 0]
+log_injections <- log2(mapped[, qc_ions])
+
+c(ions = ncol(intensities), ions_for_qc = length(qc_ions))
+```
+
+## Injections: technical replicates
+
+Pearson correlation of the two injections of each sample (`a`, `b`).
+
+```{r technical}
+technical <- injection_samples %>%
+    group_by(sample, cell_line) %>%
+    filter(n() >= 2) %>%
+    summarise(
+        technical_r = {
+            values <- log_injections[as.character(dsIdx), , drop = FALSE]
+            min(cor(t(values))[upper.tri(diag(nrow(values)))])
+        },
+        .groups = "drop"
+    )
+
+summary(technical$technical_r)
+technical_fence <- lower_fence(technical$technical_r)
+technical_fence
+```
+
+```{r technical-plot, fig.width = 7, fig.height = 3}
+ggplot(technical, aes(x = technical_r)) +
+    geom_histogram(bins = 60) +
+    geom_vline(xintercept = technical_fence, colour = "firebrick", linetype = "dashed") +
+    labs(x = "Correlation of the technical replicates of a sample", y = "Samples") +
+    theme_minimal()
+```
+
+Samples below the fence:
+
+```{r technical-flagged}
+technical %>%
+    filter(technical_r < technical_fence) %>%
+    arrange(technical_r)
+```
+
+## Samples: biological replicates
+
+Technical replicates averaged per sample (mean of the log2 values). For
+each line, the correlation between its samples, compared with the
+correlation between samples of different lines.
+
+```{r samples}
+sample_info <- injection_samples %>%
+    distinct(sample, cell_line, batch)
+
+log_samples <- t(sapply(sample_info$sample, function(s) {
+    colMeans(log_injections[as.character(injection_samples$dsIdx[injection_samples$sample == s]), , drop = FALSE])
+}))
+
+sample_r <- cor(t(log_samples))
+pairs <- which(upper.tri(sample_r), arr.ind = TRUE)
+pair_r <- tibble(
+    r = sample_r[pairs],
+    same_line = sample_info$cell_line[pairs[, 1]] == sample_info$cell_line[pairs[, 2]]
+)
+
+c(samples = nrow(log_samples), ions = ncol(log_samples))
+pair_r %>%
+    group_by(same_line) %>%
+    summarise(pairs = n(), median_r = median(r))
+```
+
+```{r replicate-plot, fig.width = 7, fig.height = 3}
+ggplot(pair_r, aes(x = r, fill = same_line)) +
+    geom_density(alpha = 0.5) +
+    labs(x = "Correlation between two samples", y = "Density",
+         fill = "Same cell line") +
+    theme_minimal()
+```
+
+Per line, the median correlation between its samples:
+
+```{r replicate-per-line}
+within_line <- pair_r %>%
+    mutate(cell_line = sample_info$cell_line[pairs[, 1]]) %>%
+    filter(same_line) %>%
+    group_by(cell_line) %>%
+    summarise(samples_compared = n(), median_r = median(r), .groups = "drop")
+
+within_fence <- lower_fence(within_line$median_r)
+within_fence
+
+within_line %>%
+    filter(median_r < within_fence) %>%
+    arrange(median_r)
+```
+
+## Samples: PCA
+
+PCA of the samples (scaled ions), coloured by major batch and by tissue.
+
+```{r pca}
+pca <- prcomp(log_samples, scale. = TRUE)
+variance <- round(100 * pca$sdev^2 / sum(pca$sdev^2), 1)
+variance[1:5]
+
+scores <- as_tibble(pca$x[, 1:5]) %>%
+    mutate(sample = sample_info$sample, cell_line = sample_info$cell_line, batch = sample_info$batch) %>%
+    left_join(select(cell_lines, cell_line, tissue), by = "cell_line")
+```
+
+```{r pca-batch, fig.width = 7, fig.height = 5}
+ggplot(scores, aes(PC1, PC2, colour = batch)) +
+    geom_point(size = 1.2) +
+    labs(x = paste0("PC1 (", variance[1], " %)"), y = paste0("PC2 (", variance[2], " %)")) +
+    theme_minimal()
+```
+
+```{r pca-tissue, fig.width = 7, fig.height = 5}
+ggplot(scores, aes(PC1, PC2, colour = tissue)) +
+    geom_point(size = 1.2) +
+    labs(x = paste0("PC1 (", variance[1], " %)"), y = paste0("PC2 (", variance[2], " %)")) +
+    theme_minimal()
+```
+
+Samples far from the others on the first five components:
+
+```{r pca-outliers}
+standardised <- sweep(pca$x[, 1:5], 2, pca$sdev[1:5], "/")
+scores <- scores %>%
+    mutate(score_distance = rowSums(standardised^2),
+           pca_outlier = score_distance > qchisq(0.999, df = 5))
+
+scores %>%
+    filter(pca_outlier) %>%
+    select(sample, cell_line, tissue, batch, score_distance) %>%
+    arrange(desc(score_distance))
+```
+
+## Ions: non-positive values
+
+Number of injections with a value of zero or below, per ion.
+
+```{r non-positive}
+non_positive <- tibble(
+    ionIdx = as.integer(colnames(intensities)),
+    non_positive_injections = colSums(intensities <= 0)
+) %>%
+    left_join(select(ions, ionIdx, mz), by = "ionIdx")
+
+count(non_positive, injections = cut(non_positive_injections, c(-1, 0, 1, 5, 20, 100, Inf),
+                                     labels = c("0", "1", "2-5", "6-20", "21-100", ">100")),
+      name = "ions")
+
+non_positive %>%
+    filter(non_positive_injections > 20) %>%
+    arrange(desc(non_positive_injections))
+```
+
+## Ions: reproducibility in MDA-MB-231
+
+Coefficient of variation of each ion over the MDA-MB-231 samples (all
+batches; technical replicates averaged; raw scale).
+
+```{r cv}
+mda_samples <- injection_samples %>% filter(cell_line == "MDAMB231")
+mda_means <- sapply(split(as.character(mda_samples$dsIdx), mda_samples$sample),
+                    function(ids) colMeans(intensities[ids, , drop = FALSE]))
+
+cv <- tibble(
+    ionIdx = as.integer(rownames(mda_means)),
+    cv = apply(mda_means, 1, sd) / apply(mda_means, 1, mean)
+)
+
+c(mda_samples = ncol(mda_means))
+summary(cv$cv)
+c(cv_above_30_percent = sum(cv$cv > 0.3))
+```
+
+```{r cv-plot, fig.width = 7, fig.height = 3}
+ggplot(cv, aes(x = cv)) +
+    geom_histogram(bins = 60) +
+    geom_vline(xintercept = 0.3, colour = "firebrick", linetype = "dashed") +
+    coord_cartesian(xlim = c(0, 2)) +
+    labs(x = "Coefficient of variation over MDA-MB-231 samples", y = "Ions") +
+    theme_minimal()
+```
+
+## Write the flags
+
+```{r write}
+sample_flags <- sample_info %>%
+    left_join(select(technical, sample, technical_r), by = "sample") %>%
+    left_join(select(scores, sample, score_distance, pca_outlier), by = "sample") %>%
+    mutate(low_technical_agreement = coalesce(technical_r < technical_fence, FALSE))
+
+line_flags <- within_line %>%
+    mutate(low_replicate_agreement = median_r < within_fence)
+
+ion_flags <- non_positive %>%
+    left_join(cv, by = "ionIdx") %>%
+    mutate(used_in_qc = as.character(ionIdx) %in% qc_ions,
+           noisy_in_mdamb231 = cv > 0.3)
+
+readr::write_tsv(sample_flags, file.path(derived_dir, "05_sample_flags.tsv"))
+readr::write_tsv(line_flags, file.path(derived_dir, "05_line_flags.tsv"))
+readr::write_tsv(ion_flags, file.path(derived_dir, "05_ion_flags.tsv"))
+
+c(samples_low_technical = sum(sample_flags$low_technical_agreement),
+  samples_pca_outlier = sum(sample_flags$pca_outlier),
+  lines_low_replicate_agreement = sum(line_flags$low_replicate_agreement),
+  ions_noisy = sum(ion_flags$noisy_in_mdamb231))
+```
+
+```{r session}
+sessionInfo()
+```

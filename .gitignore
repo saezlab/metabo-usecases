@@ -79,3 +79,5 @@ data/raw/cancer-cell-lines/shorthouse_github/
 # Reports knitted next to the Rmd (RStudio); the pipelines write theirs to output/
 analyses/cancer-cell-lines-nrf2/**/*.html
 analyses/database-content/**/*.html
+data/derived/cancer-cell-lines-nrf2/05_sample_flags.tsv
+data/derived/cancer-cell-lines-nrf2/05_line_flags.tsv

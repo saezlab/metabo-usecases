@@ -58,3 +58,6 @@ found.
 | M4 | Adjusted R² corrects for the number of groups; a grouping without effect has a plain R² of about (k − 1)/(n − 1). | 03 | to back (textbook) | |
 | M5 | `stat_ellipse` draws a 95 % ellipse of a multivariate t distribution. | 03 | to back | ggplot2 documentation |
 | M6 | Results of step 02 do not depend on the Cellosaurus release (53.0 vs 57.0). | 02, data README | data (02) | |
+| M7 | Tukey's lower fence (Q1 − 1.5 × IQR) as the flag for low agreement. It is relative to the distribution: with very tight correlations (technical replicates, r ≥ 0.97) it flags samples that are still good. | 05 | to back (Tukey 1977); our choice | |
+| M8 | PCA outliers: squared standardised score distance on the first five components compared with χ²(5), 99.9 % quantile (Hotelling-type distance). | 05 | to back | |
+| M9 | A coefficient of variation above 30 % over quality control samples marks an unreliable ion. Here the MDA-MB-231 samples are separate cultures in all batches, not pooled QC samples, so their CV also contains biological and batch variation. | 05 | to back (e.g. Broadhurst et al. 2018, Metabolomics) | |
