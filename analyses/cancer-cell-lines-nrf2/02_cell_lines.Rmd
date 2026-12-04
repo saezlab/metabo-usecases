@@ -1,0 +1,329 @@
+---
+title: "NRF2 cancer cell lines 02: cell line identity, tissue and DepMap model"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+This step gives every cell line of step 01 three things: its Cellosaurus
+accession (the identity that links it to other data), its tissue, and its
+DepMap model (for genotypes in step 04). It does not remove lines; it only
+flags what later steps need to decide.
+
+- **Accession:** the RRID given in Dataset EV1; otherwise the Cellosaurus
+  name given in EV1, matched exactly against human Cellosaurus entries;
+  two remaining lines by hand (`config.yml`).
+- **Tissue:** the label of Shorthouse et al., from their injection mapping
+  on GitHub (no licence; used locally, as decided).
+- **DepMap model and histology:** DepMap 24Q4 `Model.csv`, matched by
+  accession; histology from the Oncotree classification.
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(tidyr)
+library(stringr)
+
+config <- yaml::read_yaml(here::here("analyses", "cancer-cell-lines-nrf2", "config", "config.yml"))
+raw_dir <- here::here(config$raw_directory)
+derived_dir <- here::here(config$derived_directory)
+
+injections <- readr::read_tsv(file.path(derived_dir, "01_injections.tsv"), show_col_types = FALSE)
+```
+
+## Cell lines and the Cellosaurus fields of EV1
+
+One row per cell line name, with the RRIDs and Cellosaurus names that EV1
+gives for its injections.
+
+```{r lines}
+lines <- injections |>
+    group_by(cell_line) |>
+    summarise(
+        injections = n(),
+        ev1_rrid = paste(unique(na.omit(cellosaurus_rrid)), collapse = ";"),
+        ev1_name = paste(unique(na.omit(cellosaurus_name)), collapse = ";"),
+        .groups = "drop"
+    ) |>
+    mutate(across(c(ev1_rrid, ev1_name), ~ na_if(.x, "")))
+
+# How many lines have an RRID, a name only, or neither?
+lines |>
+    mutate(ev1_gives = case_when(
+        !is.na(ev1_rrid) ~ "RRID",
+        !is.na(ev1_name) ~ "Cellosaurus name only",
+        TRUE ~ "nothing"
+    )) |>
+    count(ev1_gives)
+
+# Every line has at most one RRID.
+stopifnot(!any(grepl(";", lines$ev1_rrid)))
+```
+
+## Cellosaurus entries
+
+The Cellosaurus flat file has one block per cell line: `ID` (name), `AC`
+(accession), `SY` (synonyms), `OX` (species), ... The name, accession and
+whether the line is human are enough here.
+
+```{r cellosaurus}
+cellosaurus_lines <- readLines(file.path(raw_dir, config$cellosaurus))
+
+# Line positions of each field; every entry starts with ID and has one AC.
+id_at <- grep("^ID   ", cellosaurus_lines)
+ac_at <- grep("^AC   ", cellosaurus_lines)
+stopifnot(length(id_at) == length(ac_at), all(ac_at == id_at + 1))
+
+# An entry is human if one of its OX lines names Homo sapiens.
+human_ox_at <- grep("^OX   NCBI_TaxID=9606;", cellosaurus_lines)
+entry_of_line <- findInterval(human_ox_at, id_at)
+
+cellosaurus <- tibble(
+    name = sub("^ID   ", "", cellosaurus_lines[id_at]),
+    accession = sub("^AC   ", "", cellosaurus_lines[ac_at])
+) |>
+    mutate(human = row_number() %in% entry_of_line)
+
+c(entries = nrow(cellosaurus), human = sum(cellosaurus$human))
+```
+
+## Accessions
+
+For lines without an RRID, the Cellosaurus name of EV1 is looked up among
+the human entries. EV1 can give several spellings (`Hx147;HX147`); a name
+is accepted if its spellings point to exactly one accession. (For lines
+with an RRID, EV1 sometimes lists the names of several Cellosaurus
+entries, e.g. M14 and M14K; the RRID decides there.)
+
+```{r name-match}
+human_names <- filter(cellosaurus, human)
+
+name_matches <- lines |>
+    filter(is.na(ev1_rrid), !is.na(ev1_name)) |>
+    select(cell_line, ev1_name) |>
+    separate_longer_delim(ev1_name, ";") |>
+    inner_join(human_names, by = c("ev1_name" = "name")) |>
+    group_by(cell_line) |>
+    summarise(accession_from_name = paste(unique(accession), collapse = ";"), .groups = "drop")
+
+# The lines matched by name, and any name that matches more than one
+# accession (would need a decision).
+name_matches
+filter(name_matches, grepl(";", accession_from_name))
+```
+
+Where EV1 gives an RRID, it must be the entry of (one of) the names EV1
+gives:
+
+```{r rrid-vs-name}
+lines |>
+    filter(!is.na(ev1_rrid), !is.na(ev1_name)) |>
+    separate_longer_delim(ev1_name, ";") |>
+    left_join(human_names, by = c("ev1_name" = "name")) |>
+    group_by(cell_line, ev1_rrid) |>
+    summarise(
+        ev1_names = paste(unique(ev1_name), collapse = ";"),
+        name_accessions = paste(unique(na.omit(accession)), collapse = ";"),
+        rrid_among_names = any(accession == ev1_rrid, na.rm = TRUE),
+        .groups = "drop"
+    ) |>
+    left_join(select(cellosaurus, ev1_rrid = accession, rrid_name = name), by = "ev1_rrid") |>
+    arrange(rrid_among_names) |>
+    select(cell_line, ev1_rrid, rrid_name, ev1_names, name_accessions, rrid_among_names)
+```
+
+All RRIDs agree with a name, except NCI-H460, where EV1 gives the name in
+the study's spelling (`NCIH460`), which is not a Cellosaurus name; its RRID
+is the NCI-H460 entry.
+
+The two lines without any Cellosaurus field get their accession from
+`config.yml`. The table shows what these accessions are in Cellosaurus.
+
+```{r manual}
+manual <- tibble(
+    cell_line = names(config$manual_accessions),
+    manual_accession = vapply(config$manual_accessions, `[[`, "", "accession"),
+    engineered = vapply(config$manual_accessions, `[[`, TRUE, "engineered"),
+    manual_note = vapply(config$manual_accessions, `[[`, "", "note")
+)
+
+manual |>
+    left_join(cellosaurus, by = c("manual_accession" = "accession"))
+```
+
+The accession is the RRID first, then the name match, then the manual one:
+
+```{r accessions}
+cell_lines <- lines |>
+    left_join(name_matches, by = "cell_line") |>
+    left_join(manual, by = "cell_line") |>
+    mutate(
+        accession = coalesce(ev1_rrid, accession_from_name, manual_accession),
+        accession_source = case_when(
+            !is.na(ev1_rrid) ~ "EV1 RRID",
+            !is.na(accession_from_name) ~ "EV1 Cellosaurus name",
+            !is.na(manual_accession) ~ "manual",
+            TRUE ~ NA_character_
+        ),
+        engineered = coalesce(engineered, FALSE)
+    ) |>
+    left_join(select(cellosaurus, accession, cellosaurus_name = name), by = "accession")
+
+count(cell_lines, accession_source)
+
+# Every line has one accession that exists in Cellosaurus.
+stopifnot(!anyNA(cell_lines$accession), !any(grepl(";", cell_lines$accession)))
+stopifnot(all(cell_lines$accession %in% cellosaurus$accession))
+```
+
+Names that share an accession are the same cell line. These are the repeat
+cultures seen in step 01 (and the engineered derivative with its parent):
+
+```{r shared-accessions}
+cell_lines |>
+    group_by(accession) |>
+    filter(n() > 1) |>
+    select(accession, cellosaurus_name, cell_line, injections, accession_source, engineered) |>
+    arrange(accession)
+```
+
+## Tissue
+
+The injection mapping of Shorthouse et al. carries their tissue label for
+every injection except those of MCF7, the quality control line, which they
+did not publish. Each cell line should have one tissue.
+
+```{r tissue-read}
+mapping <- readr::read_csv(
+    file.path(raw_dir, config$shorthouse_github$injection_mapping),
+    col_select = c(dsIdx, celltype, Tissue),
+    name_repair = "unique_quiet",   # the file's first column has no name
+    show_col_types = FALSE
+)
+
+# Injections of step 01 that are not in the mapping, by cell line.
+injections |>
+    anti_join(mapping, by = "dsIdx") |>
+    count(cell_line, name = "injections_not_in_mapping")
+
+# Mapping and EV1 agree on the cell line of each injection.
+mapping |>
+    inner_join(injections, by = "dsIdx") |>
+    filter(celltype != cell_line)
+```
+
+```{r tissue-per-line}
+tissue_per_line <- mapping |>
+    distinct(cell_line = celltype, tissue = Tissue)
+
+# Lines with more than one tissue label: how many injections have each?
+tissue_per_line |>
+    group_by(cell_line) |>
+    filter(n() > 1) |>
+    left_join(count(mapping, cell_line = celltype, tissue = Tissue, name = "injections"),
+              by = c("cell_line", "tissue"))
+```
+
+NCI-H460 is a large cell lung carcinoma; some of its injections are
+labelled `Unknown`. A known label is kept over `Unknown`; if a line had two
+known labels, that would stop here.
+
+```{r tissue-one}
+tissue_per_line <- mapping |>
+    distinct(cell_line = celltype, tissue = Tissue) |>
+    group_by(cell_line) |>
+    filter(n() == 1 | tissue != "Unknown") |>
+    ungroup()
+
+stopifnot(!anyDuplicated(tissue_per_line$cell_line))
+
+cell_lines <- left_join(cell_lines, tissue_per_line, by = "cell_line")
+
+count(cell_lines, tissue, sort = TRUE)
+
+# Lines without a known tissue. MCF7 is missing from the mapping (see above).
+cell_lines |>
+    filter(is.na(tissue) | tissue == "Unknown") |>
+    select(cell_line, cellosaurus_name, tissue)
+```
+
+## DepMap model
+
+DepMap identifies its models by the Cellosaurus accession (`RRID`). The
+engineered derivative would match its parent; it gets no model, since the
+parental genotype does not describe it.
+
+```{r depmap}
+models <- readr::read_csv(
+    file.path(raw_dir, config$depmap_directory, "Model.csv"),
+    col_select = c(ModelID, RRID, CellLineName, OncotreeLineage, OncotreePrimaryDisease, OncotreeSubtype),
+    show_col_types = FALSE
+)
+
+# Each accession is at most one DepMap model.
+models |>
+    filter(RRID %in% cell_lines$accession) |>
+    count(RRID) |>
+    filter(n > 1)
+
+cell_lines <- cell_lines |>
+    left_join(models, by = c("accession" = "RRID")) |>
+    mutate(ModelID = if_else(engineered, NA_character_, ModelID))
+
+c(cell_lines = nrow(cell_lines), with_depmap_model = sum(!is.na(cell_lines$ModelID)))
+
+# Lines without a DepMap model.
+cell_lines |>
+    filter(is.na(ModelID)) |>
+    select(cell_line, accession, cellosaurus_name, tissue, engineered)
+```
+
+As a check, the tissue of Shorthouse et al. against DepMap's lineage:
+
+```{r tissue-vs-lineage}
+cell_lines |>
+    filter(!is.na(ModelID)) |>
+    count(tissue, OncotreeLineage) |>
+    arrange(tissue, desc(n))
+```
+
+## Lung histology
+
+Lung lines of different histology differ in their genotypes (e.g. KEAP1
+loss is frequent in adenocarcinoma and squamous cell carcinoma, rare in
+small cell lung cancer), so histology is recorded for the lung lines. The
+Oncotree classification is grouped into five histologies:
+
+```{r histology}
+cell_lines <- cell_lines |>
+    mutate(histology = case_when(
+        tissue != "Lung" ~ NA_character_,
+        OncotreeSubtype == "Lung Adenocarcinoma" ~ "Adenocarcinoma",
+        OncotreeSubtype == "Lung Squamous Cell Carcinoma" ~ "Squamous",
+        OncotreePrimaryDisease == "Lung Neuroendocrine Tumor" ~ "Neuroendocrine",
+        OncotreePrimaryDisease == "Non-Small Cell Lung Cancer" ~ "Other NSCLC",
+        is.na(ModelID) ~ "Unknown (no DepMap model)",
+        TRUE ~ "Other"
+    ))
+
+cell_lines |>
+    filter(tissue == "Lung") |>
+    count(histology, OncotreePrimaryDisease, OncotreeSubtype, sort = TRUE)
+```
+
+## Write the result
+
+```{r write}
+cell_lines_out <- cell_lines |>
+    select(cell_line, injections, accession, accession_source, cellosaurus_name, engineered,
+           tissue, depmap_model = ModelID, depmap_name = CellLineName,
+           oncotree_lineage = OncotreeLineage, oncotree_primary_disease = OncotreePrimaryDisease,
+           oncotree_subtype = OncotreeSubtype, histology)
+
+readr::write_tsv(cell_lines_out, file.path(derived_dir, "02_cell_lines.tsv"))
+cell_lines_out
+```
+
+```{r session}
+sessionInfo()
+```

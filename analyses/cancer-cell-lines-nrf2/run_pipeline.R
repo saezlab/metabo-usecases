@@ -13,7 +13,8 @@
 # Rendering needs pandoc on the PATH (on beauty: nix-shell -p pandoc).
 
 steps <- c(
-    "01" = "01_import.Rmd"
+    "01" = "01_import.Rmd",
+    "02" = "02_cell_lines.Rmd"
 )
 
 pipeline_dir <- here::here("analyses", "cancer-cell-lines-nrf2")

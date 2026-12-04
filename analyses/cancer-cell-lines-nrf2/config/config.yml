@@ -11,3 +11,25 @@ shorthouse:
   injections: "msb202211006-sup-0002-datasetev1.xlsx"   # Dataset EV1
   ions: "msb202211006-sup-0003-datasetev2.xlsx"         # Dataset EV2
   intensities: "msb202211006-sup-0004-datasetev3.xlsx"  # Dataset EV3
+
+# Shorthouse et al., GitHub repository (no licence: local only, not committed)
+# shorthouse-mrc/CellLine_Metabolomics @ cce3b15, Data/
+shorthouse_github:
+  injection_mapping: "shorthouse_github/Cellline_mappings_shorthouse.csv"
+
+# Cellosaurus flat file, release 53.0 (local only; see data/raw/cancer-cell-lines/README.md)
+cellosaurus: "cellosaurus.txt"
+
+# DepMap 24Q4 Public (local only), doi:10.25452/figshare.plus.27993248.v1
+depmap_directory: "depmap_24Q4"
+
+# Cell lines whose name EV1 does not annotate with Cellosaurus, assigned by hand
+manual_accessions:
+  NCIH460DNP53:
+    accession: "CVCL_0459"   # NCI-H460, the parental line
+    engineered: true         # dominant-negative TP53 derivative: parental genotype does not apply
+    note: "engineered derivative of NCI-H460"
+  SR8714:
+    accession: "CVCL_1711"   # SR (SR-786)
+    engineered: false
+    note: "mapping of the original pipeline, not confirmed by EV1; tissue Unknown in Shorthouse et al."

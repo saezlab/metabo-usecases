@@ -1,0 +1,180 @@
+cell_line	injections	accession	accession_source	cellosaurus_name	engineered	tissue	depmap_model	depmap_name	oncotree_lineage	oncotree_primary_disease	oncotree_subtype	histology
+184A1	6	CVCL_3040	EV1 RRID	184A1	FALSE	Unknown	NA	NA	NA	NA	NA	NA
+5637	6	CVCL_0126	EV1 RRID	5637	FALSE	Bladder	ACH-000905	5637	Bladder/Urinary Tract	Bladder Urothelial Carcinoma	Bladder Urothelial Carcinoma	NA
+647V	6	CVCL_1049	EV1 RRID	647V	FALSE	Bladder	ACH-000896	647-V	Bladder/Urinary Tract	Bladder Urothelial Carcinoma	Bladder Urothelial Carcinoma	NA
+769P	4	CVCL_1050	EV1 RRID	769-P	FALSE	Kidney	ACH-000411	769-P	Kidney	Renal Cell Carcinoma	Renal Clear Cell Carcinoma	NA
+786O	12	CVCL_1051	EV1 RRID	786-O	FALSE	Kidney	ACH-000649	786-O	Kidney	Renal Cell Carcinoma	Renal Clear Cell Carcinoma	NA
+977	6	CVCL_8625	EV1 Cellosaurus name	97-7	FALSE	Bladder	NA	NA	NA	NA	NA	NA
+A427	6	CVCL_1055	EV1 RRID	A-427	FALSE	Lung	ACH-000757	A427	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+A498	6	CVCL_1056	EV1 RRID	A-498	FALSE	Kidney	ACH-000555	A-498	Kidney	Renal Cell Carcinoma	Renal Cell Carcinoma	NA
+A549	6	CVCL_0023	EV1 RRID	A-549	FALSE	Lung	ACH-000681	A549	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+A704	4	CVCL_1065	EV1 RRID	A-704	FALSE	Kidney	ACH-000429	A-704	Kidney	Renal Cell Carcinoma	Renal Cell Carcinoma	NA
+ACHN	6	CVCL_1067	EV1 RRID	ACHN	FALSE	Kidney	ACH-000046	ACHN	Kidney	Renal Cell Carcinoma	Papillary Renal Cell Carcinoma	NA
+ASPC1	6	CVCL_0152	EV1 RRID	AsPC-1	FALSE	Pancreas	ACH-000222	AsPC-1	Pancreas	Pancreatic Adenocarcinoma	Pancreatic Adenocarcinoma	NA
+BT20	6	CVCL_0178	EV1 RRID	BT-20	FALSE	Breast	ACH-000536	BT-20	Breast	Invasive Breast Carcinoma	Breast Invasive Ductal Carcinoma	NA
+BT549	6	CVCL_1092	EV1 RRID	BT-549	FALSE	Breast	ACH-000288	BT-549	Breast	Invasive Breast Carcinoma	Breast Invasive Carcinoma, NOS	NA
+BTFC905	6	CVCL_1083	EV1 Cellosaurus name	BFTC-905	FALSE	Bladder	ACH-000802	BFTC-905	Bladder/Urinary Tract	Bladder Urothelial Carcinoma	Bladder Urothelial Carcinoma	NA
+BXPC3	6	CVCL_0186	EV1 RRID	BxPC-3	FALSE	Pancreas	ACH-000535	BxPC-3	Pancreas	Pancreatic Adenocarcinoma	Pancreatic Adenocarcinoma	NA
+CAKI1	6	CVCL_0234	EV1 RRID	Caki-1	FALSE	Kidney	ACH-000433	Caki-1	Kidney	Renal Cell Carcinoma	Renal Clear Cell Carcinoma	NA
+CAL51	6	CVCL_1110	EV1 RRID	CAL-51	FALSE	Breast	ACH-000856	CAL-51	Breast	Invasive Breast Carcinoma	Invasive Breast Carcinoma	NA
+CALU1	10	CVCL_0608	EV1 RRID	Calu-1	FALSE	Lung	ACH-000511	Calu-1	Lung	Non-Small Cell Lung Cancer	Lung Squamous Cell Carcinoma	Squamous
+CALU3	12	CVCL_0609	EV1 RRID	Calu-3	FALSE	Lung	ACH-000392	Calu-3	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+CALU6	6	CVCL_0236	EV1 RRID	Calu-6	FALSE	Lung	ACH-000264	Calu-6	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+CCRFCEM	6	CVCL_0207	EV1 RRID	CCRF-CEM	FALSE	Blood	ACH-001738	CCRF-CEM	Lymphoid	T-Lymphoblastic Leukemia/Lymphoma	T-Lymphoblastic Leukemia/Lymphoma	NA
+CHAGOK1	6	CVCL_1121	EV1 RRID	ChaGo-K-1	FALSE	Lung	ACH-000867	ChaGo-K-1	Lung	Non-Small Cell Lung Cancer	Non-Small Cell Lung Cancer	Other NSCLC
+COLO205	6	CVCL_0218	EV1 RRID	COLO 205	FALSE	Colon	ACH-001039	COLO 205	Bowel	Colorectal Adenocarcinoma	Colon Adenocarcinoma	NA
+CORL23	6	CVCL_1139	EV1 RRID	COR-L23	FALSE	Lung	ACH-000662	COR-L23	Lung	Non-Small Cell Lung Cancer	Large Cell Lung Carcinoma	Other NSCLC
+CORL279	4	CVCL_1140	EV1 RRID	COR-L279	FALSE	Lung	ACH-000257	COR-L279	Lung	Lung Neuroendocrine Tumor	Small Cell Lung Cancer	Neuroendocrine
+CORL88A	6	CVCL_1141	EV1 Cellosaurus name	COR-L88	FALSE	Lung	ACH-000508	COR-L88	Lung	Lung Neuroendocrine Tumor	Small Cell Lung Cancer	Neuroendocrine
+CORL88B	6	CVCL_1141	EV1 Cellosaurus name	COR-L88	FALSE	Lung	ACH-000508	COR-L88	Lung	Lung Neuroendocrine Tumor	Small Cell Lung Cancer	Neuroendocrine
+DMS114	6	CVCL_1174	EV1 RRID	DMS 114	FALSE	Lung	ACH-000530	DMS 114	Lung	SMARCA4-deficient undifferentiated tumor	SMARCA4-deficient undifferentiated tumor	Other
+DMS53	6	CVCL_1177	EV1 RRID	DMS 53	FALSE	Lung	ACH-000698	DMS 53	Lung	Lung Neuroendocrine Tumor	Small Cell Lung Cancer	Neuroendocrine
+DU145	12	CVCL_0105	EV1 RRID	DU145	FALSE	Prostate	ACH-000979	DU 145	Prostate	Prostate Adenocarcinoma	Prostate Adenocarcinoma	NA
+DU4475	6	CVCL_1183	EV1 RRID	DU4475	FALSE	Breast	ACH-000258	Du4475	Breast	Invasive Breast Carcinoma	Invasive Breast Carcinoma	NA
+EBC1	6	CVCL_2891	EV1 RRID	EBC-1	FALSE	Lung	ACH-000563	EBC-1	Lung	Non-Small Cell Lung Cancer	Lung Squamous Cell Carcinoma	Squamous
+EKVX	6	CVCL_1195	EV1 RRID	EKVX	FALSE	Lung	ACH-000706	EKVX	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+EPLC272H	6	CVCL_1197	EV1 RRID	EPLC-272H	FALSE	Lung	ACH-000585	EPLC-272H	Lung	Non-Small Cell Lung Cancer	Lung Squamous Cell Carcinoma	Squamous
+HARA	6	CVCL_2914	EV1 RRID	HARA [Human squamous cell lung carcinoma]	FALSE	Lung	ACH-000843	HARA	Lung	Non-Small Cell Lung Cancer	Lung Squamous Cell Carcinoma	Squamous
+HCC1143	4	CVCL_1245	EV1 RRID	HCC1143	FALSE	Breast	ACH-000374	HCC1143	Breast	Invasive Breast Carcinoma	Breast Invasive Ductal Carcinoma	NA
+HCC1187	10	CVCL_1247	EV1 RRID	HCC1187	FALSE	Breast	ACH-000111	HCC1187	Breast	Invasive Breast Carcinoma	Breast Invasive Ductal Carcinoma	NA
+HCC1395	4	CVCL_1249	EV1 RRID	HCC1395	FALSE	Breast	ACH-000699	HCC1395	Breast	Invasive Breast Carcinoma	Breast Invasive Ductal Carcinoma	NA
+HCC15	6	CVCL_2057	EV1 RRID	HCC15	FALSE	Lung	ACH-000878	HCC-15	Lung	Non-Small Cell Lung Cancer	Lung Squamous Cell Carcinoma	Squamous
+HCC1806	18	CVCL_1258	EV1 RRID	HCC1806	FALSE	Breast	ACH-000624	HCC1806	Breast	Breast Ductal Carcinoma In Situ	Breast Ductal Carcinoma In Situ	NA
+HCC1937	12	CVCL_0290	EV1 RRID	HCC1937	FALSE	Breast	ACH-000223	HCC1937	Breast	Invasive Breast Carcinoma	Breast Invasive Ductal Carcinoma	NA
+HCC38	12	CVCL_1267	EV1 RRID	HCC38	FALSE	Breast	ACH-000276	HCC38	Breast	Invasive Breast Carcinoma	Breast Invasive Ductal Carcinoma	NA
+HCC70	6	CVCL_1270	EV1 RRID	HCC70	FALSE	Breast	ACH-000668	HCC70	Breast	Invasive Breast Carcinoma	Breast Invasive Ductal Carcinoma	NA
+HCT116	6	CVCL_0291	EV1 RRID	HCT 116	FALSE	Colon	ACH-000971	HCT 116	Bowel	Colorectal Adenocarcinoma	Colon Adenocarcinoma	NA
+HCT15	6	CVCL_0292	EV1 RRID	HCT 15	FALSE	Colon	ACH-000997	HCT-15	Bowel	Colorectal Adenocarcinoma	Colon Adenocarcinoma	NA
+HDQP1	6	CVCL_2067	EV1 RRID	HDQ-P1	FALSE	Breast	ACH-000643	HDQ-P1	Breast	Invasive Breast Carcinoma	Breast Invasive Ductal Carcinoma	NA
+HL60	6	CVCL_0002	EV1 RRID	HL-60	FALSE	Blood	ACH-000002	HL-60	Myeloid	Acute Myeloid Leukemia	Acute Myeloid Leukemia	NA
+HOP62	4	CVCL_1285	EV1 RRID	HOP-62	FALSE	Lung	ACH-000861	HOP-62	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+HOP92	6	CVCL_1286	EV1 RRID	HOP-92	FALSE	Lung	ACH-000825	HOP-92	Lung	Non-Small Cell Lung Cancer	Non-Small Cell Lung Cancer	Other NSCLC
+HPAC	6	CVCL_3517	EV1 RRID	HPAC	FALSE	Pancreas	ACH-000270	HPAC	Pancreas	Pancreatic Adenocarcinoma	Pancreatic Adenocarcinoma	NA
+HS578T	6	CVCL_0332	EV1 RRID	Hs 578T	FALSE	Breast	ACH-000148	Hs 578T	Breast	Invasive Breast Carcinoma	Breast Invasive Carcinoma, NOS	NA
+HT1197	6	CVCL_1291	EV1 RRID	HT-1197	FALSE	Bladder	ACH-000547	HT-1197	Bladder/Urinary Tract	Bladder Urothelial Carcinoma	Bladder Urothelial Carcinoma	NA
+HT1376	6	CVCL_1292	EV1 RRID	HT-1376	FALSE	Bladder	ACH-000724	HT-1376	Bladder/Urinary Tract	Bladder Urothelial Carcinoma	Bladder Urothelial Carcinoma	NA
+HT29	4	CVCL_0320	EV1 RRID	HT-29	FALSE	Colon	ACH-000552	HT-29	Bowel	Colorectal Adenocarcinoma	Colon Adenocarcinoma	NA
+HX147	6	CVCL_Y053	EV1 Cellosaurus name	Hx147	FALSE	Lung	NA	NA	NA	NA	NA	Unknown (no DepMap model)
+IGROV1	6	CVCL_1304	EV1 RRID	IGROV-1	FALSE	Ovary	ACH-000966	IGROV1	Ovary/Fallopian Tube	Ovarian Epithelial Tumor	Endometrioid Ovarian Cancer	NA
+J82	6	CVCL_0359	EV1 RRID	J82	FALSE	Bladder	ACH-000396	J82	Bladder/Urinary Tract	Bladder Urothelial Carcinoma	Bladder Urothelial Carcinoma	NA
+K562	6	CVCL_0004	EV1 RRID	K-562	FALSE	Blood	ACH-000551	K-562	Myeloid	Myeloproliferative Neoplasms	Chronic Myeloid Leukemia, BCR-ABL1+	NA
+KM12	6	CVCL_1331	EV1 RRID	KM12	FALSE	Colon	ACH-000969	KM12	Bowel	Colorectal Adenocarcinoma	Colon Adenocarcinoma	NA
+KNS62	6	CVCL_1335	EV1 RRID	KNS-62	FALSE	Lung	ACH-000858	KNS-62	Lung	Non-Small Cell Lung Cancer	Lung Squamous Cell Carcinoma	Squamous
+KP4	4	CVCL_1338	EV1 RRID	KP-4	FALSE	Pancreas	ACH-000265	KP-4	Pancreas	Pancreatic Adenocarcinoma	Pancreatic Adenocarcinoma	NA
+KU1919	6	CVCL_1344	EV1 RRID	KU-19-19	FALSE	Bladder	ACH-000486	KU-19-19	Bladder/Urinary Tract	Bladder Urothelial Carcinoma	Bladder Urothelial Carcinoma	NA
+LK2	6	CVCL_1377	EV1 RRID	LK-2	FALSE	Lung	ACH-000769	LK-2	Lung	Non-Small Cell Lung Cancer	Lung Squamous Cell Carcinoma	Squamous
+LOXIMVI	6	CVCL_1381	EV1 RRID	LOX-IMVI	FALSE	Skin	ACH-000750	LOX IMVI	Skin	Melanoma	Melanoma	NA
+LUDLU1	4	CVCL_2582	EV1 RRID	LUDLU-1	FALSE	Lung	ACH-000390	LUDLU-1	Lung	Non-Small Cell Lung Cancer	Lung Squamous Cell Carcinoma	Squamous
+M14	6	CVCL_1395	EV1 RRID	M14	FALSE	Skin	ACH-002159	M14	Skin	Melanoma	Melanoma	NA
+MALME3M	6	CVCL_1438	EV1 RRID	Malme-3M	FALSE	Skin	ACH-000477	Malme-3M	Skin	Melanoma	Melanoma	NA
+MCF7	64	CVCL_0031	EV1 RRID	MCF-7	FALSE	NA	ACH-000019	MCF7	Breast	Invasive Breast Carcinoma	Invasive Breast Carcinoma	Other
+MDAMB157	6	CVCL_0618	EV1 RRID	MDA-MB-157	FALSE	Breast	ACH-000621	MDA-MB-157	Breast	Invasive Breast Carcinoma	Breast Invasive Ductal Carcinoma	NA
+MDAMB231	72	CVCL_0062	EV1 RRID	MDA-MB-231	FALSE	Breast	ACH-000768	MDA-MB-231	Breast	Invasive Breast Carcinoma	Invasive Breast Carcinoma	NA
+MDAMB231B	6	CVCL_0062	EV1 Cellosaurus name	MDA-MB-231	FALSE	Breast	ACH-000768	MDA-MB-231	Breast	Invasive Breast Carcinoma	Invasive Breast Carcinoma	NA
+MDAMB435S	12	CVCL_0622	EV1 RRID	MDA-MB-435S	FALSE	Skin	ACH-000884	MDA-MB-435S	Skin	Melanoma	Melanoma	NA
+MDAMB436	6	CVCL_0623	EV1 RRID	MDA-MB-436	FALSE	Breast	ACH-000573	MDA-MB-436	Breast	Invasive Breast Carcinoma	Breast Invasive Carcinoma, NOS	NA
+MDAMB468	6	CVCL_0419	EV1 RRID	MDA-MB-468	FALSE	Breast	ACH-000849	MDA-MB-468	Breast	Invasive Breast Carcinoma	Invasive Breast Carcinoma	NA
+MGHU3	6	CVCL_9827	EV1 Cellosaurus name	MGH-U3	FALSE	Bladder	NA	NA	NA	NA	NA	NA
+MIAPACA2	18	CVCL_0428	EV1 RRID	MIA PaCa-2	FALSE	Pancreas	ACH-000601	MIA PaCa-2	Pancreas	Pancreatic Adenocarcinoma	Pancreatic Adenocarcinoma	NA
+MOLT4	6	CVCL_0013	EV1 RRID	MOLT-4	FALSE	Blood	ACH-001127	MOLT-4	Lymphoid	T-Lymphoblastic Leukemia/Lymphoma	T-Lymphoblastic Leukemia/Lymphoma	NA
+NCIH1048	6	CVCL_1453	EV1 RRID	NCI-H1048	FALSE	Lung	ACH-000866	NCI-H1048	Lung	Lung Neuroendocrine Tumor	Small Cell Lung Cancer	Neuroendocrine
+NCIH1155	4	CVCL_1456	EV1 RRID	NCI-H1155	FALSE	Lung	ACH-000980	NCI-H1155	Lung	Non-Small Cell Lung Cancer	Large Cell Lung Carcinoma	Other NSCLC
+NCIH1299	12	CVCL_0060	EV1 RRID	NCI-H1299	FALSE	Lung	ACH-000510	NCI-H1299	Lung	Non-Small Cell Lung Cancer	Large Cell Lung Carcinoma	Other NSCLC
+NCIH1395	4	CVCL_1467	EV1 RRID	NCI-H1395	FALSE	Lung	ACH-000327	NCI-H1395	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+NCIH1437	6	CVCL_1472	EV1 RRID	NCI-H1437	FALSE	Lung	ACH-000589	NCI-H1437	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+NCIH146	6	CVCL_1473	EV1 RRID	NCI-H146	FALSE	Lung	ACH-000506	NCI-H146	Lung	Lung Neuroendocrine Tumor	Small Cell Lung Cancer	Neuroendocrine
+NCIH1563	4	CVCL_1475	EV1 RRID	NCI-H1563	FALSE	Lung	ACH-000892	NCI-H1563	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+NCIH1623	6	CVCL_1481	EV1 RRID	NCI-H1623	FALSE	Lung	ACH-000744	NCI-H1623	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+NCIH1650	6	CVCL_1483	EV1 RRID	NCI-H1650	FALSE	Lung	ACH-000035	NCI-H1650	Lung	Non-Small Cell Lung Cancer	Non-Small Cell Lung Cancer	Other NSCLC
+NCIH1651	4	CVCL_1484	EV1 RRID	NCI-H1651	FALSE	Lung	ACH-000893	NCI-H1651	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+NCIH1666	12	CVCL_1485	EV1 RRID	NCI-H1666	FALSE	Lung	ACH-000448	NCI-H1666	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+NCIH1693	6	CVCL_1488	EV1 RRID	NCI-H1693	FALSE	Lung	ACH-000021	NCI-H1693	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+NCIH1703	6	CVCL_1490	EV1 RRID	NCI-H1703	FALSE	Lung	ACH-000747	NCI-H1703	Lung	Non-Small Cell Lung Cancer	Lung Squamous Cell Carcinoma	Squamous
+NCIH1734	6	CVCL_1491	EV1 RRID	NCI-H1734	FALSE	Lung	ACH-000675	NCI-H1734	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+NCIH1755	6	CVCL_1492	EV1 RRID	NCI-H1755	FALSE	Lung	ACH-000282	NCI-H1755	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+NCIH1792	6	CVCL_1495	EV1 RRID	NCI-H1792	FALSE	Lung	ACH-000496	NCI-H1792	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+NCIH1793	6	CVCL_1496	EV1 RRID	NCI-H1793	FALSE	Lung	ACH-000888	NCI-H1793	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+NCIH1838	12	CVCL_1499	EV1 RRID	NCI-H1838	FALSE	Lung	ACH-000733	NCI-H1838	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+NCIH1869	6	CVCL_1500	EV1 RRID	NCI-H1869	FALSE	Lung	ACH-000894	NCI-H1869	Lung	Non-Small Cell Lung Cancer	Lung Squamous Cell Carcinoma	Squamous
+NCIH1975	4	CVCL_1511	EV1 RRID	NCI-H1975	FALSE	Lung	ACH-000587	NCI-H1975	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+NCIH1993	10	CVCL_1512	EV1 RRID	NCI-H1993	FALSE	Lung	ACH-001137	NCI-H1993	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+NCIH2009	4	CVCL_1514	EV1 RRID	NCI-H2009	FALSE	Lung	ACH-000886	NCI-H2009	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+NCIH2030	6	CVCL_1517	EV1 RRID	NCI-H2030	FALSE	Lung	ACH-000521	NCI-H2030	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+NCIH2073	6	CVCL_1521	EV1 RRID	NCI-H2073	FALSE	Lung	ACH-000590	NCI-H2073	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+NCIH2085	6	CVCL_1523	EV1 RRID	NCI-H2085	FALSE	Lung	ACH-000451	NCI-H2085	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+NCIH209	6	CVCL_1525	EV1 RRID	NCI-H209	FALSE	Lung	ACH-000290	NCI-H209	Lung	Lung Neuroendocrine Tumor	Small Cell Lung Cancer	Neuroendocrine
+NCIH2122	6	CVCL_1531	EV1 RRID	NCI-H2122	FALSE	Lung	ACH-000311	NCI-H2122	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+NCIH2126	6	CVCL_1532	EV1 RRID	NCI-H2126	FALSE	Lung	ACH-000785	NCI-H2126	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+NCIH2135	6	CVCL_1533	EV1 RRID	NCI-H2135	FALSE	Lung	ACH-001363	NCI-H2135	Lung	Non-Small Cell Lung Cancer	Non-Small Cell Lung Cancer	Other NSCLC
+NCIH2170	6	CVCL_1535	EV1 RRID	NCI-H2170	FALSE	Lung	ACH-000481	NCI-H2170	Lung	Non-Small Cell Lung Cancer	Lung Squamous Cell Carcinoma	Squamous
+NCIH2171	4	CVCL_1536	EV1 RRID	NCI-H2171	FALSE	Lung	ACH-000525	NCI-H2171	Lung	Lung Neuroendocrine Tumor	Small Cell Lung Cancer	Neuroendocrine
+NCIH2172	6	CVCL_1537	EV1 RRID	NCI-H2172	FALSE	Lung	ACH-000924	NCI-H2172	Lung	Non-Small Cell Lung Cancer	Non-Small Cell Lung Cancer	Other NSCLC
+NCIH2228	6	CVCL_1543	EV1 RRID	NCI-H2228	FALSE	Lung	ACH-000447	NCI-H2228	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+NCIH226	12	CVCL_1544	EV1 RRID	NCI-H226	FALSE	Lung	ACH-000367	NCI-H226	Pleura	Pleural Mesothelioma	Pleural Mesothelioma, Epithelioid Type	Other
+NCIH2291	6	CVCL_1546	EV1 RRID	NCI-H2291	FALSE	Lung	ACH-000718	NCI-H2291	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+NCIH23	6	CVCL_1547	EV1 RRID	NCI-H23	FALSE	Lung	ACH-000900	NCI-H23	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+NCIH2342	6	CVCL_1549	EV1 RRID	NCI-H2342	FALSE	Lung	ACH-000951	NCI-H2342	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+NCIH2347	6	CVCL_1550	EV1 RRID	NCI-H2347	FALSE	Lung	ACH-000875	NCI-H2347	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+NCIH2444	10	CVCL_1552	EV1 RRID	NCI-H2444	FALSE	Lung	ACH-000186	NCI-H2444	Lung	Non-Small Cell Lung Cancer	Non-Small Cell Lung Cancer	Other NSCLC
+NCIH292	6	CVCL_0455	EV1 RRID	NCI-H292	FALSE	Lung	ACH-001075	NCI-H292	Lung	Non-Small Cell Lung Cancer	Mucoepidermoid Carcinoma of the Lung	Other NSCLC
+NCIH322	6	CVCL_1556	EV1 RRID	NCI-H322	FALSE	Lung	ACH-000837	NCI-H322	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+NCIH3255	6	CVCL_6831	EV1 RRID	NCI-H3255	FALSE	Lung	ACH-000109	NCI-H3255	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+NCIH358	6	CVCL_1559	EV1 RRID	NCI-H358	FALSE	Lung	ACH-000860	NCI-H358	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+NCIH441	12	CVCL_1561	EV1 RRID	NCI-H441	FALSE	Lung	ACH-000638	NCI-H441	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+NCIH441B	6	CVCL_1561	EV1 Cellosaurus name	NCI-H441	FALSE	Lung	ACH-000638	NCI-H441	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+NCIH446	10	CVCL_1562	EV1 RRID	NCI-H446	FALSE	Lung	ACH-000800	NCI-H446	Lung	Lung Neuroendocrine Tumor	Small Cell Lung Cancer	Neuroendocrine
+NCIH460	6	CVCL_0459	EV1 RRID	NCI-H460	FALSE	Lung	ACH-000463	NCI-H460	Lung	Non-Small Cell Lung Cancer	Large Cell Lung Carcinoma	Other NSCLC
+NCIH460DNP53	6	CVCL_0459	manual	NCI-H460	TRUE	Unknown	NA	NCI-H460	Lung	Non-Small Cell Lung Cancer	Large Cell Lung Carcinoma	NA
+NCIH510	6	CVCL_1565	EV1 RRID	NCI-H510A	FALSE	Lung	ACH-000871	NCI-H510	Lung	Lung Neuroendocrine Tumor	Small Cell Lung Cancer	Neuroendocrine
+NCIH520	6	CVCL_1566	EV1 RRID	NCI-H520	FALSE	Lung	ACH-000395	NCI-H520	Lung	Non-Small Cell Lung Cancer	Lung Squamous Cell Carcinoma	Squamous
+NCIH522	6	CVCL_1567	EV1 RRID	NCI-H522	FALSE	Lung	ACH-000343	NCI-H522	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+NCIH526	6	CVCL_1569	EV1 RRID	NCI-H526	FALSE	Lung	ACH-000767	NCI-H526	Lung	Lung Neuroendocrine Tumor	Small Cell Lung Cancer	Neuroendocrine
+NCIH596	6	CVCL_1571	EV1 RRID	NCI-H596	FALSE	Lung	ACH-000628	NCI-H596	Lung	Non-Small Cell Lung Cancer	Lung Adenosquamous Carcinoma	Other NSCLC
+NCIH647	6	CVCL_1574	EV1 RRID	NCI-H647	FALSE	Lung	ACH-000378	NCI-H647	Lung	Non-Small Cell Lung Cancer	Lung Adenosquamous Carcinoma	Other NSCLC
+NCIH661	6	CVCL_1577	EV1 RRID	NCI-H661	FALSE	Lung	ACH-000853	NCI-H661	Lung	Non-Small Cell Lung Cancer	Large Cell Lung Carcinoma	Other NSCLC
+NCIH727	6	CVCL_1584	EV1 RRID	NCI-H727	FALSE	Lung	ACH-000775	NCI-H727	Lung	Lung Neuroendocrine Tumor	Lung Carcinoid	Neuroendocrine
+NCIH810	6	CVCL_1590	EV1 RRID	NCI-H810	FALSE	Lung	ACH-000789	NCI-H810	Lung	Non-Small Cell Lung Cancer	Large Cell Lung Carcinoma	Other NSCLC
+NCIH82	6	CVCL_1591	EV1 RRID	NCI-H82	FALSE	Lung	ACH-000355	NCI-H82	Lung	Lung Neuroendocrine Tumor	Small Cell Lung Cancer	Neuroendocrine
+NCIH838	6	CVCL_1594	EV1 RRID	NCI-H838	FALSE	Lung	ACH-000416	NCI-H838	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+OVCAR3	12	CVCL_0465	EV1 Cellosaurus name	OVCAR-3	FALSE	Ovary	ACH-000001	NIH:OVCAR-3	Ovary/Fallopian Tube	Ovarian Epithelial Tumor	High-Grade Serous Ovarian Cancer	NA
+OVCAR4	4	CVCL_1627	EV1 RRID	OVCAR-4	FALSE	Ovary	ACH-000617	OVCAR-4	Ovary/Fallopian Tube	Ovarian Epithelial Tumor	High-Grade Serous Ovarian Cancer	NA
+OVCAR5	6	CVCL_1628	EV1 RRID	OVCAR-5	FALSE	Ovary	ACH-001151	OVCAR-5	Ovary/Fallopian Tube	Ovarian Epithelial Tumor	High-Grade Serous Ovarian Cancer	NA
+OVCAR8	10	CVCL_1629	EV1 RRID	OVCAR-8	FALSE	Ovary	ACH-000696	OVCAR-8	Ovary/Fallopian Tube	Ovarian Epithelial Tumor	High-Grade Serous Ovarian Cancer	NA
+PANC0327	6	CVCL_1635	EV1 RRID	Panc 03.27	FALSE	Pancreas	ACH-000139	Panc 03.27	Pancreas	Pancreatic Adenocarcinoma	Pancreatic Adenocarcinoma	NA
+PANC0403	6	CVCL_1636	EV1 RRID	Panc 04.03	FALSE	Pancreas	ACH-000235	Panc 04.03	Pancreas	Pancreatic Adenocarcinoma	Pancreatic Adenocarcinoma	NA
+PANC0813	6	CVCL_1638	EV1 RRID	Panc 08.13	FALSE	Pancreas	ACH-000417	Panc 08.13	Pancreas	Pancreatic Adenocarcinoma	Pancreatic Adenocarcinoma	NA
+PANC1	6	CVCL_0480	EV1 RRID	PANC-1	FALSE	Pancreas	ACH-000164	PANC-1	Pancreas	Pancreatic Adenocarcinoma	Pancreatic Adenocarcinoma	NA
+PC14PE6	6	CVCL_9W70	EV1 Cellosaurus name	PC14PE6	FALSE	Lung	NA	NA	NA	NA	NA	Unknown (no DepMap model)
+PC3	6	CVCL_0035	EV1 RRID	PC-3	FALSE	Prostate	ACH-000090	PC-3	Prostate	Prostate Adenocarcinoma	Prostate Adenocarcinoma	NA
+PC9	6	CVCL_B260	EV1 RRID	PC-9	FALSE	Lung	ACH-000779	PC-9	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+RERFLCSQ1	4	CVCL_1656	EV1 RRID	RERF-LC-Sq1	FALSE	Lung	ACH-000442	RERF-LC-Sq1	Lung	Non-Small Cell Lung Cancer	Lung Squamous Cell Carcinoma	Squamous
+RPMI8826	6	CVCL_0014	EV1 Cellosaurus name	RPMI-8226	FALSE	Blood	ACH-000817	RPMI 8226	Lymphoid	Mature B-Cell Neoplasms	Plasma Cell Myeloma	NA
+RT4	6	CVCL_0036	EV1 RRID	RT-4	FALSE	Bladder	ACH-000242	RT4	Bladder/Urinary Tract	Bladder Urothelial Carcinoma	Bladder Urothelial Carcinoma	NA
+RXF393	6	CVCL_1673	EV1 RRID	RXF 393L	FALSE	Kidney	ACH-002195	RXF393	Kidney	Renal Cell Carcinoma	Renal Cell Carcinoma	NA
+SCABER	6	CVCL_3599	EV1 RRID	SCaBER	FALSE	Bladder	ACH-000839	SCaBER	Bladder/Urinary Tract	Bladder Squamous Cell Carcinoma	Bladder Squamous Cell Carcinoma	NA
+SF268	6	CVCL_1689	EV1 RRID	SF268	FALSE	Brain	ACH-000655	SF268	CNS/Brain	Diffuse Glioma	Astrocytoma	NA
+SF295	6	CVCL_1690	EV1 RRID	SF295	FALSE	Brain	ACH-000376	SF-295	CNS/Brain	Diffuse Glioma	Glioblastoma	NA
+SF539	6	CVCL_1691	EV1 RRID	SF539	FALSE	Brain	ACH-000273	SF539	CNS/Brain	Diffuse Glioma	Gliosarcoma	NA
+SHP77	6	CVCL_1693	EV1 RRID	SHP-77	FALSE	Lung	ACH-000790	SHP-77	Lung	Lung Neuroendocrine Tumor	Small Cell Lung Cancer	Neuroendocrine
+SKLU1	6	CVCL_0629	EV1 RRID	SK-LU-1	FALSE	Lung	ACH-000309	SK-LU-1	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+SKMEL2	6	CVCL_0069	EV1 RRID	SK-MEL-2	FALSE	Skin	ACH-001190	SK-MEL-2	Skin	Melanoma	Melanoma	NA
+SKMEL5	6	CVCL_0527	EV1 RRID	SK-MEL-5	FALSE	Skin	ACH-000730	SK-MEL-5	Skin	Melanoma	Cutaneous Melanoma	NA
+SKMES1	6	CVCL_0630	EV1 RRID	SK-MES-1	FALSE	Lung	ACH-000665	SK-MES-1	Lung	Non-Small Cell Lung Cancer	Lung Squamous Cell Carcinoma	Squamous
+SN12C	6	CVCL_1705	EV1 RRID	SN12C	FALSE	Kidney	ACH-002199	SN12C	Kidney	Renal Cell Carcinoma	Renal Cell Carcinoma	NA
+SNB75	6	CVCL_1706	EV1 RRID	SNB-75	FALSE	Brain	ACH-000504	SNB75	CNS/Brain	Diffuse Glioma	Glioblastoma	NA
+SR8714	6	CVCL_1711	manual	SR	FALSE	Unknown	ACH-000338	SR-786	Lymphoid	Mature T and NK Neoplasms	Anaplastic Large-Cell Lymphoma ALK Positive	NA
+SU8686	6	CVCL_3881	EV1 RRID	SU.86.86	FALSE	Pancreas	ACH-000114	SU.86.86	Pancreas	Pancreatic Adenocarcinoma	Pancreatic Adenocarcinoma	NA
+SUM149PT	6	CVCL_3422	EV1 RRID	SUM149PT	FALSE	Breast	ACH-001390	SUM-149PT	Breast	Invasive Breast Carcinoma	Breast Invasive Ductal Carcinoma	NA
+SW156	6	CVCL_1719	EV1 RRID	SW156	FALSE	Kidney	ACH-001398	SW 156	Kidney	Renal Cell Carcinoma	Renal Cell Carcinoma	NA
+SW1573	10	CVCL_1720	EV1 RRID	SW1573	FALSE	Lung	ACH-000677	SW 1573	Lung	Non-Small Cell Lung Cancer	Lung Adenocarcinoma	Adenocarcinoma
+SW620	6	CVCL_0547	EV1 RRID	SW620	FALSE	Colon	ACH-000651	SW 620	Bowel	Colorectal Adenocarcinoma	Colon Adenocarcinoma	NA
+SW780	12	CVCL_1728	EV1 RRID	SW780	FALSE	Bladder	ACH-000384	SW 780	Bladder/Urinary Tract	Bladder Urothelial Carcinoma	Bladder Urothelial Carcinoma	NA
+SW900	6	CVCL_1731	EV1 RRID	SW900	FALSE	Lung	ACH-000669	SW 900	Lung	Non-Small Cell Lung Cancer	Lung Squamous Cell Carcinoma	Squamous
+T24	6	CVCL_0554	EV1 RRID	T24	FALSE	Bladder	ACH-000018	T24	Bladder/Urinary Tract	Bladder Urothelial Carcinoma	Bladder Urothelial Carcinoma	NA
+T47D	6	CVCL_0553	EV1 RRID	T-47D	FALSE	Breast	ACH-000147	T-47D	Breast	Invasive Breast Carcinoma	Breast Invasive Ductal Carcinoma	NA
+UACC257	6	CVCL_1779	EV1 RRID	UACC-257	FALSE	Skin	ACH-000579	UACC-257	Skin	Melanoma	Melanoma	NA
+UACC62	6	CVCL_1780	EV1 RRID	UACC-62	FALSE	Skin	ACH-000425	UACC-62	Skin	Melanoma	Melanoma	NA
+UMC11	6	CVCL_1784	EV1 RRID	UMC-11	FALSE	Lung	ACH-001417	UMC-11	Lung	Lung Neuroendocrine Tumor	Lung Carcinoid	Neuroendocrine
+UMUC3	12	CVCL_1783	EV1 RRID	UM-UC-3	FALSE	Bladder	ACH-000522	UM-UC-3	Bladder/Urinary Tract	Bladder Urothelial Carcinoma	Bladder Urothelial Carcinoma	NA
+UO31	6	CVCL_1911	EV1 RRID	UO-31	FALSE	Kidney	ACH-000428	UO-31	Kidney	Renal Cell Carcinoma	Renal Cell Carcinoma	NA
+VMCUB1	6	CVCL_1786	EV1 RRID	VM-CUB-1	FALSE	Bladder	ACH-000545	VM-CUB1	Bladder/Urinary Tract	Bladder Urothelial Carcinoma	Bladder Urothelial Carcinoma	NA

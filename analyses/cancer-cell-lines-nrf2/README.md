@@ -10,9 +10,9 @@ the plan is in `docs/IMPLEMENTATION_PLAN.md` (Phase 4).
 The exploratory analysis of the same data stays in
 `analyses/cancer-cell-lines/`.
 
-**Status (2026-12-04):** step 01 runs (on beauty, about 5 s). Next: sample
-metadata (incl. batch), QC, sample selection (checkpoint for the
-maintainer).
+**Status (2026-12-04):** steps 01–02 run (on beauty, about 5 s each).
+Next: batch (03), genotypes and NRF2 group (04), QC and sample selection
+(checkpoint for the maintainer).
 
 **Licence note.** The batch labels of the injections come from the
 GitHub repository of Shorthouse et al.
@@ -26,12 +26,17 @@ the files stay local and are not committed
 | Step | Notebook | Writes to `data/derived/cancer-cell-lines-nrf2/` |
 |---|---|---|
 | 01 | `01_import.Rmd`: reads EV1–EV3 unchanged; one row per injection and per ion, candidate annotations, intensity matrix | `01_injections.tsv`, `01_ions.tsv`, `01_ion_annotations.tsv`, `01_intensities.rds` (not in git) |
+| 02 | `02_cell_lines.Rmd`: Cellosaurus accession per line (EV1 RRID, EV1 name, or by hand), tissue of Shorthouse et al., DepMap model, lung histology | `02_cell_lines.tsv` |
 
 ## Inputs
 
 - `data/raw/cancer-cell-lines/msb202211006-sup-000{2,3,4}-datasetev{1,2,3}.xlsx`
   (Shorthouse et al. 2022, Datasets EV1–EV3)
-- `config/config.yml`: paths and file names
+- `data/raw/cancer-cell-lines/shorthouse_github/Cellline_mappings_shorthouse.csv`
+  (tissue and batch per injection; local only, no licence)
+- `data/raw/cancer-cell-lines/cellosaurus.txt` (Cellosaurus 53.0, local only)
+- `data/raw/cancer-cell-lines/depmap_24Q4/` (DepMap 24Q4 Public, local only)
+- `config/config.yml`: paths, file names, the two accessions assigned by hand
 
 ## Run
 
