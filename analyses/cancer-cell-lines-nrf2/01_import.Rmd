@@ -14,12 +14,15 @@ steps, where it can be inspected.
 
 The data: Shorthouse D. et al. (2022) *Heterogeneity of the cancer cell
 line metabolic landscape*. Mol Syst Biol 18:e11006. They reanalysed the
-flow-injection mass spectrometry of Cherkaoui et al. (2022) for 180 cancer
-cell lines. Their Methods state that the published intensities were
-corrected for injection order and plate confluence (Lowess), that
-injections with a low total ion count were removed, and that ions
-associated with batch or plate were dropped. Source and download date of
-the files: `data/raw/cancer-cell-lines/README.md`.
+flow-injection mass spectrometry of 180 cancer cell lines by Cherkaoui et
+al. (2022). According to their Methods, they corrected the intensities for
+injection order and plate confluence (Lowess), removed injections with low
+total ion intensity (112 injections) and peaks associated with batch or
+plate (127 peaks), and removed MCF-7, whose many repeats biased the data;
+"the resultant final dataset contains 173 cell lines, with 1,234 total
+injections, and 1,099 total peaks". The quotes and their sources are listed
+in `docs/literature_statements.md`. Source and download date of the files:
+`data/raw/cancer-cell-lines/README.md`.
 
 ```{r setup, message = FALSE}
 library(dplyr)
@@ -237,6 +240,16 @@ c(ions_in_ev3 = nrow(ev3),
 injections %>%
     filter(!as.character(dsIdx) %in% ev3_injections) %>%
     count(cell_line, name = "injections_without_intensities", sort = TRUE)
+```
+
+Shorthouse et al. report 1,234 injections in their final data set, after
+removing MCF-7 (`docs/literature_statements.md`, S7 and S8). EV3 still
+contains the MCF7 injections; without them, the count matches:
+
+```{r injections-vs-paper}
+c(ev3_injections = length(ev3_injections),
+  mcf7_injections = sum(injections$cell_line == "MCF7"),
+  without_mcf7 = length(ev3_injections) - sum(injections$cell_line == "MCF7"))
 ```
 
 The matrix is turned into injections (rows) × ions (columns), selecting

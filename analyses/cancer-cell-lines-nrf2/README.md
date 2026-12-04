@@ -3,7 +3,8 @@
 Does NRF2 activation (KEAP1 loss of function or NFE2L2 gain of function)
 change the metabolome of cancer cell lines, and which of the changed
 metabolites does OmniPath Metabo connect to NRF2? Data: the metabolomics of
-Shorthouse et al. (2022) for 180 cancer cell lines, with genotypes from
+Shorthouse et al. (2022), a reanalysis of the 180 cancer cell lines of
+Cherkaoui et al. (2022) (173 lines in their final data set), with genotypes from
 DepMap 24Q4. A sequence of R Markdown steps, each readable on its own;
 the plan is in `docs/IMPLEMENTATION_PLAN.md` (Phase 4).
 
@@ -49,3 +50,6 @@ Rscript analyses/cancer-cell-lines-nrf2/run_pipeline.R 01       # one step
 ```
 
 Reports go to `analyses/cancer-cell-lines-nrf2/output/` (gitignored).
+
+Statements quoted from the two papers and used by the notebooks:
+`docs/literature_statements.md`.
