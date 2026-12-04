@@ -71,3 +71,7 @@ data/derived/cancer-cell-lines-nrf2/*.rds
 # Shorthouse et al. (tissue, batch) stay local
 data/derived/cancer-cell-lines-nrf2/02_cell_lines.tsv
 data/derived/cancer-cell-lines-nrf2/03_*
+
+# Cancer cell lines: external inputs downloaded by the notebooks (large or unlicensed)
+data/raw/cancer-cell-lines/depmap_24Q4/
+data/raw/cancer-cell-lines/shorthouse_github/

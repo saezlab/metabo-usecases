@@ -12,16 +12,32 @@ shorthouse:
   ions: "msb202211006-sup-0003-datasetev2.xlsx"         # Dataset EV2
   intensities: "msb202211006-sup-0004-datasetev3.xlsx"  # Dataset EV3
 
-# Shorthouse et al., GitHub repository (no licence: local only, not committed)
-# shorthouse-mrc/CellLine_Metabolomics @ cce3b15, Data/
+# External inputs that are not in git. Each notebook that reads one checks
+# that it is there and downloads it if not; the files are kept as downloaded.
+
+# Shorthouse et al., GitHub repository: tissue and batch per injection.
+# No licence: used locally, not committed (decision 2026-12-04).
 shorthouse_github:
   injection_mapping: "shorthouse_github/Cellline_mappings_shorthouse.csv"
+  url: "https://raw.githubusercontent.com/shorthouse-mrc/CellLine_Metabolomics/cce3b15776c28f6a45efe74b3566e9e4efd56d3a/Data/Cellline_mappings_shorthouse.csv"
+  md5: "833e1ab70f48eef6e333a7a27ca7f4a6"
 
-# Cellosaurus flat file, release 53.0 (local only; see data/raw/cancer-cell-lines/README.md)
-cellosaurus: "cellosaurus.txt"
+# Cellosaurus flat file. The FTP site serves only the current release, so
+# a new download can be newer than the release used so far; the notebook
+# reports the release of the file it reads.
+cellosaurus:
+  file: "cellosaurus.txt"
+  url: "https://ftp.expasy.org/databases/cellosaurus/cellosaurus.txt"
 
-# DepMap 24Q4 Public (local only), doi:10.25452/figshare.plus.27993248.v1
-depmap_directory: "depmap_24Q4"
+# DepMap 24Q4 Public (CC BY 4.0), Figshare doi:10.25452/figshare.plus.27993248.v1.
+# Files are fetched by their Figshare id and checked against Figshare's md5.
+depmap:
+  directory: "depmap_24Q4"
+  download_url: "https://ndownloader.figshare.com/files/"
+  files:
+    Model.csv: {figshare_id: 51065297, md5: "675210d17675f3517b0ce39a3c274f16"}
+    OmicsSomaticMutations.csv: {figshare_id: 51065732, md5: "7bdba347a1602fe96d5654a74d6e52f1"}
+    OmicsAbsoluteCNGene.csv: {figshare_id: 51065303, md5: "16afffb33230de2fd13e15e753e28a9b"}
 
 # Cell lines whose name EV1 does not annotate with Cellosaurus, assigned by hand
 manual_accessions:

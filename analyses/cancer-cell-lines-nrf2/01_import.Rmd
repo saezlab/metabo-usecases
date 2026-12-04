@@ -71,35 +71,35 @@ rows_per_injection <- count(ev1, dsIdx, name = "rows")
 count(rows_per_injection, rows, name = "injections")
 
 # Cell lines per injection: must be one.
-ev1 |>
-    group_by(dsIdx) |>
-    summarise(cell_lines = n_distinct(celltype)) |>
+ev1 %>%
+    group_by(dsIdx) %>%
+    summarise(cell_lines = n_distinct(celltype)) %>%
     count(cell_lines, name = "injections")
 ```
 
 Which fields differ between the rows of the same injection?
 
 ```{r ev1-duplicate-fields}
-ev1 |>
-    semi_join(filter(rows_per_injection, rows > 1), by = "dsIdx") |>
-    group_by(dsIdx) |>
-    summarise(across(everything(), ~ n_distinct(.x) > 1)) |>
-    summarise(across(-dsIdx, sum)) |>
-    pivot_longer(everything(), names_to = "field", values_to = "injections_where_it_differs") |>
+ev1 %>%
+    semi_join(filter(rows_per_injection, rows > 1), by = "dsIdx") %>%
+    group_by(dsIdx) %>%
+    summarise(across(everything(), ~ n_distinct(.x) > 1)) %>%
+    summarise(across(-dsIdx, sum)) %>%
+    pivot_longer(everything(), names_to = "field", values_to = "injections_where_it_differs") %>%
     filter(injections_where_it_differs > 0)
 ```
 
 ```{r ev1-duplicate-example}
 # Injections whose rows are not all identical, and one of them as an example.
-differing <- ev1 |>
-    group_by(dsIdx) |>
-    filter(n() > 1, n_distinct(ID) > 1 | n_distinct(DI) > 1 | n_distinct(CC) > 1) |>
+differing <- ev1 %>%
+    group_by(dsIdx) %>%
+    filter(n() > 1, n_distinct(ID) > 1 | n_distinct(DI) > 1 | n_distinct(CC) > 1) %>%
     ungroup()
 c(injections_with_several_rows = sum(rows_per_injection$rows > 1),
   of_which_rows_differ = n_distinct(differing$dsIdx))
 
-differing |>
-    filter(dsIdx == first(dsIdx)) |>
+differing %>%
+    filter(dsIdx == first(dsIdx)) %>%
     select(dsIdx, celltype, ID, RRID, DI)
 ```
 
@@ -110,8 +110,8 @@ cell line name; the Cellosaurus accessions and names are kept as
 `;`-separated lists for the sample metadata step.
 
 ```{r injections}
-injections <- ev1 |>
-    group_by(dsIdx) |>
+injections <- ev1 %>%
+    group_by(dsIdx) %>%
     summarise(
         cell_line = first(celltype),
         cellosaurus_rrid = paste(unique(na.omit(RRID)), collapse = ";"),
@@ -150,11 +150,11 @@ a digit (`CALU1`, `CALU3`, `CALU6`) are different cell lines and are not
 listed.
 
 ```{r similar-names}
-injections_per_line |>
-    mutate(stem = sub("[A-Z]$", "", cell_line)) |>
-    group_by(stem) |>
-    filter(n() > 1 | stem %in% injections_per_line$cell_line) |>
-    filter(n() > 1) |>
+injections_per_line %>%
+    mutate(stem = sub("[A-Z]$", "", cell_line)) %>%
+    group_by(stem) %>%
+    filter(n() > 1 | stem %in% injections_per_line$cell_line) %>%
+    filter(n() > 1) %>%
     arrange(stem)
 ```
 
@@ -167,8 +167,8 @@ identifiers, formula, adduct `ion`, name, and a `score`).
 ```{r ev2}
 head(ev2, 5)
 
-ions <- ev2 |>
-    group_by(ionIdx) |>
+ions <- ev2 %>%
+    group_by(ionIdx) %>%
     summarise(
         mz = first(ionMz),
         average_intensity = first(`average intensity`),
@@ -187,7 +187,7 @@ use them.
 The candidate table is kept as it is, with clean column names:
 
 ```{r ion-annotations}
-ion_annotations <- ev2 |>
+ion_annotations <- ev2 %>%
     transmute(
         ionIdx,
         mz = ionMz,
@@ -220,8 +220,8 @@ c(ions_in_ev3 = nrow(ev3),
 
 ```{r ev1-not-in-ev3}
 # EV1 injections without intensities (if any), by cell line.
-injections |>
-    filter(!as.character(dsIdx) %in% ev3_injections) |>
+injections %>%
+    filter(!as.character(dsIdx) %in% ev3_injections) %>%
     count(cell_line, name = "injections_without_intensities", sort = TRUE)
 ```
 
@@ -249,8 +249,8 @@ summary(as.vector(intensities))
 
 ```{r intensity-plot, fig.width = 6, fig.height = 3}
 # Distribution of the positive intensities (log10).
-tibble(value = as.vector(intensities)) |>
-    filter(value > 0) |>
+tibble(value = as.vector(intensities)) %>%
+    filter(value > 0) %>%
     ggplot(aes(x = log10(value))) +
     geom_histogram(bins = 100) +
     labs(x = "log10 intensity", y = "Values") +
@@ -272,7 +272,7 @@ not raw signal).
 ## Write the results
 
 ```{r write}
-injections_out <- injections |>
+injections_out <- injections %>%
     mutate(has_intensities = as.character(dsIdx) %in% ev3_injections)
 
 readr::write_tsv(injections_out, file.path(derived_dir, "01_injections.tsv"))

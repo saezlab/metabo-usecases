@@ -96,9 +96,12 @@ information into `data/raw/cancer-cell-lines/ortmayr_2019/`.
 Source of mutation and copy-number status (decision in
 `analyses/cancer-cell-lines/audit/04_mutation_sources.Rmd`). DepMap 24Q4 Public,
 Figshare <https://doi.org/10.25452/figshare.plus.27993248.v1>, licence CC BY 4.0.
-Not in git because of its size (about 1.2 GB). Download the files below from
-the Figshare record into `data/raw/cancer-cell-lines/depmap_24Q4/` and check the
-MD5 sums given there:
+Not in git because of its size (about 1.2 GB). The NRF2 pipeline
+(`analyses/cancer-cell-lines-nrf2/`) downloads the files it needs from Figshare
+when they are missing and checks their MD5 sums (ids and sums in its
+`config/config.yml`). For the exploratory pipeline, download the files below
+from the Figshare record into `data/raw/cancer-cell-lines/depmap_24Q4/` and
+check the MD5 sums given there:
 
 | File | Content |
 |---|---|
@@ -112,13 +115,13 @@ MD5 sums given there:
 
 ## Cellosaurus (local dependency)
 
-- `analyses/cancer-cell-lines/preprocessing/02_cell_lines_mutations.Rmd` expects a local file at `data/raw/cancer-cell-lines/cellosaurus.txt` (release 53.0 is used, see `config.yml`).
-- Download source: `https://ftp.expasy.org/databases/cellosaurus/cellosaurus.txt`
-- After download, remove the first 57 lines before using the file in the workflow.
-- The prepared file is intentionally kept out of Git because it is a large static local dependency.
-
-Example preparation command:
-
-```bash
-curl -L https://ftp.expasy.org/databases/cellosaurus/cellosaurus.txt | tail -n +58 > data/raw/cancer-cell-lines/cellosaurus.txt
-```
+- Source: `https://ftp.expasy.org/databases/cellosaurus/cellosaurus.txt`.
+  The FTP site serves only the current release.
+- `analyses/cancer-cell-lines-nrf2/02_cell_lines.Rmd` downloads the file
+  if it is missing, keeps it as downloaded (with its header), skips the
+  header in code and reports the release (57.0 on 2026-12-04; step 02 gives
+  the same result with 53.0).
+- `analyses/cancer-cell-lines/preprocessing/02_cell_lines_mutations.Rmd`
+  (exploratory pipeline) used release 53.0 with the first 57 header lines
+  removed (`tail -n +58`).
+- Not in git (large).
