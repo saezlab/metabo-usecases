@@ -40,15 +40,16 @@ test_that("bash log_line in lib/log.sh writes a conforming line", {
     )
     log_sh <- normalizePath(log_sh_candidate)
 
-    system2(
-        "bash",
-        c("-c", paste0(
-            "set -e; ",
-            "export METABO_FIGURES_LOG=", shQuote(tmp), "; ",
-            "source ", shQuote(log_sh), "; ",
-            "log_line INFO 'build:fixture' 'hello from bash'"
-        ))
+    # system2() does not quote its arguments: quote the script so that all
+    # of it reaches bash -c (otherwise the rest runs in /bin/sh, which is
+    # dash on Ubuntu and has no `source`).
+    script <- paste0(
+        "set -e; ",
+        "export METABO_FIGURES_LOG=", shQuote(tmp), "; ",
+        "source ", shQuote(log_sh), "; ",
+        "log_line INFO 'build:fixture' 'hello from bash'"
     )
+    system2("bash", c("-c", shQuote(script)))
 
     lines <- readLines(tmp)
     expect_length(lines, 1L)
