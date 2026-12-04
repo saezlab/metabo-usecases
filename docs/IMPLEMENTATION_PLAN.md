@@ -17,6 +17,12 @@ on 2026-12-03. Tick items off and add the commit when done.
 - **Provenance = release identity.** Each step records `release`,
   `built_at`, `sha256` and `code_version` from `op_database_info()` and
   stops if they change (the database lives in a build-team sandbox).
+- **Readable notebooks.** Rmds flow linearly and logically, one topic per
+  file (split rather than grow convoluted). Every code chunk has a comment
+  saying what it does and is followed by a look at its output (table,
+  counts, plot) and a short interpretation. Small functions are fine;
+  duplicated code is acceptable; no "run everything in all permutations"
+  wrapper that hides the work in nested helpers.
 - No changes to colleagues' work: `analyses/ramp-ambiguity/` (Jonathan),
   the branches `UseCase2` and `corneto` (Yunfan).
 - `analyses/cancer-cell-lines/` stays as it is (exploratory, dev5).
@@ -27,7 +33,7 @@ on 2026-12-03. Tick items off and add the commit when done.
   into `.Rlib` of the beauty checkout; database identity and MetSigDB in
   local mode work.
 - [x] `docs/DB_ACCESS.md`, `AGENTS.md` point to `2026.11.27` and the client.
-- [ ] Tell toby that analyses depend on `serving/2026.11.27.duckdb` (user).
+- [x] Told toby that analyses depend on `serving/2026.11.27.duckdb`.
 
 ## Phase 1: shared infrastructure in the package
 
@@ -54,17 +60,42 @@ outputs in `data/derived/<name>/`, a thin `build.R`, README status line.
 
 | Item | Source in the release | Open points |
 |---|---|---|
-| **database-content** (OmniPath Metabo general content) | `entity` (type, resources, counts), `entity_identifier`, `entity_evidence`, `relation`, `relation_resource`, `relation_facet` (replaces the facet bitmaps) | Chemical classes and structural specificity are not in the release (`entityFacetHints` empty; no fill planned). Panels: compute structural specificity from InChI/SMILES in the analysis, use ChemOnt / `metabolite_class` for classes, or drop those panels; decide with the maintainer. |
+| **database-content** (OmniPath Metabo general content) | `entity` (type, resources, counts), `entity_identifier`, `entity_evidence`, `relation`, `relation_resource`, `relation_facet` (replaces the facet bitmaps) | The three chemical facets are not in the release (`entityFacetHints` empty; no fill planned), so the analysis computes them with the old build's rules (see below). |
 | **architecture** statistics digest | same tables | Redraw the diagram's "omnipath-utils" column for the monorepo layout. |
 | **tables/id-resolving** | `entity_identifier`, `resources` | Restrict to metabolite resources; "resolved vs unresolved" needs a new definition (every published entity is resolved); caption still says dev3. |
 | **tables/record-coverage** | `entity`, `relation_facet` | Rows use the old vocabulary (`Gene:MI:0250`, ...); map to the release's `entity_type` / `category`. |
 | **tables/ramp-comparison** | `entity_identifier` (`ramp` 635 k ids, `inchikey`, `inchi`, `smiles`) | New `analyses/ramp-comparison/` in Python with RDKit (add to `python/`): stereo/specificity from InChIKey blocks, tautomer/similar with RDKit. Replaces `metabo_ramp_inchikey_conflict`. |
-| **metalinks-versions** | — (until MetaLinksDB is a subset; now dev5/prod) | Layout fixes (x-axis labels overlap, legend cut off). |
+
+**Chemical facets for database-content**, ported from the old Postgres
+build (rules cited with their source in the analysis):
+
+- *Chemical class* (xenobiotic, drug, food, lipid, metabolite, other): by
+  contributing resource, most specific wins
+  (`classify/chemical_class.yaml`: lipidmaps/swisslipids → lipid;
+  drugcentral/drugbank/chembl → drug; foodb/phenol_explorer/ptfi → food;
+  hmdb, refmet, recon3d, metatlas, chebi, kegg, rhea, ... → metabolite).
+  From `entity.resources`; small.
+- *Metabolic domain* (lipid, nucleotide, amino acid, carbohydrate,
+  cofactor/vitamin, other): keyword rules on HMDB's ClassyFire superclass and
+  class, then KEGG pathway, then Recon3D subsystem
+  (`classify/metabolic_domain.yaml`). ClassyFire is in the release: the
+  ChemOnt ontology (4,825 classes with their hierarchy) and
+  chemical → ChemOnt class associations from HMDB (725 k), RaMP (180 k) and
+  FooDB (8 k). Moderate.
+- *Structural specificity* (variable constitution, stereospecific,
+  cis/trans only, constitution only, unknown constitution, no structure):
+  string rules on the SMILES (`*`, `@`, `/` or `\`), else InChIKey present
+  or not (`omnipath_metabo/postbuild/_chem_layer.py`). The old build used
+  RDKit-canonical SMILES; the release has source SMILES (3.7 M), so check
+  entities with several SMILES. Small.
 
 ## Phase 3: subsets figure (waits for the build team)
 
-Replaces `figures/cosmos-pkn/`: COSMOS, MetaLinksDB and MetSigDB as subsets
-of the release, each compared with its old version.
+Replaces `figures/cosmos-pkn/` and `figures/metalinks-versions/`: COSMOS,
+MetaLinksDB and MetSigDB as subsets of the release, each compared with its
+old version. There is no separate MetaLinksDB figure any more; the
+metalinks-versions code that stays becomes part of this figure (its layout
+problems are fixed there).
 
 - Waits until COSMOS and MetaLinksDB are Parquet subsets.
 - Old versions: MetaLinksDB 1.0 from `metalinks_v1_snapshot()`; old COSMOS
@@ -79,8 +110,10 @@ New `analyses/cancer-cell-lines-nrf2/`, outputs in
 `data/derived/cancer-cell-lines-nrf2/`. Sequential Rmds, no `R/` helpers,
 MetaProViz where it fits, checkpoints for the maintainer.
 
-**Blocked on:** licence or permission of the Shorthouse et al. GitHub
-repository (batch labels); the maintainer asked the authors.
+**Licence note:** the batch labels come from the Shorthouse et al. GitHub
+repository, which has no licence. The maintainer decided (2026-12-04) to
+proceed and to note this; the files stay local and uncommitted
+(`data/raw/cancer-cell-lines/README.md`).
 
 Steps (checkpoint ✋):
 
@@ -108,10 +141,13 @@ Audits (separate from the pipeline): NRF2 activity from DepMap expression
 (CollecTRI, decoupleR); model comparison; switch to the Cherkaoui et al.
 data (kept for the reviewer question, not used unless convincing).
 
-Check before step 10: the client gives 882 distinct NFE2L2 → target
-(expression) objects from `collectri2` on 2026.11.27; the earlier estimate
-of about 353 targets came from a different filter. Count by gene symbol and
-by source and document the definition.
+NFE2L2 targets on 2026.11.27 (`op_relations(con, "NFE2L2", predicates =
+"biolink:affects", object_aspect_qualifier = "expression")`, NFE2L2 as
+subject, human): 1,172 distinct targets over all sources; collectri2 882,
+pathwaycommons 391, collectri 70, signor 29, spike 16, transmir 16,
+dorothea 13, trrust 13. An earlier figure of about 353 was an artefact of a
+`LIMIT 400` in an exploratory query (it stopped alphabetically at FBXO30).
+Step 10 decides which sources count as evidence.
 
 ## Not planned now
 
