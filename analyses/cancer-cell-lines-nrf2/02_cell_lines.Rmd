@@ -231,8 +231,8 @@ cell_lines %>%
 The injection mapping of Shorthouse et al. (GitHub) is downloaded at the
 commit given in `config.yml` if it is not there, and checked against its
 md5 sum. It carries their tissue label for
-every injection except those of MCF7, the quality control line, which they
-did not publish. Each cell line should have one tissue.
+every injection; the table below shows which injections of step 01 it
+does not contain. Each cell line should have one tissue.
 
 ```{r tissue-read}
 mapping_file <- file.path(raw_dir, config$shorthouse_github$injection_mapping)
@@ -272,8 +272,9 @@ tissue_per_line %>%
               by = c("cell_line", "tissue"))
 ```
 
-NCI-H460 is a large cell lung carcinoma; some of its injections are
-labelled `Unknown`. A known label is kept over `Unknown`; if a line had two
+Some injections of NCI-H460 are labelled `Unknown`, the others `Lung`;
+DepMap classifies NCI-H460 as large cell lung carcinoma (see the DepMap
+section below). A known label is kept over `Unknown`; if a line had two
 known labels, that would stop here.
 
 ```{r tissue-one}
@@ -350,9 +351,9 @@ cell_lines %>%
 
 ## Lung histology
 
-Lung lines of different histology differ in their genotypes (e.g. KEAP1
-loss is frequent in adenocarcinoma and squamous cell carcinoma, rare in
-small cell lung cancer), so histology is recorded for the lung lines. The
+Lung lines differ in histology, which can go together with both their
+genotypes and their metabolism. Histology is therefore recorded for the
+lung lines; how it relates to the NRF2 status is shown in step 04. The
 Oncotree classification is grouped into five histologies:
 
 ```{r histology}

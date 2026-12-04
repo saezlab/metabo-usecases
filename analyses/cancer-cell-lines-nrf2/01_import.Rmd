@@ -125,8 +125,7 @@ filter(injections, grepl(";", cellosaurus_rrid))
 
 ## Injections per cell line
 
-How many injections does each cell line have? The quality control lines of
-the study were measured in every batch.
+How many injections does each cell line have?
 
 ```{r injections-per-line}
 injections_per_line <- count(injections, cell_line, name = "injections", sort = TRUE)
@@ -142,10 +141,14 @@ ggplot(injections_per_line, aes(x = injections)) +
     theme_minimal()
 ```
 
-Some cell lines were cultured more than once and appear under names with
-a letter suffix (e.g. `CORL88A` and `CORL88B`). Names that become
-identical after removing one trailing capital letter are listed here; the
-sample selection step decides whether to merge them. Names that differ by
+Two lines, MDAMB231 and MCF7, have many more injections than the others.
+Whether they were measured in every batch is checked in the batch step.
+
+Some names differ only by a letter suffix (e.g. `CORL88A` and `CORL88B`).
+Hypothesis: these are repeat cultures of the same cell line. Step 02
+checks this with the Cellosaurus accession. Names that become identical
+after removing one trailing capital letter are listed here; the sample
+selection step decides whether to merge them. Names that differ by
 a digit (`CALU1`, `CALU3`, `CALU6`) are different cell lines and are not
 listed.
 
@@ -180,9 +183,20 @@ c(ions = nrow(ions), candidate_rows = nrow(ev2))
 count(ions, candidates = pmin(candidates, 10), name = "ions")
 ```
 
-Ions with one candidate have an unambiguous annotation; the others carry
-several isomers or isobaric metabolites. The annotation step decides how to
-use them.
+Ions with one candidate have an unambiguous annotation. For the others:
+do the candidates share one formula (isomers, which the measurement cannot
+tell apart), or do they have different formulas of similar mass?
+
+```{r candidate-formulas}
+ev2 %>%
+    group_by(ionIdx) %>%
+    filter(n() > 1) %>%
+    summarise(formulas = n_distinct(formula)) %>%
+    count(candidates_have = if_else(formulas == 1, "one formula", "several formulas"), name = "ions")
+```
+
+Nearly all ions with several candidates have candidates of one formula,
+i.e. isomers (table above). The annotation step decides how to use them.
 
 The candidate table is kept as it is, with clean column names:
 
@@ -266,8 +280,8 @@ c(ions_with_non_positive = length(unique(non_positive[, "col"])),
 ```
 
 The non-positive values are kept here; the transform step decides how to
-handle them (the published intensities are already processed, so they are
-not raw signal).
+handle them (the published intensities are already processed, see the
+Methods of Shorthouse et al. quoted above, so they are not raw signal).
 
 ## Write the results
 
