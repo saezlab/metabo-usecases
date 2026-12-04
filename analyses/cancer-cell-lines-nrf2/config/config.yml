@@ -1,0 +1,13 @@
+# Settings of the NRF2 cancer cell lines pipeline.
+#
+# Paths are relative to the repository root. Inputs are kept unchanged in
+# data/raw/cancer-cell-lines/ (README there states their source).
+
+raw_directory: "data/raw/cancer-cell-lines"
+derived_directory: "data/derived/cancer-cell-lines-nrf2"
+
+# Shorthouse et al. 2022, Molecular Systems Biology, supplementary datasets
+shorthouse:
+  injections: "msb202211006-sup-0002-datasetev1.xlsx"   # Dataset EV1
+  ions: "msb202211006-sup-0003-datasetev2.xlsx"         # Dataset EV2
+  intensities: "msb202211006-sup-0004-datasetev3.xlsx"  # Dataset EV3

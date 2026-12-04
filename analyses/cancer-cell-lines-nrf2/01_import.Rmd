@@ -1,0 +1,290 @@
+---
+title: "NRF2 cancer cell lines 01: import of the Shorthouse et al. data"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+This step reads the three published tables of Shorthouse et al. (2022) as
+they are and brings them into plain tables: one row per injection, one row
+per ion, the candidate annotations per ion, and the intensity matrix. It
+removes nothing; every decision about samples and ions comes in later
+steps, where it can be inspected.
+
+The data: Shorthouse D. et al. (2022) *Heterogeneity of the cancer cell
+line metabolic landscape*. Mol Syst Biol 18:e11006. They reanalysed the
+flow-injection mass spectrometry of Cherkaoui et al. (2022) for 180 cancer
+cell lines. Their Methods state that the published intensities were
+corrected for injection order and plate confluence (Lowess), that
+injections with a low total ion count were removed, and that ions
+associated with batch or plate were dropped. Source and download date of
+the files: `data/raw/cancer-cell-lines/README.md`.
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(tidyr)
+library(readxl)
+library(ggplot2)
+
+config <- yaml::read_yaml(here::here("analyses", "cancer-cell-lines-nrf2", "config", "config.yml"))
+raw_dir <- here::here(config$raw_directory)
+derived_dir <- here::here(config$derived_directory)
+dir.create(derived_dir, recursive = TRUE, showWarnings = FALSE)
+```
+
+## Read the files
+
+Each file has the data on `Sheet1`; the second sheet holds only a one-line
+legend.
+
+```{r read}
+ev1 <- read_xlsx(file.path(raw_dir, config$shorthouse$injections), sheet = "Sheet1")
+ev2 <- read_xlsx(file.path(raw_dir, config$shorthouse$ions), sheet = "Sheet1")
+ev3 <- read_xlsx(file.path(raw_dir, config$shorthouse$intensities), sheet = "Sheet1")
+
+# Size of each table: rows and columns.
+tibble::tribble(
+    ~table, ~content, ~rows, ~columns,
+    "EV1", "injections", nrow(ev1), ncol(ev1),
+    "EV2", "ion annotations", nrow(ev2), ncol(ev2),
+    "EV3", "intensities (ions x injections)", nrow(ev3), ncol(ev3)
+)
+```
+
+## Injections (EV1)
+
+EV1 has one row per injection (`dsIdx`) and cell line (`celltype`), with
+fields copied from Cellosaurus (two-letter codes of the Cellosaurus text
+format: `ID` name, `DI` disease, `RRID` accession, ...).
+
+```{r ev1-columns}
+names(ev1)
+head(select(ev1, dsIdx, celltype, ID, RRID, DI), 5)
+```
+
+Some injections have more than one row. How many, and do the rows of an
+injection differ in the cell line?
+
+```{r ev1-duplicates}
+rows_per_injection <- count(ev1, dsIdx, name = "rows")
+count(rows_per_injection, rows, name = "injections")
+
+# Cell lines per injection: must be one.
+ev1 |>
+    group_by(dsIdx) |>
+    summarise(cell_lines = n_distinct(celltype)) |>
+    count(cell_lines, name = "injections")
+```
+
+Which fields differ between the rows of the same injection?
+
+```{r ev1-duplicate-fields}
+ev1 |>
+    semi_join(filter(rows_per_injection, rows > 1), by = "dsIdx") |>
+    group_by(dsIdx) |>
+    summarise(across(everything(), ~ n_distinct(.x) > 1)) |>
+    summarise(across(-dsIdx, sum)) |>
+    pivot_longer(everything(), names_to = "field", values_to = "injections_where_it_differs") |>
+    filter(injections_where_it_differs > 0)
+```
+
+```{r ev1-duplicate-example}
+# Injections whose rows are not all identical, and one of them as an example.
+differing <- ev1 |>
+    group_by(dsIdx) |>
+    filter(n() > 1, n_distinct(ID) > 1 | n_distinct(DI) > 1 | n_distinct(CC) > 1) |>
+    ungroup()
+c(injections_with_several_rows = sum(rows_per_injection$rows > 1),
+  of_which_rows_differ = n_distinct(differing$dsIdx))
+
+differing |>
+    filter(dsIdx == first(dsIdx)) |>
+    select(dsIdx, celltype, ID, RRID, DI)
+```
+
+The rows of an injection never differ in the cell line name. Most
+injections with several rows are exact copies; in the others the
+Cellosaurus text fields differ. One row per injection is kept with the
+cell line name; the Cellosaurus accessions and names are kept as
+`;`-separated lists for the sample metadata step.
+
+```{r injections}
+injections <- ev1 |>
+    group_by(dsIdx) |>
+    summarise(
+        cell_line = first(celltype),
+        cellosaurus_rrid = paste(unique(na.omit(RRID)), collapse = ";"),
+        cellosaurus_name = paste(unique(na.omit(ID)), collapse = ";"),
+        .groups = "drop"
+    )
+
+nrow(injections)
+filter(injections, grepl(";", cellosaurus_rrid))
+```
+
+## Injections per cell line
+
+How many injections does each cell line have? The quality control lines of
+the study were measured in every batch.
+
+```{r injections-per-line}
+injections_per_line <- count(injections, cell_line, name = "injections", sort = TRUE)
+
+c(cell_lines = nrow(injections_per_line))
+head(injections_per_line, 10)
+```
+
+```{r injections-per-line-plot, fig.width = 6, fig.height = 3}
+ggplot(injections_per_line, aes(x = injections)) +
+    geom_histogram(binwidth = 1) +
+    labs(x = "Injections per cell line", y = "Cell lines") +
+    theme_minimal()
+```
+
+Some cell lines were cultured more than once and appear under names with
+a letter suffix (e.g. `CORL88A` and `CORL88B`). Names that become
+identical after removing one trailing capital letter are listed here; the
+sample selection step decides whether to merge them. Names that differ by
+a digit (`CALU1`, `CALU3`, `CALU6`) are different cell lines and are not
+listed.
+
+```{r similar-names}
+injections_per_line |>
+    mutate(stem = sub("[A-Z]$", "", cell_line)) |>
+    group_by(stem) |>
+    filter(n() > 1 | stem %in% injections_per_line$cell_line) |>
+    filter(n() > 1) |>
+    arrange(stem)
+```
+
+## Ions and their annotations (EV2)
+
+EV2 lists every candidate metabolite of an ion as a row: one ion (`ionIdx`,
+measured m/z `ionMz`) can have several candidates (HMDB and KEGG
+identifiers, formula, adduct `ion`, name, and a `score`).
+
+```{r ev2}
+head(ev2, 5)
+
+ions <- ev2 |>
+    group_by(ionIdx) |>
+    summarise(
+        mz = first(ionMz),
+        average_intensity = first(`average intensity`),
+        candidates = n(),
+        .groups = "drop"
+    )
+
+c(ions = nrow(ions), candidate_rows = nrow(ev2))
+count(ions, candidates = pmin(candidates, 10), name = "ions")
+```
+
+Ions with one candidate have an unambiguous annotation; the others carry
+several isomers or isobaric metabolites. The annotation step decides how to
+use them.
+
+The candidate table is kept as it is, with clean column names:
+
+```{r ion-annotations}
+ion_annotations <- ev2 |>
+    transmute(
+        ionIdx,
+        mz = ionMz,
+        mz_difference = `mz difference`,
+        hmdb = HMDB,
+        kegg = KEGG,
+        score,
+        formula,
+        adduct = ion,
+        name
+    )
+head(ion_annotations)
+```
+
+## Intensities (EV3)
+
+EV3 is a matrix with one row per ion (`ionIdx`) and one column per
+injection (`dsIdx`). Do its ions and injections match EV2 and EV1?
+
+```{r ev3-structure}
+ev3_injections <- setdiff(names(ev3), "ionIdx")
+
+c(ions_in_ev3 = nrow(ev3),
+  ions_duplicated = sum(duplicated(ev3$ionIdx)),
+  ions_also_in_ev2 = sum(ev3$ionIdx %in% ions$ionIdx),
+  injections_in_ev3 = length(ev3_injections),
+  injections_also_in_ev1 = sum(ev3_injections %in% as.character(injections$dsIdx)),
+  ev1_injections_not_in_ev3 = sum(!as.character(injections$dsIdx) %in% ev3_injections))
+```
+
+```{r ev1-not-in-ev3}
+# EV1 injections without intensities (if any), by cell line.
+injections |>
+    filter(!as.character(dsIdx) %in% ev3_injections) |>
+    count(cell_line, name = "injections_without_intensities", sort = TRUE)
+```
+
+The matrix is turned into injections (rows) × ions (columns), selecting
+injections by name, not position.
+
+```{r intensity-matrix}
+intensities <- t(as.matrix(ev3[, ev3_injections]))
+colnames(intensities) <- as.character(ev3$ionIdx)
+storage.mode(intensities) <- "double"
+
+dim(intensities)
+intensities[1:5, 1:6]
+```
+
+What values does the matrix hold?
+
+```{r intensity-values}
+c(missing = sum(is.na(intensities)),
+  negative = sum(intensities < 0, na.rm = TRUE),
+  zero = sum(intensities == 0, na.rm = TRUE),
+  positive = sum(intensities > 0, na.rm = TRUE))
+summary(as.vector(intensities))
+```
+
+```{r intensity-plot, fig.width = 6, fig.height = 3}
+# Distribution of the positive intensities (log10).
+tibble(value = as.vector(intensities)) |>
+    filter(value > 0) |>
+    ggplot(aes(x = log10(value))) +
+    geom_histogram(bins = 100) +
+    labs(x = "log10 intensity", y = "Values") +
+    theme_minimal()
+```
+
+Which ions and injections hold the non-positive values?
+
+```{r non-positive}
+non_positive <- which(intensities <= 0, arr.ind = TRUE)
+c(ions_with_non_positive = length(unique(non_positive[, "col"])),
+  injections_with_non_positive = length(unique(non_positive[, "row"])))
+```
+
+The non-positive values are kept here; the transform step decides how to
+handle them (the published intensities are already processed, so they are
+not raw signal).
+
+## Write the results
+
+```{r write}
+injections_out <- injections |>
+    mutate(has_intensities = as.character(dsIdx) %in% ev3_injections)
+
+readr::write_tsv(injections_out, file.path(derived_dir, "01_injections.tsv"))
+readr::write_tsv(ions, file.path(derived_dir, "01_ions.tsv"))
+readr::write_tsv(ion_annotations, file.path(derived_dir, "01_ion_annotations.tsv"))
+saveRDS(intensities, file.path(derived_dir, "01_intensities.rds"))
+
+# Files written, with their size in bytes.
+files <- list.files(derived_dir, pattern = "^01_")
+setNames(file.size(file.path(derived_dir, files)), files)
+```
+
+```{r session}
+sessionInfo()
+```

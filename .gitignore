@@ -64,3 +64,6 @@ preview/
 
 # Database content: per-chemical tables (large; the counts are committed)
 data/derived/database-content/*.parquet
+
+# NRF2 pipeline: intermediate R objects (large; written by the steps)
+data/derived/cancer-cell-lines-nrf2/*.rds
