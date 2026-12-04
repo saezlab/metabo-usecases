@@ -22,6 +22,7 @@ RoxygenNote: 7.3.3
 Depends:
     R (>= 4.3)
 Imports:
+    cowplot,
     DBI,
     digest,
     dplyr,
@@ -29,13 +30,16 @@ Imports:
     ggforce,
     ggnewscale,
     ggplot2,
+    ggraph,
+    grid,
     gt,
+    igraph,
     jsonlite,
     logger,
     magrittr,
     patchwork,
-    qgraph,
     purrr,
+    qgraph,
     readr,
     rlang,
     RPostgres,

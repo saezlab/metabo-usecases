@@ -346,7 +346,7 @@ caption_wrapper_tex <- function(composite_basename,
 #'   \item \code{\\textit\{X\}} → \code{*X*}.
 #'   \item \code{\\textbf\{X\}} → \code{**X**}.
 #'   \item \code{\\space} → space; \code{~} → space.
-#'   \item Escaped specials (\code{\\&}, \code{\\%}, \code{\\_},
+#'   \item Escaped specials (\code{\\&}, \code{\\\%}, \code{\\_},
 #'     \code{\\$}, \code{\\#}) → bare characters.
 #'   \item Whitespace squished (collapsed + trimmed).
 #' }

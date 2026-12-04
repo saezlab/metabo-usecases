@@ -19,7 +19,12 @@ A tibble with columns \code{resource_name} (character) and
 \code{attr(., "deployment")} from \code{pg_query_panel}.
 }
 \description{
-Returns the distinct \code{data_source.name} values contributing= 1 row to the named section's underlying join, plus the rowcount per source. The full list is written into\code{stats.json -> sections[i].resources} (not just the count) sothe author can cross-check which resources back each headlinenumber on the Panel A diagram.
+Returns the distinct \code{data_source.name} values contributing
+at least one row to the named section's underlying join, plus the row
+count per source. The full list is written into
+\code{stats.json -> sections[i].resources} (not just the count) so
+the author can cross-check which resources back each headline
+number on the Panel A diagram.
 }
 \details{
 Runs via \code{\link{pg_query_panel}} so the deployment routing

@@ -122,7 +122,7 @@ section_resource_sql <- function() {
 #' Per-section contributing-resource list (FR-043f)
 #'
 #' Returns the distinct \code{data_source.name} values contributing
-#' >= 1 row to the named section's underlying join, plus the row
+#' at least one row to the named section's underlying join, plus the row
 #' count per source. The full list is written into
 #' \code{stats.json -> sections[i].resources} (not just the count) so
 #' the author can cross-check which resources back each headline
