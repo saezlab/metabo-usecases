@@ -67,10 +67,9 @@ Every regenerated figure or table also gets:
   no longer exists): PDF and SVG files and provenance sidecars on beauty in
   `~/dev/metabo-usecases/{figures,tables}/*/out/` (a checkout at
   `preprint_v0`, not versioned). Only the tables have CSVs; for figures the
-  numbers come from the SVG labels or from reading the plots. Proposed:
-  archive these outputs in the repository (`data/vendored/preprint-v0-outputs/`,
-  about 10 MB without the 54 MB MetaLinksDB supplementary) before the
-  checkout disappears.
+  numbers come from the SVG labels or from reading the plots. Decided
+  (2026-12-04): the outputs stay on beauty and are not copied into the
+  repository; do not delete or rebuild that checkout.
 
 | Item | Source in the release | Open points |
 |---|---|---|
