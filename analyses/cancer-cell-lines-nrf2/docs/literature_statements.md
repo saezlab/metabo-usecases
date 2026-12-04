@@ -25,7 +25,7 @@ the pipeline grows.
 | S7 | "We further found a bias induced by the high number of repeats of MCF-7 cell lines (but not MDAMB231) – identified by principal component analysis and TSNE (not shown), and as such, MCF-7 cells were also removed from the analysis." | [S] Methods | 01, 02 |
 | S8 | "The resultant final dataset contains 173 cell lines, with 1,234 total injections, and 1,099 total peaks." | [S] Methods | 01 |
 | S9 | "Data were then averaged (mean) over the biological repeats before analysis was performed." | [S] Methods | (sample selection) |
-| S10 | "Metabolites were assigned to peaks using HMDB v3.019, considering [M-H+], resulting in 3,474 potential metabolites for the entire data (Dataset EV2)." | [S] Results | 01, 03 |
+| S10 | "Metabolites were assigned to peaks using HMDB v3.019, considering [M-H+], resulting in 3,474 potential metabolites for the entire data (Dataset EV2)." | [S] Results | 01 |
 
 ## Experiment (Cherkaoui et al.)
 
