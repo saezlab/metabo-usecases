@@ -1,0 +1,11 @@
+category	interaction_class	relations
+association	undirected	10527463
+interaction	undirected	7584998
+membership	directed	7338894
+association	directed	2292831
+ontology	directed	1851114
+interaction	directed	1483868
+pathway	directed	1355791
+interaction	directed_inhibitory	644496
+interaction	directed_stimulatory	358355
+pathway	directed_stimulatory	6742

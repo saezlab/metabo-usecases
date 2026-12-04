@@ -61,3 +61,6 @@ Thumbs.db
 
 # Local-preview drop zone (rsync'd from beauty for visual inspection)
 preview/
+
+# Database content: per-chemical tables (large; the counts are committed)
+data/derived/database-content/*.parquet

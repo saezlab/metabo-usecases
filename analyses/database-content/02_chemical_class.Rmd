@@ -1,0 +1,229 @@
+---
+title: "Database content 02: chemical class"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+The database-content figure splits the chemicals into drugs, food
+compounds, lipids and metabolites. The release does not carry this
+grouping (the slot `entity.summary.entityFacetHints.chemicalClasses` is
+empty), so this step computes it with the rule the Postgres build uses.
+
+**The rule** (pypath `monorepo`,
+`packages/postgres/omnipath_postgres/relational/classify/chemical_class.yaml`
+and `chemical_class.py`, checked at commit `ca5e7c21d`, 2026-12-03): a
+chemical's class is decided by the resources that contributed it. Each
+resource implies one class; when several apply, the most specific class
+wins (lowest precedence). A chemical whose resources imply no class gets
+the default class `metabolite`. The class `xenobiotic` is keyed to a
+curated identifier list that is still empty, so no chemical gets it.
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(ggplot2)
+library(omnipath.client)
+
+config <- yaml::read_yaml(here::here("analyses", "database-content", "config", "config.yml"))
+derived_dir <- here::here(config$derived_directory)
+```
+
+## Open the release
+
+Same connection as in step 01. The recorded hash of the database must
+equal the one in the configuration.
+
+```{r connect}
+spill_dir <- here::here(config$spill_directory)
+con <- op_connect(
+    database = Sys.getenv("OMNIPATH_DATA_ROOT"),
+    release = config$release,
+    temp_directory = spill_dir,
+    memory_limit = config$memory_limit
+)
+identity <- op_database_info(con)
+stopifnot(identical(identity$sha256, config$release_sha256))
+identity$release
+```
+
+## The rule as a table
+
+The resources and classes below are copied from `chemical_class.yaml`.
+
+```{r rules}
+class_rules <- tibble::tribble(
+    ~resource,           ~chemical_class, ~precedence,
+    "drugcentral",       "drug",          2,
+    "drugbank",          "drug",          2,
+    "chembl",            "drug",          2,
+    "foodb",             "food",          3,
+    "phenolexplorer",    "food",          3,
+    "ptfi",              "food",          3,
+    "lipidmaps",         "lipid",         4,
+    "swisslipids",       "lipid",         4,
+    "hmdb",              "metabolite",    5,
+    "refmet",            "metabolite",    5,
+    "recon3d",           "metabolite",    5,
+    "recon3d_metabolic", "metabolite",    5,
+    "metatlas",          "metabolite",    5,
+    "chebi",             "metabolite",    5,
+    "kegg",              "metabolite",    5,
+    "rhea",              "metabolite",    5,
+    "mebocost",          "metabolite",    5,
+    "bindingdb",         "metabolite",    5
+)
+default_class <- "metabolite"
+```
+
+Which of these resources are in the release? A resource that is not in it
+cannot contribute a class.
+
+```{r rules-in-release}
+release_resources <- readr::read_tsv(file.path(derived_dir, "resources.tsv"), show_col_types = FALSE)
+
+class_rules |>
+    mutate(in_release = resource %in% release_resources$resource)
+```
+
+## Classify the chemicals
+
+For each chemical entity, take every resource in its `resources` list,
+look up the class it implies, and keep the class with the lowest
+precedence. The rule table is passed to DuckDB as a `VALUES` list.
+
+```{r classify}
+# The rule table as SQL rows: ('drugcentral', 'drug', 2), ...
+rule_rows <- paste(
+    sprintf("('%s', '%s', %d)", class_rules$resource, class_rules$chemical_class,
+            as.integer(class_rules$precedence)),
+    collapse = ",\n        "
+)
+
+chemical_class <- op_sql(con, sprintf("
+    WITH rules(resource, chemical_class, precedence) AS (
+        VALUES %s
+    ),
+    -- one row per chemical and contributing resource
+    chemical_resource AS (
+        SELECT entity_n, unnest(resources) AS resource
+        FROM entity
+        WHERE entity_type = 'chemical_entity'
+    ),
+    -- the most specific class implied by any of the chemical's resources
+    best AS (
+        SELECT cr.entity_n, arg_min(r.chemical_class, r.precedence) AS chemical_class
+        FROM chemical_resource cr
+        JOIN rules r USING (resource)
+        GROUP BY cr.entity_n
+    )
+    SELECT e.entity_n,
+           coalesce(best.chemical_class, '%s') AS chemical_class,
+           best.chemical_class IS NULL AS by_default
+    FROM entity e
+    LEFT JOIN best USING (entity_n)
+    WHERE e.entity_type = 'chemical_entity'
+", rule_rows, default_class))
+
+nrow(chemical_class)
+```
+
+## Inspect the result
+
+How many chemicals are in each class, and how many got the default
+because none of their resources implies a class?
+
+```{r class-counts}
+chemical_class |>
+    count(chemical_class, by_default, name = "chemicals") |>
+    mutate(share = scales::percent(chemicals / sum(chemicals), accuracy = 0.1))
+```
+
+For the next two checks, take the chemicals' contributing resources into
+R: one row per chemical and resource.
+
+```{r chemical-resources}
+chemical_resource <- op_sql(con, "
+    SELECT entity_n, unnest(resources) AS resource
+    FROM entity
+    WHERE entity_type = 'chemical_entity'
+")
+nrow(chemical_resource)
+```
+
+Which resources contribute the chemicals that got the default class? These
+are resources outside the rule table; if a large one should imply a class,
+the rule table (and the Postgres build's YAML) would need a line for it.
+
+```{r default-resources}
+chemical_resource |>
+    semi_join(filter(chemical_class, by_default), by = "entity_n") |>
+    count(resource, name = "chemicals", sort = TRUE)
+```
+
+How does each class resource end up? A chemical from LIPID MAPS that is
+also in ChEMBL is a drug, because drug has the higher precedence. The
+table shows, per rule resource, how its chemicals are classed.
+
+```{r resource-by-class}
+resource_by_class <- chemical_resource |>
+    filter(resource %in% class_rules$resource) |>
+    inner_join(chemical_class, by = "entity_n") |>
+    count(resource, chemical_class, name = "chemicals") |>
+    tidyr::pivot_wider(names_from = chemical_class, values_from = chemicals, values_fill = 0)
+resource_by_class
+```
+
+```{r class-plot, fig.width = 6, fig.height = 3}
+ggplot(count(chemical_class, chemical_class), aes(x = n, y = reorder(chemical_class, n))) +
+    geom_col() +
+    scale_x_continuous(labels = scales::label_comma()) +
+    labs(x = "Chemical entities", y = NULL) +
+    theme_minimal()
+```
+
+Examples of each class (labels of five random chemicals):
+
+```{r examples}
+set.seed(1)
+example_n <- chemical_class |>
+    group_by(chemical_class) |>
+    slice_sample(n = 5) |>
+    ungroup()
+
+op_sql(con, sprintf(
+    "SELECT entity_n, label, resources FROM entity WHERE entity_n IN (%s)",
+    paste(example_n$entity_n, collapse = ", ")
+)) |>
+    inner_join(example_n, by = "entity_n") |>
+    mutate(resources = vapply(resources, paste, character(1), collapse = ", ")) |>
+    arrange(chemical_class) |>
+    select(chemical_class, label, resources)
+```
+
+## Write the result
+
+One row per chemical entity: `entity_n`, `chemical_class`, `by_default`.
+`entity_n` numbers entities within this release only. The per-entity file
+is large and stays out of git; the counts are committed.
+
+```{r write}
+parquet_path <- file.path(derived_dir, "chemical_class.parquet")
+mem <- DBI::dbConnect(duckdb::duckdb())
+duckdb::duckdb_register(mem, "chemical_class", chemical_class)
+DBI::dbExecute(mem, sprintf("COPY chemical_class TO '%s' (FORMAT parquet)", parquet_path))
+DBI::dbDisconnect(mem)
+
+chemical_class |>
+    count(chemical_class, by_default, name = "chemicals") |>
+    readr::write_tsv(file.path(derived_dir, "chemical_class_counts.tsv"))
+
+# File sizes in bytes.
+file.size(c(parquet_path, file.path(derived_dir, "chemical_class_counts.tsv"))) |>
+    setNames(c("chemical_class.parquet", "chemical_class_counts.tsv"))
+```
+
+```{r close}
+DBI::dbDisconnect(con)
+sessionInfo()
+```

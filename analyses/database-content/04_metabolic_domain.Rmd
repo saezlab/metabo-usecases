@@ -1,0 +1,410 @@
+---
+title: "Database content 04: metabolic domain"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+The metabolic domain is a coarse functional grouping of the chemicals:
+lipid, nucleotide, amino acid, carbohydrate, cofactor or vitamin, other.
+The release does not carry it (`entityFacetHints.metabolicDomains` is
+empty), so this step computes it with the rule the Postgres build uses.
+
+**The rule** (pypath `monorepo`,
+`packages/postgres/omnipath_postgres/relational/classify/metabolic_domain.yaml`
+and `metabolic_domain.py`, checked at commit `ca5e7c21d`, 2026-12-03). A
+chemical's domain is decided by a list of sources, tried in priority order;
+the first source that gives the chemical a domain wins:
+
+| Priority | Source | How it gives a domain |
+|---|---|---|
+| 1 | SwissLipids | every chemical from SwissLipids is a lipid |
+| 1 | Goslin names | every chemical whose name Goslin parses as a lipid (species level or finer) is a lipid |
+| 2 | ChEBI roots | a chemical below *lipid*, *nucleotide*, *nucleoside*, *amino acid* or *carbohydrate* in the ChEBI `subclass_of` hierarchy gets that domain |
+| 3 | ChemOnt (ClassyFire) classes | the labels of the chemical's ClassyFire classes are matched against keywords per domain |
+| 4 | LIPID MAPS classes | the same, with LIPID MAPS class labels |
+| 5 | RefMet super and main classes | the same, with RefMet class labels |
+| 6 | LIPID MAPS | every chemical from LIPID MAPS is a lipid |
+
+When a keyword source matches several domains, the domain that most of the
+chemical's class labels match wins; remaining ties go to the domain with
+the lower precedence (lipid 1, nucleotide 2, amino acid 3, carbohydrate 4,
+cofactor/vitamin 5). A chemical that no source assigns gets `other`.
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(ggplot2)
+library(omnipath.client)
+
+config <- yaml::read_yaml(here::here("analyses", "database-content", "config", "config.yml"))
+derived_dir <- here::here(config$derived_directory)
+```
+
+## Open the release
+
+```{r connect}
+spill_dir <- here::here(config$spill_directory)
+con <- op_connect(
+    database = Sys.getenv("OMNIPATH_DATA_ROOT"),
+    release = config$release,
+    temp_directory = spill_dir,
+    memory_limit = config$memory_limit
+)
+identity <- op_database_info(con)
+stopifnot(identical(identity$sha256, config$release_sha256))
+identity$release
+```
+
+## Domains and keywords
+
+Copied from `metabolic_domain.yaml`. A class label matches a domain when
+it contains one of the domain's keywords (case-insensitive).
+
+```{r rules}
+domain_precedence <- c(lipid = 1, nucleotide = 2, amino_acid = 3,
+                       carbohydrate = 4, cofactor_vitamin = 5, other = 6)
+
+domain_keywords <- list(
+    lipid = c("lipid", "fatty acid", "fatty acyl", "cholesterol", "sphingo",
+              "glycerophospho", "glycerolipid", "steroid", "sterol", "bile acid",
+              "eicosanoid", "triacylglycerol", "phosphatidyl", "prenol", "ceramide"),
+    nucleotide = c("nucleotide", "nucleoside", "purine", "pyrimidine", "inosine"),
+    amino_acid = c("amino acid", "alanine", "glycine", "serine", "threonine",
+                   "cysteine", "methionine", "valine", "leucine", "isoleucine",
+                   "proline", "arginine", "histidine", "lysine", "tryptophan",
+                   "tyrosine", "phenylalanine", "glutamate", "glutamine",
+                   "aspartate", "asparagine", "taurine"),
+    carbohydrate = c("carbohydrate", "saccharide", "sugar", "pentose", "fructose",
+                     "mannose", "galactose", "starch", "sucrose", "glucuronate",
+                     "aminosugar", "glycan", "hyaluronan", "chondroitin", "heparan",
+                     "keratan"),
+    cofactor_vitamin = c("vitamin", "folate", "biotin", "thiamine", "riboflavin",
+                         "cobalamin", "pantothenate", "heme", "porphyrin",
+                         "ubiquinone", "coenzyme", "cofactor", "glutathione",
+                         "retinol", "tetrahydrobiopterin", "nicotinate")
+)
+
+chebi_roots <- tibble::tribble(
+    ~chebi_id,     ~domain,
+    "CHEBI:18059", "lipid",
+    "CHEBI:36976", "nucleotide",
+    "CHEBI:33838", "nucleotide",    # nucleoside
+    "CHEBI:33709", "amino_acid",
+    "CHEBI:16646", "carbohydrate"
+)
+
+class_namespaces <- tibble::tribble(
+    ~namespace,           ~priority,
+    "chemont",            3,
+    "lipidmaps_class",    4,
+    "refmet_super_class", 5,
+    "refmet_main_class",  5
+)
+```
+
+Every candidate domain of a chemical is collected in one long table,
+`candidates` (`entity_n`, `domain`, `priority`, `n_labels`), source by
+source. The choice per chemical comes at the end.
+
+## Priority 1: SwissLipids and Goslin names
+
+Goslin is the lipid shorthand parser. The release stores the names it
+parsed as identifiers of namespace `goslin`, prefixed with the level of
+detail. Which levels occur?
+
+```{r goslin-levels}
+op_sql(con, "
+    SELECT split_part(i.id, ':', 1) AS goslin_level, count(DISTINCT i.entity_n) AS chemicals
+    FROM entity_identifier i
+    JOIN entity e USING (entity_n)
+    WHERE i.ns = 'goslin' AND e.entity_type = 'chemical_entity'
+    GROUP BY goslin_level
+    ORDER BY chemicals DESC
+")
+```
+
+All levels are species level or finer (Goslin's levels below species are
+class and category, which do not occur), so every chemical with a Goslin
+name counts as a lipid. The Postgres build parses the names itself; using
+the release's Goslin identifiers instead is a difference to note.
+
+```{r priority-1}
+swisslipids_chemicals <- op_sql(con, "
+    SELECT entity_n FROM entity
+    WHERE entity_type = 'chemical_entity' AND list_contains(resources, 'swisslipids')
+")
+goslin_chemicals <- op_sql(con, "
+    SELECT DISTINCT i.entity_n
+    FROM entity_identifier i
+    JOIN entity e USING (entity_n)
+    WHERE i.ns = 'goslin' AND e.entity_type = 'chemical_entity'
+")
+
+candidates <- bind_rows(
+    tibble::tibble(entity_n = swisslipids_chemicals$entity_n, domain = "lipid", priority = 1),
+    tibble::tibble(entity_n = goslin_chemicals$entity_n, domain = "lipid", priority = 1)
+) |>
+    distinct()
+
+c(swisslipids = nrow(swisslipids_chemicals), goslin = nrow(goslin_chemicals),
+  either = n_distinct(candidates$entity_n))
+```
+
+## Priority 2: ChEBI roots
+
+In the release, a ChEBI class is a chemical entity, and the hierarchy is
+stored as relations *child* `subclass_of` *parent* from the resource
+`chebi`. Starting from each root, walk down to all descendants.
+
+First, the root entities. A ChEBI identifier can belong to more than one
+entity (for example an ontology class of MONDO with the same identifier);
+only the descendants in ChEBI's hierarchy count, so extra roots do no
+harm.
+
+```{r chebi-roots}
+op_sql(con, sprintf("
+    SELECT entity_n, identifier AS chebi_id, label, entity_type
+    FROM entity
+    WHERE namespace = 'chebi' AND identifier IN (%s)
+", paste0("'", chebi_roots$chebi_id, "'", collapse = ", ")))
+```
+
+```{r chebi-descendants}
+root_rows <- paste(sprintf("('%s', '%s')", chebi_roots$chebi_id, chebi_roots$domain),
+                   collapse = ", ")
+
+chebi_descendants <- op_sql(con, sprintf("
+    WITH RECURSIVE
+    roots(chebi_id, domain) AS (VALUES %s),
+    -- the ChEBI hierarchy: child subclass_of parent
+    edge AS MATERIALIZED (
+        SELECT DISTINCT subject_n AS child, object_n AS parent
+        FROM relation
+        WHERE predicate = 'subclass_of' AND list_contains(resources, 'chebi')
+    ),
+    descendant(entity_n, domain) AS (
+        SELECT e.entity_n, roots.domain
+        FROM roots JOIN entity e ON e.namespace = 'chebi' AND e.identifier = roots.chebi_id
+        UNION
+        SELECT edge.child, descendant.domain
+        FROM descendant JOIN edge ON edge.parent = descendant.entity_n
+    )
+    SELECT DISTINCT d.entity_n, d.domain
+    FROM descendant d
+    JOIN entity e USING (entity_n)
+    WHERE e.entity_type = 'chemical_entity'
+", root_rows))
+
+count(chebi_descendants, domain, name = "chemicals")
+```
+
+A chemical can descend from two roots (a nucleotide-sugar, for example);
+the choice at the end resolves this by precedence.
+
+```{r chebi-overlap}
+chebi_descendants |>
+    group_by(entity_n) |>
+    filter(n() > 1) |>
+    summarise(domains = paste(sort(domain), collapse = " + "), .groups = "drop") |>
+    count(domains, name = "chemicals", sort = TRUE)
+```
+
+```{r add-chebi}
+candidates <- bind_rows(candidates, mutate(chebi_descendants, priority = 2))
+```
+
+## Priorities 3 to 5: class labels
+
+Chemicals are linked to the classes of ClassyFire (ChemOnt), LIPID MAPS
+and RefMet by `associated_with` relations. Take the label of every class
+linked to a chemical, in either direction of the relation.
+
+```{r class-labels}
+class_labels <- op_sql(con, sprintf("
+    WITH links AS (
+        SELECT subject_n AS entity_n, object_n AS class_n
+        FROM relation
+        WHERE subject_type = 'chemical_entity' AND object_type = 'ontology_class'
+        UNION
+        SELECT object_n, subject_n
+        FROM relation
+        WHERE object_type = 'chemical_entity' AND subject_type = 'ontology_class'
+    )
+    SELECT DISTINCT links.entity_n, c.namespace, lower(c.label) AS label
+    FROM links
+    JOIN entity c ON c.entity_n = links.class_n
+    WHERE c.namespace IN (%s) AND c.label IS NOT NULL
+", paste0("'", class_namespaces$namespace, "'", collapse = ", ")))
+
+class_labels |>
+    group_by(namespace) |>
+    summarise(chemicals = n_distinct(entity_n), labels = n_distinct(label), links = n())
+```
+
+Match every distinct label against the keywords. A label can match more
+than one domain.
+
+```{r label-domains}
+label_domains <- tibble::tibble(label = unique(class_labels$label)) |>
+    tidyr::crossing(domain = names(domain_keywords)) |>
+    rowwise() |>
+    filter(any(stringr::str_detect(label, stringr::fixed(domain_keywords[[domain]])))) |>
+    ungroup()
+
+# How many labels match each domain, and examples.
+label_domains |>
+    group_by(domain) |>
+    summarise(labels = n(), examples = paste(head(label, 4), collapse = "; "))
+```
+
+The keywords are matched as substrings, so some labels get a domain for a
+part of a word: `serine` matches *glycerophosphoserines* (a phospholipid,
+counted as amino acid) and `glycan` matches *glycerophosphoethanolamine
+glycans*. This is how the Postgres build matches too. For such lipids the
+choice rarely matters, because they are already lipids at priority 1.
+
+```{r unmatched-labels}
+# The most frequent labels that match no domain: candidates for keywords
+# that the rule might be missing.
+class_labels |>
+    anti_join(label_domains, by = "label") |>
+    count(namespace, label, name = "chemicals", sort = TRUE) |>
+    head(20)
+```
+
+For each chemical and source priority, count the distinct labels that match
+each domain.
+
+```{r add-classes}
+class_candidates <- class_labels |>
+    inner_join(class_namespaces, by = "namespace") |>
+    inner_join(label_domains, by = "label", relationship = "many-to-many") |>
+    group_by(entity_n, priority, domain) |>
+    summarise(n_labels = n_distinct(label), .groups = "drop")
+
+count(class_candidates, priority, domain, name = "chemicals")
+
+candidates <- bind_rows(candidates, class_candidates)
+```
+
+## Priority 6: LIPID MAPS
+
+```{r priority-6}
+lipidmaps_chemicals <- op_sql(con, "
+    SELECT entity_n FROM entity
+    WHERE entity_type = 'chemical_entity' AND list_contains(resources, 'lipidmaps')
+")
+candidates <- bind_rows(
+    candidates,
+    tibble::tibble(entity_n = lipidmaps_chemicals$entity_n, domain = "lipid", priority = 6)
+)
+nrow(lipidmaps_chemicals)
+```
+
+## Choose one domain per chemical
+
+Per chemical: the lowest priority wins; within it, the domain with the most
+matching labels (sources without labels count as one); then the lowest
+precedence.
+
+```{r choose}
+chosen <- candidates |>
+    mutate(n_labels = coalesce(n_labels, 1L),
+           precedence = domain_precedence[domain]) |>
+    arrange(entity_n, priority, desc(n_labels), precedence) |>
+    distinct(entity_n, .keep_all = TRUE) |>
+    select(entity_n, metabolic_domain = domain, decided_by_priority = priority)
+
+all_chemicals <- op_sql(con, "SELECT entity_n FROM entity WHERE entity_type = 'chemical_entity'")
+
+metabolic_domain <- all_chemicals |>
+    left_join(chosen, by = "entity_n") |>
+    mutate(metabolic_domain = coalesce(metabolic_domain, "other"))
+
+metabolic_domain |>
+    count(metabolic_domain, name = "chemicals") |>
+    mutate(share = scales::percent(chemicals / sum(chemicals), accuracy = 0.1))
+```
+
+**Observation.** Two thirds of all chemicals and about three quarters of
+the metabolites stay `other`. The keyword sources reach only chemicals
+whose class labels name a domain; the most frequent ChemOnt labels
+(*hydrocarbon derivatives*, *organic oxides*, *carbonyl compounds*,
+*carboxylic acids*) name none. `cofactor_vitamin` is almost empty. This is
+a property of the rule, not of the release; whether the figure uses the
+domain as it is, with an improved rule, or not at all is a decision for the
+maintainer (see the README).
+
+Which source decided, per domain?
+
+```{r decided-by}
+metabolic_domain |>
+    count(metabolic_domain, decided_by_priority, name = "chemicals") |>
+    tidyr::pivot_wider(names_from = decided_by_priority, values_from = chemicals,
+                       values_fill = 0, names_prefix = "priority_")
+```
+
+```{r domain-plot, fig.width = 6, fig.height = 3}
+ggplot(count(metabolic_domain, metabolic_domain),
+       aes(x = n, y = reorder(metabolic_domain, n))) +
+    geom_col() +
+    scale_x_continuous(labels = scales::label_comma()) +
+    labs(x = "Chemical entities", y = NULL) +
+    theme_minimal()
+```
+
+The domain is meant to subdivide the metabolites. How does it split per
+chemical class (step 02)?
+
+```{r by-class}
+mem <- DBI::dbConnect(duckdb::duckdb())
+chemical_class <- DBI::dbGetQuery(
+    mem, sprintf("SELECT * FROM '%s'", file.path(derived_dir, "chemical_class.parquet"))
+)
+DBI::dbDisconnect(mem)
+
+metabolic_domain |>
+    inner_join(chemical_class, by = "entity_n") |>
+    count(chemical_class, metabolic_domain, name = "chemicals") |>
+    tidyr::pivot_wider(names_from = metabolic_domain, values_from = chemicals, values_fill = 0)
+```
+
+Examples per domain (five random metabolites):
+
+```{r examples}
+set.seed(1)
+example_n <- metabolic_domain |>
+    semi_join(filter(chemical_class, chemical_class == "metabolite"), by = "entity_n") |>
+    group_by(metabolic_domain) |>
+    slice_sample(n = 5) |>
+    ungroup()
+
+op_sql(con, sprintf("SELECT entity_n, label FROM entity WHERE entity_n IN (%s)",
+                    paste(example_n$entity_n, collapse = ", "))) |>
+    inner_join(example_n, by = "entity_n") |>
+    arrange(metabolic_domain) |>
+    select(metabolic_domain, decided_by_priority, label)
+```
+
+## Write the result
+
+```{r write}
+parquet_path <- file.path(derived_dir, "metabolic_domain.parquet")
+mem <- DBI::dbConnect(duckdb::duckdb())
+duckdb::duckdb_register(mem, "metabolic_domain", metabolic_domain)
+DBI::dbExecute(mem, sprintf("COPY metabolic_domain TO '%s' (FORMAT parquet)", parquet_path))
+DBI::dbDisconnect(mem)
+
+metabolic_domain |>
+    count(metabolic_domain, decided_by_priority, name = "chemicals") |>
+    readr::write_tsv(file.path(derived_dir, "metabolic_domain_counts.tsv"))
+
+# File size in bytes.
+setNames(file.size(parquet_path), basename(parquet_path))
+```
+
+```{r close}
+DBI::dbDisconnect(con)
+sessionInfo()
+```

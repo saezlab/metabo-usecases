@@ -1,0 +1,6 @@
+chemical_class	by_default	chemicals
+drug	FALSE	1423003
+food	FALSE	91106
+lipid	FALSE	794824
+metabolite	FALSE	1024229
+metabolite	TRUE	301099

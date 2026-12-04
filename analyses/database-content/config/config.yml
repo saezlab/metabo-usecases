@@ -1,0 +1,17 @@
+# Settings of the database-content analysis.
+#
+# The data root of the OmniPath Metabo releases is not set here: it comes
+# from the environment variable OMNIPATH_DATA_ROOT (docs/DB_ACCESS.md).
+
+# Release read by every step, and the sha256 of its serving database as
+# recorded in serving/<release>.json. A step stops if the database differs.
+release: "2026.11.27"
+release_sha256: "a44e0b7444d6bc82bb1547f19de7109b45f4beaaece703d509456057796f862d"
+
+# DuckDB settings of the client connection. The spill directory is relative
+# to the repository root (build/ is gitignored).
+memory_limit: "24GB"
+spill_directory: "build/duckdb-spill"
+
+# Results of the analysis (relative to the repository root).
+derived_directory: "data/derived/database-content"

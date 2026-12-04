@@ -1,0 +1,241 @@
+---
+title: "Database content 03: structural specificity"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+How precisely is a chemical's structure known? A record can describe one
+stereoisomer, a compound without stereo information, or a structure with a
+variable part (an R group, as in "a fatty acid"). The release does not
+carry this grouping (`entityFacetHints.structuralSpecificities` is empty),
+so this step computes it.
+
+**The rule** of the old Postgres build (`omnipath-metabo`,
+`omnipath_metabo/postbuild/_chem_layer.py`,
+`classify_structural_specificity()`), applied to the chemical's SMILES:
+
+| Level | Condition |
+|---|---|
+| `variable_constitution` | the SMILES has a `*` (attachment point, R group) |
+| `stereospecific` | the SMILES has a `@` (tetrahedral stereo centre) |
+| `cis_trans_only` | the SMILES has a `/` or `\` (double-bond geometry) but no `@` |
+| `constitution_only` | a SMILES without any of these |
+| `unknown_constitution` | no SMILES, but an InChIKey |
+| `no_structure` | neither SMILES nor InChIKey |
+
+The conditions are checked in this order; the first that holds decides.
+
+**Difference to the old build.** The old build applied the rule to one
+RDKit-canonical SMILES per chemical. The release keeps the SMILES as the
+resources give them, and a merged chemical can have several. This step
+applies the rule to each SMILES and then combines them (see below).
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(ggplot2)
+library(omnipath.client)
+
+config <- yaml::read_yaml(here::here("analyses", "database-content", "config", "config.yml"))
+derived_dir <- here::here(config$derived_directory)
+```
+
+## Open the release
+
+```{r connect}
+spill_dir <- here::here(config$spill_directory)
+con <- op_connect(
+    database = Sys.getenv("OMNIPATH_DATA_ROOT"),
+    release = config$release,
+    temp_directory = spill_dir,
+    memory_limit = config$memory_limit
+)
+identity <- op_database_info(con)
+stopifnot(identical(identity$sha256, config$release_sha256))
+identity$release
+```
+
+## Structures per chemical
+
+How many chemicals have SMILES, how many have only an InChIKey, and how
+many have several SMILES?
+
+```{r structure-counts}
+structure_counts <- op_sql(con, "
+    WITH chem AS (
+        SELECT entity_n FROM entity WHERE entity_type = 'chemical_entity'
+    ),
+    per_chem AS (
+        SELECT chem.entity_n,
+               count(*) FILTER (WHERE i.ns = 'smiles')   AS n_smiles,
+               count(*) FILTER (WHERE i.ns = 'inchikey') AS n_inchikey
+        FROM chem
+        LEFT JOIN entity_identifier i
+               ON i.entity_n = chem.entity_n AND i.ns IN ('smiles', 'inchikey')
+        GROUP BY chem.entity_n
+    )
+    SELECT least(n_smiles, 3) AS smiles, n_inchikey > 0 AS has_inchikey, count(*) AS chemicals
+    FROM per_chem
+    GROUP BY ALL
+    ORDER BY ALL
+")
+structure_counts |>
+    mutate(smiles = ifelse(smiles == 3, "3 or more", as.character(smiles)))
+```
+
+## Level of each SMILES
+
+Apply the rule to every SMILES of a chemical. The SMILES also carry the
+resource they come from (`source`; `resolver` is a structure added by the
+build's chemical resolution).
+
+```{r smiles-levels}
+smiles_levels <- op_sql(con, "
+    SELECT i.entity_n,
+           i.source,
+           CASE
+               WHEN strpos(i.id, '*') > 0 THEN 'variable_constitution'
+               WHEN strpos(i.id, '@') > 0 THEN 'stereospecific'
+               WHEN strpos(i.id, '/') > 0 OR strpos(i.id, chr(92)) > 0 THEN 'cis_trans_only'
+               ELSE 'constitution_only'
+           END AS level
+    FROM entity_identifier i
+    JOIN entity e USING (entity_n)
+    WHERE i.ns = 'smiles' AND e.entity_type = 'chemical_entity'
+")
+nrow(smiles_levels)
+```
+
+```{r smiles-levels-by-source}
+# Levels per SMILES source.
+smiles_levels |>
+    count(source, level, name = "smiles") |>
+    tidyr::pivot_wider(names_from = level, values_from = smiles, values_fill = 0) |>
+    arrange(desc(constitution_only + stereospecific))
+```
+
+## Chemicals whose SMILES disagree
+
+A merged chemical can carry SMILES of different levels, for example a
+BindingDB compound that lists the racemate and both enantiomers under one
+PubChem CID.
+
+```{r disagreement}
+levels_per_chemical <- smiles_levels |>
+    distinct(entity_n, level) |>
+    group_by(entity_n) |>
+    summarise(n_levels = n(), levels = paste(sort(level), collapse = " + "), .groups = "drop")
+
+levels_per_chemical |>
+    count(n_levels, name = "chemicals")
+```
+
+```{r disagreement-combinations}
+# Which level combinations occur?
+levels_per_chemical |>
+    filter(n_levels > 1) |>
+    count(levels, name = "chemicals", sort = TRUE)
+```
+
+```{r disagreement-examples}
+# Five examples with their SMILES.
+set.seed(1)
+example_n <- levels_per_chemical |>
+    filter(n_levels > 1) |>
+    slice_sample(n = 5) |>
+    pull(entity_n)
+
+op_sql(con, sprintf("
+    SELECT e.entity_n, e.label, i.source, i.id AS smiles
+    FROM entity e JOIN entity_identifier i USING (entity_n)
+    WHERE i.ns = 'smiles' AND e.entity_n IN (%s)
+    ORDER BY e.entity_n, i.ordinal
+", paste(example_n, collapse = ", ")))
+```
+
+**How disagreements are resolved.** When all SMILES of a chemical give the
+same level, the chemical gets that level. When they disagree, the chemical
+gets the level `mixed`: it is a merged record of structures with different
+specificity, and picking one of them would hide that. `mixed` is a
+category the old build did not have (it saw one canonical SMILES per
+chemical). *To confirm with the maintainer:* keep `mixed` as its own level,
+or assign the least specific of the levels.
+
+## Assign one level per chemical
+
+```{r assign}
+# Chemicals with an InChIKey: needed for the level unknown_constitution.
+has_inchikey <- op_sql(con, "
+    SELECT DISTINCT i.entity_n
+    FROM entity_identifier i
+    JOIN entity e USING (entity_n)
+    WHERE i.ns = 'inchikey' AND e.entity_type = 'chemical_entity'
+")
+
+all_chemicals <- op_sql(con, "SELECT entity_n FROM entity WHERE entity_type = 'chemical_entity'")
+
+structural_specificity <- all_chemicals |>
+    left_join(levels_per_chemical, by = "entity_n") |>
+    mutate(
+        structural_specificity = case_when(
+            n_levels == 1 ~ levels,
+            n_levels > 1 ~ "mixed",
+            entity_n %in% has_inchikey$entity_n ~ "unknown_constitution",
+            TRUE ~ "no_structure"
+        )
+    ) |>
+    select(entity_n, structural_specificity, smiles_levels = levels)
+
+structural_specificity |>
+    count(structural_specificity, name = "chemicals") |>
+    mutate(share = scales::percent(chemicals / sum(chemicals), accuracy = 0.1))
+```
+
+```{r level-plot, fig.width = 6, fig.height = 3}
+ggplot(count(structural_specificity, structural_specificity),
+       aes(x = n, y = reorder(structural_specificity, n))) +
+    geom_col() +
+    scale_x_continuous(labels = scales::label_comma()) +
+    labs(x = "Chemical entities", y = NULL) +
+    theme_minimal()
+```
+
+How do the levels split by chemical class (step 02)? This is the
+cross-table behind the specificity panel of the figure.
+
+```{r by-class}
+# Read the per-chemical classes of step 02 with an in-memory DuckDB.
+mem <- DBI::dbConnect(duckdb::duckdb())
+chemical_class <- DBI::dbGetQuery(
+    mem, sprintf("SELECT * FROM '%s'", file.path(derived_dir, "chemical_class.parquet"))
+)
+DBI::dbDisconnect(mem)
+
+structural_specificity |>
+    inner_join(chemical_class, by = "entity_n") |>
+    count(chemical_class, structural_specificity, name = "chemicals") |>
+    tidyr::pivot_wider(names_from = structural_specificity, values_from = chemicals, values_fill = 0)
+```
+
+## Write the result
+
+```{r write}
+parquet_path <- file.path(derived_dir, "structural_specificity.parquet")
+mem <- DBI::dbConnect(duckdb::duckdb())
+duckdb::duckdb_register(mem, "structural_specificity", structural_specificity)
+DBI::dbExecute(mem, sprintf("COPY structural_specificity TO '%s' (FORMAT parquet)", parquet_path))
+DBI::dbDisconnect(mem)
+
+structural_specificity |>
+    count(structural_specificity, name = "chemicals") |>
+    readr::write_tsv(file.path(derived_dir, "structural_specificity_counts.tsv"))
+
+# File size in bytes.
+setNames(file.size(parquet_path), basename(parquet_path))
+```
+
+```{r close}
+DBI::dbDisconnect(con)
+sessionInfo()
+```

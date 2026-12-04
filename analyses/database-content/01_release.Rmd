@@ -1,0 +1,179 @@
+---
+title: "Database content 01: the release"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+This step opens the OmniPath Metabo release that the whole analysis reads,
+records which database it is, and takes a first look at what it contains:
+its tables, its resources and their versions, the entity types and the
+relation categories. Every later step checks that it reads the same
+database.
+
+The release is read through the R client `omnipath.client` in local mode,
+which opens the release's DuckDB database in place and read-only
+(`docs/DB_ACCESS.md`).
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(ggplot2)
+library(omnipath.client)
+
+# Settings of the analysis: release, expected checksum, DuckDB settings.
+config <- yaml::read_yaml(here::here("analyses", "database-content", "config", "config.yml"))
+
+# Folder for the results of this analysis.
+derived_dir <- here::here(config$derived_directory)
+dir.create(derived_dir, recursive = TRUE, showWarnings = FALSE)
+```
+
+## Open the release
+
+The data root of the releases comes from the environment variable
+`OMNIPATH_DATA_ROOT`; the release name from the configuration. The client
+refuses a database whose release, format or query layer does not match.
+
+```{r connect}
+# Where DuckDB may write temporary files when a query does not fit into memory.
+spill_dir <- here::here(config$spill_directory)
+dir.create(spill_dir, recursive = TRUE, showWarnings = FALSE)
+
+con <- op_connect(
+    database = Sys.getenv("OMNIPATH_DATA_ROOT"),
+    release = config$release,
+    temp_directory = spill_dir,
+    memory_limit = config$memory_limit
+)
+```
+
+## Which database is it?
+
+`verify = TRUE` hashes the 19 GB file and compares the hash with the one
+recorded when the release was built. This is done only here; later steps
+compare the recorded hash with the configuration.
+
+```{r identity}
+identity <- op_database_info(con, verify = TRUE)
+
+# Show the identity without the local file path.
+identity[c("release", "built_at", "built_by", "database_format", "query_layer", "code_version", "sha256")] |>
+    tibble::as_tibble() |>
+    tidyr::pivot_longer(everything(), names_to = "field", values_transform = as.character)
+```
+
+```{r identity-check}
+# Stop if the database is not the one this analysis was written for.
+stopifnot(identical(identity$sha256, config$release_sha256))
+```
+
+The database is release `r identity$release`, built at
+`r identity$built_at` from build code `r identity$code_version`; its hash
+equals the recorded one.
+
+## Tables
+
+The serving database holds the merged entities and relations, their
+identifiers, annotations and evidence, and the subsets (MetSigDB, exclusion
+metabolites, metabolite classes). The row counts are DuckDB's estimates.
+
+```{r tables}
+tables <- op_sql(con, "
+    SELECT table_name, estimated_size AS rows
+    FROM duckdb_tables()
+    ORDER BY table_name
+")
+tables
+```
+
+## Resources
+
+A release pins one version of each resource. The table `resources` lists
+them; `has_evidence` says whether the resource contributed records of its
+own (some resources only provide an ontology or identifiers).
+
+```{r resources}
+resources <- op_sql(con, "
+    SELECT resource_id AS resource, version, has_evidence
+    FROM resources
+    ORDER BY resource_id
+")
+resources
+```
+
+```{r resources-summary}
+# How many resources, how many with records of their own, and which versions.
+resources |>
+    count(version, has_evidence, name = "resources")
+```
+
+All resources but ChEBI and HMDB are at version 2026.11.19; these two were
+rebuilt for this release.
+
+## Entities by type
+
+Entities are merged across resources: one row per biological thing, with
+the list of resources that state it.
+
+```{r entity-types}
+entity_types <- op_sql(con, "
+    SELECT entity_type, count(*) AS entities
+    FROM entity
+    GROUP BY entity_type
+    ORDER BY entities DESC
+")
+entity_types
+```
+
+```{r entity-types-plot, fig.width = 7, fig.height = 5}
+ggplot(entity_types, aes(x = entities, y = reorder(entity_type, entities))) +
+    geom_col() +
+    scale_x_log10(labels = scales::label_comma()) +
+    labs(x = "Entities (log scale)", y = NULL) +
+    theme_minimal()
+```
+
+## Relations by category and interaction class
+
+Each merged relation has a category (e.g. association, ontology,
+regulation) and an interaction class (e.g. signaling, transport,
+tf_target). The counts come from `relation_facet`, which summarises the
+relations by their descriptive columns.
+
+```{r relation-categories}
+relation_classes <- op_sql(con, "
+    SELECT category, interaction_class, count(*) AS relations
+    FROM relation
+    GROUP BY category, interaction_class
+    ORDER BY relations DESC
+")
+relation_classes
+```
+
+```{r relation-total}
+# Total number of relations, as a check against the table estimate above.
+sum(relation_classes$relations)
+```
+
+## Write the results
+
+The identity is written without the local path of the database, so the
+file is the same on every machine that reads this release.
+
+```{r write}
+identity_out <- identity[c("release", "built_at", "built_by", "database_format",
+                           "query_layer", "code_version", "sha256")]
+jsonlite::write_json(identity_out, file.path(derived_dir, "release_identity.json"),
+                     auto_unbox = TRUE, pretty = TRUE)
+readr::write_tsv(resources, file.path(derived_dir, "resources.tsv"))
+readr::write_tsv(entity_types, file.path(derived_dir, "entity_types.tsv"))
+readr::write_tsv(relation_classes, file.path(derived_dir, "relation_classes.tsv"))
+
+list.files(derived_dir)
+```
+
+```{r close}
+DBI::dbDisconnect(con)
+sessionInfo()
+```
