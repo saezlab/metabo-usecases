@@ -67,6 +67,17 @@ data/raw ─► analyses/<name> ─► data/derived/<name> ─► figures|tables
    and add its `man/` page.
 3. Set its number in `manuscript.yaml`; nowhere else.
 4. Build with `./rebuild.sh <name>` and check `out/` and the log.
+5. **Source data:** `build.R` also writes the table behind every plot it
+   draws to `figures/<name>/source_data/<plot>.csv`, named like the plot
+   file (`coverage-profile.pdf` → `coverage-profile.csv`). It holds what
+   the plot shows (the plotted values and their labels, little more), not
+   the analysis tables. Journals ask for these. This folder is tracked and
+   is the one exception to "generated files go to `out/`"; tables get
+   `tables/<name>/source_data/` the same way.
+6. **Comparison with the first preprint:** when a figure or table is
+   regenerated, its README gets a section *Changes since the preprint*
+   that lists what changed against the `preprint_v0` output (panels,
+   methods, data, numbers), with the reason.
 
 ### READMEs
 
@@ -113,7 +124,8 @@ Details and commands: `docs/DB_ACCESS.md`. In short:
   root (`here::here()` in R, `Path(__file__)` in Python); the pipeline runs
   from the repository root.
 - Generated files go to `out/`, `output/` or `build/`, not into tracked
-  folders.
+  folders. Exception: the source data of figures and tables
+  (`source_data/`, see above).
 - Deleting files, analyses or figures needs the maintainer's approval;
   show what a file is before proposing to delete it. Record structural
   changes (moves, removals, renames) with their commits in

@@ -57,6 +57,20 @@ on 2026-12-03. Tick items off and add the commit when done.
 
 Each item: a new `analyses/<name>/` (Rmd with the counts and decisions),
 outputs in `data/derived/<name>/`, a thin `build.R`, README status line.
+Every regenerated figure or table also gets:
+
+- **source data**: `figures/<name>/source_data/<plot>.csv`, one per plot,
+  named like the plot file, with only what the plot shows (AGENTS.md);
+- **a comparison with the first preprint** in its README: what changed
+  against the `preprint_v0` output and why. The reference is the
+  preprint's own build output (2026-06-15, dev5 build `fca549e16f3c`, which
+  no longer exists): PDF and SVG files and provenance sidecars on beauty in
+  `~/dev/metabo-usecases/{figures,tables}/*/out/` (a checkout at
+  `preprint_v0`, not versioned). Only the tables have CSVs; for figures the
+  numbers come from the SVG labels or from reading the plots. Proposed:
+  archive these outputs in the repository (`data/vendored/preprint-v0-outputs/`,
+  about 10 MB without the 54 MB MetaLinksDB supplementary) before the
+  checkout disappears.
 
 | Item | Source in the release | Open points |
 |---|---|---|

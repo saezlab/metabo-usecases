@@ -336,8 +336,60 @@ a property of the rule, not of the release; whether the figure uses the
 domain as it is, with an improved rule, or not at all is a decision for the
 maintainer (see the README).
 
-Which source decided, per domain?
+**Comparison with the Postgres build.** dev5 (built 2026-10-20 with the
+same rule) has these counts (`facet_entity_bitmap`, facet
+`metabolic_domain`, queried 2026-12-04): other 2,251,277; lipid
+1,285,189; amino_acid 16,777; carbohydrate 8,292; nucleotide 3,006;
+cofactor_vitamin 61. The port reproduces them closely; the difference in
+lipids (about 140 k) comes from Goslin: the build parses names itself,
+this step uses the Goslin identifiers of the release.
 
+```{r compare-dev5}
+dev5_counts <- tibble::tribble(
+    ~metabolic_domain,  ~dev5,
+    "other",            2251277,
+    "lipid",            1285189,
+    "amino_acid",       16777,
+    "carbohydrate",     8292,
+    "nucleotide",       3006,
+    "cofactor_vitamin", 61
+)
+metabolic_domain |>
+    count(metabolic_domain, name = "this_release") |>
+    full_join(dev5_counts, by = "metabolic_domain")
+```
+
+**Where the `other` metabolites come from.** The domain is assigned per
+chemical, but most "metabolites" of step 02 are not metabolites in the
+biological sense: BindingDB is on the metabolite list of the class rule,
+and BRENDA's ligands get the default class. Per contributing resource:
+
+```{r other-by-resource}
+# The chemical classes of step 02.
+mem <- DBI::dbConnect(duckdb::duckdb())
+chemical_class <- DBI::dbGetQuery(
+    mem, sprintf("SELECT * FROM '%s'", file.path(derived_dir, "chemical_class.parquet"))
+)
+DBI::dbDisconnect(mem)
+
+# Contributing resources of every chemical (one row per chemical and resource).
+chemical_resource <- op_sql(con, "
+    SELECT entity_n, unnest(resources) AS resource
+    FROM entity
+    WHERE entity_type = 'chemical_entity'
+")
+n_resources <- count(chemical_resource, entity_n, name = "n_resources")
+
+chemical_resource |>
+    inner_join(filter(chemical_class, chemical_class == "metabolite"), by = "entity_n") |>
+    inner_join(metabolic_domain, by = "entity_n") |>
+    inner_join(n_resources, by = "entity_n") |>
+    group_by(resource) |>
+    summarise(metabolites = n(),
+              domain_other = sum(metabolic_domain == "other"),
+              only_from_this_resource = sum(n_resources == 1)) |>
+    arrange(desc(domain_other)) |>
+    head(15)
 ```{r decided-by}
 metabolic_domain |>
     count(metabolic_domain, decided_by_priority, name = "chemicals") |>
@@ -358,12 +410,6 @@ The domain is meant to subdivide the metabolites. How does it split per
 chemical class (step 02)?
 
 ```{r by-class}
-mem <- DBI::dbConnect(duckdb::duckdb())
-chemical_class <- DBI::dbGetQuery(
-    mem, sprintf("SELECT * FROM '%s'", file.path(derived_dir, "chemical_class.parquet"))
-)
-DBI::dbDisconnect(mem)
-
 metabolic_domain |>
     inner_join(chemical_class, by = "entity_n") |>
     count(chemical_class, metabolic_domain, name = "chemicals") |>

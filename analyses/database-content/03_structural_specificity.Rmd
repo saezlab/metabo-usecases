@@ -162,6 +162,42 @@ category the old build did not have (it saw one canonical SMILES per
 chemical). *To confirm with the maintainer:* keep `mixed` as its own level,
 or assign the least specific of the levels.
 
+### How the old build handled this
+
+The old build had the same merged records, but it kept **one SMILES per
+chemical**: `max(smiles)`, the alphabetically last of the chemical's
+SMILES (`omnipath_metabo/postbuild/_chem_layer.py`, stage 1 of
+`build_structures`), then parsed it with RDKit. Which level a mixed
+chemical got was therefore decided by the spelling of its SMILES, not by
+its chemistry. Applying the same choice here shows what the old rule would
+give for the chemicals with disagreeing SMILES:
+
+```{r old-rule}
+old_rule_levels <- op_sql(con, "
+    WITH last_smiles AS (
+        SELECT i.entity_n, max(i.id) AS smiles
+        FROM entity_identifier i
+        JOIN entity e USING (entity_n)
+        WHERE i.ns = 'smiles' AND e.entity_type = 'chemical_entity'
+        GROUP BY i.entity_n
+    )
+    SELECT entity_n,
+           CASE
+               WHEN strpos(smiles, '*') > 0 THEN 'variable_constitution'
+               WHEN strpos(smiles, '@') > 0 THEN 'stereospecific'
+               WHEN strpos(smiles, '/') > 0 OR strpos(smiles, chr(92)) > 0 THEN 'cis_trans_only'
+               ELSE 'constitution_only'
+           END AS old_rule_level
+    FROM last_smiles
+")
+
+# The level the old rule gives to the chemicals whose SMILES disagree.
+levels_per_chemical |>
+    filter(n_levels > 1) |>
+    inner_join(old_rule_levels, by = "entity_n") |>
+    count(levels, old_rule_level, name = "chemicals", sort = TRUE)
+```
+
 ## Assign one level per chemical
 
 ```{r assign}
