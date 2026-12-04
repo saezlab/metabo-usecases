@@ -11,9 +11,9 @@ the plan is in `docs/IMPLEMENTATION_PLAN.md` (Phase 4).
 The exploratory analysis of the same data stays in
 `analyses/cancer-cell-lines/`.
 
-**Status (2026-12-04):** steps 01–03 run (on beauty, about 5 s each).
-Next: genotypes and NRF2 group (04), QC and sample selection
-(checkpoint for the maintainer).
+**Status (2026-12-04):** steps 01–04 run (on beauty, 5–30 s each; step 04
+downloads about 600 MB of DepMap files on its first run). Next: QC and
+sample selection (checkpoint for the maintainer).
 
 **Licence note.** The batch labels of the injections come from the
 GitHub repository of Shorthouse et al.
@@ -48,6 +48,7 @@ the files stay local and are not committed
 | 01 | `01_import.Rmd`: reads EV1–EV3 unchanged; one row per injection and per ion, candidate annotations, intensity matrix | `01_injections.tsv`, `01_ions.tsv`, `01_ion_annotations.tsv`, `01_intensities.rds` (not in git) |
 | 02 | `02_cell_lines.Rmd`: Cellosaurus accession per line (EV1 RRID, EV1 name, or by hand), tissue of Shorthouse et al., DepMap model, lung histology | `02_cell_lines.tsv` (not in git: carries the authors' tissue labels) |
 | 03 | `03_batch.Rmd`: batch, sub-batch, biological and technical replicate and plate per injection; lines in several batches; variance explained by batch in MDA-MB-231 | `03_injection_samples.tsv` (not in git: the authors' labels) |
+| 04 | `04_genotypes.Rmd`: DepMap 24Q4 status of KEAP1, NFE2L2 and the candidate co-mutation genes KRAS, STK11, TP53 (variants, homozygous deletions), mutation burden, NRF2 group | `04_gene_status.tsv`, `04_gene_variants.tsv` |
 
 ## Inputs
 

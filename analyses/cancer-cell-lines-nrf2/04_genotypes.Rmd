@@ -1,0 +1,302 @@
+---
+title: "NRF2 cancer cell lines 04: genotypes and the NRF2 group"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+This step gives every cell line with a DepMap model the status of the
+NRF2 genes (KEAP1, NFE2L2) and of three candidate co-mutation genes (KRAS,
+STK11, TP53), and from it the NRF2 group. Genotypes come from DepMap 24Q4
+(somatic mutations and gene-level absolute copy number), matched through
+the DepMap model of step 02.
+
+The rule (decision D19 of the exploratory pipeline, kept; `config.yml`):
+
+- **Tumour suppressors** (KEAP1, STK11, TP53) are altered with any
+  protein-changing variant or a homozygous deletion (absolute copy
+  number 0). KEAP1 loss activates NRF2.
+- **Oncogenes** (NFE2L2, KRAS) are altered with a variant that DepMap flags
+  as a likely driver (hotspot, likely loss of function, Hess driver, or
+  high impact in an oncogene or tumour suppressor). NFE2L2 gain of function
+  activates NRF2.
+- **NRF2 group:** KEAP1 or NFE2L2 altered.
+
+The allele fraction, AlphaMissense class and mutation burden are shown as
+evidence for reading the variants; they are not used as filters.
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+
+config <- yaml::read_yaml(here::here("analyses", "cancer-cell-lines-nrf2", "config", "config.yml"))
+raw_dir <- here::here(config$raw_directory)
+derived_dir <- here::here(config$derived_directory)
+
+cell_lines <- readr::read_tsv(file.path(derived_dir, "02_cell_lines.tsv"), show_col_types = FALSE)
+
+genes <- unique(c(config$genes$oncogenes, config$genes$tumour_suppressors))
+genes
+
+# The DepMap files are large (about 340 and 240 MB).
+options(timeout = 3600)
+# On Windows, use libcurl's OpenSSL backend (see step 02); others ignore it.
+Sys.setenv(CURL_SSL_BACKEND = "openssl")
+```
+
+## DepMap files
+
+Downloaded from Figshare if missing, and checked against Figshare's md5 sums.
+
+```{r depmap-download}
+depmap_dir <- file.path(raw_dir, config$depmap$directory)
+dir.create(depmap_dir, recursive = TRUE, showWarnings = FALSE)
+
+for (file_name in c("OmicsSomaticMutations.csv", "OmicsAbsoluteCNGene.csv")) {
+    figshare <- config$depmap$files[[file_name]]
+    path <- file.path(depmap_dir, file_name)
+    if (!file.exists(path)) {
+        download.file(paste0(config$depmap$download_url, figshare$figshare_id), path, mode = "wb")
+    }
+    stopifnot(unname(tools::md5sum(path)) == figshare$md5)
+}
+```
+
+## Lines with a DepMap model
+
+```{r models}
+models <- cell_lines %>%
+    filter(!is.na(depmap_model)) %>%
+    select(cell_line, depmap_model, tissue, histology)
+
+c(cell_lines = nrow(cell_lines), with_depmap_model = nrow(models),
+  distinct_models = n_distinct(models$depmap_model))
+
+# Repeat cultures of one cell line (step 02) share a DepMap model, and so
+# its genotype; joins by model therefore give one row per culture.
+models %>%
+    group_by(depmap_model) %>%
+    filter(n() > 1)
+```
+
+## Mutations
+
+All somatic variants of the matched models with a protein change, for the
+genes above.
+
+```{r mutations-read}
+mutations <- data.table::fread(
+    file.path(depmap_dir, "OmicsSomaticMutations.csv"),
+    select = c("ModelID", "HugoSymbol", "ProteinChange", "VariantInfo", "AF", "AMClass",
+               "Hotspot", "LikelyLoF", "HessDriver", "OncogeneHighImpact", "TumorSuppressorHighImpact")
+) %>%
+    as_tibble() %>%
+    filter(ModelID %in% models$depmap_model)
+
+# Protein-changing variants of all genes in the matched models.
+protein_changing <- mutations %>%
+    filter(!is.na(ProteinChange), ProteinChange != "")
+
+c(variants = nrow(mutations), protein_changing = nrow(protein_changing))
+```
+
+```{r gene-variants}
+gene_variants <- protein_changing %>%
+    filter(HugoSymbol %in% genes) %>%
+    mutate(likely_driver = Hotspot | LikelyLoF | HessDriver | OncogeneHighImpact | TumorSuppressorHighImpact) %>%
+    left_join(models, by = c("ModelID" = "depmap_model"), relationship = "many-to-many")
+
+# Variants per gene, and how many DepMap flags as likely driver.
+gene_variants %>%
+    group_by(gene = HugoSymbol) %>%
+    summarise(variants = n(), lines = n_distinct(cell_line), likely_driver = sum(likely_driver))
+```
+
+The KEAP1 and NFE2L2 variants, with their evidence:
+
+```{r nrf2-variants}
+gene_variants %>%
+    filter(HugoSymbol %in% config$genes$nrf2_group) %>%
+    select(cell_line, tissue, histology, gene = HugoSymbol, ProteinChange, VariantInfo,
+           AF, AMClass, Hotspot, LikelyLoF, likely_driver) %>%
+    arrange(gene, tissue, cell_line)
+```
+
+## Mutation burden
+
+Lines with very many mutations carry many passenger variants, so a variant
+in such a line is weaker evidence for an altered gene. Number of
+protein-changing variants per line:
+
+```{r burden}
+burden_per_model <- protein_changing %>%
+    count(ModelID, name = "protein_changing_variants")
+summary(burden_per_model$protein_changing_variants)
+
+# The same per cell line (repeat cultures share their model's burden).
+burden <- burden_per_model %>%
+    left_join(models, by = c("ModelID" = "depmap_model"), relationship = "one-to-many")
+```
+
+```{r burden-plot, fig.width = 7, fig.height = 3}
+nrf2_lines <- unique(filter(gene_variants, HugoSymbol %in% config$genes$nrf2_group)$cell_line)
+
+ggplot(burden, aes(x = protein_changing_variants)) +
+    geom_histogram(bins = 40) +
+    geom_rug(data = filter(burden, cell_line %in% nrf2_lines), colour = "firebrick") +
+    scale_x_log10() +
+    labs(x = "Protein-changing variants per line (log scale)", y = "Lines",
+         subtitle = "Red ticks: lines with a KEAP1 or NFE2L2 variant") +
+    theme_minimal()
+```
+
+## Copy number
+
+Gene-level absolute copy number; a gene is homozygously deleted at copy
+number 0. Only the columns of the genes above are read (column names are
+`SYMBOL (Entrez id)`).
+
+```{r copy-number}
+cn_file <- file.path(depmap_dir, "OmicsAbsoluteCNGene.csv")
+cn_header <- names(data.table::fread(cn_file, nrows = 0))
+cn_columns <- cn_header[sub(" \\(.*$", "", cn_header) %in% genes]
+cn_columns
+
+copy_number <- data.table::fread(cn_file, select = c(1, match(cn_columns, cn_header))) %>%
+    as_tibble() %>%
+    rename(ModelID = 1) %>%
+    filter(ModelID %in% models$depmap_model) %>%
+    pivot_longer(-ModelID, names_to = "gene", values_to = "copy_number") %>%
+    mutate(gene = sub(" \\(.*$", "", gene))
+
+c(models_with_copy_number = n_distinct(copy_number$ModelID),
+  models = n_distinct(models$depmap_model))
+
+# Homozygous deletions per gene.
+copy_number %>%
+    filter(copy_number == 0) %>%
+    left_join(models, by = c("ModelID" = "depmap_model"), relationship = "one-to-many") %>%
+    select(gene, cell_line, tissue)
+```
+
+Lines without copy number in DepMap count as not deleted.
+
+## Gene status
+
+One row per line and gene.
+
+```{r status}
+oncogene_altered <- gene_variants %>%
+    filter(HugoSymbol %in% config$genes$oncogenes, likely_driver) %>%
+    distinct(cell_line, gene = HugoSymbol) %>%
+    mutate(variant = TRUE)
+
+suppressor_altered <- gene_variants %>%
+    filter(HugoSymbol %in% config$genes$tumour_suppressors) %>%
+    distinct(cell_line, gene = HugoSymbol) %>%
+    mutate(variant = TRUE)
+
+deleted <- copy_number %>%
+    filter(copy_number == 0, gene %in% config$genes$tumour_suppressors) %>%
+    left_join(select(models, cell_line, depmap_model), by = c("ModelID" = "depmap_model"),
+              relationship = "one-to-many") %>%
+    distinct(cell_line, gene) %>%
+    mutate(deletion = TRUE)
+
+gene_status <- models %>%
+    select(cell_line) %>%
+    crossing(gene = genes) %>%
+    left_join(bind_rows(oncogene_altered, suppressor_altered), by = c("cell_line", "gene")) %>%
+    left_join(deleted, by = c("cell_line", "gene")) %>%
+    mutate(
+        variant = coalesce(variant, FALSE),
+        deletion = coalesce(deletion, FALSE),
+        altered = variant | deletion
+    )
+
+gene_status %>%
+    group_by(gene) %>%
+    summarise(altered_lines = sum(altered), by_variant = sum(variant), by_deletion = sum(deletion))
+```
+
+## NRF2 group
+
+```{r nrf2-group}
+nrf2 <- gene_status %>%
+    filter(gene %in% config$genes$nrf2_group) %>%
+    select(cell_line, gene, altered) %>%
+    pivot_wider(names_from = gene, values_from = altered) %>%
+    mutate(nrf2_altered = KEAP1 | NFE2L2)
+
+count(nrf2, KEAP1, NFE2L2, name = "lines")
+
+# Counted as distinct DepMap models (repeat cultures once).
+nrf2 %>%
+    left_join(select(models, cell_line, depmap_model), by = "cell_line") %>%
+    distinct(depmap_model, nrf2_altered) %>%
+    count(nrf2_altered, name = "models")
+```
+
+By tissue:
+
+```{r nrf2-by-tissue}
+nrf2 %>%
+    left_join(models, by = "cell_line") %>%
+    count(tissue, nrf2_altered) %>%
+    pivot_wider(names_from = nrf2_altered, values_from = n, values_fill = 0,
+                names_prefix = "nrf2_altered_") %>%
+    arrange(desc(nrf2_altered_TRUE))
+```
+
+By histology, for the lung lines (step 02 recorded histology so that its
+relation to the NRF2 status can be shown here):
+
+```{r nrf2-by-histology}
+nrf2 %>%
+    left_join(models, by = "cell_line") %>%
+    filter(tissue == "Lung") %>%
+    count(histology, nrf2_altered) %>%
+    pivot_wider(names_from = nrf2_altered, values_from = n, values_fill = 0,
+                names_prefix = "nrf2_altered_")
+```
+
+The NRF2-altered lines outside the lung, with their variants and mutation
+burden:
+
+```{r nrf2-outside-lung}
+nrf2 %>%
+    filter(nrf2_altered) %>%
+    left_join(models, by = "cell_line") %>%
+    filter(tissue != "Lung") %>%
+    left_join(gene_variants %>%
+                  filter(HugoSymbol %in% config$genes$nrf2_group) %>%
+                  group_by(cell_line) %>%
+                  summarise(variants = paste(HugoSymbol, ProteinChange, collapse = "; ")),
+              by = "cell_line") %>%
+    left_join(select(burden, cell_line, protein_changing_variants), by = "cell_line") %>%
+    select(cell_line, tissue, variants, protein_changing_variants)
+```
+
+## Write the result
+
+```{r write}
+gene_status_wide <- gene_status %>%
+    select(cell_line, gene, altered) %>%
+    pivot_wider(names_from = gene, values_from = altered) %>%
+    left_join(select(nrf2, cell_line, nrf2_altered), by = "cell_line") %>%
+    left_join(select(burden, cell_line, protein_changing_variants), by = "cell_line")
+
+readr::write_tsv(gene_status_wide, file.path(derived_dir, "04_gene_status.tsv"))
+readr::write_tsv(
+    select(gene_variants, cell_line, gene = HugoSymbol, ProteinChange, VariantInfo, AF, AMClass,
+           Hotspot, LikelyLoF, HessDriver, OncogeneHighImpact, TumorSuppressorHighImpact, likely_driver),
+    file.path(derived_dir, "04_gene_variants.tsv")
+)
+gene_status_wide
+```
+
+```{r session}
+sessionInfo()
+```

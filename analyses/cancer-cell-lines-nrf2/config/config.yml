@@ -49,3 +49,12 @@ manual_accessions:
     accession: "CVCL_1711"   # SR (SR-786)
     engineered: false
     note: "mapping of the original pipeline, not confirmed by EV1; tissue Unknown in Shorthouse et al."
+
+# Gene status from DepMap (decision D19 of the exploratory pipeline, kept):
+# oncogenes are altered with a likely-driver variant, tumour suppressors with
+# any protein-changing variant or a homozygous deletion (absolute copy number 0).
+genes:
+  nrf2_group: [KEAP1, NFE2L2]          # the NRF2 group: either gene altered
+  oncogenes: [NFE2L2, KRAS]
+  tumour_suppressors: [KEAP1, STK11, TP53]
+  # KRAS, STK11, TP53: candidate co-mutation covariates, decided in model choice
