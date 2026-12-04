@@ -186,7 +186,11 @@ cell lines. For every ion, the share of variance of log2 intensities
 explained by batch is computed over the MDA-MB-231 injections, once with
 the major batch (7 groups) and once with the full batch label (12 groups).
 The adjusted R² of a linear model is used, because the plain R² grows with
-the number of groups alone.
+the number of groups alone: with n injections and k groups,
+R²adj = 1 − (1 − R²)(n − 1)/(n − k). A grouping without effect has an
+adjusted R² near 0 (it can be slightly negative), whereas its plain R²
+would be about (k − 1)/(n − 1), i.e. 0.15 for the 12 batch labels and 72
+injections.
 Ions with non-positive values in these injections are left out (log2 is
 not defined there).
 
@@ -222,15 +226,38 @@ batch_r2 %>%
 The same in two dimensions: the first principal components of the
 MDA-MB-231 injections, coloured by major batch.
 
-```{r mdamb231-pca, fig.width = 6, fig.height = 4.5}
+```{r mdamb231-pca}
 pca <- prcomp(log_values, scale. = TRUE)
 variance <- round(100 * pca$sdev^2 / sum(pca$sdev^2), 1)
 
-tibble(PC1 = pca$x[, 1], PC2 = pca$x[, 2], batch = mda$batch) %>%
-    ggplot(aes(PC1, PC2, colour = batch)) +
+pca_scores <- tibble(PC1 = pca$x[, 1], PC2 = pca$x[, 2],
+                     batch = mda$batch, batch_label = mda$batch_label)
+
+# Share of variance of the first five components.
+variance[1:5]
+```
+
+Each ellipse covers about 95 % of a group's injections (`stat_ellipse`, a
+multivariate t distribution fitted to the group's points). A batch label
+holds six injections, which are three samples of two injections each (the
+close pairs of points), so the ellipses rest on few points and their size
+is uncertain.
+
+```{r mdamb231-pca-batch, fig.width = 7, fig.height = 5}
+ggplot(pca_scores, aes(PC1, PC2, colour = batch)) +
     geom_point(size = 2) +
+    stat_ellipse(level = 0.95) +
     labs(x = paste0("PC1 (", variance[1], " %)"), y = paste0("PC2 (", variance[2], " %)"),
-         title = "MDA-MB-231 injections") +
+         title = "MDA-MB-231 injections by major batch") +
+    theme_minimal()
+```
+
+```{r mdamb231-pca-batch-label, fig.width = 7, fig.height = 5}
+ggplot(pca_scores, aes(PC1, PC2, colour = batch_label)) +
+    geom_point(size = 2) +
+    stat_ellipse(level = 0.95) +
+    labs(x = paste0("PC1 (", variance[1], " %)"), y = paste0("PC2 (", variance[2], " %)"),
+         colour = "batch label", title = "MDA-MB-231 injections by batch label") +
     theme_minimal()
 ```
 
