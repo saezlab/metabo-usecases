@@ -75,3 +75,7 @@ data/derived/cancer-cell-lines-nrf2/03_*
 # Cancer cell lines: external inputs downloaded by the notebooks (large or unlicensed)
 data/raw/cancer-cell-lines/depmap_24Q4/
 data/raw/cancer-cell-lines/shorthouse_github/
+
+# Reports knitted next to the Rmd (RStudio); the pipelines write theirs to output/
+analyses/cancer-cell-lines-nrf2/*.html
+analyses/database-content/*.html
