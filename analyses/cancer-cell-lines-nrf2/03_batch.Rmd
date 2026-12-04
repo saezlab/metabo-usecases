@@ -1,0 +1,257 @@
+---
+title: "NRF2 cancer cell lines 03: batch and replicate structure"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+This step reads, for every injection, the culture batch, the biological
+replicate and the plate position from the injection mapping of Shorthouse
+et al. (GitHub; no licence, used locally as decided). It shows how cell
+lines are spread over the batches, and whether batch still explains
+variation in the published intensities. It removes nothing; which batch
+label enters the models, and what happens to lines measured in several
+batches, is decided at the sample selection checkpoint.
+
+What the papers say (quotes in `docs/literature_statements.md`):
+
+- The cells were grown "in seven major batches, with two cell lines (MCF7
+  and MDA-MB-231) included in all batches" (C1, C2); "the seven batches
+  were analyzed sequentially" (C3).
+- "Three biological and two technical replicates of each cell line" were
+  measured (S2).
+- Shorthouse et al. removed peaks associated with batch or plate (S6), but
+  did not otherwise correct for batch.
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+
+config <- yaml::read_yaml(here::here("analyses", "cancer-cell-lines-nrf2", "config", "config.yml"))
+raw_dir <- here::here(config$raw_directory)
+derived_dir <- here::here(config$derived_directory)
+
+injections <- readr::read_tsv(file.path(derived_dir, "01_injections.tsv"), show_col_types = FALSE)
+cell_lines <- readr::read_tsv(file.path(derived_dir, "02_cell_lines.tsv"), show_col_types = FALSE)
+intensities <- readRDS(file.path(derived_dir, "01_intensities.rds"))
+
+# The mapping is downloaded in step 02; check that it is the pinned file.
+mapping_file <- file.path(raw_dir, config$shorthouse_github$injection_mapping)
+stopifnot(file.exists(mapping_file), unname(tools::md5sum(mapping_file)) == config$shorthouse_github$md5)
+```
+
+## The sample fields of the mapping
+
+The mapping has, per injection, a sample name (`sName`, e.g.
+`Batch5_SHP77_2`), the batch and line (`dsPert`, e.g. `Batch5_SHP77`) and a
+plate position (`dsUser4`, e.g. `P010#001a`). The file has no description
+of these fields; their reading below is derived from their values:
+
+- `dsPert` = batch label + `_` + cell line name;
+- `sName` = `dsPert` + `_` + a number (hypothesis: the biological
+  replicate, S2);
+- `dsUser4` = plate + `#` + well number + a letter (hypothesis: the two
+  letters `a`/`b` are the two technical replicates, S2).
+
+```{r mapping}
+mapping <- readr::read_csv(
+    mapping_file,
+    col_select = c(dsIdx, celltype, sName, dsPert, dsUser4),
+    name_repair = "unique_quiet",   # the file's first column has no name
+    show_col_types = FALSE
+)
+head(mapping)
+```
+
+Check the reading of `dsPert` and `sName`: the part after the batch label
+must be the cell line name, and `sName` must extend `dsPert` by a number.
+
+```{r fields}
+samples <- mapping %>%
+    mutate(
+        batch_label = sub("_.*$", "", dsPert),
+        line_in_label = sub("^[^_]*_", "", dsPert),
+        replicate = sub(".*_", "", sName),
+        plate = sub("#.*$", "", dsUser4),
+        well = sub("^.*#([0-9]+).*$", "\\1", dsUser4),
+        technical = sub("^.*[0-9]", "", dsUser4)
+    )
+
+c(line_name_differs = sum(samples$line_in_label != samples$celltype),
+  sname_not_dspert_plus_number = sum(samples$sName != paste0(samples$dsPert, "_", samples$replicate) |
+                                         !grepl("^[0-9]+$", samples$replicate)))
+count(samples, replicate, name = "injections")
+count(samples, technical, name = "injections")
+```
+
+Do the two letters mark two injections of the same sample? Each sample
+(`sName`) should have one `a` and one `b` injection, in the same well.
+
+```{r technical}
+samples %>%
+    group_by(sName) %>%
+    summarise(injections = n(), letters = paste(sort(technical), collapse = ""),
+              wells = n_distinct(plate, well), .groups = "drop") %>%
+    count(injections, letters, wells, name = "samples")
+
+# Samples with more than two injections.
+samples %>%
+    group_by(sName) %>%
+    filter(n() > 2) %>%
+    ungroup() %>%
+    select(dsIdx, celltype, sName, dsUser4)
+```
+
+All samples but those of NCI-H1666 have one `a` and one `b` injection in
+one well. Each of the three NCI-H1666 samples was injected on two plates
+(P007 and P008), so this line has twelve injections in batch 4. The sample
+selection step decides whether to keep both.
+
+## Batch labels
+
+```{r batch-labels}
+count(samples, batch_label, name = "injections")
+```
+
+The labels are the seven batch numbers of Cherkaoui et al. (C1), some with a
+letter (`1A`, `1a`, `2A`, `2B`, ...). The letter is read as a sub-batch
+(hypothesis; the papers do not mention sub-batches). The major batch is the
+number:
+
+```{r batch}
+samples <- samples %>%
+    mutate(batch = sub("^(Batch[0-9]+).*$", "\\1", batch_label))
+
+count(samples, batch, batch_label, name = "injections")
+```
+
+## Which lines are in which batch
+
+MDA-MB-231 should be in every batch (C1). The mapping does not contain
+MCF7 (step 02).
+
+```{r mdamb231}
+samples %>%
+    filter(celltype == "MDAMB231") %>%
+    count(batch, batch_label, name = "injections")
+```
+
+Lines measured in more than one major batch:
+
+```{r lines-in-several-batches}
+batches_per_line <- samples %>%
+    count(cell_line = celltype, batch, name = "injections") %>%
+    group_by(cell_line) %>%
+    mutate(batches = n()) %>%
+    ungroup()
+
+batches_per_line %>%
+    distinct(cell_line, batches) %>%
+    count(batches, name = "cell_lines")
+
+batches_per_line %>%
+    filter(batches > 1, cell_line != "MDAMB231") %>%
+    pivot_wider(names_from = batch, values_from = injections, values_fill = 0) %>%
+    arrange(cell_line)
+```
+
+Lines measured in one major batch but several sub-batches:
+
+```{r lines-in-several-sub-batches}
+samples %>%
+    count(cell_line = celltype, batch, batch_label, name = "injections") %>%
+    group_by(cell_line, batch) %>%
+    filter(n() > 1, cell_line != "MDAMB231") %>%
+    ungroup()
+```
+
+Tissues per batch (Cherkaoui et al. report that batch 6 held all lines
+grown in suspension, C4):
+
+```{r tissue-by-batch}
+samples %>%
+    distinct(cell_line = celltype, batch) %>%
+    left_join(select(cell_lines, cell_line, tissue), by = "cell_line") %>%
+    count(batch, tissue) %>%
+    pivot_wider(names_from = batch, values_from = n, values_fill = 0)
+```
+
+## Does batch still explain variation?
+
+MDA-MB-231 was measured in every batch, so its injections show how much
+batch explains in the published intensities, without differences between
+cell lines. For every ion, the share of variance of log2 intensities
+explained by batch is computed over the MDA-MB-231 injections, once with
+the major batch (7 groups) and once with the full batch label (12 groups).
+The adjusted R² of a linear model is used, because the plain R² grows with
+the number of groups alone.
+Ions with non-positive values in these injections are left out (log2 is
+not defined there).
+
+```{r mdamb231-r2}
+mda <- samples %>% filter(celltype == "MDAMB231")
+mda_values <- intensities[as.character(mda$dsIdx), , drop = FALSE]
+positive_ions <- colnames(mda_values)[colSums(mda_values <= 0) == 0]
+log_values <- log2(mda_values[, positive_ions])
+
+r_squared <- function(y, group) summary(lm(y ~ group))$adj.r.squared
+
+batch_r2 <- tibble(
+    ion = positive_ions,
+    major_batch = apply(log_values, 2, r_squared, group = mda$batch),
+    batch_label = apply(log_values, 2, r_squared, group = mda$batch_label)
+)
+
+c(ions = nrow(batch_r2), injections = nrow(mda))
+summary(select(batch_r2, -ion))
+```
+
+```{r mdamb231-r2-plot, fig.width = 7, fig.height = 3}
+batch_r2 %>%
+    pivot_longer(-ion, names_to = "grouping", values_to = "r_squared") %>%
+    ggplot(aes(x = r_squared)) +
+    geom_histogram(bins = 40) +
+    facet_wrap(~ grouping) +
+    labs(x = "Variance explained by batch (adjusted R²), per ion", y = "Ions",
+         title = "MDA-MB-231 injections") +
+    theme_minimal()
+```
+
+The same in two dimensions: the first principal components of the
+MDA-MB-231 injections, coloured by major batch.
+
+```{r mdamb231-pca, fig.width = 6, fig.height = 4.5}
+pca <- prcomp(log_values, scale. = TRUE)
+variance <- round(100 * pca$sdev^2 / sum(pca$sdev^2), 1)
+
+tibble(PC1 = pca$x[, 1], PC2 = pca$x[, 2], batch = mda$batch) %>%
+    ggplot(aes(PC1, PC2, colour = batch)) +
+    geom_point(size = 2) +
+    labs(x = paste0("PC1 (", variance[1], " %)"), y = paste0("PC2 (", variance[2], " %)"),
+         title = "MDA-MB-231 injections") +
+    theme_minimal()
+```
+
+## Write the result
+
+One row per injection with the fields read above.
+
+```{r write}
+injection_samples <- samples %>%
+    select(dsIdx, cell_line = celltype, sample = sName, replicate, batch, batch_label,
+           plate, well, technical)
+
+# Every injection of step 01 except MCF7 has a row.
+injections %>%
+    anti_join(injection_samples, by = "dsIdx") %>%
+    count(cell_line)
+
+readr::write_tsv(injection_samples, file.path(derived_dir, "03_injection_samples.tsv"))
+nrow(injection_samples)
+```
+
+```{r session}
+sessionInfo()
+```
