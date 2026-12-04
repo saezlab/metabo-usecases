@@ -100,6 +100,10 @@ jobs:
             if (n_bad > 0) quit(status = 1)
           '
 
+      # rebuild.R loads the installed metabo.figures.
+      - name: Install the package
+        run: R CMD INSTALL .
+
       - name: Dry-run rebuild
         run: ./rebuild.sh --dry-run
 
