@@ -14,15 +14,22 @@ notebook.
 participant × interaction matrix, coverage profile) are not ported yet,
 and `figures/database-content/build.R` still reads dev5.
 
-Open decisions:
+Decisions (2026-12-04):
 
-- **Structural specificity:** 20,044 chemicals carry SMILES of different
-  levels; they get the level `mixed`, which the old build did not have
-  (step 03). Keep it, or use the least specific level?
-- **Metabolic domain:** with the build's keyword rule, 68 % of all chemicals
-  and about 76 % of the metabolites stay `other`; `cofactor_vitamin` has 59
-  chemicals (step 04). Use it as it is, improve the rule (and report it to
-  the build team), or leave the domain out of the figure?
+- **Structural specificity:** chemicals whose SMILES disagree (20,044, mostly
+  BindingDB or ChEMBL stereo variants merged into a compound the other
+  resources describe without stereo, e.g. ibuprofen) keep the level
+  `mixed` (step 03). The old build kept the alphabetically last SMILES,
+  which made their level arbitrary.
+- **Chemical class and metabolic domain:** used as the Postgres build
+  defines them today (step 02, 04). Most "metabolites" without a domain
+  come from BindingDB (on the rule's metabolite list) and from the default
+  class for unclassified chemicals (e.g. BRENDA ligands). Whether the
+  build's rule changes is open with the build team; if it does, rerun the
+  analysis. The rules are not changed here.
+
+Open: SMILES with the ChemAxon flag `|r|` (relative or racemic stereo)
+count as stereospecific, as in the old build.
 
 ## Steps
 
