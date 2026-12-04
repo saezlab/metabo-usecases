@@ -22,6 +22,25 @@ licence. The maintainer decided (2026-12-04) to use them and to note this;
 the files stay local and are not committed
 (`data/raw/cancer-cell-lines/README.md`).
 
+## Decisions
+
+- **2026-12-04, replicates:** technical replicates (the two injections of a
+  sample) are averaged; biological replicates are kept. The model is limma
+  with the major batch as covariate and `duplicateCorrelation()` blocked by
+  cell line, so that the replicates of a line are not counted as
+  independent lines. Reasons: the replicates of a line correlate clearly
+  but not fully (first estimate: consensus 0.66, per ion 0.40–0.87 for the
+  10th–90th percentile; three replicates count as about 1.3 independent
+  samples); lines have 2 to 36 samples, which the block correlation weights
+  without letting one line dominate; and each replicate keeps its own
+  batch, so lines measured in two batches need no rule. This departs from
+  Shorthouse et al., who averaged per line (S9). The estimate will be shown
+  in the sample selection step.
+- **2026-12-04, batch:** the major batch (1–7, as in Cherkaoui et al., C1)
+  is the batch covariate. The letter suffixes (sub-batches such as 4A)
+  differ visibly in MDA-MB-231 (step 03) but are not documented; this is an
+  accepted limitation.
+
 ## Steps
 
 | Step | Notebook | Writes to `data/derived/cancer-cell-lines-nrf2/` |
