@@ -73,4 +73,5 @@ Rscript analyses/cancer-cell-lines-nrf2/run_pipeline.R 01       # one step
 Reports go to `analyses/cancer-cell-lines-nrf2/output/` (gitignored).
 
 Statements quoted from the two papers and used by the notebooks:
-`docs/literature_statements.md`.
+`docs/literature_statements.md`. Statements and assumptions that still
+need a source (or are stated as hypotheses): `docs/claims_to_support.md`.

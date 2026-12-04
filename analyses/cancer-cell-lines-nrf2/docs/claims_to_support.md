@@ -1,0 +1,60 @@
+# Claims to back up for the paper
+
+Statements and assumptions of the NRF2 pipeline that rest on knowledge
+outside the data and must be backed by a source (paper, database
+documentation such as DepMap's, a classification such as Oncotree or the
+Cancer Gene Census) before the paper is written, or stated as a hypothesis
+or limitation. Statements quoted from Shorthouse et al. and Cherkaoui et
+al. are in `literature_statements.md` and are not repeated here.
+
+Status:
+
+- **to back:** needs a source; none recorded yet.
+- **backed:** source recorded in the last column.
+- **data:** shown by the data in the named step; a source is optional.
+- **hypothesis:** our reading; stated as such in the notebook, to be
+  stated as an assumption or limitation in the paper.
+
+Add a row when a notebook makes a new claim; fill in the source when it is
+found.
+
+## Genes and NRF2
+
+| # | Claim | Used in | Status | Source |
+|---|---|---|---|---|
+| G1 | KEAP1 loss of function activates NRF2 (KEAP1 targets NRF2 for degradation). | 04, README, config | to back | |
+| G2 | NFE2L2 gain-of-function variants activate NRF2. | 04, README, config | to back | |
+| G3 | Gene roles: KEAP1, STK11 and TP53 are tumour suppressors; NFE2L2 and KRAS are oncogenes (e.g. Cancer Gene Census, OncoKB). | 04, config | to back | |
+| G4 | DepMap gene-level absolute copy number 0 means a homozygous deletion (method of the copy-number estimate). | 04 | to back | DepMap 24Q4 documentation |
+| G5 | Meaning of DepMap's variant flags used as "likely driver": Hotspot, LikelyLoF, HessDriver, OncogeneHighImpact, TumorSuppressorHighImpact. | 04 | to back | DepMap 24Q4 README / documentation |
+| G6 | Lines with a very high mutation burden carry many passenger variants, so a variant in such a line is weaker evidence for an altered gene. | 04 | to back | |
+| G7 | DepMap's somatic variant calls for cell lines (no matched normal tissue): how germline variants are removed. | 04 | to back | DepMap documentation |
+| G8 | An allele fraction near 1 means that the variant is on all copies of the gene (e.g. loss of the other allele). Used when reading the KEAP1 variants. | 04 (reading), reports | to back | |
+| G9 | Meaning of the AlphaMissense classes (likely benign, ambiguous, likely pathogenic). | 04 | to back | Cheng et al. 2023, Science |
+| G10 | Rule D19: any protein-changing variant of a tumour suppressor counts as altered; for KEAP1, most missense variants in lung cancer are loss of function. | 04, config | to back | |
+| G11 | KRAS, STK11 and TP53 are relevant co-mutations of KEAP1/NFE2L2 in lung cancer (candidate covariates). | 04, config | to back | |
+| G12 | NRF2 pathway alterations are frequent in lung cancer (in our data: 25 of 28 altered lines are lung). | 04 | data (04); literature to back | |
+
+## Cell lines
+
+| # | Claim | Used in | Status | Source |
+|---|---|---|---|---|
+| L1 | The Cellosaurus accession is the RRID; DepMap's `RRID` column holds Cellosaurus accessions. | 02 | to back | Cellosaurus / DepMap documentation |
+| L2 | Names with a letter suffix (CORL88A/B, MDAMB231/MDAMB231B, NCIH441/NCIH441B) are repeat cultures of one cell line. | 01, 02 | data (02: shared accession) + hypothesis (what the suffix means) | |
+| L3 | NCIH460DNP53 is an engineered derivative of NCI-H460 with a dominant-negative TP53, so the parental genotype does not apply. | 02, config | to back | |
+| L4 | SR8714 is the cell line SR (CVCL_1711); mapping of the original pipeline, not confirmed by EV1. | 02, config | hypothesis | |
+| L5 | 184A1 is a non-malignant mammary epithelial line, not a cancer line. | (sample selection) | to back | Cellosaurus entry |
+| L6 | DepMap classifies its models with Oncotree; our grouping of lung lines into five histologies is our choice. | 02 | to back (Oncotree); the grouping is ours | |
+| L7 | Lung histology can go together with genotype and with metabolism (reason to record it). | 02, 04 | hypothesis; to back if used as covariate | |
+| L8 | MDA-MB-231 is a breast cancer line used as a quality control line in every batch. | 03 | backed | Cherkaoui et al., C1/C2 |
+
+## Data structure and methods
+
+| # | Claim | Used in | Status | Source |
+|---|---|---|---|---|
+| M1 | In the injection mapping, the number at the end of `sName` is the biological replicate, the letters `a`/`b` of `dsUser4` the two technical replicates. | 03 | hypothesis (field values agree with S2) | |
+| M2 | The letter in batch labels (e.g. `Batch4A`) marks a sub-batch; not documented. | 03, README | hypothesis; accepted limitation | |
+| M3 | Biological replicates of a line are not independent observations of a genotype contrast (pseudoreplication); limma's `duplicateCorrelation` with the cell line as block accounts for this. | README (decision) | to back | Smyth, Michaud & Scott 2005, Bioinformatics; limma user's guide |
+| M4 | Adjusted R² corrects for the number of groups; a grouping without effect has a plain R² of about (k − 1)/(n − 1). | 03 | to back (textbook) | |
+| M5 | `stat_ellipse` draws a 95 % ellipse of a multivariate t distribution. | 03 | to back | ggplot2 documentation |
+| M6 | Results of step 02 do not depend on the Cellosaurus release (53.0 vs 57.0). | 02, data README | data (02) | |
