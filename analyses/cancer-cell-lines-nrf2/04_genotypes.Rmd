@@ -129,22 +129,13 @@ gene_variants %>%
 
 ## Mutation burden
 
-**Why this check.** The rule above counts any protein-changing KEAP1 variant
-as loss of function. A line that carries thousands of mutations has many
-variants that arose by chance and do not change the gene's function
-("passengers"; claim to be backed, `docs/claims_to_support.md`, G6). In
-such a line, a KEAP1 variant is weaker evidence for NRF2 activation than in
-a line with few mutations. The mutation burden, the number of
-protein-changing variants a line carries over all genes, shows which lines
-these are.
+A variant in a line with very many mutations is more likely a passenger
+(G6). Number of protein-changing variants per line, over all genes:
 
 ```{r burden}
-# Protein-changing variants per DepMap model, over all genes.
 burden_per_model <- protein_changing %>%
     count(ModelID, name = "protein_changing_variants")
 
-# Distribution over the models; the 90th and 95th percentiles mark the
-# lines with an unusually high burden.
 summary(burden_per_model$protein_changing_variants)
 quantile(burden_per_model$protein_changing_variants, c(0.90, 0.95))
 
@@ -153,11 +144,7 @@ burden <- burden_per_model %>%
     left_join(models, by = c("ModelID" = "depmap_model"), relationship = "one-to-many")
 ```
 
-**How to read the plot.** The histogram shows how many lines (y) carry how
-many protein-changing variants (x, log scale). Each red tick below the axis
-is one line with a KEAP1 or NFE2L2 variant. If the variants were mostly
-passengers, the red ticks would gather at the right end, among the most
-mutated lines.
+Red ticks: lines with a KEAP1 or NFE2L2 variant.
 
 ```{r burden-plot, fig.width = 7, fig.height = 3}
 nrf2_lines <- unique(filter(gene_variants, HugoSymbol %in% config$genes$nrf2_group)$cell_line)
@@ -171,8 +158,8 @@ ggplot(burden, aes(x = protein_changing_variants)) +
     theme_minimal()
 ```
 
-The same as a table: each line with a KEAP1 or NFE2L2 variant, its burden,
-and the share of all models with a lower burden (percentile).
+The lines with a KEAP1 or NFE2L2 variant, with their burden percentile
+among all models:
 
 ```{r burden-nrf2-lines}
 burden_percentile <- ecdf(burden_per_model$protein_changing_variants)
@@ -184,22 +171,13 @@ burden %>%
     arrange(desc(protein_changing_variants))
 ```
 
-**What it shows.** Most lines with a KEAP1 or NFE2L2 variant lie within the
-bulk of the distribution, between about 170 and 850 variants (median over
-all models: `r median(burden_per_model$protein_changing_variants)`). The
-exception is HCT15, the line with the highest burden of all
-(`r max(burden_per_model$protein_changing_variants)` variants), whose KEAP1
-variant (A188T) is therefore the most likely passenger; NCIH2172 is above
-the 90th percentile. These lines are flagged for the sample selection
-step, not removed here.
+HCT15 (highest burden of all) and NCIH2172 (above the 90th percentile)
+are flagged for the sample selection step.
 
 ## Copy number
 
-**Why this check.** For tumour suppressors, the rule also counts a
-homozygous deletion: both copies of the gene lost, absolute copy number 0
-in DepMap's gene-level estimate (claim to be backed, G4). DepMap stores one
-column per gene, named `SYMBOL (Entrez id)`; only the columns of the genes
-above are read, to keep memory low.
+Homozygous deletion = absolute copy number 0 (G4). Only the columns of
+the genes above are read.
 
 ```{r copy-number}
 cn_file <- file.path(depmap_dir, "OmicsAbsoluteCNGene.csv")
@@ -214,29 +192,20 @@ copy_number <- data.table::fread(cn_file, select = c(1, match(cn_columns, cn_hea
     pivot_longer(-ModelID, names_to = "gene", values_to = "copy_number") %>%
     mutate(gene = sub(" \\(.*$", "", gene))
 
-# How many of our models have copy number in DepMap at all?
 c(models_with_copy_number = n_distinct(copy_number$ModelID),
   models = n_distinct(models$depmap_model))
 
-# Homozygous deletions of the five genes, with the line they occur in.
 copy_number %>%
     filter(copy_number == 0) %>%
     left_join(models, by = c("ModelID" = "depmap_model"), relationship = "one-to-many") %>%
     select(gene, cell_line, tissue)
 ```
 
-**What it shows.** Copy number is missing for some models; these count as
-not deleted, which can miss a deletion. Deletions of the five genes are
-rare: one KEAP1 deletion (SKLU1, lung), which adds one line to the NRF2
-group, and a few STK11 and TP53 deletions.
+Models without copy number count as not deleted.
 
 ## Gene status
 
-**What this chunk does.** It applies the rule to every line and gene: an
-oncogene (NFE2L2, KRAS) is altered if it has a likely-driver variant; a
-tumour suppressor (KEAP1, STK11, TP53) if it has any protein-changing
-variant or a homozygous deletion. The result has one row per line and gene,
-with `variant`, `deletion` and `altered` as TRUE/FALSE.
+The rule applied to every line and gene:
 
 ```{r status}
 # Oncogenes: altered only with a variant DepMap flags as likely driver.
@@ -259,8 +228,6 @@ deleted <- copy_number %>%
     distinct(cell_line, gene) %>%
     mutate(deletion = TRUE)
 
-# Every line with a DepMap model gets a row for every gene; genes without a
-# qualifying variant or deletion are not altered.
 gene_status <- models %>%
     select(cell_line) %>%
     crossing(gene = genes) %>%
@@ -272,25 +239,15 @@ gene_status <- models %>%
         altered = variant | deletion
     )
 
-# Altered lines per gene, and by which route.
 gene_status %>%
     group_by(gene) %>%
     summarise(altered_lines = sum(altered), by_variant = sum(variant), by_deletion = sum(deletion))
 ```
 
-**How to read it.** Compare with the variant table further up: for KRAS
-and NFE2L2, only variants with the likely-driver flag count, so the altered
-lines are fewer than the lines with a variant (NFE2L2: SW156 carries two
-variants, of which D77Y is flagged). For the tumour suppressors, every
-variant counts, plus the deletions.
-
 ## NRF2 group
 
-**What this chunk does.** A line is in the NRF2 group if KEAP1 or NFE2L2 is
-altered (KEAP1 loss and NFE2L2 gain both activate NRF2; claim to be backed,
-G1, G2). The first table counts lines by the four combinations of the two
-genes; the second counts distinct DepMap models, since repeat cultures of
-one line (e.g. CORL88A and CORL88B) share one model and its genotype.
+KEAP1 or NFE2L2 altered (G1, G2). Counted per line and per DepMap model
+(repeat cultures share a model).
 
 ```{r nrf2-group}
 nrf2 <- gene_status %>%
@@ -309,13 +266,7 @@ nrf2 %>%
     count(nrf2_altered, name = "models")
 ```
 
-**What it shows.** No line has both genes altered; the group consists of
-KEAP1-altered and NFE2L2-altered lines.
-
-**By tissue.** Where are the NRF2-altered lines? If they concentrate in one
-tissue, a contrast over all tissues would partly compare tissues, and a
-contrast within that tissue may be the cleaner choice (decided at the
-sample selection checkpoint).
+By tissue:
 
 ```{r nrf2-by-tissue}
 nrf2 %>%
@@ -326,12 +277,7 @@ nrf2 %>%
     arrange(desc(nrf2_altered_TRUE))
 ```
 
-Nearly all NRF2-altered lines are lung lines; three are from other tissues.
-
-**By histology, for the lung lines.** Step 02 recorded histology so that
-its relation to the NRF2 status can be shown here. If the altered lines
-were concentrated in one histology, histology would need to enter the model
-(decided in model choice).
+By histology, for the lung lines:
 
 ```{r nrf2-by-histology}
 nrf2 %>%
@@ -343,14 +289,7 @@ nrf2 %>%
     mutate(share_altered = round(nrf2_altered_TRUE / (nrf2_altered_TRUE + nrf2_altered_FALSE), 2))
 ```
 
-**What it shows.** Altered lines occur in every lung histology with more
-than two lines; the share is highest among the squamous lines. Whether
-this difference matters for the model is decided in model choice.
-
-**The NRF2-altered lines outside the lung,** with their variants and
-mutation burden. These are the lines a lung-only contrast would leave out,
-and the variant table above flags their evidence (allele fraction,
-AlphaMissense class).
+The NRF2-altered lines outside the lung:
 
 ```{r nrf2-outside-lung}
 nrf2 %>%
