@@ -7,26 +7,25 @@ output:
 ---
 
 Quality checks on injections, samples and ions. This step flags; it
-removes nothing. The flags go to the sample selection step (06), where
-they are decided on.
+removes nothing. The flags are decided on in the sample selection step (06).
 
-Flag rules (`docs/claims_to_support.md`, M7–M9):
+Three flags are set (`docs/claims_to_support.md`, M7–M9):
 
-- low agreement (correlations): below the lower Tukey fence,
-  Q1 − 1.5 × IQR, of all values;
-- PCA outlier: squared score distance on the first five principal
-  components beyond the 99.9 % quantile of a χ² distribution with 5 degrees
-  of freedom;
-- noisy ion: coefficient of variation above 30 % over the MDA-MB-231
-  samples.
+- **Line with low replicate agreement:** its replicates correlate less with
+  each other than samples of two different lines typically do.
+- **Outlier sample:** MetaProViz `outlier_detection()` (Hotelling's T² on
+  the principal components, 99 % confidence).
+- **Variable ion:** MetaProViz `pool_estimation()`, coefficient of variation
+  above 30 % over the MDA-MB-231 samples.
 
-MCF7 has no batch or sample labels (step 03) and is checked only at the
-injection level.
+MCF7 has no batch or sample labels (step 03) and is only in the checks of
+total intensity and non-positive values.
 
 ```{r setup, message = FALSE}
 library(dplyr)
 library(tidyr)
 library(ggplot2)
+library(MetaProViz)
 
 config <- yaml::read_yaml(here::here("analyses", "cancer-cell-lines-nrf2", "config", "config.yml"))
 derived_dir <- here::here(config$derived_directory)
@@ -37,14 +36,15 @@ injections <- readr::read_tsv(file.path(derived_dir, "01_injections.tsv"), show_
 cell_lines <- readr::read_tsv(file.path(derived_dir, "02_cell_lines.tsv"), show_col_types = FALSE)
 injection_samples <- readr::read_tsv(file.path(derived_dir, "03_injection_samples.tsv"), show_col_types = FALSE)
 
-# Lower Tukey fence, used for all agreement measures.
-lower_fence <- function(x) quantile(x, 0.25) - 1.5 * IQR(x)
+# MetaProViz opens plot windows while it runs; send them nowhere.
+options(device = function(...) pdf(NULL))
 ```
 
 ## Injections: total intensity
 
-Sum of all intensities per injection. Shorthouse et al. removed injections
-with log2 total below 25 (S4).
+Sum of all intensities per injection. A low total points to a failed
+injection; Shorthouse et al. removed injections with a log2 total below 25
+(S4), so none should be left.
 
 ```{r tic}
 tic <- tibble(dsIdx = as.integer(rownames(intensities)), log2_total = log2(rowSums(intensities))) %>%
@@ -54,6 +54,8 @@ tic <- tibble(dsIdx = as.integer(rownames(intensities)), log2_total = log2(rowSu
 summary(tic$log2_total)
 c(below_25 = sum(tic$log2_total < 25))
 ```
+
+The totals per batch, to see whether one batch differs from the others:
 
 ```{r tic-plot, fig.width = 7, fig.height = 3}
 ggplot(tic, aes(x = coalesce(batch, "MCF7 (no batch)"), y = log2_total)) +
@@ -78,138 +80,224 @@ c(ions = ncol(intensities), ions_for_qc = length(qc_ions))
 
 ## Injections: technical replicates
 
-Pearson correlation of the two injections of each sample (`a`, `b`).
+Each sample was injected twice (`a` and `b`). The two injections are put
+side by side and correlated over all QC ions. Values near 1 mean that the
+measurement is repeatable.
 
 ```{r technical}
+# One row per well, with the injection index of a and b.
 technical <- injection_samples %>%
-    group_by(sample, cell_line) %>%
-    filter(n() >= 2) %>%
-    summarise(
-        technical_r = {
-            values <- log_injections[as.character(dsIdx), , drop = FALSE]
-            min(cor(t(values))[upper.tri(diag(nrow(values)))])
-        },
-        .groups = "drop"
-    )
+    pivot_wider(id_cols = c(sample, cell_line, plate, well),
+                names_from = technical, values_from = dsIdx)
 
-summary(technical$technical_r)
-technical_fence <- lower_fence(technical$technical_r)
-technical_fence
-```
+# Correlation of injection a with injection b.
+technical$r <- mapply(
+    function(a, b) cor(log_injections[as.character(a), ], log_injections[as.character(b), ]),
+    technical$a, technical$b
+)
 
-```{r technical-plot, fig.width = 7, fig.height = 3}
-ggplot(technical, aes(x = technical_r)) +
-    geom_histogram(bins = 60) +
-    geom_vline(xintercept = technical_fence, colour = "firebrick", linetype = "dashed") +
-    labs(x = "Correlation of the technical replicates of a sample", y = "Samples") +
-    theme_minimal()
-```
+summary(technical$r)
 
-Samples below the fence:
-
-```{r technical-flagged}
+# The samples with the lowest agreement.
 technical %>%
-    filter(technical_r < technical_fence) %>%
-    arrange(technical_r)
+    arrange(r) %>%
+    select(sample, cell_line, r) %>%
+    head(10)
+```
+
+## Samples: average the technical replicates
+
+From here on, one row is one sample (biological replicate): the mean of its
+injections, on the log2 scale.
+
+```{r samples}
+# rowsum() adds up the injections of each sample; dividing by their number
+# gives the mean.
+injections_per_sample <- table(injection_samples$sample)
+log_samples <- rowsum(log_injections, group = injection_samples$sample)
+log_samples <- log_samples / as.vector(injections_per_sample[rownames(log_samples)])
+
+# Cell line, batch and tissue of each sample, in the same order.
+sample_info <- tibble(sample = rownames(log_samples)) %>%
+    left_join(distinct(injection_samples, sample, cell_line, batch), by = "sample") %>%
+    left_join(select(cell_lines, cell_line, tissue), by = "cell_line")
+
+dim(log_samples)
+head(sample_info)
 ```
 
 ## Samples: biological replicates
 
-Technical replicates averaged per sample (mean of the log2 values). For
-each line, the correlation between its samples, compared with the
-correlation between samples of different lines.
+Every sample is correlated with every other sample. Pairs from the same
+line (replicates) should agree better than pairs from different lines.
 
-```{r samples}
-sample_info <- injection_samples %>%
-    distinct(sample, cell_line, batch)
+```{r sample-pairs}
+# Correlation matrix as a long table: one row per pair of samples.
+sample_pairs <- cor(t(log_samples)) %>%
+    as_tibble(rownames = "sample_1") %>%
+    pivot_longer(-sample_1, names_to = "sample_2", values_to = "r") %>%
+    filter(sample_1 < sample_2)   # keep each pair once
 
-log_samples <- t(sapply(sample_info$sample, function(s) {
-    colMeans(log_injections[as.character(injection_samples$dsIdx[injection_samples$sample == s]), , drop = FALSE])
-}))
+# Add the cell line of both samples.
+sample_pairs <- sample_pairs %>%
+    left_join(select(sample_info, sample_1 = sample, line_1 = cell_line), by = "sample_1") %>%
+    left_join(select(sample_info, sample_2 = sample, line_2 = cell_line), by = "sample_2") %>%
+    mutate(pair = if_else(line_1 == line_2, "same line", "different lines"))
 
-sample_r <- cor(t(log_samples))
-pairs <- which(upper.tri(sample_r), arr.ind = TRUE)
-pair_r <- tibble(
-    r = sample_r[pairs],
-    same_line = sample_info$cell_line[pairs[, 1]] == sample_info$cell_line[pairs[, 2]]
-)
-
-c(samples = nrow(log_samples), ions = ncol(log_samples))
-pair_r %>%
-    group_by(same_line) %>%
+sample_pairs %>%
+    group_by(pair) %>%
     summarise(pairs = n(), median_r = median(r))
 ```
 
-```{r replicate-plot, fig.width = 7, fig.height = 3}
-ggplot(pair_r, aes(x = r, fill = same_line)) +
+```{r sample-pairs-plot, fig.width = 7, fig.height = 3}
+ggplot(sample_pairs, aes(x = r, fill = pair)) +
     geom_density(alpha = 0.5) +
-    labs(x = "Correlation between two samples", y = "Density",
-         fill = "Same cell line") +
+    labs(x = "Correlation between two samples", y = "Density", fill = NULL) +
     theme_minimal()
 ```
 
-Per line, the median correlation between its samples:
+Per line, the median correlation of its replicates. A line is flagged if
+this is lower than the median for pairs of different lines.
 
-```{r replicate-per-line}
-within_line <- pair_r %>%
-    mutate(cell_line = sample_info$cell_line[pairs[, 1]]) %>%
-    filter(same_line) %>%
-    group_by(cell_line) %>%
-    summarise(samples_compared = n(), median_r = median(r), .groups = "drop")
+```{r replicates-per-line}
+different_lines_r <- median(sample_pairs$r[sample_pairs$pair == "different lines"])
 
-within_fence <- lower_fence(within_line$median_r)
-within_fence
-
-within_line %>%
-    filter(median_r < within_fence) %>%
+line_flags <- sample_pairs %>%
+    filter(pair == "same line") %>%
+    group_by(cell_line = line_1) %>%
+    summarise(replicate_pairs = n(), median_r = median(r)) %>%
+    mutate(low_replicate_agreement = median_r < different_lines_r) %>%
     arrange(median_r)
+
+different_lines_r
+head(line_flags, 10)
 ```
 
-## Samples: PCA
+## Samples: PCA and outliers
 
-PCA of the samples (scaled ions), coloured by major batch and by tissue.
+MetaProViz runs a PCA and tests for each sample whether it lies far from
+the centre of all samples (Hotelling's T²). It then removes the outliers
+and repeats the test, up to ten rounds. The batch is only used for colours.
 
-```{r pca}
-pca <- prcomp(log_samples, scale. = TRUE)
-variance <- round(100 * pca$sdev^2 / sum(pca$sdev^2), 1)
-variance[1:5]
+```{r outliers, message = FALSE, warning = FALSE, results = "hide"}
+# MetaProViz expects data frames with the samples as row names.
+outlier_data <- as.data.frame(log_samples)
+colnames(outlier_data) <- paste0("ion_", colnames(outlier_data))
+outlier_metadata <- as.data.frame(sample_info)
+rownames(outlier_metadata) <- sample_info$sample
 
-scores <- as_tibble(pca$x[, 1:5]) %>%
-    mutate(sample = sample_info$sample, cell_line = sample_info$cell_line, batch = sample_info$batch) %>%
-    left_join(select(cell_lines, cell_line, tissue), by = "cell_line")
+outliers <- outlier_detection(
+    data = outlier_data,
+    metadata_sample = outlier_metadata,
+    metadata_info = c(Conditions = "batch"),
+    hotellins_confidence = 0.99
+)
 ```
 
-```{r pca-batch, fig.width = 7, fig.height = 5}
-ggplot(scores, aes(PC1, PC2, colour = batch)) +
-    geom_point(size = 1.2) +
-    labs(x = paste0("PC1 (", variance[1], " %)"), y = paste0("PC2 (", variance[2], " %)")) +
+Number of samples flagged per round:
+
+```{r outlier-rounds}
+outlier_rounds <- outliers$DF$data_outliers %>%
+    as_tibble() %>%
+    select(sample, outlier_round = Outliers)
+count(outlier_rounds, outlier_round)
+```
+
+The test treats all samples as one group, so a line that truly differs from
+the others is flagged as well. The flag therefore uses round 1 only, and
+the table shows how many of a line's samples are affected: all samples
+points to the line itself, single samples point to a measurement problem.
+
+```{r outlier-lines}
+t2 <- outliers$DF$Hotellings_results_Round1 %>%
+    as_tibble() %>%
+    select(sample = Samples, hotelling_t2 = `Group summary statistics`)
+
+sample_flags <- sample_info %>%
+    left_join(t2, by = "sample") %>%
+    left_join(outlier_rounds, by = "sample") %>%
+    mutate(outlier = outlier_round == "Outlier_filtering_round_1")
+
+outlier_lines <- sample_flags %>%
+    group_by(cell_line, batch) %>%
+    summarise(samples = n(), outliers = sum(outlier), highest_t2 = max(hotelling_t2), .groups = "drop") %>%
+    filter(outliers > 0) %>%
+    arrange(desc(highest_t2))
+outlier_lines
+```
+
+The T² value of every sample in round 1, with the limit of the test. The
+plot is drawn here because MetaProViz 4.99.0 draws the limit of the last
+round into the plots of all rounds.
+
+```{r outliers-plot, fig.width = 7, fig.height = 3.5}
+# Limit of round 1: n samples, p principal components, 99 % confidence
+# (the formula MetaProViz uses).
+n <- nrow(t2)
+p <- sum(outliers$DF$PCA_variance_Round1$SelectedForHotelling)
+t2_limit <- (n - 1)^2 / n * qbeta(0.99, p / 2, (n - p - 1) / 2)
+
+# The limit must reproduce the flags of MetaProViz.
+stopifnot(all((sample_flags$hotelling_t2 > t2_limit) == sample_flags$outlier))
+c(samples = n, components = p, limit = t2_limit)
+
+ggplot(sample_flags, aes(x = batch, y = hotelling_t2, colour = outlier)) +
+    geom_jitter(width = 0.25, height = 0, size = 1.2) +
+    geom_hline(yintercept = t2_limit, colour = "firebrick", linetype = "dashed") +
+    scale_colour_manual(values = c(`FALSE` = "grey70", `TRUE` = "firebrick")) +
+    labs(x = NULL, y = "Hotelling's T²") +
     theme_minimal()
 ```
 
-```{r pca-tissue, fig.width = 7, fig.height = 5}
-ggplot(scores, aes(PC1, PC2, colour = tissue)) +
-    geom_point(size = 1.2) +
+The first two principal components, by batch, tissue and outlier flag:
+
+```{r pca-plots, fig.width = 7, fig.height = 4.5}
+pca_scores <- outliers$DF$QC_PCA_scores_Final %>%
+    as_tibble() %>%
+    select(sample = Sample, PC1, PC2) %>%
+    left_join(sample_flags, by = "sample")
+variance <- round(100 * outliers$DF$QC_PCA_variance_Final$VarianceExplained, 1)
+
+pca_plot <- ggplot(pca_scores, aes(PC1, PC2)) +
     labs(x = paste0("PC1 (", variance[1], " %)"), y = paste0("PC2 (", variance[2], " %)")) +
     theme_minimal()
+
+pca_plot + geom_point(aes(colour = batch), size = 1.2)
+pca_plot + geom_point(aes(colour = tissue), size = 1.2)
+pca_plot + geom_point(aes(colour = outlier), size = 1.2) +
+    scale_colour_manual(values = c(`FALSE` = "grey70", `TRUE` = "firebrick"))
 ```
 
-Samples far from the others on the first five components:
+## Lines that fail both checks
 
-```{r pca-outliers}
-standardised <- sweep(pca$x[, 1:5], 2, pca$sdev[1:5], "/")
-scores <- scores %>%
-    mutate(score_distance = rowSums(standardised^2),
-           pca_outlier = score_distance > qchisq(0.999, df = 5))
+Lines with low replicate agreement and at least one outlier sample. These
+are the candidates to discuss in the sample selection step.
 
-scores %>%
-    filter(pca_outlier) %>%
-    select(sample, cell_line, tissue, batch, score_distance) %>%
-    arrange(desc(score_distance))
+```{r both-checks}
+line_flags <- line_flags %>%
+    left_join(sample_flags %>%
+                  group_by(cell_line) %>%
+                  summarise(samples = n(), outlier_samples = sum(outlier)),
+              by = "cell_line") %>%
+    mutate(fails_both = low_replicate_agreement & outlier_samples > 0)
+
+filter(line_flags, low_replicate_agreement)
+```
+
+For the lines with low agreement, every pair of replicates: is one sample
+different, or do the batches differ?
+
+```{r low-agreement-pairs}
+sample_pairs %>%
+    filter(pair == "same line", line_1 %in% line_flags$cell_line[line_flags$low_replicate_agreement]) %>%
+    arrange(line_1, r) %>%
+    select(cell_line = line_1, sample_1, sample_2, r)
 ```
 
 ## Ions: non-positive values
 
-Number of injections with a value of zero or below, per ion.
+Number of injections with a value of zero or below, per ion. These values
+have no logarithm; the transform step decides how to handle them.
 
 ```{r non-positive}
 non_positive <- tibble(
@@ -227,59 +315,62 @@ non_positive %>%
     arrange(desc(non_positive_injections))
 ```
 
-## Ions: reproducibility in MDA-MB-231
+## Ions: variation in MDA-MB-231
 
-Coefficient of variation of each ion over the MDA-MB-231 samples (all
-batches; technical replicates averaged; raw scale).
+MDA-MB-231 was grown in every batch, so its samples should give similar
+values. MetaProViz calculates the coefficient of variation (CV = standard
+deviation / mean, in %) of every ion over these samples, on the original
+scale. They are separate cultures, not a pooled sample, so the CV also
+contains biological and batch variation.
 
-```{r cv}
-mda_samples <- injection_samples %>% filter(cell_line == "MDAMB231")
-mda_means <- sapply(split(as.character(mda_samples$dsIdx), mda_samples$sample),
-                    function(ids) colMeans(intensities[ids, , drop = FALSE]))
+```{r cv, message = FALSE, warning = FALSE, results = "hide"}
+is_mda <- injection_samples$cell_line == "MDAMB231"
+mda_names <- injection_samples$sample[is_mda]
 
-cv <- tibble(
-    ionIdx = as.integer(rownames(mda_means)),
-    cv = apply(mda_means, 1, sd) / apply(mda_means, 1, mean)
-)
+# Mean of the technical replicates per sample, as above.
+mda_samples <- rowsum(mapped[is_mda, ], group = mda_names)
+mda_samples <- as.data.frame(mda_samples / as.vector(table(mda_names)[rownames(mda_samples)]))
 
-c(mda_samples = ncol(mda_means))
-summary(cv$cv)
-c(cv_above_30_percent = sum(cv$cv > 0.3))
+pool <- pool_estimation(data = mda_samples, cutoff_cv = 30,
+                        save_plot = NULL, save_table = NULL, print_plot = FALSE)
+```
+
+```{r cv-result}
+cv <- pool$DF$CV %>%
+    as_tibble() %>%
+    transmute(ionIdx = as.integer(Metabolite), cv_percent = CV, high_cv = HighVar)
+
+c(mda_samples = nrow(mda_samples))
+summary(cv$cv_percent)
+count(cv, high_cv, name = "ions")
 ```
 
 ```{r cv-plot, fig.width = 7, fig.height = 3}
-ggplot(cv, aes(x = cv)) +
-    geom_histogram(bins = 60) +
-    geom_vline(xintercept = 0.3, colour = "firebrick", linetype = "dashed") +
-    coord_cartesian(xlim = c(0, 2)) +
-    labs(x = "Coefficient of variation over MDA-MB-231 samples", y = "Ions") +
+ggplot(cv, aes(x = cv_percent)) +
+    geom_histogram(binwidth = 2) +
+    geom_vline(xintercept = 30, colour = "firebrick", linetype = "dashed") +
+    coord_cartesian(xlim = c(0, 150)) +
+    labs(x = "CV over the MDA-MB-231 samples (%)", y = "Ions") +
     theme_minimal()
 ```
 
 ## Write the flags
 
+One table each for samples, lines and ions.
+
 ```{r write}
-sample_flags <- sample_info %>%
-    left_join(select(technical, sample, technical_r), by = "sample") %>%
-    left_join(select(scores, sample, score_distance, pca_outlier), by = "sample") %>%
-    mutate(low_technical_agreement = coalesce(technical_r < technical_fence, FALSE))
-
-line_flags <- within_line %>%
-    mutate(low_replicate_agreement = median_r < within_fence)
-
 ion_flags <- non_positive %>%
     left_join(cv, by = "ionIdx") %>%
-    mutate(used_in_qc = as.character(ionIdx) %in% qc_ions,
-           noisy_in_mdamb231 = cv > 0.3)
+    mutate(used_in_qc = as.character(ionIdx) %in% qc_ions)
 
 readr::write_tsv(sample_flags, file.path(derived_dir, "05_sample_flags.tsv"))
 readr::write_tsv(line_flags, file.path(derived_dir, "05_line_flags.tsv"))
 readr::write_tsv(ion_flags, file.path(derived_dir, "05_ion_flags.tsv"))
 
-c(samples_low_technical = sum(sample_flags$low_technical_agreement),
-  samples_pca_outlier = sum(sample_flags$pca_outlier),
-  lines_low_replicate_agreement = sum(line_flags$low_replicate_agreement),
-  ions_noisy = sum(ion_flags$noisy_in_mdamb231))
+c(outlier_samples = sum(sample_flags$outlier),
+  lines_low_agreement = sum(line_flags$low_replicate_agreement),
+  lines_failing_both = sum(line_flags$fails_both),
+  ions_high_cv = sum(ion_flags$high_cv))
 ```
 
 ```{r session}

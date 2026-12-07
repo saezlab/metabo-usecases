@@ -20,6 +20,8 @@ analyses/*/output/
 analyses/**/MetaProViz_Results/
 analyses/**/metaproviz-log/
 analyses/**/omnipathr-log/
+/metaproviz-log/
+/omnipathr-log/
 
 # Python (uv-managed)
 **/__pycache__/
