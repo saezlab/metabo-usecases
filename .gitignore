@@ -83,3 +83,4 @@ analyses/cancer-cell-lines-nrf2/**/*.html
 analyses/database-content/**/*.html
 data/derived/cancer-cell-lines-nrf2/05_sample_flags.tsv
 data/derived/cancer-cell-lines-nrf2/05_line_flags.tsv
+data/derived/cancer-cell-lines-nrf2/06_*

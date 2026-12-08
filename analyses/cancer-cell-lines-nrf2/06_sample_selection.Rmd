@@ -1,0 +1,285 @@
+---
+title: "NRF2 cancer cell lines 06: sample selection"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+This step decides which biological replicates enter the analysis. The rules
+are the same for every cell line and are applied in this order:
+
+1. **Quality control:** excluded after step 05 (decided 2026-12-08).
+2. **No batch label:** the model needs the batch.
+3. **No DepMap genotype:** the NRF2 group is unknown.
+4. **Lineage:** only lung lines (proposal; the evidence is below).
+
+It also shows the NRF2 group that remains, how it is spread over batches and
+histologies, and how strongly the biological replicates of a line correlate
+(`duplicateCorrelation()`).
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(limma)
+
+config <- yaml::read_yaml(here::here("analyses", "cancer-cell-lines-nrf2", "config", "config.yml"))
+derived_dir <- here::here(config$derived_directory)
+
+intensities <- readRDS(file.path(derived_dir, "01_intensities.rds"))
+injections <- readr::read_tsv(file.path(derived_dir, "01_injections.tsv"), show_col_types = FALSE)
+cell_lines <- readr::read_tsv(file.path(derived_dir, "02_cell_lines.tsv"), show_col_types = FALSE)
+injection_samples <- readr::read_tsv(file.path(derived_dir, "03_injection_samples.tsv"), show_col_types = FALSE)
+gene_status <- readr::read_tsv(file.path(derived_dir, "04_gene_status.tsv"), show_col_types = FALSE)
+gene_variants <- readr::read_tsv(file.path(derived_dir, "04_gene_variants.tsv"), show_col_types = FALSE)
+sample_flags <- readr::read_tsv(file.path(derived_dir, "05_sample_flags.tsv"), show_col_types = FALSE)
+```
+
+## Excluded after quality control
+
+The list is in `config.yml`. Every replicate that fails both checks of step
+05 must be on it.
+
+```{r qc-exclusions}
+excluded <- tibble(
+    sample = names(config$sample_selection$excluded_replicates),
+    reason = unlist(config$sample_selection$excluded_replicates)
+)
+
+stopifnot(
+    all(excluded$sample %in% sample_flags$sample),
+    all(sample_flags$sample[sample_flags$exclusion_candidate] %in% excluded$sample)
+)
+
+excluded %>%
+    left_join(select(sample_flags, sample, hotelling_t2, own_line_r, exclusion_candidate), by = "sample")
+```
+
+## One table of all biological replicates
+
+Cell line, batch, DepMap lineage, histology and NRF2 group per biological
+replicate. MCF7 has no replicate labels (step 03); it is added as one row.
+
+```{r replicates}
+replicates <- injection_samples %>%
+    distinct(sample, cell_line, batch) %>%
+    bind_rows(
+        injections %>%
+            distinct(cell_line) %>%
+            anti_join(injection_samples, by = "cell_line")
+    ) %>%
+    left_join(select(cell_lines, cell_line, tissue, depmap_model, oncotree_lineage, histology, engineered),
+              by = "cell_line") %>%
+    left_join(select(gene_status, cell_line, all_of(c("KEAP1", "NFE2L2", "KRAS", "STK11", "TP53")), nrf2_altered),
+              by = "cell_line")
+
+c(rows = nrow(replicates), cell_lines = n_distinct(replicates$cell_line))
+```
+
+Lines without a batch label or without a genotype:
+
+```{r lines-without}
+replicates %>%
+    filter(is.na(batch) | is.na(nrf2_altered)) %>%
+    distinct(cell_line, tissue, batch, depmap_model, engineered) %>%
+    arrange(cell_line)
+```
+
+## Lung lines or all tissues?
+
+The NRF2 group per DepMap lineage, counted as cell lines that pass rules 1
+to 3:
+
+```{r lineage}
+usable <- replicates %>%
+    filter(!sample %in% excluded$sample, !is.na(batch), !is.na(nrf2_altered))
+
+usable %>%
+    distinct(cell_line, oncotree_lineage, nrf2_altered) %>%
+    count(oncotree_lineage, nrf2_altered) %>%
+    pivot_wider(names_from = nrf2_altered, values_from = n, values_fill = 0, names_prefix = "nrf2_altered_") %>%
+    arrange(desc(nrf2_altered_TRUE))
+```
+
+Do the DepMap lineage and the tissue of Shorthouse et al. agree on which
+lines are lung? Lines where they differ:
+
+```{r lineage-vs-tissue}
+usable %>%
+    distinct(cell_line, tissue, oncotree_lineage) %>%
+    filter((tissue == "Lung") != (oncotree_lineage == config$sample_selection$lineage))
+```
+
+DepMap classifies NCI-H226 as pleural mesothelioma; the rule follows DepMap.
+
+The variants behind the NRF2 group outside lung:
+
+```{r nrf2-outside-lung}
+gene_variants %>%
+    semi_join(filter(usable, nrf2_altered, oncotree_lineage != "Lung"), by = "cell_line") %>%
+    filter(gene %in% config$genes$nrf2_group) %>%
+    select(cell_line, gene, ProteinChange, AF, AMClass, likely_driver) %>%
+    left_join(select(gene_status, cell_line, protein_changing_variants), by = "cell_line")
+```
+
+Do lung lines differ from the others in general? Adjusted R² per ion, on the
+mean of each cell line.
+
+```{r log-values}
+# log2 of the ions that are positive in all labelled injections, technical
+# replicates averaged (as in step 05).
+labelled <- intensities[as.character(injection_samples$dsIdx), ]
+log_injections <- log2(labelled[, colSums(labelled <= 0) == 0])
+log_samples <- rowsum(log_injections, group = injection_samples$sample)
+log_samples <- log_samples / as.vector(table(injection_samples$sample)[rownames(log_samples)])
+
+dim(log_samples)
+```
+
+```{r lineage-r2}
+# One row per cell line, for this comparison only.
+line_means <- rowsum(log_samples[usable$sample, ], group = usable$cell_line)
+line_means <- line_means / as.vector(table(usable$cell_line)[rownames(line_means)])
+is_lung <- usable$oncotree_lineage[match(rownames(line_means), usable$cell_line)] == "Lung"
+
+lung_r2 <- apply(line_means, 2, function(y) summary(lm(y ~ is_lung))$adj.r.squared)
+lung_p <- apply(line_means, 2, function(y) t.test(y ~ is_lung)$p.value)
+
+c(lung_lines = sum(is_lung), other_lines = sum(!is_lung))
+summary(lung_r2)
+c(ions = length(lung_p), ions_different_fdr_5_percent = sum(p.adjust(lung_p, "BH") < 0.05))
+```
+
+Lung explains very little, in line with Shorthouse et al. (S11: no general
+separation by tissue). A general lung effect is therefore not the reason to
+limit the analysis to lung. The reasons for the proposal are:
+
+- 25 of the 28 NRF2 lines are lung; the other tissues add mostly lines to the
+  comparison group.
+- Two of the three NRF2 lines outside lung have weak evidence (table above).
+- The histology is defined for lung lines only, so it can be used as a
+  covariate only there.
+
+## Apply the rules
+
+Each biological replicate gets the first rule that excludes it.
+
+```{r apply}
+selection <- replicates %>%
+    mutate(
+        excluded_by = case_when(
+            sample %in% excluded$sample ~ "1 quality control",
+            is.na(batch) ~ "2 no batch label",
+            is.na(nrf2_altered) ~ "3 no DepMap genotype",
+            oncotree_lineage != config$sample_selection$lineage ~ "4 other lineage"
+        ),
+        selected = is.na(excluded_by)
+    )
+
+selection %>%
+    mutate(excluded_by = coalesce(excluded_by, "selected")) %>%
+    group_by(excluded_by) %>%
+    summarise(biological_replicates = sum(!is.na(sample)), cell_lines = n_distinct(cell_line),
+              nrf2_lines = n_distinct(cell_line[nrf2_altered %in% TRUE]))
+```
+
+## The selected lines
+
+Some names are repeat cultures of the same DepMap model (step 02). They are
+one cell line for the statistics, so the model is used to group replicates:
+
+```{r repeat-cultures}
+selected <- filter(selection, selected)
+
+selected %>%
+    group_by(depmap_model) %>%
+    filter(n_distinct(cell_line) > 1) %>%
+    count(depmap_model, cell_line, batch, nrf2_altered, name = "biological_replicates")
+```
+
+NRF2 group by batch and by histology, counted as DepMap models. The model can
+only separate NRF2 from batch or histology if both groups occur in most of
+them.
+
+```{r balance}
+selected %>%
+    group_by(nrf2_altered) %>%
+    summarise(models = n_distinct(depmap_model), biological_replicates = n())
+
+selected %>%
+    distinct(depmap_model, batch, nrf2_altered) %>%
+    count(batch, nrf2_altered) %>%
+    pivot_wider(names_from = nrf2_altered, values_from = n, values_fill = 0, names_prefix = "nrf2_altered_")
+
+selected %>%
+    distinct(depmap_model, histology, nrf2_altered) %>%
+    count(histology, nrf2_altered) %>%
+    pivot_wider(names_from = nrf2_altered, values_from = n, values_fill = 0, names_prefix = "nrf2_altered_")
+```
+
+## Evidence for the NRF2 group
+
+The KEAP1 and NFE2L2 variants of the selected NRF2 lines. A line with only a
+"likely benign" AlphaMissense class (`AMClass`, G9) and no driver flag has
+weak evidence. Lines without a row are altered by a deletion (step 04).
+
+```{r nrf2-variants}
+nrf2_lines <- selected %>%
+    filter(nrf2_altered) %>%
+    distinct(cell_line)
+
+nrf2_variants <- gene_variants %>%
+    semi_join(nrf2_lines, by = "cell_line") %>%
+    filter(gene %in% config$genes$nrf2_group) %>%
+    select(cell_line, gene, ProteinChange, VariantInfo, AF, AMClass, likely_driver) %>%
+    arrange(likely_driver, AMClass, cell_line)
+nrf2_variants
+
+# Lines altered without a variant (deletion).
+anti_join(nrf2_lines, nrf2_variants, by = "cell_line")
+```
+
+## How similar are biological replicates?
+
+`duplicateCorrelation()` (limma) estimates, per ion, how strongly the
+replicates of one DepMap model correlate after batch and NRF2 group are taken
+into account, and one consensus value for all ions. 0 would mean that
+replicates count as independent lines, 1 that they add nothing (M3).
+
+```{r duplicate-correlation}
+design <- model.matrix(~ nrf2_altered + batch, data = selected)
+correlation <- duplicateCorrelation(t(log_samples[selected$sample, ]), design, block = selected$depmap_model)
+
+# Per ion, back-transformed from limma's Fisher z scale.
+ion_correlation <- tanh(correlation$atanh.correlations)
+
+c(consensus = correlation$consensus.correlation)
+quantile(ion_correlation, c(0.1, 0.5, 0.9), na.rm = TRUE)
+
+# Number of independent samples that three replicates are worth.
+c(three_replicates_count_as = 3 / (1 + 2 * correlation$consensus.correlation))
+```
+
+```{r duplicate-correlation-plot, fig.width = 7, fig.height = 3}
+ggplot(tibble(r = ion_correlation), aes(x = r)) +
+    geom_histogram(bins = 50) +
+    geom_vline(xintercept = correlation$consensus.correlation, colour = "firebrick", linetype = "dashed") +
+    labs(x = "Correlation of the biological replicates of a line, per ion", y = "Ions") +
+    theme_minimal()
+```
+
+## Write the selection
+
+One row per biological replicate, with the rule that excluded it.
+
+```{r write}
+readr::write_tsv(selection, file.path(derived_dir, "06_sample_selection.tsv"))
+
+c(selected_replicates = nrow(selected), selected_lines = n_distinct(selected$cell_line),
+  selected_models = n_distinct(selected$depmap_model))
+```
+
+```{r session}
+sessionInfo()
+```

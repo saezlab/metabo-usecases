@@ -11,10 +11,10 @@ the plan is in `docs/IMPLEMENTATION_PLAN.md` (Phase 4).
 The exploratory analysis of the same data stays in
 `analyses/cancer-cell-lines/`.
 
-**Status (2026-12-08):** steps 01–04 run on beauty (5–30 s each; step 04
-downloads about 600 MB of DepMap files on its first run). Step 05 uses
-MetaProViz 4.99.0 and was last run on a laptop (about 90 s). Next: sample
-selection (checkpoint for the maintainer).
+**Status (2026-12-08):** steps 01–06 run. Steps 01–04 ran on beauty (5–30 s each; step 04
+downloads about 600 MB of DepMap files on its first run). Step 05
+(MetaProViz 4.99.0, about 90 s) and step 06 were last run on a laptop. Next: the
+maintainer's decisions on step 06, then the transform step.
 
 **Licence note.** The batch labels of the injections come from the
 GitHub repository of Shorthouse et al.
@@ -35,12 +35,19 @@ the files stay local and are not committed
   samples); lines have 2 to 36 samples, which the block correlation weights
   without letting one line dominate; and each replicate keeps its own
   batch, so lines measured in two batches need no rule. This departs from
-  Shorthouse et al., who averaged per line (S9). The estimate will be shown
-  in the sample selection step.
+  Shorthouse et al., who averaged per line (S9). Step 06 shows the
+  estimate for the selected lung lines (consensus 0.72).
 - **2026-12-04, batch:** the major batch (1–7, as in Cherkaoui et al., C1)
   is the batch covariate. The letter suffixes (sub-batches such as 4A)
   differ visibly in MDA-MB-231 (step 03) but are not documented; this is an
   accepted limitation.
+- **2026-12-08, excluded biological replicates:** a biological replicate is
+  excluded if it is a Hotelling T² outlier and also agrees poorly with its own
+  line (step 05); T² alone would also remove lines that are merely unusual.
+  This excludes NCIH2135 replicates 2 and 3, HCC1187 replicate 2 (batch 5A)
+  and NCIH1755 replicate 3. NCIH2135 replicate 1 is excluded by judgement,
+  because no valid replicate is left to confirm it. The list is in
+  `config.yml`.
 
 ## Steps
 
@@ -51,6 +58,7 @@ the files stay local and are not committed
 | 03 | `03_batch.Rmd`: batch, sub-batch, biological and technical replicate and plate per injection; lines in several batches; variance explained by batch in MDA-MB-231 | `03_injection_samples.tsv` (not in git: the authors' labels) |
 | 04 | `04_genotypes.Rmd`: DepMap 24Q4 status of KEAP1, NFE2L2 and the candidate co-mutation genes KRAS, STK11, TP53 (variants, homozygous deletions), mutation burden, NRF2 group | `04_gene_status.tsv`, `04_gene_variants.tsv` |
 | 05 | `05_qc.Rmd`: flags (no removals): injection totals, technical and biological replicate agreement, outliers and MDA-MB-231 CV per ion (both with MetaProViz), exclusion candidates (outlier and low agreement), non-positive values per ion | `05_ion_flags.tsv`; `05_sample_flags.tsv`, `05_line_flags.tsv` (not in git: the authors' sample labels) |
+| 06 | `06_sample_selection.Rmd`: excluded biological replicates, lines without batch or genotype, lung lines (proposal), balance of the NRF2 group, `duplicateCorrelation()` | `06_sample_selection.tsv` (not in git: the authors' labels) |
 
 ## Inputs
 

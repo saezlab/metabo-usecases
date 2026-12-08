@@ -130,22 +130,23 @@ proceed and to note this; the files stay local and uncommitted
 
 Steps (checkpoint ✋):
 
-1. `01_import`: EV1–EV3 as downloaded.
-2. `02_sample_metadata`: identity, tissue, histology, batch (Shorthouse's
-   own labels), DepMap 24Q4 genotypes, NRF2 group (KEAP1 any
-   protein-changing variant or deletion, NFE2L2 likely driver).
-3. `03_qc` ✋: flags, not removals.
-4. `04_sample_selection` ✋: one decision table for every sample (184A1,
-   MCF7, merges, lines without DepMap, lung subset with the DepMap lineage
-   evidence), one universal rule set.
-5. `05_transform` ✋: line means, half-minimum imputation, log2.
-6. `06_metabolite_annotation`: via the client.
-7. `07_model_choice` ✋: batch covariate justified by Shorthouse's Methods
+1. `01_import`: EV1–EV3 as downloaded. (done)
+2. `02_cell_lines`: identity, tissue, DepMap model, histology. (done)
+3. `03_batch`: batch and replicate labels (Shorthouse's own). (done)
+4. `04_genotypes`: DepMap 24Q4 genotypes, NRF2 group (KEAP1 any
+   protein-changing variant or deletion, NFE2L2 likely driver). (done)
+5. `05_qc` ✋: flags, not removals. (done)
+6. `06_sample_selection` ✋: one table for every biological replicate, one
+   universal rule set. (built, decisions open)
+7. `07_transform` ✋: non-positive values, log2, technical replicates
+   averaged; biological replicates are kept (decision 2026-12-04).
+8. `08_metabolite_annotation`: via the client.
+9. `09_model_choice` ✋: batch covariate justified by Shorthouse's Methods
    (no value-level batch correction) and the residual batch effect (median
    29 % of variance within MDAMB231); histology and co-mutation covariates.
-8. `08_differential_nrf2`: limma.
-9. `09_changed_metabolites`.
-10. `10_nrf2_metabolites` ✋: CollecTRI/OmniPath NFE2L2 targets → enzymes →
+10. `10_differential_nrf2`: limma.
+11. `11_changed_metabolites`.
+12. `12_nrf2_metabolites` ✋: CollecTRI/OmniPath NFE2L2 targets → enzymes →
     reactions → metabolites, Reactome NRF2 and glutathione sets; overlap
     with measured ions, then with significant ions; literature check by the
     maintainer.
@@ -160,7 +161,7 @@ subject, human): 1,172 distinct targets over all sources; collectri2 882,
 pathwaycommons 391, collectri 70, signor 29, spike 16, transmir 16,
 dorothea 13, trrust 13. An earlier figure of about 353 was an artefact of a
 `LIMIT 400` in an exploratory query (it stopped alphabetically at FBXO30).
-Step 10 decides which sources count as evidence.
+Step 12 decides which sources count as evidence.
 
 ## Not planned now
 

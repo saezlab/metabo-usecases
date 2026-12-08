@@ -58,3 +58,17 @@ genes:
   oncogenes: [NFE2L2, KRAS]
   tumour_suppressors: [KEAP1, STK11, TP53]
   # KRAS, STK11, TP53: candidate co-mutation covariates, decided in model choice
+
+# Sample selection (step 06)
+sample_selection:
+  # Biological replicates excluded after quality control (decision 2026-12-08,
+  # README). The first four fail both checks of step 05.
+  excluded_replicates:
+    Batch5_NCIH2135_2: "outlier and low agreement; same deviation as Batch5A_HCC1187_2"
+    Batch5_NCIH2135_3: "outlier and low agreement; same deviation as Batch5A_HCC1187_2"
+    Batch5A_HCC1187_2: "outlier and low agreement; same deviation as NCIH2135 2 and 3"
+    Batch5A_NCIH1755_3: "outlier and low agreement"
+    Batch5_NCIH2135_1: "by judgement: no valid biological replicate left to confirm it"
+  # DepMap (Oncotree) lineage the analysis is limited to. Proposal, to be
+  # confirmed by the maintainer.
+  lineage: "Lung"

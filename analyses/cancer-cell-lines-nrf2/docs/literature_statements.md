@@ -26,6 +26,7 @@ the pipeline grows.
 | S8 | "The resultant final dataset contains 173 cell lines, with 1,234 total injections, and 1,099 total peaks." | [S] Methods | 01 |
 | S9 | "Data were then averaged (mean) over the biological repeats before analysis was performed." | [S] Methods | (sample selection) |
 | S10 | "Metabolites were assigned to peaks using HMDB v3.019, considering [M-H+], resulting in 3,474 potential metabolites for the entire data (Dataset EV2)." | [S] Results | 01 |
+| S11 | "Whilst overall the clustering does not separate the cell lines by tissue type, we do find specific instances where cell lines of the same tissue cluster together, similar to previous reports (Li et al, 2019)." | [S] Results | 06 |
 
 ## Experiment (Cherkaoui et al.)
 
