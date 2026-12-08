@@ -491,11 +491,11 @@ summary(cv$cv_percent)
 count(cv, high_cv, name = "ions")
 ```
 
-The CV histogram of MetaProViz (dashed line: 30 %):
+The CV histogram of MetaProViz (dashed line: 30 %). Its title is fixed;
+"Pool samples" are the MDA-MB-231 biological replicates here.
 
-```{r cv-plot, fig.width = 7, fig.height = 3.5, message = FALSE}
-pool$Plot[["Histogram_CV-PoolSamples"]] +
-    labs(title = "CV per ion, MDA-MB-231 biological replicates", y = "Density")
+```{r cv-plot, fig.width = 6, fig.height = 4.5}
+pool$Plot[["Histogram_CV-PoolSamples"]]
 ```
 
 The most variable ions:
