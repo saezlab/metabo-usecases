@@ -23,12 +23,18 @@ averaged.
 
 Three flags are set (`docs/claims_to_support.md`, M7–M9):
 
-- **Line with low replicate agreement:** its biological replicates correlate
-  less with each other than those of two different lines typically do.
-- **Outlier:** a biological replicate flagged by MetaProViz `outlier_detection()` (Hotelling's T² on
-  the principal components, 99 % confidence).
+- **Outlier:** a biological replicate flagged by MetaProViz
+  `outlier_detection()` (Hotelling's T² on the principal components, 99 %
+  confidence).
+- **Low agreement:** a biological replicate that correlates less with the
+  other biological replicates of its line than replicates of two different
+  lines typically do.
 - **Variable ion:** MetaProViz `pool_estimation()`, coefficient of variation
-  above 30 % over the biological replicates of MDA-MB-231.
+  above 30 % over the biological replicates of MDA-MB-231 (information only).
+
+A biological replicate is proposed for exclusion only if it is an outlier
+**and** has low agreement: cell lines differ from each other, so Hotelling's
+T² alone also flags lines that are merely unusual.
 
 MCF7 has no batch or replicate labels (step 03) and is only in the checks of
 total intensity and non-positive values.
@@ -44,6 +50,7 @@ derived_dir <- here::here(config$derived_directory)
 
 intensities <- readRDS(file.path(derived_dir, "01_intensities.rds"))
 ions <- readr::read_tsv(file.path(derived_dir, "01_ions.tsv"), show_col_types = FALSE)
+ion_annotations <- readr::read_tsv(file.path(derived_dir, "01_ion_annotations.tsv"), show_col_types = FALSE)
 injections <- readr::read_tsv(file.path(derived_dir, "01_injections.tsv"), show_col_types = FALSE)
 cell_lines <- readr::read_tsv(file.path(derived_dir, "02_cell_lines.tsv"), show_col_types = FALSE)
 injection_samples <- readr::read_tsv(file.path(derived_dir, "03_injection_samples.tsv"), show_col_types = FALSE)
@@ -174,21 +181,51 @@ ggplot(sample_pairs, aes(x = r, fill = pair)) +
     theme_minimal()
 ```
 
-Per line, the median correlation of its biological replicates. A line is flagged if
-this is lower than the median for pairs of different lines.
+For each biological replicate, the median correlation with the other
+biological replicates of its line in the same batch. (Between batches, a
+low correlation can come from the batch.) It is flagged if this is lower
+than the median for pairs of different lines.
 
-```{r replicates-per-line}
+```{r replicate-agreement}
 different_lines_r <- median(sample_pairs$r[sample_pairs$pair == "different lines"])
 
-line_flags <- sample_pairs %>%
+# Pairs of the same line and batch, listed once for each of the two partners.
+same_line_pairs <- sample_pairs %>%
     filter(pair == "same line") %>%
-    group_by(cell_line = line_1) %>%
-    summarise(replicate_pairs = n(), median_r = median(r)) %>%
-    mutate(low_replicate_agreement = median_r < different_lines_r) %>%
-    arrange(median_r)
+    left_join(select(sample_info, sample_1 = sample, batch_1 = batch), by = "sample_1") %>%
+    left_join(select(sample_info, sample_2 = sample, batch_2 = batch), by = "sample_2")
+same_batch_pairs <- filter(same_line_pairs, batch_1 == batch_2)
+
+replicate_agreement <- bind_rows(
+    select(same_batch_pairs, sample = sample_1, r),
+    select(same_batch_pairs, sample = sample_2, r)
+) %>%
+    group_by(sample) %>%
+    summarise(own_line_r = median(r)) %>%
+    mutate(low_agreement = own_line_r < different_lines_r) %>%
+    arrange(own_line_r)
 
 different_lines_r
-head(line_flags, 10)
+c(biological_replicates = nrow(sample_info), compared = nrow(replicate_agreement))
+head(replicate_agreement, 10)
+```
+
+Lines grown in several batches: the median correlation of their biological
+replicates within and between batches. Lines with a low value between
+batches are affected by the batch, not by a single replicate.
+
+```{r between-batches}
+line_flags <- same_line_pairs %>%
+    group_by(cell_line = line_1) %>%
+    summarise(
+        within_batch_r = median(r[batch_1 == batch_2]),
+        between_batches_r = median(r[batch_1 != batch_2])
+    ) %>%
+    mutate(low_between_batches = coalesce(between_batches_r < different_lines_r, FALSE))
+
+line_flags %>%
+    filter(!is.na(between_batches_r)) %>%
+    arrange(between_batches_r)
 ```
 
 ## Biological replicates: PCA and outliers
@@ -235,6 +272,7 @@ t2 <- outliers$DF$Hotellings_results_Round1 %>%
 sample_flags <- sample_info %>%
     left_join(t2, by = "sample") %>%
     left_join(outlier_rounds, by = "sample") %>%
+    left_join(replicate_agreement, by = "sample") %>%
     mutate(outlier = outlier_round == "Outlier_filtering_round_1")
 
 outlier_lines <- sample_flags %>%
@@ -289,59 +327,147 @@ pca_plot + geom_point(aes(colour = outlier), size = 1.2) +
     scale_colour_manual(values = c(`FALSE` = "grey70", `TRUE` = "firebrick"))
 ```
 
-## Lines that fail both checks
+## Biological replicates that fail both checks
 
-Lines whose biological replicates agree poorly and include an outlier. These
-are the candidates to discuss in the sample selection step.
+Both checks in one plot. The proposed exclusions are in the upper left
+corner: far from the centre of all data, and unlike their own line.
 
-```{r both-checks}
-line_flags <- line_flags %>%
-    left_join(sample_flags %>%
-                  group_by(cell_line) %>%
-                  summarise(biological_replicates = n(), outlier_replicates = sum(outlier)),
-              by = "cell_line") %>%
-    mutate(fails_both = low_replicate_agreement & outlier_replicates > 0)
+```{r both-checks-plot, fig.width = 7, fig.height = 4.5}
+sample_flags <- sample_flags %>%
+    mutate(exclusion_candidate = outlier & low_agreement)
 
-filter(line_flags, low_replicate_agreement)
+ggplot(sample_flags, aes(x = own_line_r, y = hotelling_t2, colour = exclusion_candidate)) +
+    geom_point(size = 1.2) +
+    geom_vline(xintercept = different_lines_r, linetype = "dashed") +
+    geom_hline(yintercept = t2_limit, linetype = "dashed") +
+    ggrepel::geom_text_repel(
+        data = filter(sample_flags, low_agreement | hotelling_t2 > 75),
+        aes(label = sample), size = 3, show.legend = FALSE
+    ) +
+    scale_colour_manual(values = c(`FALSE` = "grey60", `TRUE` = "firebrick")) +
+    labs(x = "Median correlation with the same line (same batch)", y = "Hotelling's T²",
+         colour = "fails both") +
+    theme_minimal()
 ```
 
-For the lines with low agreement, every pair of biological replicates: is
-one replicate different, or do the batches differ?
+The evidence for every biological replicate of the lines with a candidate:
+T², agreement with its own line, agreement of its technical replicates
+(`technical_r`), total intensity and plate.
 
-```{r low-agreement-pairs}
-sample_pairs %>%
-    filter(pair == "same line", line_1 %in% line_flags$cell_line[line_flags$low_replicate_agreement]) %>%
-    arrange(line_1, r) %>%
-    select(cell_line = line_1, sample_1, sample_2, r)
+```{r candidates}
+technical_evidence <- technical %>%
+    group_by(sample) %>%
+    summarise(technical_r = min(r), plate = paste(unique(plate), collapse = ","))
+total_evidence <- tic %>%
+    inner_join(select(injection_samples, dsIdx, sample), by = "dsIdx") %>%
+    group_by(sample) %>%
+    summarise(log2_total = mean(log2_total))
+
+sample_flags <- sample_flags %>%
+    left_join(technical_evidence, by = "sample") %>%
+    left_join(total_evidence, by = "sample")
+
+candidates <- sample_flags$sample[sample_flags$exclusion_candidate]
+candidate_lines <- sample_flags$cell_line[sample_flags$exclusion_candidate]
+
+candidate_evidence <- sample_flags %>%
+    filter(cell_line %in% candidate_lines) %>%
+    select(sample, exclusion_candidate, outlier, hotelling_t2, low_agreement, own_line_r,
+           technical_r, log2_total, plate)
+candidate_evidence
+```
+
+Do the candidates deviate in the same way? For each of them, the difference
+to the mean of all biological replicates is calculated per ion, and these
+differences are correlated. Replicates of different lines that deviate in
+the same way point to a shared technical problem.
+
+```{r shared-deviation}
+deviation <- scale(log_samples, center = TRUE, scale = FALSE)
+
+# Rows: all biological replicates of these lines; columns: the candidates.
+cor(t(deviation[candidate_evidence$sample, ]), t(deviation[candidates, ])) %>%
+    round(2) %>%
+    as_tibble(rownames = "sample")
+```
+
+Both flags per plate:
+
+```{r per-plate}
+sample_flags %>%
+    group_by(plate) %>%
+    summarise(biological_replicates = n(), outliers = sum(outlier), low_agreement = sum(low_agreement),
+              fail_both = sum(exclusion_candidate), median_t2 = median(hotelling_t2))
 ```
 
 ## Ions: non-positive values
 
-Number of injections with a value of zero or below, per ion. These values
-have no logarithm; the transform step decides how to handle them.
+Intensities of zero or below have no logarithm; the transform step decides
+how to handle them. First, for every ion, the number of injections (of all
+1,298) with such a value, and how many ions have how many:
 
 ```{r non-positive}
+is_non_positive <- intensities <= 0
+
 non_positive <- tibble(
     ionIdx = as.integer(colnames(intensities)),
-    non_positive_injections = colSums(intensities <= 0)
+    non_positive_injections = colSums(is_non_positive)
 ) %>%
     left_join(select(ions, ionIdx, mz), by = "ionIdx")
 
-count(non_positive, injections = cut(non_positive_injections, c(-1, 0, 1, 5, 20, 100, Inf),
-                                     labels = c("0", "1", "2-5", "6-20", "21-100", ">100")),
-      name = "ions")
+non_positive %>%
+    mutate(injections = cut(non_positive_injections, c(-1, 0, 1, 5, 20, 100, Inf),
+                            labels = c("0", "1", "2-5", "6-20", "21-100", ">100"))) %>%
+    count(`Injections with value ≤ 0` = injections, name = "Number of ions")
+```
+
+Second, the ions with more than 20 such injections: their first annotation
+(of `candidates`), the number of cell lines affected, and the median of
+their positive values.
+
+```{r non-positive-ions}
+ion_names <- ion_annotations %>%
+    group_by(ionIdx) %>%
+    summarise(first_annotation = first(name), candidates = n())
+
+# Cell line of every row of the intensity matrix.
+injection_line <- injections$cell_line[match(rownames(intensities), injections$dsIdx)]
+
+non_positive <- non_positive %>%
+    mutate(
+        non_positive_lines = apply(is_non_positive, 2, function(x) n_distinct(injection_line[x])),
+        median_positive = apply(intensities, 2, function(x) median(x[x > 0]))
+    )
 
 non_positive %>%
     filter(non_positive_injections > 20) %>%
-    arrange(desc(non_positive_injections))
+    left_join(ion_names, by = "ionIdx") %>%
+    arrange(desc(non_positive_injections)) %>%
+    select(ionIdx, first_annotation, candidates, non_positive_injections, non_positive_lines, median_positive)
 ```
 
 ## Ions: variation in MDA-MB-231
 
 MDA-MB-231 was grown in every batch, so its biological replicates should
-give similar values. MetaProViz calculates the coefficient of variation (CV = standard
-deviation / mean, in %) of every ion over them, on the original scale. They are separate cultures, not a pooled sample, so the CV also
-contains biological and batch variation.
+give similar values. In the PCA of all biological replicates (above), they
+should lie close together:
+
+```{r mda-pca, fig.width = 7, fig.height = 4.5}
+pca_scores %>%
+    mutate(line = if_else(cell_line == "MDAMB231", "MDA-MB-231", "other lines")) %>%
+    arrange(desc(line)) %>%   # draw MDA-MB-231 on top
+    ggplot(aes(PC1, PC2, colour = line)) +
+    geom_point(size = 1.2) +
+    scale_colour_manual(values = c(`MDA-MB-231` = "firebrick", `other lines` = "grey75")) +
+    labs(x = paste0("PC1 (", variance[1], " %)"), y = paste0("PC2 (", variance[2], " %)"), colour = NULL) +
+    theme_minimal()
+```
+
+MetaProViz calculates the coefficient of variation (CV = standard deviation /
+mean, in %) of every ion over them, on the original scale. The function is
+made for pool samples (one mixture measured repeatedly). These are separate
+cultures, so the CV also contains biological and batch variation and no ion
+is removed because of it.
 
 ```{r cv, message = FALSE, warning = FALSE, results = "hide"}
 is_mda <- injection_samples$cell_line == "MDAMB231"
@@ -365,13 +491,22 @@ summary(cv$cv_percent)
 count(cv, high_cv, name = "ions")
 ```
 
-```{r cv-plot, fig.width = 7, fig.height = 3}
-ggplot(cv, aes(x = cv_percent)) +
-    geom_histogram(binwidth = 2) +
-    geom_vline(xintercept = 30, colour = "firebrick", linetype = "dashed") +
-    coord_cartesian(xlim = c(0, 150)) +
-    labs(x = "CV over the MDA-MB-231 biological replicates (%)", y = "Ions") +
-    theme_minimal()
+The CV histogram of MetaProViz (dashed line: 30 %):
+
+```{r cv-plot, fig.width = 7, fig.height = 3.5, message = FALSE}
+pool$Plot[["Histogram_CV-PoolSamples"]] +
+    labs(title = "CV per ion, MDA-MB-231 biological replicates", y = "Density")
+```
+
+The most variable ions:
+
+```{r cv-ions}
+cv %>%
+    left_join(ion_names, by = "ionIdx") %>%
+    left_join(select(non_positive, ionIdx, non_positive_injections), by = "ionIdx") %>%
+    arrange(desc(cv_percent)) %>%
+    select(ionIdx, first_annotation, candidates, cv_percent, non_positive_injections) %>%
+    head(20)
 ```
 
 ## Write the flags
@@ -387,9 +522,9 @@ readr::write_tsv(sample_flags, file.path(derived_dir, "05_sample_flags.tsv"))
 readr::write_tsv(line_flags, file.path(derived_dir, "05_line_flags.tsv"))
 readr::write_tsv(ion_flags, file.path(derived_dir, "05_ion_flags.tsv"))
 
-c(outlier_replicates = sum(sample_flags$outlier),
-  lines_low_agreement = sum(line_flags$low_replicate_agreement),
-  lines_failing_both = sum(line_flags$fails_both),
+c(outliers = sum(sample_flags$outlier),
+  low_agreement = sum(sample_flags$low_agreement),
+  exclusion_candidates = sum(sample_flags$exclusion_candidate),
   ions_high_cv = sum(ion_flags$high_cv))
 ```
 

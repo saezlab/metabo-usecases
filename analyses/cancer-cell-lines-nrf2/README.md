@@ -11,7 +11,7 @@ the plan is in `docs/IMPLEMENTATION_PLAN.md` (Phase 4).
 The exploratory analysis of the same data stays in
 `analyses/cancer-cell-lines/`.
 
-**Status (2026-12-07):** steps 01–04 run on beauty (5–30 s each; step 04
+**Status (2026-12-08):** steps 01–04 run on beauty (5–30 s each; step 04
 downloads about 600 MB of DepMap files on its first run). Step 05 uses
 MetaProViz 4.99.0 and was last run on a laptop (about 90 s). Next: sample
 selection (checkpoint for the maintainer).
@@ -50,7 +50,7 @@ the files stay local and are not committed
 | 02 | `02_cell_lines.Rmd`: Cellosaurus accession per line (EV1 RRID, EV1 name, or by hand), tissue of Shorthouse et al., DepMap model, lung histology | `02_cell_lines.tsv` (not in git: carries the authors' tissue labels) |
 | 03 | `03_batch.Rmd`: batch, sub-batch, biological and technical replicate and plate per injection; lines in several batches; variance explained by batch in MDA-MB-231 | `03_injection_samples.tsv` (not in git: the authors' labels) |
 | 04 | `04_genotypes.Rmd`: DepMap 24Q4 status of KEAP1, NFE2L2 and the candidate co-mutation genes KRAS, STK11, TP53 (variants, homozygous deletions), mutation burden, NRF2 group | `04_gene_status.tsv`, `04_gene_variants.tsv` |
-| 05 | `05_qc.Rmd`: flags (no removals): injection totals, technical and biological replicate agreement, outlier samples and MDA-MB-231 CV per ion (both with MetaProViz), non-positive values per ion | `05_ion_flags.tsv`; `05_sample_flags.tsv`, `05_line_flags.tsv` (not in git: the authors' sample labels) |
+| 05 | `05_qc.Rmd`: flags (no removals): injection totals, technical and biological replicate agreement, outliers and MDA-MB-231 CV per ion (both with MetaProViz), exclusion candidates (outlier and low agreement), non-positive values per ion | `05_ion_flags.tsv`; `05_sample_flags.tsv`, `05_line_flags.tsv` (not in git: the authors' sample labels) |
 
 ## Inputs
 
