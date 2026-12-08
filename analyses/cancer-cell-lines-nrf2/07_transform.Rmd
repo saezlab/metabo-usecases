@@ -1,0 +1,242 @@
+---
+title: "NRF2 cancer cell lines 07: transformation"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+This step turns the published intensities of the selected biological
+replicates (step 06) into the values for the statistics: log2, with the
+technical replicates averaged. The log2 is not defined for values of zero or
+below, so the step first decides how to handle them.
+
+**Proposal:** every ion gets a floor of 10 % of its median; values below the
+floor are set to the floor. The evidence is below.
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+
+config <- yaml::read_yaml(here::here("analyses", "cancer-cell-lines-nrf2", "config", "config.yml"))
+derived_dir <- here::here(config$derived_directory)
+
+intensities <- readRDS(file.path(derived_dir, "01_intensities.rds"))
+ion_names <- readr::read_tsv(file.path(derived_dir, "01_ion_annotations.tsv"), show_col_types = FALSE) %>%
+    group_by(ionIdx) %>%
+    summarise(first_annotation = first(name), candidates = n())
+selected <- readr::read_tsv(file.path(derived_dir, "06_sample_selection.tsv"), show_col_types = FALSE) %>%
+    filter(selected)
+
+# The injections (technical replicates) of the selected biological replicates.
+technical <- readr::read_tsv(file.path(derived_dir, "03_injection_samples.tsv"), show_col_types = FALSE) %>%
+    semi_join(selected, by = "sample")
+raw <- intensities[as.character(technical$dsIdx), ]
+
+c(biological_replicates = nrow(selected), technical_replicates = nrow(raw), ions = ncol(raw))
+```
+
+## How many values are zero or below?
+
+```{r non-positive}
+affected <- colSums(raw <= 0) > 0
+
+c(values = sum(raw <= 0), percent = round(100 * mean(raw <= 0), 2), ions_affected = sum(affected),
+  lowest_value = min(raw))
+```
+
+## What do these values look like?
+
+Each ion is divided by its median, so that 1 is a typical value. Four
+examples; the dashed line is zero.
+
+```{r relative}
+ion_median <- apply(raw, 2, median)
+stopifnot(all(ion_median > 0))
+relative <- sweep(raw, 2, ion_median, "/")
+
+examples <- c("252", "93", "418", "210")
+example_names <- ion_names$first_annotation[match(examples, ion_names$ionIdx)]
+```
+
+```{r examples-plot, fig.width = 7, fig.height = 4.5}
+as_tibble(relative[, examples]) %>%
+    setNames(example_names) %>%
+    pivot_longer(everything(), names_to = "ion", values_to = "relative") %>%
+    filter(relative < 3) %>%
+    ggplot(aes(x = relative)) +
+    geom_histogram(binwidth = 0.05) +
+    geom_vline(xintercept = 0, linetype = "dashed") +
+    facet_wrap(~ ion) +
+    labs(x = "Intensity / median of the ion (values above 3 not shown)", y = "Technical replicates") +
+    theme_minimal()
+```
+
+There is no clear gap between the values below and above zero, also for
+metabolites such as citric acid. Hypothesis: the corrections of Shorthouse et al. for injection
+order and confluency (S3, S5) shifted low intensities, some of them below
+zero. A negative value then means "low", but not how low, and the same holds
+for values just above zero.
+
+Values just above zero are a problem as well, because the log2 stretches them:
+the lowest positive value of an ion, as a fraction of its median.
+
+```{r lowest-positive}
+lowest_positive <- apply(relative, 2, function(x) min(x[x > 0]))
+
+tibble(ion = if_else(affected, "with values <= 0", "all values > 0"), lowest_positive) %>%
+    group_by(ion) %>%
+    summarise(ions = n(), lowest = min(lowest_positive), quartile_1 = quantile(lowest_positive, 0.25),
+              median = median(lowest_positive))
+```
+
+## Options
+
+- **Remove the affected ions.** Loses the metabolites below.
+- **Half-minimum:** values of zero or below become half of the lowest positive
+  value of the ion (the common imputation, also in MetaProViz).
+- **Floor:** all values below a fraction of the ion's median are set to it.
+
+Some of the ions that would be lost by removing them:
+
+```{r ions-lost}
+tibble(ionIdx = as.integer(colnames(raw))[affected], values_zero_or_below = colSums(raw <= 0)[affected]) %>%
+    left_join(ion_names, by = "ionIdx") %>%
+    arrange(desc(values_zero_or_below))
+```
+
+Half-minimum and floors of 5, 10 and 20 %, each followed by log2 and the mean
+of the technical replicates:
+
+```{r options}
+# log2, then the mean of the technical replicates of each biological replicate.
+log2_and_average <- function(values) {
+    sums <- rowsum(log2(values), group = technical$sample)
+    sums / as.vector(table(technical$sample)[rownames(sums)])
+}
+
+# Raise every value of an ion to at least `fraction` of the ion's median.
+apply_floor <- function(values, fraction) {
+    sweep(values, 2, fraction * ion_median, pmax)
+}
+
+half_minimum <- apply(raw, 2, function(x) replace(x, x <= 0, min(x[x > 0]) / 2))
+
+options_list <- list(
+    `half-minimum` = log2_and_average(half_minimum),
+    `floor 5 %` = log2_and_average(apply_floor(raw, 0.05)),
+    `floor 10 %` = log2_and_average(apply_floor(raw, 0.10)),
+    `floor 20 %` = log2_and_average(apply_floor(raw, 0.20))
+)
+```
+
+How far is the lowest value of an ion from its median, in log2 units? One unit
+is a factor of 2. Ions without values of zero or below show what is usual.
+
+```{r options-plot, fig.width = 7, fig.height = 3.5}
+distance_to_lowest <- function(values) apply(values, 2, function(x) median(x) - min(x))
+
+distances <- bind_rows(
+    lapply(options_list, function(values) tibble(distance = distance_to_lowest(values[, affected]))),
+    .id = "option"
+) %>%
+    bind_rows(tibble(option = "unaffected ions",
+                     distance = distance_to_lowest(options_list[["half-minimum"]][, !affected]))) %>%
+    mutate(option = factor(option, levels = c("unaffected ions", names(options_list))))
+
+distances %>%
+    group_by(option) %>%
+    summarise(ions = n(), median_distance = median(distance), largest_distance = max(distance))
+
+ggplot(distances, aes(x = option, y = distance)) +
+    geom_boxplot(outlier.size = 0.8) +
+    labs(x = NULL, y = "Median minus lowest value (log2)") +
+    theme_minimal()
+```
+
+How many values does each floor change?
+
+```{r floor-counts}
+tibble(floor = c(0.05, 0.1, 0.2)) %>%
+    rowwise() %>%
+    mutate(
+        values_changed = sum(relative < floor),
+        percent = round(100 * mean(relative < floor), 2),
+        of_them_positive = sum(relative > 0 & relative < floor),
+        ions_changed = sum(colSums(relative < floor) > 0)
+    ) %>%
+    ungroup()
+```
+
+The half-minimum makes the lowest values extreme, because the lowest positive
+value is itself close to zero. Such values would dominate a comparison of group
+means. A floor keeps them low without giving them an arbitrary size.
+
+## Apply the floor
+
+```{r apply}
+fraction <- config$transform$floor_fraction
+fraction
+
+log2_values <- log2_and_average(apply_floor(raw, fraction))[selected$sample, ]
+stopifnot(all(is.finite(log2_values)))
+dim(log2_values)
+```
+
+Per ion, the share of biological replicates with at least one value at the
+floor, in the NRF2 and the comparison group. For ions with a high share, the
+size of a difference is underestimated, because the true low values are
+unknown.
+
+```{r floor-per-ion}
+at_floor <- rowsum((relative < fraction) * 1, group = technical$sample)[selected$sample, ] > 0
+
+ion_floor <- tibble(
+    ionIdx = as.integer(colnames(raw)),
+    floor = fraction * ion_median,
+    floored_replicates = colSums(at_floor),
+    floored_percent_nrf2 = 100 * colMeans(at_floor[selected$nrf2_altered, ]),
+    floored_percent_comparison = 100 * colMeans(at_floor[!selected$nrf2_altered, ])
+)
+
+c(ions_without = sum(ion_floor$floored_replicates == 0),
+  ions_above_10_percent = sum(colMeans(at_floor) > 0.1),
+  ions_above_50_percent = sum(colMeans(at_floor) > 0.5))
+
+ion_floor %>%
+    left_join(ion_names, by = "ionIdx") %>%
+    arrange(desc(floored_replicates)) %>%
+    select(ionIdx, first_annotation, candidates, floored_replicates, floored_percent_nrf2,
+           floored_percent_comparison) %>%
+    head(30)
+```
+
+## Check the transformed values
+
+The distribution of each batch after the transformation. Each ion is centred
+on its median, so that the boxes can be compared.
+
+```{r check-plot, fig.width = 7, fig.height = 3.5}
+centred <- sweep(log2_values, 2, apply(log2_values, 2, median))
+
+tibble(batch = selected$batch, replicate_median = apply(centred, 1, median)) %>%
+    ggplot(aes(x = batch, y = replicate_median)) +
+    geom_boxplot(outlier.size = 0.8) +
+    geom_hline(yintercept = 0, linetype = "dashed") +
+    labs(x = NULL, y = "Median log2 difference to\nthe typical replicate") +
+    theme_minimal()
+```
+
+## Write the values
+
+One row per biological replicate, one column per ion.
+
+```{r write}
+saveRDS(log2_values, file.path(derived_dir, "07_log2_values.rds"))
+readr::write_tsv(ion_floor, file.path(derived_dir, "07_ion_floor.tsv"))
+```
+
+```{r session}
+sessionInfo()
+```

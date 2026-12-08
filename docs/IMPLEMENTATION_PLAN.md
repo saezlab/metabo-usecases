@@ -139,7 +139,7 @@ Steps (checkpoint ✋):
 6. `06_sample_selection` ✋: one table for every biological replicate, one
    universal rule set. (done)
 7. `07_transform` ✋: non-positive values, log2, technical replicates
-   averaged; biological replicates are kept (decision 2026-12-04).
+   averaged; biological replicates are kept (decision 2026-12-04). (built, decision open)
 8. `08_metabolite_annotation`: via the client.
 9. `09_model_choice` ✋: batch covariate justified by Shorthouse's Methods
    (no value-level batch correction) and the residual batch effect (median

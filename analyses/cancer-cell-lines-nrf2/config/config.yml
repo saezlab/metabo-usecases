@@ -72,3 +72,9 @@ sample_selection:
   # DepMap (Oncotree) lineage the analysis is limited to
   # (decision 2026-12-08).
   lineage: "Lung"
+
+# Transformation (step 07)
+transform:
+  # Lowest value an ion can take, as a fraction of its median. Proposal, to be
+  # confirmed by the maintainer.
+  floor_fraction: 0.1

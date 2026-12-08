@@ -18,7 +18,8 @@ steps <- c(
     "03" = "03_batch.Rmd",
     "04" = "04_genotypes.Rmd",
     "05" = "05_qc.Rmd",
-    "06" = "06_sample_selection.Rmd"
+    "06" = "06_sample_selection.Rmd",
+    "07" = "07_transform.Rmd"
 )
 
 pipeline_dir <- here::here("analyses", "cancer-cell-lines-nrf2")

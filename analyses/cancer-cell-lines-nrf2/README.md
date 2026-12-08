@@ -11,10 +11,10 @@ the plan is in `docs/IMPLEMENTATION_PLAN.md` (Phase 4).
 The exploratory analysis of the same data stays in
 `analyses/cancer-cell-lines/`.
 
-**Status (2026-12-08):** steps 01–06 run. Steps 01–04 ran on beauty (5–30 s each; step 04
+**Status (2026-12-08):** steps 01–07 run. Steps 01–04 ran on beauty (5–30 s each; step 04
 downloads about 600 MB of DepMap files on its first run). Step 05
-(MetaProViz 4.99.0, about 90 s) and step 06 were last run on a laptop. Next: the
-transform step.
+(MetaProViz 4.99.0, about 90 s) and steps 06–07 were last run on a laptop. Next:
+the maintainer's decision on step 07, then the metabolite annotation.
 
 **Licence note.** The batch labels of the injections come from the
 GitHub repository of Shorthouse et al.
@@ -67,6 +67,7 @@ the files stay local and are not committed
 | 04 | `04_genotypes.Rmd`: DepMap 24Q4 status of KEAP1, NFE2L2 and the candidate co-mutation genes KRAS, STK11, TP53 (variants, homozygous deletions), mutation burden, NRF2 group | `04_gene_status.tsv`, `04_gene_variants.tsv` |
 | 05 | `05_qc.Rmd`: flags (no removals): injection totals, technical and biological replicate agreement, outliers and MDA-MB-231 CV per ion (both with MetaProViz), exclusion candidates (outlier and low agreement), non-positive values per ion | `05_ion_flags.tsv`; `05_sample_flags.tsv`, `05_line_flags.tsv` (not in git: the authors' sample labels) |
 | 06 | `06_sample_selection.Rmd`: excluded biological replicates, lines without batch or genotype, uncertain NRF2 status, lung lines, balance of the NRF2 group, `duplicateCorrelation()` | `06_sample_selection.tsv` (not in git: the authors' labels) |
+| 07 | `07_transform.Rmd`: values of zero or below, floor at 10 % of the ion's median (proposal), log2, mean of the technical replicates | `07_ion_floor.tsv`; `07_log2_values.rds` (not in git) |
 
 ## Inputs
 
