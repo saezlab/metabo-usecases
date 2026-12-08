@@ -137,7 +137,7 @@ Steps (checkpoint ✋):
    protein-changing variant or deletion, NFE2L2 likely driver). (done)
 5. `05_qc` ✋: flags, not removals. (done)
 6. `06_sample_selection` ✋: one table for every biological replicate, one
-   universal rule set. (built, decisions open)
+   universal rule set. (done)
 7. `07_transform` ✋: non-positive values, log2, technical replicates
    averaged; biological replicates are kept (decision 2026-12-04).
 8. `08_metabolite_annotation`: via the client.

@@ -69,6 +69,6 @@ sample_selection:
     Batch5A_HCC1187_2: "outlier and low agreement; same deviation as NCIH2135 2 and 3"
     Batch5A_NCIH1755_3: "outlier and low agreement"
     Batch5_NCIH2135_1: "by judgement: no valid biological replicate left to confirm it"
-  # DepMap (Oncotree) lineage the analysis is limited to. Proposal, to be
-  # confirmed by the maintainer.
+  # DepMap (Oncotree) lineage the analysis is limited to
+  # (decision 2026-12-08).
   lineage: "Lung"

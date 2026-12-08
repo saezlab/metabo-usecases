@@ -34,6 +34,7 @@ found.
 | G10 | Rule D19: any protein-changing variant of a tumour suppressor counts as altered; for KEAP1, most missense variants in lung cancer are loss of function. | 04, config | to back | |
 | G11 | KRAS, STK11 and TP53 are relevant co-mutations of KEAP1/NFE2L2 in lung cancer (candidate covariates). | 04, config | to back | |
 | G12 | NRF2 pathway alterations are frequent in lung cancer (in our data: 25 of 28 altered lines are lung). | 04 | data (04); literature to back | |
+| G13 | A missense variant that AlphaMissense classes as likely benign and DepMap does not flag as a likely driver is not sufficient evidence for NRF2 activation; such lines are in neither group. | 06 | our choice; to back with G9 | |
 
 ## Cell lines
 

@@ -14,7 +14,7 @@ The exploratory analysis of the same data stays in
 **Status (2026-12-08):** steps 01–06 run. Steps 01–04 ran on beauty (5–30 s each; step 04
 downloads about 600 MB of DepMap files on its first run). Step 05
 (MetaProViz 4.99.0, about 90 s) and step 06 were last run on a laptop. Next: the
-maintainer's decisions on step 06, then the transform step.
+transform step.
 
 **Licence note.** The batch labels of the injections come from the
 GitHub repository of Shorthouse et al.
@@ -48,6 +48,14 @@ the files stay local and are not committed
   and NCIH1755 replicate 3. NCIH2135 replicate 1 is excluded by judgement,
   because no valid replicate is left to confirm it. The list is in
   `config.yml`.
+- **2026-12-08, lung lines only** (DepMap lineage): 25 of the 28 NRF2 lines
+  are lung, two of the three others have weak evidence, and the histology
+  groups exist for lung only. It is not because lung lines differ in general:
+  only 11 of 912 ions do (step 06).
+- **2026-12-08, uncertain NRF2 status:** a line whose only evidence is a
+  likely benign variant (AlphaMissense) without a DepMap driver flag is in
+  neither group. This affects NCIH661 (KEAP1 V168I) and VMCUB1 (KEAP1 E307Q,
+  not lung).
 
 ## Steps
 
@@ -58,7 +66,7 @@ the files stay local and are not committed
 | 03 | `03_batch.Rmd`: batch, sub-batch, biological and technical replicate and plate per injection; lines in several batches; variance explained by batch in MDA-MB-231 | `03_injection_samples.tsv` (not in git: the authors' labels) |
 | 04 | `04_genotypes.Rmd`: DepMap 24Q4 status of KEAP1, NFE2L2 and the candidate co-mutation genes KRAS, STK11, TP53 (variants, homozygous deletions), mutation burden, NRF2 group | `04_gene_status.tsv`, `04_gene_variants.tsv` |
 | 05 | `05_qc.Rmd`: flags (no removals): injection totals, technical and biological replicate agreement, outliers and MDA-MB-231 CV per ion (both with MetaProViz), exclusion candidates (outlier and low agreement), non-positive values per ion | `05_ion_flags.tsv`; `05_sample_flags.tsv`, `05_line_flags.tsv` (not in git: the authors' sample labels) |
-| 06 | `06_sample_selection.Rmd`: excluded biological replicates, lines without batch or genotype, lung lines (proposal), balance of the NRF2 group, `duplicateCorrelation()` | `06_sample_selection.tsv` (not in git: the authors' labels) |
+| 06 | `06_sample_selection.Rmd`: excluded biological replicates, lines without batch or genotype, uncertain NRF2 status, lung lines, balance of the NRF2 group, `duplicateCorrelation()` | `06_sample_selection.tsv` (not in git: the authors' labels) |
 
 ## Inputs
 

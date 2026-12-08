@@ -12,7 +12,10 @@ are the same for every cell line and are applied in this order:
 1. **Quality control:** excluded after step 05 (decided 2026-12-08).
 2. **No batch label:** the model needs the batch.
 3. **No DepMap genotype:** the NRF2 group is unknown.
-4. **Lineage:** only lung lines (proposal; the evidence is below).
+4. **Uncertain NRF2 status:** the only evidence for the NRF2 group is a
+   variant that AlphaMissense classes as likely benign and DepMap does not
+   flag as a likely driver (decided 2026-12-08).
+5. **Lineage:** only lung lines (decided 2026-12-08; the evidence is below).
 
 It also shows the NRF2 group that remains, how it is spread over batches and
 histologies, and how strongly the biological replicates of a line correlate
@@ -86,6 +89,24 @@ replicates %>%
     arrange(cell_line)
 ```
 
+## Uncertain NRF2 status
+
+For every line of the NRF2 group, its KEAP1 and NFE2L2 variants: is there any
+that is a likely driver or not classed as likely benign? Variants without an
+AlphaMissense class (e.g. stop gained) count as evidence. Lines without a
+variant are altered by a deletion (step 04) and are not affected.
+
+```{r uncertain}
+uncertain_lines <- gene_variants %>%
+    filter(gene %in% config$genes$nrf2_group) %>%
+    semi_join(filter(gene_status, nrf2_altered), by = "cell_line") %>%
+    group_by(cell_line) %>%
+    filter(all(!likely_driver & AMClass %in% "likely_benign")) %>%
+    ungroup() %>%
+    select(cell_line, gene, ProteinChange, AF, AMClass, likely_driver)
+uncertain_lines
+```
+
 ## Lung lines or all tissues?
 
 The NRF2 group per DepMap lineage, counted as cell lines that pass rules 1
@@ -153,7 +174,7 @@ c(ions = length(lung_p), ions_different_fdr_5_percent = sum(p.adjust(lung_p, "BH
 
 Lung explains very little, in line with Shorthouse et al. (S11: no general
 separation by tissue). A general lung effect is therefore not the reason to
-limit the analysis to lung. The reasons for the proposal are:
+limit the analysis to lung. The reasons for the decision are:
 
 - 25 of the 28 NRF2 lines are lung; the other tissues add mostly lines to the
   comparison group.
@@ -172,7 +193,8 @@ selection <- replicates %>%
             sample %in% excluded$sample ~ "1 quality control",
             is.na(batch) ~ "2 no batch label",
             is.na(nrf2_altered) ~ "3 no DepMap genotype",
-            oncotree_lineage != config$sample_selection$lineage ~ "4 other lineage"
+            cell_line %in% uncertain_lines$cell_line ~ "4 uncertain NRF2 status",
+            oncotree_lineage != config$sample_selection$lineage ~ "5 other lineage"
         ),
         selected = is.na(excluded_by)
     )
@@ -220,9 +242,9 @@ selected %>%
 
 ## Evidence for the NRF2 group
 
-The KEAP1 and NFE2L2 variants of the selected NRF2 lines. A line with only a
-"likely benign" AlphaMissense class (`AMClass`, G9) and no driver flag has
-weak evidence. Lines without a row are altered by a deletion (step 04).
+The KEAP1 and NFE2L2 variants of the selected NRF2 lines, with their
+AlphaMissense class (`AMClass`, G9). Lines without a row are altered by a
+deletion (step 04).
 
 ```{r nrf2-variants}
 nrf2_lines <- selected %>%
