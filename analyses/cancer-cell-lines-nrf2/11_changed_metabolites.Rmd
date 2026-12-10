@@ -7,9 +7,17 @@ output:
 ---
 
 Which ions count as changed between NRF2 and comparison lines (step 10), and
-what they can be. An ion is a measured m/z, not a metabolite: it may have
-several candidate metabolites (step 08), and the data cannot tell them
-apart. This step therefore reports ions with all their candidates.
+what they can be. An ion is a measured m/z, not a metabolite. The ions were
+annotated by mass alone: every HMDB v3.0 formula within 0.001 Da of the
+deprotonated ion is a candidate, and compounds with the same formula cannot
+be told apart, because there is no chromatography or MS2 (C6, C7). The
+authors rate the confidence as level 4, higher in practice for abundant
+intermediates of primary metabolism (C8). This step therefore reports ions
+with all their candidates.
+
+"One candidate" below means one compound in HMDB v3.0 with that formula, not
+an identification: a compound missing from HMDB v3.0, or one from the
+culture medium, can have the same mass.
 
 **Decision (pending):** an ion is changed if its adjusted p-value (FDR) is
 below `config$changed$fdr`, with no fold-change cutoff

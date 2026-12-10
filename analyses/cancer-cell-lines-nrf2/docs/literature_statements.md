@@ -40,6 +40,9 @@ the pipeline grows.
 | C3 | "The seven batches were analyzed sequentially. Within each batch, the injection sequence was randomized." | [C] Methods | 03 |
 | C4 | "We found the right cluster, named type 1, was associated with batch no. 6 (Fig 3). It must be noted that batch no. 6 included all cell lines that were grown in suspension. All other batches dealt with adherent cells." | [C] Results | 03 |
 | C5 | "Out of the 1,387 injections, 68 exhibited abnormal TIC and were removed. These included all six replicates of PC14PE6 and NCIH446." | [C] Methods | (note: both lines are in the Shorthouse data) |
+| C6 | "Starting from the HMDB v3.0 database (Wishart et al , 2013 ), we generated a list of expected ions including deprotonated, fluorinated, and all major adducts found under these conditions. All formulas matching the measured mass within a mass tolerance of 0.001 Da were enumerated." | [C] Methods, Metabolomics | 08, 11 |
+| C7 | "As this method does not employ chromatographic separation or in‐depth MS2 characterization, it is not possible to distinguish between compounds with identical molecular formula." | [C] Methods, Metabolomics | 08, 11 |
+| C8 | "The confidence of annotation reflects Level 4 but—in practice—in the case of intermediates of primary metabolism, it is higher because they are the most abundant metabolites in cells." | [C] Methods, Metabolomics | 11 |
 
 The cell line names in C1 and C2 ("MDBADM231", "MDAMB321") are typos in the
 paper for MDA-MB-231.
