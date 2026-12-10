@@ -11,7 +11,7 @@ the plan is in `docs/IMPLEMENTATION_PLAN.md` (Phase 4).
 The exploratory analysis of the same data stays in
 `analyses/cancer-cell-lines/`.
 
-**Status (2026-12-10):** steps 01–12 run. Steps 08 and 12 read the release and run on beauty only. Steps 01–04 ran on beauty (5–30 s each; step 04
+**Status (2026-12-10):** steps 01–12 run. A full run of 01–12 in a fresh clone on beauty (commit `8bb9742`, derived files deleted first, 17 min) reproduced all outputs: 01–08 byte-identical, 10–12 the same rows and hits with floating-point differences below 1e-12 (relative), from R on Windows against R on beauty. Steps 08 and 12 read the release and run on beauty only. Steps 01–04 ran on beauty (5–30 s each; step 04
 downloads about 600 MB of DepMap files on its first run). Step 05
 (MetaProViz 5.1.0 from devel, commit 746508c, about 80 s) and steps 06–07 were last run on a laptop. Step 08 runs on beauty only (it reads the release; about 5 s, with
 `OMNIPATH_DATA_ROOT` set). Next: the model choice (09), informed by the
