@@ -57,7 +57,7 @@ genes:
   nrf2_group: [KEAP1, NFE2L2]          # the NRF2 group: either gene altered
   oncogenes: [NFE2L2, KRAS]
   tumour_suppressors: [KEAP1, STK11, TP53]
-  # KRAS, STK11, TP53: candidate co-mutation covariates, decided in model choice
+  # KRAS, STK11, TP53: candidate co-mutation covariates, decided in step 09
 
 # Sample selection (step 06)
 sample_selection:
@@ -91,3 +91,8 @@ omnipath:
   # Where DuckDB may write temporary files (relative to the repository root;
   # build/ is gitignored).
   spill_directory: "build/duckdb-spill"
+
+# Model of the NRF2 comparison (step 09, decision 2026-12-10): terms besides
+# the NRF2 group. Histology, KRAS and TP53 were checked and left out.
+model:
+  covariates: [batch, STK11]

@@ -6,7 +6,7 @@ output:
     df_print: paged
 ---
 
-This step decides which terms the model of the NRF2 comparison (step 10)
+This step decided which terms the model of the NRF2 comparison (step 10)
 gets besides the NRF2 group. Candidates:
 
 - **Batch** (planned since 2026-12-04, README).
@@ -259,7 +259,11 @@ pvalues %>%
 Including a term changes the NRF2 estimate only little in precision: the
 VIF of NRF2 is between 1.59 (batch only) and 1.77 (all candidates).
 
-**Decision:** pending.
+**Decision (2026-12-10):** besides the NRF2 group, the model contains
+**batch and STK11** (`config$model$covariates`). Histology, KRAS and TP53
+are left out. The NRF2 effect is therefore the difference between NRF2 and
+comparison lines of the same batch and the same STK11 status, assumed to be
+the same with and without an STK11 alteration.
 
 ```{r session}
 sessionInfo()
