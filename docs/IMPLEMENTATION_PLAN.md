@@ -140,7 +140,7 @@ Steps (checkpoint ✋):
    universal rule set. (done)
 7. `07_transform` ✋: non-positive values, log2, technical replicates
    averaged; biological replicates are kept (decision 2026-12-04); floor at 2 % of the ion median (decision 2026-12-10). (done)
-8. `08_metabolite_annotation`: via the client. (done 2026-12-10: HMDB candidates mapped, structure groups, plausibility flags from HMDB status and the exclusion list; no mass search, by decision)
+8. `08_metabolite_annotation`: via the client. (done 2026-12-10: HMDB candidates kept unchanged; identifiers, structure groups, HMDB status and exclusion class retrieved; no mass search, by decision)
 9. `09_model_choice` ✋: batch covariate justified by Shorthouse's Methods
    (no value-level batch correction) and the residual batch effect (median
    29 % of variance within MDAMB231); histology and co-mutation covariates.

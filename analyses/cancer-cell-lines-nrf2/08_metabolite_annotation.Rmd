@@ -7,20 +7,19 @@ output:
 ---
 
 Every ion of the data has one or more candidate metabolites: Shorthouse et
-al. matched its m/z ([M-H]⁻) to HMDB v3.0 (S10; step 01). This step looks the
-candidates up in OmniPath Metabo and adds, per candidate:
+al. matched its m/z ([M-H]⁻) to HMDB v3.0 (S10; step 01). This step keeps
+these annotations as they are and retrieves, for every candidate, what
+OmniPath Metabo knows about it:
 
 1. **Identifiers:** the entity in OmniPath Metabo and its InChIKey, ChEBI and
    KEGG identifiers, which the knowledge step (12) needs.
-2. **Structure:** candidates with the same structure (first block of the
-   InChIKey: connectivity, without stereochemistry and charge) are one
-   metabolite for the interpretation.
-3. **Plausibility in human cells,** from two sources in the same release:
-   the HMDB status of the metabolite (quantified, detected, expected or
-   predicted) and the exclusion list (e.g. atoms and inorganic ions).
+2. **Structure:** candidates of an ion with the same structure (first block
+   of the InChIKey: connectivity, without stereochemistry and charge) are
+   marked as one structure group.
+3. **Information for checks,** from the same release: the HMDB status of the
+   metabolite and its class on the exclusion list.
 
-No candidate is removed and no new candidates are searched: every ion keeps
-all its candidates, with flags.
+No candidate is removed, ranked or added (decision 2026-12-10).
 
 ```{r setup, message = FALSE}
 library(dplyr)
@@ -180,7 +179,9 @@ candidate_identifiers %>%
 Therefore, within an ion, candidates are put into one **structure group** if
 they share at least one structure (directly or through another candidate).
 
-## Plausibility in human cells
+## HMDB status and exclusion list
+
+Two pieces of information, retrieved for checks only; they change nothing.
 
 **HMDB status**, as stored in the release (source `hmdb`): *quantified* or
 *detected* means the metabolite has been measured in human samples;
@@ -188,10 +189,13 @@ they share at least one structure (directly or through another candidate).
 generated computationally. A candidate with several entities gets the best
 status among them.
 
-**Exclusion list** (`exclusion_metabolite` in the release): metabolites that
-are not informative in metabolic analyses, with their class.
+**Exclusion list** (`exclusion_metabolite` in the release): metabolites such
+as cofactors and inorganic ions that take part in so many reactions that
+they can dominate network and enrichment analyses; the class says why. This
+does not mean they are absent from cells (glutathione and NADPH are on it),
+so it is relevant for the knowledge step (12), not for the annotation.
 
-```{r plausibility}
+```{r status-exclusion}
 status_levels <- c("quantified", "detected", "expected", "predicted")
 
 hmdb_status <- op_sql(con, sprintf(
@@ -207,7 +211,7 @@ exclusion <- op_sql(con, sprintf(
 )) %>%
     as_tibble()
 
-candidate_plausibility <- hmdb_entities %>%
+candidate_information <- hmdb_entities %>%
     left_join(hmdb_status, by = "entity_n", relationship = "many-to-many") %>%
     left_join(exclusion, by = "entity_key", relationship = "many-to-many") %>%
     group_by(hmdb_id) %>%
@@ -217,24 +221,17 @@ candidate_plausibility <- hmdb_entities %>%
         exclusion_class = collapse_ids(exclusion_class[!is.na(exclusion_class)])
     )
 
-count(candidate_plausibility, hmdb_status)
-count(candidate_plausibility, exclusion_class)
+count(candidate_information, hmdb_status)
+count(candidate_information, exclusion_class)
 ```
 
-A candidate counts as **plausible** if HMDB reports it as quantified,
-detected or expected (decision 2026-12-10), i.e. not only predicted
-computationally, and it is not on the exclusion list. "Expected" is
-included because many lipids typical of cells (e.g. PC, PE and PG species)
-have only this status.
+All retrieved information in one table, one row per ion and candidate:
 
 ```{r candidates-table}
 candidate_table <- candidates %>%
     left_join(candidate_identifiers, by = "hmdb_id") %>%
-    left_join(candidate_plausibility, by = "hmdb_id") %>%
-    mutate(
-        structure = coalesce(structure, hmdb_id),
-        plausible = hmdb_status %in% c("quantified", "detected", "expected") & is.na(exclusion_class)
-    )
+    left_join(candidate_information, by = "hmdb_id") %>%
+    mutate(structure = coalesce(structure, hmdb_id))
 
 # Structure groups within each ion: candidates that share a structure are
 # merged, repeatedly, until no two groups share one. The group is named by
@@ -261,15 +258,14 @@ candidate_table <- candidate_table %>%
     ungroup() %>%
     select(ionIdx, mz, mz_difference, hmdb, hmdb_id, name, formula, entities, omnipath_label,
            inchikey, structure, structure_group, chebi, kegg, kegg_published, hmdb_status,
-           exclusion_class, plausible)
+           exclusion_class)
 
-count(candidate_table, plausible)
+nrow(candidate_table)
 ```
 
 ## How ambiguous are the ions?
 
-Per ion: the number of candidates, of structure groups (`structures`), and
-of structure groups with at least one plausible candidate.
+Per ion: the number of candidates and of structure groups (`structures`).
 
 ```{r ion-summary}
 ion_summary <- candidate_table %>%
@@ -277,8 +273,7 @@ ion_summary <- candidate_table %>%
     summarise(
         candidates = n(),
         structures = n_distinct(structure_group),
-        plausible_structures = n_distinct(structure_group[plausible]),
-        plausible_names = collapse_ids(name[plausible])
+        names = collapse_ids(name)
     ) %>%
     left_join(select(ions, ionIdx, mz), by = "ionIdx")
 
@@ -286,35 +281,43 @@ stopifnot(nrow(ion_summary) == nrow(ions))
 
 bind_rows(
     count(ion_summary, per_ion = pmin(candidates, 4), name = "ions") %>% mutate(counted = "candidates"),
-    count(ion_summary, per_ion = pmin(structures, 4), name = "ions") %>% mutate(counted = "structures"),
-    count(ion_summary, per_ion = pmin(plausible_structures, 4), name = "ions") %>%
-        mutate(counted = "plausible structures")
+    count(ion_summary, per_ion = pmin(structures, 4), name = "ions") %>% mutate(counted = "structures")
 ) %>%
     mutate(per_ion = if_else(per_ion == 4, "4 or more", as.character(per_ion))) %>%
     pivot_wider(names_from = per_ion, values_from = ions, values_fill = 0) %>%
-    select(counted, any_of(c("0", "1", "2", "3", "4 or more")))
+    select(counted, any_of(c("1", "2", "3", "4 or more")))
 ```
 
 ```{r ion-summary-plot, fig.width = 7, fig.height = 3.5}
 ion_summary %>%
-    pivot_longer(c(candidates, structures, plausible_structures), names_to = "counted", values_to = "n") %>%
-    mutate(counted = factor(counted, levels = c("candidates", "structures", "plausible_structures"))) %>%
+    pivot_longer(c(candidates, structures), names_to = "counted", values_to = "n") %>%
     ggplot(aes(x = pmin(n, 10))) +
     geom_bar() +
     facet_wrap(~ counted) +
-    scale_x_continuous(breaks = 0:10) +
+    scale_x_continuous(breaks = 1:10) +
     labs(x = "Per ion (10 = 10 or more)", y = "Ions") +
     theme_minimal()
 ```
 
-Why do ions have no plausible candidate? The HMDB status and exclusion
-class of their candidates:
+## Checks
 
-```{r no-plausible}
+The HMDB status of the candidates, counted once per ion with its best
+status. An ion without status has no candidate with a status in the
+release (e.g. identifiers that HMDB no longer uses).
+
+```{r check-status}
 candidate_table %>%
-    semi_join(filter(ion_summary, plausible_structures == 0), by = "ionIdx") %>%
-    count(hmdb_status, on_exclusion_list = !is.na(exclusion_class), name = "candidates") %>%
-    arrange(desc(candidates))
+    group_by(ionIdx) %>%
+    summarise(best_status = status_levels[min(c(match(hmdb_status, status_levels), Inf), na.rm = TRUE)]) %>%
+    count(best_status, name = "ions")
+```
+
+The candidates on the exclusion list, with their class:
+
+```{r check-exclusion}
+candidate_table %>%
+    filter(!is.na(exclusion_class)) %>%
+    select(ionIdx, name, hmdb_id, exclusion_class)
 ```
 
 Two examples: ion 1 (acetone or propanal, same formula) and the ion of
@@ -323,7 +326,7 @@ citric acid (252).
 ```{r examples}
 candidate_table %>%
     filter(ionIdx %in% c(1, 252)) %>%
-    select(ionIdx, name, hmdb_id, structure_group, hmdb_status, exclusion_class, plausible)
+    select(ionIdx, name, hmdb_id, structure_group, hmdb_status, exclusion_class)
 ```
 
 ## Write the annotation
