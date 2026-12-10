@@ -141,28 +141,31 @@ Steps (checkpoint ✋):
 7. `07_transform` ✋: non-positive values, log2, technical replicates
    averaged; biological replicates are kept (decision 2026-12-04); floor at 2 % of the ion median (decision 2026-12-10). (done)
 8. `08_metabolite_annotation`: via the client. (done 2026-12-10: HMDB candidates kept unchanged; identifiers, structure groups, HMDB status and exclusion class retrieved; no mass search, by decision)
-9. `09_model_choice` ✋: batch covariate justified by Shorthouse's Methods
-   (no value-level batch correction) and the residual batch effect (median
-   29 % of variance within MDAMB231); histology and co-mutation covariates.
-10. `10_differential_nrf2`: limma.
-11. `11_changed_metabolites`.
-12. `12_nrf2_metabolites` ✋: CollecTRI/OmniPath NFE2L2 targets → enzymes →
-    reactions → metabolites, Reactome NRF2 and glutathione sets; overlap
-    with measured ions, then with significant ions; literature check by the
-    maintainer.
+9. `09_model_choice` ✋: (done 2026-12-10: batch and STK11 as covariates;
+   histology, KRAS, TP53 left out)
+10. `10_differential_nrf2`: limma on one value per cell line (decision
+    2026-12-10, after the replicate-model audit). (done: 29 ions at FDR 5 %)
+11. `11_changed_metabolites`: FDR < 0.05, no fold-change cutoff; ions with
+    all candidates (annotation level 4). (done)
+12. `12_nrf2_metabolites` ✋: NFE2L2 targets (CollecTRI; CollecTRI2
+    additions marked) → human reactions → metabolites → ions by structure;
+    MetSigDB over-representation over all human pathway sets. (done:
+    glutathione synthesis via GCLC/GSS; Reactome "Glutathione synthesis and
+    recycling" ranks first of 1,280 sets)
 
-Audits (separate from the pipeline): NRF2 activity from DepMap expression
-(CollecTRI, decoupleR); model comparison (`audit_replicate_model.Rmd`,
-built 2026-12-10: blocked model vs line means); switch to the Cherkaoui et al.
-data (kept for the reviewer question, not used unless convincing).
+Audits (separate from the pipeline, run by name): model comparison
+(`audit_replicate_model.Rmd`, done 2026-12-10: line means calibrated, the
+blocked model is not); NRF2 activity from DepMap expression
+(`audit_nrf2_activity.Rmd`, done 2026-12-10: NRF2-altered lines have higher
+NFE2L2 activity); switch to the Cherkaoui et al. data (not needed for now).
 
-NFE2L2 targets on 2026.11.27 (`op_relations(con, "NFE2L2", predicates =
-"biolink:affects", object_aspect_qualifier = "expression")`, NFE2L2 as
-subject, human): 1,172 distinct targets over all sources; collectri2 882,
-pathwaycommons 391, collectri 70, signor 29, spike 16, transmir 16,
-dorothea 13, trrust 13. An earlier figure of about 353 was an artefact of a
-`LIMIT 400` in an exploratory query (it stopped alphabetically at FBXO30).
-Step 12 decides which sources count as evidence.
+NFE2L2 targets on 2026.11.27 (step 12, human): CollecTRI 205, CollecTRI2
+1,132, 171 in both. (An earlier count over all sources and predicates is
+superseded.)
+
+Next: literature backing of `docs/claims_to_support.md` (in progress),
+full reproducibility run of steps 01–12 in a fresh clone, the figure
+`figures/cancer-cell-lines/` (draft built 2026-12-10).
 
 ## Not planned now
 
