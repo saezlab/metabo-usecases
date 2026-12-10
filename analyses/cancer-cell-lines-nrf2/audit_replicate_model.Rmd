@@ -1,0 +1,204 @@
+---
+title: "NRF2 cancer cell lines, audit: biological replicates in the model"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+A side analysis, not a pipeline step. It informs the model choice (step 09):
+how should the biological replicates of a cell line enter limma?
+
+- **Blocked model** (decision 2026-12-04, README): every biological
+  replicate is a row, and `duplicateCorrelation()` tells limma how strongly
+  the replicates of one DepMap model are correlated (one consensus value for
+  all ions, step 06), so that they get less weight.
+- **Line means:** the biological replicates of each DepMap model are
+  averaged first, so every model is one row (as in Shorthouse et al., S9).
+
+Both models have the NRF2 group and the batch as terms. In the line-means
+model, a model whose biological replicates are in several batches gets the
+batch with most of them (this affects only NCI-H441).
+
+Three checks:
+
+1. **Permutation test:** with random NRF2 labels there is no real effect.
+   A model with correct p-values then gives p < 0.05 for about 5 % of the
+   ions, and Benjamini-Hochberg finds any ion at FDR < 5 % in at most 5 % of
+   the permutations.
+2. **Real labels:** how far the two models agree on the NRF2 result.
+3. **Spread:** are the ions whose spread the floor of step 07 increased most
+   among the significant ions?
+
+The decision is not made from the number of significant ions.
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(limma)
+
+config <- yaml::read_yaml(here::here("analyses", "cancer-cell-lines-nrf2", "config", "config.yml"))
+derived_dir <- here::here(config$derived_directory)
+
+log2_values <- readRDS(file.path(derived_dir, "07_log2_values.rds"))
+ion_replacements <- readr::read_tsv(file.path(derived_dir, "07_ion_floor.tsv"), show_col_types = FALSE)
+selected <- readr::read_tsv(file.path(derived_dir, "06_sample_selection.tsv"), show_col_types = FALSE) %>%
+    filter(selected)
+ion_names <- readr::read_tsv(file.path(derived_dir, "01_ion_annotations.tsv"), show_col_types = FALSE) %>%
+    group_by(ionIdx) %>%
+    summarise(first_annotation = first(name), candidates = n())
+
+log2_values <- log2_values[selected$sample, ]
+dim(log2_values)
+```
+
+## The two models
+
+```{r models}
+# Line means: one row per DepMap model, with the batch of most of its
+# biological replicates.
+model_batch <- selected %>%
+    count(depmap_model, batch) %>%
+    group_by(depmap_model) %>%
+    slice_max(n, n = 1, with_ties = FALSE) %>%
+    ungroup() %>%
+    select(depmap_model, batch)
+
+sums <- rowsum(log2_values, group = selected$depmap_model)
+line_means <- sums / as.vector(table(selected$depmap_model)[rownames(sums)])
+line_info <- tibble(depmap_model = rownames(line_means)) %>%
+    left_join(model_batch, by = "depmap_model")
+
+# Both functions take the DepMap models of the NRF2 group and return one
+# p-value and log2 fold change per ion.
+fit_blocked <- function(nrf2_models) {
+    nrf2 <- selected$depmap_model %in% nrf2_models
+    design <- model.matrix(~ nrf2 + batch, data = selected)
+    correlation <- duplicateCorrelation(t(log2_values), design, block = selected$depmap_model)
+    fit <- eBayes(lmFit(t(log2_values), design, block = selected$depmap_model,
+                        correlation = correlation$consensus.correlation))
+    tibble(logFC = fit$coefficients[, "nrf2TRUE"], p = fit$p.value[, "nrf2TRUE"])
+}
+
+fit_line_means <- function(nrf2_models) {
+    nrf2 <- line_info$depmap_model %in% nrf2_models
+    design <- model.matrix(~ nrf2 + batch, data = line_info)
+    fit <- eBayes(lmFit(t(line_means), design))
+    tibble(logFC = fit$coefficients[, "nrf2TRUE"], p = fit$p.value[, "nrf2TRUE"])
+}
+
+all_models <- unique(selected$depmap_model)
+nrf2_models <- unique(selected$depmap_model[selected$nrf2_altered])
+c(models = length(all_models), nrf2_models = length(nrf2_models), rows_blocked = nrow(log2_values),
+  rows_line_means = nrow(line_means))
+```
+
+## 1. Permutation test
+
+The NRF2 label is given at random to as many DepMap models as are in the
+NRF2 group; all biological replicates of a model keep the same label. 200
+permutations, about 3 s each.
+
+```{r permutations, cache = FALSE}
+set.seed(1)
+permutations <- bind_rows(lapply(1:200, function(i) {
+    random_models <- sample(all_models, length(nrf2_models))
+    bind_rows(blocked = fit_blocked(random_models), `line means` = fit_line_means(random_models),
+              .id = "model") %>%
+        group_by(model) %>%
+        summarise(share_p_below_0.05 = mean(p < 0.05), ions_fdr_below_0.05 = sum(p.adjust(p, "BH") < 0.05)) %>%
+        mutate(permutation = i)
+}))
+```
+
+Per model: the mean share of ions with p < 0.05 (expected 5 %), and the share
+of permutations with at least one ion at FDR < 5 % (expected at most 5 %).
+
+```{r permutation-summary}
+permutations %>%
+    group_by(model) %>%
+    summarise(mean_share_p_below_0.05 = mean(share_p_below_0.05),
+              permutations_with_fdr_hit = mean(ions_fdr_below_0.05 > 0),
+              mean_ions_fdr_below_0.05 = mean(ions_fdr_below_0.05),
+              most_ions_fdr_below_0.05 = max(ions_fdr_below_0.05))
+```
+
+The share of ions with p < 0.05 in every permutation; the dashed line is the
+expected 5 %.
+
+```{r permutation-plot, fig.width = 7, fig.height = 3.5}
+ggplot(permutations, aes(x = share_p_below_0.05, fill = model)) +
+    geom_histogram(bins = 40, alpha = 0.6, position = "identity") +
+    geom_vline(xintercept = 0.05, linetype = "dashed") +
+    labs(x = "Share of ions with p < 0.05 (random NRF2 labels)", y = "Permutations", fill = NULL) +
+    theme_minimal()
+```
+
+## 2. Real labels
+
+```{r real}
+real <- bind_cols(
+    tibble(ionIdx = as.integer(colnames(log2_values))),
+    rename_with(fit_blocked(nrf2_models), ~ paste0(.x, "_blocked")),
+    rename_with(fit_line_means(nrf2_models), ~ paste0(.x, "_line_means"))
+) %>%
+    mutate(fdr_blocked = p.adjust(p_blocked, "BH"),
+           fdr_line_means = p.adjust(p_line_means, "BH")) %>%
+    left_join(ion_names, by = "ionIdx")
+
+c(logFC_correlation = cor(real$logFC_blocked, real$logFC_line_means),
+  fdr_below_0.05_blocked = sum(real$fdr_blocked < 0.05),
+  fdr_below_0.05_line_means = sum(real$fdr_line_means < 0.05),
+  both = sum(real$fdr_blocked < 0.05 & real$fdr_line_means < 0.05))
+```
+
+The log2 fold changes of both models, coloured by which model finds the ion
+at FDR < 5 %:
+
+```{r real-plot, fig.width = 7, fig.height = 4.5}
+real %>%
+    mutate(significant = case_when(
+        fdr_blocked < 0.05 & fdr_line_means < 0.05 ~ "both",
+        fdr_blocked < 0.05 ~ "blocked only",
+        fdr_line_means < 0.05 ~ "line means only",
+        TRUE ~ "neither"
+    )) %>%
+    ggplot(aes(x = logFC_line_means, y = logFC_blocked, colour = significant)) +
+    geom_point(size = 1) +
+    geom_abline(linetype = "dashed") +
+    scale_colour_manual(values = c(both = "firebrick", `blocked only` = "orange",
+                                   `line means only` = "steelblue", neither = "grey80")) +
+    labs(x = "log2 fold change, line means", y = "log2 fold change, blocked", colour = NULL) +
+    theme_minimal()
+```
+
+## 3. Ions whose spread the floor increased
+
+The ratio of the spread after and before the floor of step 07 (`sd_ratio`;
+1 = unchanged), for the ions with the largest increase, and whether they are
+significant in either model.
+
+```{r spread}
+real %>%
+    left_join(select(ion_replacements, ionIdx, replaced_replicates, sd_ratio), by = "ionIdx") %>%
+    arrange(desc(sd_ratio)) %>%
+    select(ionIdx, first_annotation, sd_ratio, replaced_replicates, fdr_blocked, fdr_line_means) %>%
+    head(20)
+```
+
+How many of the significant ions had any replaced value at all:
+
+```{r spread-significant}
+real %>%
+    left_join(select(ion_replacements, ionIdx, replaced_replicates, sd_ratio), by = "ionIdx") %>%
+    pivot_longer(c(fdr_blocked, fdr_line_means), names_to = "model", values_to = "fdr") %>%
+    filter(fdr < 0.05) %>%
+    group_by(model) %>%
+    summarise(significant_ions = n(), with_replaced_values = sum(replaced_replicates > 0),
+              highest_sd_ratio = max(sd_ratio))
+```
+
+```{r session}
+sessionInfo()
+```

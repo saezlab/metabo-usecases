@@ -11,9 +11,13 @@ replicates (step 06) into the values for the statistics: log2, with the
 technical replicates averaged. The log2 is not defined for values of zero or
 below, so the step first decides how to handle them.
 
-**Open decision:** half-minimum imputation or a floor at 5 % of each
-ion's median. This step shows both side by side; `config.yml`
-(`transform: method`) selects the one that is written.
+**Decision (2026-12-10):** a floor at 2 % of each ion's median
+(`config.yml`, `transform`). Half-minimum, the common imputation, is shown
+next to it as the comparison. A 2 % floor changes few positive values
+(0.03 % of all values) and keeps the spread of the affected ions close to
+their spread before. Half-minimum increases it clearly (section *Spread of
+the affected ions*). The 2 % is our choice (M11); 1 % and 5 % were also
+considered.
 
 ```{r setup, message = FALSE}
 library(dplyr)
@@ -98,7 +102,7 @@ tibble(ion = if_else(affected, "with values <= 0", "all values > 0"), lowest_pos
   positive value of the ion. Only those values change. This is the common
   imputation for values below the detection limit, also in MetaProViz
   (`docs/literature_statements.md`, V4).
-- **Floor at 5 %:** every value below 5 % of the ion's median is raised to
+- **Floor at 2 %:** every value below 2 % of the ion's median is raised to
   that floor. This changes the values of zero or below **and** the positive
   values just above zero, which are as uncertain (section above).
 
@@ -278,7 +282,7 @@ bind_rows(lapply(names(replaced), function(option) {
   the floor also raises low positive values, so it changes somewhat more.
 - **How low:** half-minimum puts the replaced values far below the rest of
   the ion (several log2 units more than usual); the floor limits the
-  distance to log2(20), about 4.3.
+  distance to log2(1 / 0.02), about 5.6.
 - **Spread:** half-minimum increases the spread of many affected ions
   clearly; the floor only slightly.
 - **Technical replicates:** where only one injection of a pair was replaced,
@@ -318,7 +322,10 @@ ion_replacements <- tibble(
     replacement_value = replacement_value,
     replaced_replicates = colSums(replaced_in_replicate),
     replaced_percent_nrf2 = 100 * colMeans(replaced_in_replicate[selected$nrf2_altered, ]),
-    replaced_percent_comparison = 100 * colMeans(replaced_in_replicate[!selected$nrf2_altered, ])
+    replaced_percent_comparison = 100 * colMeans(replaced_in_replicate[!selected$nrf2_altered, ]),
+    # Spread over all injections after / before (values <= 0 left out before);
+    # 1 for ions without replaced values.
+    sd_ratio = apply(log2(replaced[[chosen]]), 2, sd) / apply(raw, 2, function(x) sd(log2(x[x > 0])))
 )
 
 c(ions_without = sum(ion_replacements$replaced_replicates == 0),

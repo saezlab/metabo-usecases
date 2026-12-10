@@ -14,7 +14,8 @@ The exploratory analysis of the same data stays in
 **Status (2026-12-10):** steps 01–07 run. Steps 01–04 ran on beauty (5–30 s each; step 04
 downloads about 600 MB of DepMap files on its first run). Step 05
 (MetaProViz 5.1.0 from devel, commit 746508c, about 80 s) and steps 06–07 were last run on a laptop. Next:
-the maintainer's decision on step 07, then the metabolite annotation.
+the metabolite annotation (08); the model choice (09) waits for the
+replicate-model audit (`audit_replicate_model.Rmd`).
 
 **Licence note.** The batch labels of the injections come from the
 GitHub repository of Shorthouse et al.
@@ -56,6 +57,13 @@ the files stay local and are not committed
   likely benign variant (AlphaMissense) without a DepMap driver flag is in
   neither group. This affects NCIH661 (KEAP1 V168I) and VMCUB1 (KEAP1 E307Q,
   not lung).
+- **2026-12-10, values of zero or below:** every value below 2 % of the
+  ion's median is raised to that floor before the log2 (step 07). The
+  common half-minimum imputation puts the replaced values far below the
+  rest of an ion, because the lowest positive values are close to zero here,
+  and clearly increases the spread of the affected ions. The 2 % floor changes
+  191 positive values (0.03 % of all values) and keeps the spread close to
+  before. The fraction is our choice; 1 % and 5 % were compared.
 
 ## Steps
 
@@ -67,7 +75,13 @@ the files stay local and are not committed
 | 04 | `04_genotypes.Rmd`: DepMap 24Q4 status of KEAP1, NFE2L2 and the candidate co-mutation genes KRAS, STK11, TP53 (variants, homozygous deletions), mutation burden, NRF2 group | `04_gene_status.tsv`, `04_gene_variants.tsv` |
 | 05 | `05_qc.Rmd`: flags (no removals): injection totals, technical and biological replicate agreement, outliers and MDA-MB-231 CV per ion (both with MetaProViz), exclusion candidates (outlier and low agreement), non-positive values per ion | `05_ion_flags.tsv`; `05_sample_flags.tsv`, `05_line_flags.tsv` (not in git: the authors' sample labels) |
 | 06 | `06_sample_selection.Rmd`: excluded biological replicates, lines without batch or genotype, uncertain NRF2 status, lung lines, balance of the NRF2 group, `duplicateCorrelation()` | `06_sample_selection.tsv` (not in git: the authors' labels) |
-| 07 | `07_transform.Rmd`: values of zero or below, half-minimum compared with a floor at 5 % of the ion's median (decision open; `config.yml` selects), log2, mean of the technical replicates | `07_ion_floor.tsv`; `07_log2_values.rds` (not in git) |
+| 07 | `07_transform.Rmd`: values of zero or below, floor at 2 % of the ion's median, compared with half-minimum, log2, mean of the technical replicates | `07_ion_floor.tsv`; `07_log2_values.rds` (not in git) |
+
+Audits (side analyses that inform a decision; not steps, run only by name):
+
+| Audit | Notebook | Informs |
+|---|---|---|
+| `replicate-model` | `audit_replicate_model.Rmd`: blocked model (all biological replicates, `duplicateCorrelation()`) against line means; permutation test of the p-values, agreement on the real NRF2 labels, ions whose spread the floor increased | model choice (09) |
 
 ## Inputs
 
@@ -87,6 +101,7 @@ From the repository root (on beauty: inside `nix-shell -p pandoc`, with
 ```sh
 Rscript analyses/cancer-cell-lines-nrf2/run_pipeline.R          # all steps
 Rscript analyses/cancer-cell-lines-nrf2/run_pipeline.R 01       # one step
+Rscript analyses/cancer-cell-lines-nrf2/run_pipeline.R replicate-model   # an audit
 ```
 
 Reports go to `analyses/cancer-cell-lines-nrf2/output/` (gitignored).

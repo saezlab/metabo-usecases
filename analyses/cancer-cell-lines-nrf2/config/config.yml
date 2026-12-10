@@ -75,8 +75,8 @@ sample_selection:
 
 # Transformation (step 07)
 transform:
-  # How values of zero or below are handled: "half_minimum" or "floor".
-  # Open decision of the maintainer; both are shown in step 07.
+  # How values of zero or below are handled: "half_minimum" or "floor"
+  # (decision 2026-12-10: floor at 2 % of the ion median; README).
   method: "floor"
   # For "floor": lowest value an ion can take, as a fraction of its median.
-  floor_fraction: 0.05
+  floor_fraction: 0.02

@@ -139,7 +139,7 @@ Steps (checkpoint ✋):
 6. `06_sample_selection` ✋: one table for every biological replicate, one
    universal rule set. (done)
 7. `07_transform` ✋: non-positive values, log2, technical replicates
-   averaged; biological replicates are kept (decision 2026-12-04). (built, decision open)
+   averaged; biological replicates are kept (decision 2026-12-04); floor at 2 % of the ion median (decision 2026-12-10). (done)
 8. `08_metabolite_annotation`: via the client.
 9. `09_model_choice` ✋: batch covariate justified by Shorthouse's Methods
    (no value-level batch correction) and the residual batch effect (median
@@ -152,7 +152,8 @@ Steps (checkpoint ✋):
     maintainer.
 
 Audits (separate from the pipeline): NRF2 activity from DepMap expression
-(CollecTRI, decoupleR); model comparison; switch to the Cherkaoui et al.
+(CollecTRI, decoupleR); model comparison (`audit_replicate_model.Rmd`,
+built 2026-12-10: blocked model vs line means); switch to the Cherkaoui et al.
 data (kept for the reviewer question, not used unless convincing).
 
 NFE2L2 targets on 2026.11.27 (`op_relations(con, "NFE2L2", predicates =

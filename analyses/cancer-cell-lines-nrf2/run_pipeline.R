@@ -9,6 +9,10 @@
 #   Rscript analyses/cancer-cell-lines-nrf2/run_pipeline.R          # all steps
 #   Rscript analyses/cancer-cell-lines-nrf2/run_pipeline.R 01       # selected steps
 #   Rscript analyses/cancer-cell-lines-nrf2/run_pipeline.R --list   # show steps
+#   Rscript analyses/cancer-cell-lines-nrf2/run_pipeline.R replicate-model   # an audit
+#
+# Audits are side analyses that inform a decision; they are not part of the
+# steps and run only when named.
 #
 # Rendering needs pandoc on the PATH (on beauty: nix-shell -p pandoc).
 
@@ -22,27 +26,33 @@ steps <- c(
     "07" = "07_transform.Rmd"
 )
 
+audits <- c(
+    "replicate-model" = "audit_replicate_model.Rmd"
+)
+notebooks <- c(steps, audits)
+
 pipeline_dir <- here::here("analyses", "cancer-cell-lines-nrf2")
 report_dir <- file.path(pipeline_dir, "output")
 
 args <- commandArgs(trailingOnly = TRUE)
 if ("--list" %in% args) {
     cat(paste(names(steps), steps), sep = "\n")
+    cat("Audits:", paste(names(audits), audits), sep = "\n")
     quit(status = 0)
 }
 selected <- if (length(args)) args else names(steps)
-unknown <- setdiff(selected, names(steps))
+unknown <- setdiff(selected, names(notebooks))
 if (length(unknown)) stop("Unknown step(s): ", paste(unknown, collapse = ", "))
 if (!rmarkdown::pandoc_available()) stop("pandoc not found; on beauty run inside nix-shell -p pandoc")
 
 for (id in selected) {
-    message(sprintf("[%s] %s: rendering %s", format(Sys.time(), "%H:%M:%S"), id, steps[[id]]))
+    message(sprintf("[%s] %s: rendering %s", format(Sys.time(), "%H:%M:%S"), id, notebooks[[id]]))
     started <- Sys.time()
     callr::r(
         function(input, output_dir) {
             rmarkdown::render(input, output_dir = output_dir, envir = new.env(), quiet = TRUE)
         },
-        args = list(input = file.path(pipeline_dir, steps[[id]]), output_dir = report_dir),
+        args = list(input = file.path(pipeline_dir, notebooks[[id]]), output_dir = report_dir),
         show = FALSE
     )
     message(sprintf("[%s] %s: done in %.0f s", format(Sys.time(), "%H:%M:%S"), id,
