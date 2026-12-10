@@ -1,0 +1,266 @@
+---
+title: "NRF2 cancer cell lines 09: model choice"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+This step decides which terms the model of the NRF2 comparison (step 10)
+gets besides the NRF2 group. Candidates:
+
+- **Batch** (planned since 2026-12-04, README).
+- **Histology** of the lung lines (adenocarcinoma, squamous, neuroendocrine,
+  other).
+- **Co-mutations:** KRAS, STK11 and TP53 (step 04; G11).
+
+A term is worth including if it is a **confounder**: it changes the
+metabolome **and** is distributed unevenly between the NRF2 and the
+comparison group. Then, without it, part of its effect would be attributed
+to NRF2. Each candidate gets three checks:
+
+1. **Association with NRF2:** how often it occurs in both groups (Fisher's
+   exact test).
+2. **Effect on the metabolome:** the number of ions it changes at 5 % false
+   discovery rate, in a model that already contains NRF2 and batch.
+3. **Overlap with NRF2:** the variance inflation factor (VIF) of the NRF2
+   term when the candidate is added. 1 means no overlap; the higher, the
+   less precisely the NRF2 effect can be estimated.
+
+The NRF2 effect itself is not looked at here, so that the choice of terms
+cannot be steered by the result.
+
+All checks use one value per DepMap model (the mean of its biological
+replicates). The replicate-model audit (`audit_replicate_model.Rmd`) showed
+that this gives correct p-values; whether step 10 uses it is decided
+separately (README).
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(limma)
+
+config <- yaml::read_yaml(here::here("analyses", "cancer-cell-lines-nrf2", "config", "config.yml"))
+derived_dir <- here::here(config$derived_directory)
+
+log2_values <- readRDS(file.path(derived_dir, "07_log2_values.rds"))
+selected <- readr::read_tsv(file.path(derived_dir, "06_sample_selection.tsv"), show_col_types = FALSE) %>%
+    filter(selected)
+log2_values <- log2_values[selected$sample, ]
+```
+
+## One row per DepMap model
+
+The mean of the biological replicates of each model. A model whose
+replicates are in several batches gets the batch with most of them (this
+affects only NCI-H441).
+
+```{r line-means}
+sums <- rowsum(log2_values, group = selected$depmap_model)
+line_means <- sums / as.vector(table(selected$depmap_model)[rownames(sums)])
+
+model_batch <- selected %>%
+    count(depmap_model, batch) %>%
+    group_by(depmap_model) %>%
+    slice_max(n, n = 1, with_ties = FALSE) %>%
+    ungroup() %>%
+    select(depmap_model, batch)
+
+models <- selected %>%
+    distinct(depmap_model, histology, KRAS, STK11, TP53, nrf2_altered) %>%
+    left_join(model_batch, by = "depmap_model")
+models <- models[match(rownames(line_means), models$depmap_model), ]
+
+stopifnot(identical(models$depmap_model, rownames(line_means)), !anyDuplicated(models$depmap_model))
+c(models = nrow(models), nrf2_models = sum(models$nrf2_altered), ions = ncol(line_means))
+```
+
+## The three checks
+
+```{r check-functions}
+# 1. Association with NRF2: counts per group and Fisher's exact test.
+association <- function(term) {
+    counts <- table(models[[term]], models$nrf2_altered, dnn = c(term, "nrf2_altered"))
+    list(counts = counts, fisher_p = fisher.test(counts)$p.value)
+}
+
+# 2. Effect on the metabolome: ions changed by `term` at 5 % FDR, in a model
+# with NRF2, batch and `term` (F-test over all coefficients of `term`).
+ions_changed <- function(term, base = c("nrf2_altered", "batch")) {
+    design <- model.matrix(reformulate(c(base, term)), data = models)
+    fit <- eBayes(lmFit(t(line_means), design))
+    columns <- grep(paste0("^", term), colnames(design))
+    result <- topTable(fit, coef = columns, number = Inf, sort.by = "none")
+    sum(result$adj.P.Val < 0.05)
+}
+
+# 3. Overlap with NRF2: VIF of the NRF2 term given the other terms.
+nrf2_vif <- function(terms) {
+    if (!length(terms)) return(1)
+    others <- model.matrix(reformulate(terms), data = models)
+    r2 <- summary(lm(as.numeric(models$nrf2_altered) ~ others - 1))$r.squared
+    1 / (1 - r2)
+}
+```
+
+## Batch
+
+Shorthouse et al. corrected the values for injection order and confluency
+and removed peaks that depended on batch or plate, but did not correct the
+values for batch (S3–S6). In MDA-MB-231, grown in every batch, the batch
+still explained a median 29 % of the variance per ion (step 03). Batch is
+therefore a term in the model unless it has no effect in the selected lung
+lines.
+
+The NRF2 models per batch:
+
+```{r batch-association}
+batch_check <- association("batch")
+batch_check$counts
+c(fisher_p = batch_check$fisher_p)
+```
+
+Ions changed by batch (model with NRF2 and batch), and the VIF of NRF2 with
+batch in the model:
+
+```{r batch-effect}
+c(ions_changed_by_batch = ions_changed("batch", base = "nrf2_altered"),
+  vif_nrf2 = nrf2_vif("batch"))
+```
+
+## Histology
+
+```{r histology-association}
+histology_check <- association("histology")
+histology_check$counts
+c(fisher_p = histology_check$fisher_p)
+```
+
+```{r histology-effect}
+c(ions_changed_by_histology = ions_changed("histology"),
+  vif_nrf2 = nrf2_vif(c("batch", "histology")))
+```
+
+## Co-mutations
+
+KRAS, STK11 and TP53, each altered or not (step 04, rule D19).
+
+```{r co-mutations}
+co_mutations <- c("KRAS", "STK11", "TP53")
+
+for (gene in co_mutations) {
+    check <- association(gene)
+    print(check$counts)
+    cat("fisher_p:", signif(check$fisher_p, 2), "\n\n")
+}
+
+tibble(
+    term = co_mutations,
+    fisher_p = sapply(co_mutations, function(gene) association(gene)$fisher_p),
+    ions_changed = sapply(co_mutations, ions_changed),
+    vif_nrf2 = sapply(co_mutations, function(gene) nrf2_vif(c("batch", gene)))
+)
+```
+
+## Summary
+
+All candidates side by side, and the VIF of NRF2 if all of them are in the
+model together.
+
+```{r summary}
+candidates <- c("batch", "histology", co_mutations)
+
+summary_table <- tibble(
+    term = candidates,
+    fisher_p = sapply(candidates, function(term) association(term)$fisher_p),
+    ions_changed = sapply(candidates, function(term) {
+        ions_changed(term, base = setdiff(c("nrf2_altered", "batch"), term))
+    }),
+    vif_nrf2 = sapply(candidates, function(term) nrf2_vif(unique(c("batch", term))))
+)
+summary_table
+
+c(vif_nrf2_all_terms = nrf2_vif(candidates),
+  residual_df_all_terms = nrow(models) - ncol(model.matrix(reformulate(c("nrf2_altered", candidates)), data = models)))
+```
+
+How the NRF2 lines are spread over the levels of each candidate. A
+confounder would show clearly different NRF2 shares between its levels.
+
+```{r composition-plot, fig.width = 9, fig.height = 4.5}
+models %>%
+    mutate(across(all_of(candidates), as.character)) %>%
+    pivot_longer(all_of(candidates), names_to = "term", values_to = "level") %>%
+    mutate(term = factor(term, levels = candidates)) %>%
+    ggplot(aes(x = level, fill = nrf2_altered)) +
+    geom_bar() +
+    facet_wrap(~ term, scales = "free_x", nrow = 1) +
+    labs(x = NULL, y = "DepMap models", fill = "NRF2 altered") +
+    theme_minimal() +
+    theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+The p-values of each candidate term over all ions (same models as in the
+summary). Without an effect, p-values are uniform: a flat histogram at the
+dashed line. A peak at small p-values means the term changes ions.
+
+```{r pvalue-plot, fig.width = 9, fig.height = 4}
+term_pvalues <- function(term, base) {
+    design <- model.matrix(reformulate(c(base, term)), data = models)
+    fit <- eBayes(lmFit(t(line_means), design))
+    columns <- grep(paste0("^", term), colnames(design))
+    topTable(fit, coef = columns, number = Inf, sort.by = "none")$P.Value
+}
+
+pvalues <- bind_rows(lapply(candidates, function(term) {
+    tibble(term = term, p = term_pvalues(term, setdiff(c("nrf2_altered", "batch"), term)))
+})) %>%
+    mutate(term = factor(term, levels = candidates))
+
+ggplot(pvalues, aes(x = p)) +
+    geom_histogram(breaks = seq(0, 1, 0.05)) +
+    geom_hline(yintercept = ncol(line_means) / 20, linetype = "dashed") +
+    scale_x_continuous(breaks = c(0, 0.5, 1)) +
+    facet_wrap(~ term, nrow = 1) +
+    labs(x = "p-value per ion", y = "Ions") +
+    theme_minimal()
+```
+
+The share of ions with an effect, estimated from these p-values (1 minus
+limma's `propTrueNull()`, the estimated share of ions without an effect). It
+also counts weak effects that do not reach 5 % FDR on their own.
+
+```{r share-affected}
+pvalues %>%
+    group_by(term) %>%
+    summarise(
+        ions_fdr_5 = sum(p.adjust(p, "BH") < 0.05),
+        share_with_effect = round(1 - propTrueNull(p), 2)
+    )
+```
+
+## Reading
+
+- **Batch** changes many ions and is unevenly spread over the NRF2 groups
+  (Batch6 has no NRF2 line). It stays in the model, as planned.
+- **Histology** changes some ions but is not associated with NRF2: not a
+  confounder. Including it would only remove some noise, at the cost of four
+  coefficients (one of them for a single line, "Other").
+- **KRAS** and **TP53** have flat p-value histograms: no detectable effect,
+  no reason to include them.
+- **STK11** has no single ion at 5 % FDR, but an excess of small p-values
+  (many weak effects) and the strongest association with NRF2 of the
+  co-mutations (9 of 21 STK11-altered lines are NRF2-altered, 14 of 62
+  others). It is the only candidate that could confound the NRF2 contrast.
+  The co-occurrence of KEAP1 and STK11 mutations in lung adenocarcinoma is
+  described in the literature (claim G14).
+
+Including a term changes the NRF2 estimate only little in precision: the
+VIF of NRF2 is between 1.59 (batch only) and 1.77 (all candidates).
+
+**Decision:** pending.
+
+```{r session}
+sessionInfo()
+```

@@ -35,6 +35,7 @@ found.
 | G11 | KRAS, STK11 and TP53 are relevant co-mutations of KEAP1/NFE2L2 in lung cancer (candidate covariates). | 04, config | to back | |
 | G12 | NRF2 pathway alterations are frequent in lung cancer (in our data: 25 of 28 altered lines are lung). | 04 | data (04); literature to back | |
 | G13 | A missense variant that AlphaMissense classes as likely benign and DepMap does not flag as a likely driver is not sufficient evidence for NRF2 activation; such lines are in neither group. | 06 | our choice; to back with G9 | |
+| G14 | KEAP1 and STK11 mutations co-occur in lung adenocarcinoma (STK11 as a possible confounder of the NRF2 contrast). | 09 | to back | candidate: Skoulidis et al. 2015, Cancer Discov, PMID 26069186 (KRAS-mutant subsets; KEAP1 enriched in the KRAS/STK11 subset) |
 
 ## Cell lines
 

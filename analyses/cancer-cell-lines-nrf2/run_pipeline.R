@@ -24,7 +24,8 @@ steps <- c(
     "05" = "05_qc.Rmd",
     "06" = "06_sample_selection.Rmd",
     "07" = "07_transform.Rmd",
-    "08" = "08_metabolite_annotation.Rmd"
+    "08" = "08_metabolite_annotation.Rmd",
+    "09" = "09_model_choice.Rmd"
 )
 
 audits <- c(
