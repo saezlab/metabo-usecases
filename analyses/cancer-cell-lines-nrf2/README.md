@@ -82,7 +82,7 @@ the files stay local and are not committed
 | 05 | `05_qc.Rmd`: flags (no removals): injection totals, technical and biological replicate agreement, outliers and MDA-MB-231 CV per ion (both with MetaProViz), exclusion candidates (outlier and low agreement), non-positive values per ion | `05_ion_flags.tsv`; `05_sample_flags.tsv`, `05_line_flags.tsv` (not in git: the authors' sample labels) |
 | 06 | `06_sample_selection.Rmd`: excluded biological replicates, lines without batch or genotype, uncertain NRF2 status, lung lines, balance of the NRF2 group, `duplicateCorrelation()` | `06_sample_selection.tsv` (not in git: the authors' labels) |
 | 07 | `07_transform.Rmd`: values of zero or below, floor at 2 % of the ion's median, compared with half-minimum, log2, mean of the technical replicates | `07_ion_floor.tsv`; `07_log2_values.rds` (not in git) |
-| 08 | `08_metabolite_annotation.Rmd`: the HMDB candidates of each ion in OmniPath Metabo (release 2026.11.27, `omnipath.client`): entity, InChIKey, ChEBI, KEGG; structure groups (shared InChIKey first block); HMDB status and exclusion class as checks (the annotations stay unchanged) | `08_ion_candidates.tsv`, `08_ion_summary.tsv`, `08_omnipath_release.json` |
+| 08 | `08_metabolite_annotation.Rmd`: the HMDB candidates of each ion in OmniPath Metabo (release 2026.11.27, `omnipath.client`): entity, InChIKey, ChEBI, KEGG; structure groups (shared InChIKey first block); HMDB status and exclusion class as columns (the annotations stay unchanged); MetaProViz `compare_pk()` UpSet plot of the identifiers per ion before and after | `08_ion_candidates.tsv`, `08_ion_summary.tsv`, `08_omnipath_release.json` |
 
 Audits (side analyses that inform a decision; not steps, run only by name):
 

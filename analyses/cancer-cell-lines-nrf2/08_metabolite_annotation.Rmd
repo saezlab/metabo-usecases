@@ -16,15 +16,17 @@ OmniPath Metabo knows about it:
 2. **Structure:** candidates of an ion with the same structure (first block
    of the InChIKey: connectivity, without stereochemistry and charge) are
    marked as one structure group.
-3. **Information for checks,** from the same release: the HMDB status of the
+3. **Information,** from the same release: the HMDB status of the
    metabolite and its class on the exclusion list.
 
-No candidate is removed, ranked or added (decision 2026-12-10).
+No candidate is removed, ranked or added (decision 2026-12-10). The plot at
+the end compares the identifiers per ion before (published) and after this
+step.
 
 ```{r setup, message = FALSE}
 library(dplyr)
 library(tidyr)
-library(ggplot2)
+library(MetaProViz)
 library(omnipath.client)
 
 config <- yaml::read_yaml(here::here("analyses", "cancer-cell-lines-nrf2", "config", "config.yml"))
@@ -97,26 +99,11 @@ c(hmdb_ids = n_distinct(candidates$hmdb_id),
   with_several_entities = sum(entities_per_id$entities > 1))
 ```
 
-The identifiers that are not in the release:
-
-```{r not-found}
-candidates %>%
-    filter(!hmdb_id %in% hmdb_entities$hmdb_id) %>%
-    select(ionIdx, hmdb, name, formula)
-```
-
-Many HMDB identifiers belong to more than one entity. Two examples: acetone
-and citric acid. OmniPath Metabo keeps charge states as separate entities
-(citric acid, citrate anion), and some records of metabolic models have no
-InChIKey and were not merged with the main entity ("Citrate", acetone from
-iMM1415). This is why the candidates are grouped by structure below, not by
-entity.
-
-```{r several-entities}
-hmdb_entities %>%
-    filter(hmdb_id %in% c("HMDB0001659", "HMDB0000094")) %>%
-    select(hmdb_id, entity_n, label)
-```
+Many HMDB identifiers belong to more than one entity: OmniPath Metabo keeps
+charge states as separate entities (citric acid, citrate anion), and some
+records of metabolic models have no InChIKey and were not merged with the
+main entity. This is why the candidates are grouped by structure below, not
+by entity.
 
 ## Identifiers and structure
 
@@ -149,6 +136,8 @@ collapse_ids <- function(x) if (length(x)) paste(sort(unique(x)), collapse = ";"
 
 candidate_identifiers <- hmdb_entities %>%
     left_join(entity_identifiers, by = "entity_n", relationship = "many-to-many") %>%
+    # Sorted so that the label is always that of the lowest entity number.
+    arrange(hmdb_id, entity_n) %>%
     group_by(hmdb_id) %>%
     summarise(
         entities = n_distinct(entity_n),
@@ -159,29 +148,16 @@ candidate_identifiers <- hmdb_entities %>%
         kegg = collapse_ids(id[ns %in% "kegg"])
     )
 
-# Does any candidate have more than one structure?
-c(candidates = nrow(candidate_identifiers),
-  without_inchikey = sum(is.na(candidate_identifiers$structure)),
-  several_structures = sum(grepl(";", candidate_identifiers$structure)))
 ```
 
-Some candidates have more than one structure. These are forms of the same
-compound with a different connectivity, e.g. the open chain and the ring
-of a sugar, or two tautomers:
-
-```{r several-structures}
-candidate_identifiers %>%
-    filter(grepl(";", structure)) %>%
-    select(hmdb_id, omnipath_label, entities, structure) %>%
-    head(10)
-```
-
-Therefore, within an ion, candidates are put into one **structure group** if
-they share at least one structure (directly or through another candidate).
+Some candidates have more than one structure (e.g. the open chain and the
+ring of a sugar). Therefore, within an ion, candidates are put into one
+**structure group** if they share at least one structure (directly or
+through another candidate).
 
 ## HMDB status and exclusion list
 
-Two pieces of information, retrieved for checks only; they change nothing.
+Two pieces of information, retrieved as columns; they change nothing.
 
 **HMDB status**, as stored in the release (source `hmdb`): *quantified* or
 *detected* means the metabolite has been measured in human samples;
@@ -221,13 +197,11 @@ candidate_information <- hmdb_entities %>%
         exclusion_class = collapse_ids(exclusion_class[!is.na(exclusion_class)])
     )
 
-count(candidate_information, hmdb_status)
-count(candidate_information, exclusion_class)
 ```
 
 All retrieved information in one table, one row per ion and candidate:
 
-```{r candidates-table}
+```{r candidates-table, warning = FALSE}
 candidate_table <- candidates %>%
     left_join(candidate_identifiers, by = "hmdb_id") %>%
     left_join(candidate_information, by = "hmdb_id") %>%
@@ -260,12 +234,14 @@ candidate_table <- candidate_table %>%
            inchikey, structure, structure_group, chebi, kegg, kegg_published, hmdb_status,
            exclusion_class)
 
-nrow(candidate_table)
+# Scrollable preview.
+DT::datatable(candidate_table, options = list(scrollX = TRUE, scrollY = "300px", pageLength = 50))
 ```
 
-## How ambiguous are the ions?
+## Before and after
 
-Per ion: the number of candidates and of structure groups (`structures`).
+Per ion: the number of candidates and of structure groups (`structures`),
+written as the ion summary.
 
 ```{r ion-summary}
 ion_summary <- candidate_table %>%
@@ -278,56 +254,48 @@ ion_summary <- candidate_table %>%
     left_join(select(ions, ionIdx, mz), by = "ionIdx")
 
 stopifnot(nrow(ion_summary) == nrow(ions))
-
-bind_rows(
-    count(ion_summary, per_ion = pmin(candidates, 4), name = "ions") %>% mutate(counted = "candidates"),
-    count(ion_summary, per_ion = pmin(structures, 4), name = "ions") %>% mutate(counted = "structures")
-) %>%
-    mutate(per_ion = if_else(per_ion == 4, "4 or more", as.character(per_ion))) %>%
-    pivot_wider(names_from = per_ion, values_from = ions, values_fill = 0) %>%
-    select(counted, any_of(c("1", "2", "3", "4 or more")))
 ```
 
-```{r ion-summary-plot, fig.width = 7, fig.height = 3.5}
-ion_summary %>%
-    pivot_longer(c(candidates, structures), names_to = "counted", values_to = "n") %>%
-    ggplot(aes(x = pmin(n, 10))) +
-    geom_bar() +
-    facet_wrap(~ counted) +
-    scale_x_continuous(breaks = 1:10) +
-    labs(x = "Per ion (10 = 10 or more)", y = "Ions") +
-    theme_minimal()
-```
+Which identifiers each ion has, counting an identifier if at least one of
+its candidates has it. `HMDB` and `KEGG_published` come from Shorthouse et
+al. (before), `InChIKey`, `ChEBI` and `KEGG_OmniPath` from this step
+(after). MetaProViz `compare_pk()` draws the combinations as an UpSet plot;
+the bars are split by whether the candidates of an ion have one structure or
+several.
 
-## Checks
+```{r compare-identifiers, fig.width = 9, fig.height = 5.5, message = FALSE, warning = FALSE}
+# "yes" if any candidate of the ion has the identifier, NA otherwise.
+any_id <- function(x) if (any(!is.na(x))) "yes" else NA_character_
 
-The HMDB status of the candidates, counted once per ion with its best
-status. An ion without status has no candidate with a status in the
-release (e.g. identifiers that HMDB no longer uses).
-
-```{r check-status}
-candidate_table %>%
+ion_identifiers <- candidate_table %>%
     group_by(ionIdx) %>%
-    summarise(best_status = status_levels[min(c(match(hmdb_status, status_levels), Inf), na.rm = TRUE)]) %>%
-    count(best_status, name = "ions")
+    summarise(
+        HMDB = any_id(hmdb),
+        KEGG_published = any_id(kegg_published),
+        InChIKey = any_id(inchikey),
+        ChEBI = any_id(chebi),
+        KEGG_OmniPath = any_id(kegg),
+        Class = if_else(n_distinct(structure_group) == 1, "one structure", "several structures"),
+        TrivialName = first(name)
+    ) %>%
+    as.data.frame()
+
+identifier_overlap <- compare_pk(
+    data = list(Ions = ion_identifiers),
+    metadata_info = list(Ions = c("HMDB", "KEGG_published", "InChIKey", "ChEBI", "KEGG_OmniPath")),
+    plot_name = "Identifiers per ion",
+    save_plot = NULL,
+    save_table = NULL,
+    print_plot = FALSE
+)
+identifier_overlap$upset_plot
 ```
 
-The candidates on the exclusion list, with their class:
-
-```{r check-exclusion}
-candidate_table %>%
-    filter(!is.na(exclusion_class)) %>%
-    select(ionIdx, name, hmdb_id, exclusion_class)
-```
-
-Two examples: ion 1 (acetone or propanal, same formula) and the ion of
-citric acid (252).
-
-```{r examples}
-candidate_table %>%
-    filter(ionIdx %in% c(1, 252)) %>%
-    select(ionIdx, name, hmdb_id, structure_group, hmdb_status, exclusion_class)
-```
+How to read it: each column is one combination of identifiers (black dots),
+the bar above it the number of ions with exactly this combination. Columns
+with `KEGG_OmniPath` but without `KEGG_published` are ions that gained a
+KEGG identifier in this step; the reverse are ions whose published KEGG
+identifier is not on any of their OmniPath Metabo entities.
 
 ## Write the annotation
 
