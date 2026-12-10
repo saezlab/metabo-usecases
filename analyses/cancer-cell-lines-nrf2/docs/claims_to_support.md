@@ -36,6 +36,8 @@ found.
 | G12 | NRF2 pathway alterations are frequent in lung cancer (in our data: 25 of 28 altered lines are lung). | 04 | data (04); literature to back | |
 | G13 | A missense variant that AlphaMissense classes as likely benign and DepMap does not flag as a likely driver is not sufficient evidence for NRF2 activation; such lines are in neither group. | 06 | our choice; to back with G9 | |
 | G14 | KEAP1 and STK11 mutations co-occur in lung adenocarcinoma (STK11 as a possible confounder of the NRF2 contrast). | 09 | to back | candidate: Skoulidis et al. 2015, Cancer Discov, PMID 26069186 (KRAS-mutant subsets; KEAP1 enriched in the KRAS/STK11 subset) |
+| G15 | NRF2 induces the serine synthesis enzymes (PHGDH, PSAT1, SHMT2) through ATF4, not directly. | 12 | to back | candidate: DeNicola et al. 2015, Nat Genet, PMID 26482881 |
+| G16 | NRF2 targets of glutathione synthesis (GCLC, GCLM, GSS), cystine import (SLC7A11) and NADPH production (G6PD, PGD); KEAP1 loss or NFE2L2 gain keeps NRF2 active. | 12, chat | to back | candidates: Hayes & Dinkova-Kostova 2014, Trends Biochem Sci, PMID 24647116; Singh et al. 2006, PLoS Med, PMID 17020408; targets also in CollecTRI (data, 12) |
 
 ## Cell lines
 

@@ -1,0 +1,309 @@
+---
+title: "NRF2 cancer cell lines 12: NRF2 knowledge in OmniPath Metabo"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+Which measured ions can NRF2 reach through its target genes, and are the
+changed ions (step 11) among them? The path is taken from OmniPath Metabo
+(release of step 08):
+
+1. **Target genes of NFE2L2** (the gene of NRF2), human, from CollecTRI.
+   The release holds two versions: CollecTRI, the published collection, is
+   the main source; targets only in CollecTRI2, a newer and larger
+   collection, are marked as additions (decision 2026-12-10).
+2. **Reactions** that a target enables (`enabled_by`, human), e.g. from Rhea
+   and KEGG.
+3. **Metabolites** of these reactions (`has_input`, `has_output`).
+4. **Ions:** a metabolite reaches an ion if it has the structure (first
+   block of the InChIKey) of one of the ion's candidates (step 08). The
+   structure ignores charge, so a reaction's L-glutamate(1−) reaches the
+   ion annotated as glutamic acid.
+
+Metabolites on the exclusion list (cofactors and similar, step 08) are
+marked, not removed: glutathione is on it, and it is the centre of the
+NRF2 response.
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(omnipath.client)
+
+config <- yaml::read_yaml(here::here("analyses", "cancer-cell-lines-nrf2", "config", "config.yml"))
+derived_dir <- here::here(config$derived_directory)
+
+candidates <- readr::read_tsv(file.path(derived_dir, "08_ion_candidates.tsv"), show_col_types = FALSE)
+results <- readr::read_tsv(file.path(derived_dir, "10_nrf2_results.tsv"), show_col_types = FALSE)
+changed <- readr::read_tsv(file.path(derived_dir, "11_changed_ions.tsv"), show_col_types = FALSE)
+c(ions = nrow(results), changed = nrow(changed))
+```
+
+## Open the release
+
+As in step 08: the data root comes from `OMNIPATH_DATA_ROOT`, and the step
+stops if the database is not the one recorded in `config.yml`.
+
+```{r connect, message = FALSE}
+stopifnot(nzchar(Sys.getenv("OMNIPATH_DATA_ROOT")))
+spill_dir <- here::here(config$omnipath$spill_directory)
+dir.create(spill_dir, recursive = TRUE, showWarnings = FALSE)
+
+con <- op_connect(
+    database = Sys.getenv("OMNIPATH_DATA_ROOT"),
+    release = config$omnipath$release,
+    temp_directory = spill_dir,
+    memory_limit = config$omnipath$memory_limit
+)
+
+identity <- op_database_info(con)
+stopifnot(identical(identity$sha256, config$omnipath$release_sha256))
+unlist(identity[c("release", "built_at", "sha256")])
+
+# SQL helpers: lists for IN (...); the values come from the release itself.
+sql <- function(...) as_tibble(op_sql(con, paste0(...)))
+int_list <- function(x) paste(unique(x), collapse = ", ")
+str_list <- function(x) paste0("'", gsub("'", "''", unique(x)), "'", collapse = ", ")
+```
+
+## 1. Target genes of NFE2L2
+
+Relations from NFE2L2 to its target genes in human, with the collection
+each comes from.
+
+```{r targets}
+targets <- sql(
+    "SELECT o.label AS target,
+            bool_or(list_contains(r.resources, 'collectri')) AS collectri,
+            bool_or(list_contains(r.resources, 'collectri2')) AS collectri2
+     FROM relation r
+     JOIN entity s ON s.entity_n = r.subject_n
+     JOIN entity o ON o.entity_n = r.object_n
+     WHERE s.label = 'NFE2L2' AND r.taxon = '9606'
+       AND list_has_any(r.resources, ['collectri', 'collectri2'])
+     GROUP BY o.label"
+)
+count(targets, collectri, collectri2)
+```
+
+## 2. Reactions of the targets
+
+Human reactions enabled by a target. Not every target is an enzyme or
+transporter; most are not.
+
+```{r reactions}
+reactions <- sql(
+    "SELECT DISTINCT r.subject_n AS reaction_n, s.label AS reaction, o.label AS enzyme
+     FROM relation r
+     JOIN entity s ON s.entity_n = r.subject_n
+     JOIN entity o ON o.entity_n = r.object_n
+     WHERE r.subject_type = 'molecular_activity' AND r.predicate = 'enabled_by'
+       AND r.taxon = '9606' AND o.label IN (", str_list(targets$target), ")"
+)
+c(reactions = n_distinct(reactions$reaction_n), enzymes = n_distinct(reactions$enzyme))
+```
+
+## 3. Metabolites of the reactions
+
+Inputs and outputs of these reactions, with the structure (first InChIKey
+block) of each metabolite and its exclusion class.
+
+```{r metabolites}
+participants <- sql(
+    "SELECT DISTINCT r.subject_n AS reaction_n, r.object_n AS chem_n, o.label AS metabolite,
+            o.entity_key AS chem_key
+     FROM relation r JOIN entity o ON o.entity_n = r.object_n
+     WHERE r.predicate IN ('has_input', 'has_output') AND r.object_type = 'chemical_entity'
+       AND r.subject_n IN (", int_list(reactions$reaction_n), ")"
+)
+
+structures <- sql(
+    "SELECT DISTINCT entity_n AS chem_n, substr(id, 1, 14) AS structure
+     FROM entity_identifier WHERE ns = 'inchikey' AND entity_n IN (", int_list(participants$chem_n), ")"
+)
+
+exclusion <- sql(
+    "SELECT entity_key AS chem_key, string_agg(DISTINCT exclusion_class, ';') AS exclusion_class
+     FROM exclusion_metabolite WHERE entity_key IN (", str_list(participants$chem_key), ")
+     GROUP BY entity_key"
+)
+
+c(metabolites = n_distinct(participants$chem_n),
+  with_structure = n_distinct(structures$chem_n),
+  on_exclusion_list = nrow(exclusion))
+
+op_disconnect(con)
+```
+
+## 4. From metabolites to measured ions
+
+```{r links}
+ion_structures <- candidates %>%
+    select(ionIdx, candidate = name, structure) %>%
+    separate_rows(structure, sep = ";") %>%
+    distinct()
+
+links <- participants %>%
+    inner_join(structures, by = "chem_n", relationship = "many-to-many") %>%
+    inner_join(ion_structures, by = "structure", relationship = "many-to-many") %>%
+    inner_join(reactions, by = "reaction_n", relationship = "many-to-many") %>%
+    left_join(targets, by = c(enzyme = "target")) %>%
+    left_join(exclusion, by = "chem_key") %>%
+    left_join(select(results, ionIdx, logFC, adj.P.Val), by = "ionIdx") %>%
+    mutate(changed = ionIdx %in% changed$ionIdx) %>%
+    distinct(ionIdx, candidate, metabolite, structure, enzyme, collectri, collectri2, reaction,
+             exclusion_class, logFC, adj.P.Val, changed)
+
+nrow(links)
+```
+
+How many ions each version reaches, and how many of them changed. If NRF2
+targets and the changed ions had nothing to do with each other, the share
+of changed ions among the reached ions would be about the share among all
+ions (Fisher's exact test, one-sided).
+
+```{r reach}
+reach <- function(version) {
+    reached <- unique(links$ionIdx[links[[version]]])
+    is_reached <- results$ionIdx %in% reached
+    is_changed <- results$ionIdx %in% changed$ionIdx
+    version_targets <- targets$target[targets[[version]]]
+    tibble(
+        version = version,
+        n_targets = length(version_targets),
+        enzymes_with_reactions = n_distinct(reactions$enzyme[reactions$enzyme %in% version_targets]),
+        ions_reached = length(reached),
+        changed_reached = sum(is_reached & is_changed),
+        expected_by_chance = round(length(reached) * mean(is_changed), 1),
+        fisher_p = signif(fisher.test(table(is_reached, is_changed), alternative = "greater")$p.value, 2)
+    )
+}
+
+bind_rows(reach("collectri"), reach("collectri2"))
+```
+
+## Changed ions reached by NRF2 targets
+
+Per changed ion: the targets that reach it, from CollecTRI and only from
+CollecTRI2.
+
+```{r changed-table}
+collapse <- function(x) paste(sort(unique(x)), collapse = ", ")
+
+changed_links <- links %>%
+    filter(changed) %>%
+    group_by(ionIdx, logFC, adj.P.Val) %>%
+    summarise(
+        metabolites = collapse(metabolite),
+        exclusion_class = collapse(na.omit(exclusion_class)),
+        targets_collectri = collapse(enzyme[collectri]),
+        targets_collectri2_only = collapse(enzyme[!collectri]),
+        .groups = "drop"
+    ) %>%
+    arrange(desc(logFC))
+
+changed_links %>%
+    mutate(logFC = round(logFC, 2), adj.P.Val = signif(adj.P.Val, 2)) %>%
+    DT::datatable(options = list(scrollX = TRUE, scrollY = "400px", pageLength = 50))
+```
+
+Changed ions that no NFE2L2 target reaches:
+
+```{r not-reached}
+changed %>%
+    filter(!ionIdx %in% links$ionIdx) %>%
+    transmute(ionIdx, logFC = round(logFC, 2), names)
+```
+
+## Network
+
+NFE2L2 targets (left) that reach a changed ion (right) through a reaction.
+Targets are coloured by collection: CollecTRI, or only CollecTRI2 (an
+addition). Ions are ordered by log2 fold change and coloured by it; a
+square marks an ion with a metabolite on the exclusion list.
+
+```{r network, fig.width = 10, fig.height = 12}
+ion_nodes <- changed_links %>%
+    left_join(select(changed, ionIdx, names, candidates), by = "ionIdx") %>%
+    arrange(desc(logFC)) %>%
+    mutate(
+        y = rev(seq(0, 1, length.out = n())),
+        # First candidate; "+n": n more candidates with the same mass.
+        label = paste0(gsub('"+', "'", sub(";.*", "", names)),
+                       if_else(candidates > 1, paste0(" (+", candidates - 1, ")"), ""), " (ion ", ionIdx, ")"),
+        excluded = exclusion_class != ""
+    )
+
+link_pairs <- links %>%
+    filter(changed) %>%
+    distinct(enzyme, collectri, ionIdx) %>%
+    left_join(select(ion_nodes, ionIdx, y_ion = y), by = "ionIdx")
+
+# Targets are placed in the order of the ions they reach, to avoid crossings.
+target_nodes <- link_pairs %>%
+    group_by(enzyme, collectri) %>%
+    summarise(order = mean(y_ion), .groups = "drop") %>%
+    arrange(desc(order), enzyme) %>%
+    mutate(
+        y = rev(seq(0, 1, length.out = n())),
+        collection = if_else(collectri, "CollecTRI", "CollecTRI2 only")
+    )
+
+link_pairs <- link_pairs %>%
+    left_join(select(target_nodes, enzyme, y_target = y, collection), by = "enzyme")
+
+ggplot() +
+    geom_segment(data = link_pairs, aes(x = 0, xend = 1, y = y_target, yend = y_ion, colour = collection),
+                 alpha = 0.35) +
+    geom_text(data = target_nodes, aes(x = -0.02, y = y, label = enzyme, colour = collection),
+              hjust = 1, size = 2.8, fontface = "bold") +
+    geom_point(data = ion_nodes, aes(x = 1, y = y, fill = logFC, shape = excluded), size = 5) +
+    geom_text(data = ion_nodes, aes(x = 1.04, y = y, label = label), hjust = 0, size = 3.2) +
+    scale_colour_manual(values = c(CollecTRI = "#B2182B", `CollecTRI2 only` = "grey55"), name = "NFE2L2 target in") +
+    scale_fill_gradient2(low = "#2166AC", mid = "white", high = "#B2182B", midpoint = 0, name = "log2 fold change") +
+    scale_shape_manual(values = c(`FALSE` = 21, `TRUE` = 22), name = "On exclusion list") +
+    annotate("text", x = c(-0.1, 1), y = 1.04, label = c("NFE2L2 targets", "changed ions"), fontface = "bold") +
+    coord_cartesian(xlim = c(-0.35, 1.75), clip = "off") +
+    theme_void() +
+    theme(legend.position = "bottom", legend.box = "vertical")
+```
+
+## Reading
+
+- **Glutathione synthesis is the clearest link.** CollecTRI targets connect
+  three changed ions in one pathway: GCLC makes γ-glutamylcysteine from
+  glutamate and cysteine, GSS adds glycine to make glutathione. Glutamate
+  is lower, the products are higher. CollecTRI2 adds GGT1 and CHAC1, which
+  break glutathione down to cysteinylglycine, also higher.
+- **Over all ions there is no clear enrichment.** The changed ions are not
+  significantly more frequent among the ions that NFE2L2 targets reach than
+  among all ions (table above). Many reached ions are general metabolites
+  (glutamate, cofactors) that many enzymes touch, and most changed ions
+  are not reached at all.
+- **Changed ions without a link** (e.g. 6-hydroxy-FAD, orotidylic acid,
+  phosphoserine) have no reaction of an NFE2L2 target in the release. For
+  phosphoserine, the serine synthesis enzymes (PHGDH, PSAT1) are described
+  as regulated through ATF4, not as direct NFE2L2 targets.
+- The links are possibilities from prior knowledge, not measured fluxes: a
+  reached ion may change for other reasons.
+
+## Write the links
+
+All links from NFE2L2 targets to measured ions, and the identity of the
+release.
+
+```{r write}
+links %>%
+    arrange(ionIdx, enzyme, metabolite, structure, candidate, reaction) %>%
+    readr::write_tsv(file.path(derived_dir, "12_nrf2_ion_links.tsv"))
+jsonlite::write_json(
+    identity[c("release", "built_at", "built_by", "database_format", "query_layer", "code_version", "sha256")],
+    file.path(derived_dir, "12_omnipath_release.json"), auto_unbox = TRUE, pretty = TRUE
+)
+```
+
+```{r session}
+sessionInfo()
+```
