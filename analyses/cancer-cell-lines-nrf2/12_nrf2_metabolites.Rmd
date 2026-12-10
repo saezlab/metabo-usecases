@@ -22,6 +22,11 @@ changed ions (step 11) among them? The path is taken from OmniPath Metabo
    structure ignores charge, so a reaction's L-glutamate(1−) reaches the
    ion annotated as glutamic acid.
 
+A second, independent route uses the metabolite sets of MetSigDB in the
+same release (pathways of KEGG, Reactome and WikiPathways): are the changed
+ions over-represented in NRF2 and glutathione sets, compared with all human
+pathway sets?
+
 Metabolites on the exclusion list (cofactors and similar, step 08) are
 marked, not removed: glutathione is on it, and it is the centre of the
 NRF2 response.
@@ -134,6 +139,20 @@ c(metabolites = n_distinct(participants$chem_n),
   with_structure = n_distinct(structures$chem_n),
   on_exclusion_list = nrow(exclusion))
 
+# MetSigDB: human pathway sets that contain a structure of a measured ion.
+ion_structure_list <- candidates %>%
+    separate_rows(structure, sep = ";") %>%
+    filter(!is.na(structure), nchar(structure) == 14) %>%
+    pull(structure)
+
+pathway_members <- sql(
+    "SELECT DISTINCT resource, set_source_id, set_label, metabolite_structure_key AS structure
+     FROM metsigdb_membership
+     WHERE set_type = 'pathway' AND organism = 9606
+       AND metabolite_structure_key IN (", str_list(ion_structure_list), ")"
+)
+c(sets = n_distinct(pathway_members$set_source_id))
+
 op_disconnect(con)
 ```
 
@@ -217,6 +236,78 @@ changed %>%
     transmute(ionIdx, logFC = round(logFC, 2), names)
 ```
 
+## MetSigDB: NRF2 and glutathione sets
+
+An ion belongs to a set if one of its candidates has a structure in the set.
+For each human pathway set with at least three measured ions: how many of
+its ions changed, against the share among all ions that are in any set of
+the same resource (one-sided Fisher's exact test, Benjamini–Hochberg over
+all sets). The NRF2 and glutathione sets of `config.yml` are marked.
+
+```{r metsigdb}
+set_ions <- pathway_members %>%
+    inner_join(ion_structures %>% distinct(ionIdx, structure), by = "structure", relationship = "many-to-many") %>%
+    distinct(resource, set_source_id, set_label, ionIdx)
+
+ora <- set_ions %>%
+    group_by(resource) %>%
+    mutate(universe = list(unique(ionIdx))) %>%
+    group_by(resource, set_source_id, set_label) %>%
+    summarise(
+        ions = n_distinct(ionIdx),
+        changed_ions = sum(unique(ionIdx) %in% changed$ionIdx),
+        universe = universe[1],
+        .groups = "drop"
+    ) %>%
+    filter(ions >= 3) %>%
+    rowwise() %>%
+    mutate(
+        universe_size = length(universe),
+        universe_changed = sum(universe %in% changed$ionIdx),
+        p = fisher.test(matrix(c(changed_ions, ions - changed_ions,
+                                 universe_changed - changed_ions,
+                                 universe_size - ions - universe_changed + changed_ions), nrow = 2),
+                        alternative = "greater")$p.value
+    ) %>%
+    ungroup() %>%
+    select(-universe) %>%
+    mutate(fdr = p.adjust(p, "BH"),
+           nrf2_set = set_source_id %in% config$metsigdb_nrf2_sets,
+           rank = rank(p, ties.method = "min")) %>%
+    arrange(p)
+
+c(sets_tested = nrow(ora), fdr_below_0.05 = sum(ora$fdr < 0.05))
+```
+
+The predefined NRF2 and glutathione sets, with their rank among all sets:
+
+```{r metsigdb-nrf2-sets}
+ora %>%
+    filter(nrf2_set) %>%
+    transmute(resource, set_source_id, set_label, ions, changed_ions, rank,
+              p = signif(p, 2), fdr = signif(fdr, 2))
+```
+
+The 15 sets with the lowest p-values:
+
+```{r metsigdb-top}
+ora %>%
+    slice_head(n = 15) %>%
+    transmute(rank, resource, set_label, ions, changed_ions, nrf2_set, p = signif(p, 2), fdr = signif(fdr, 2))
+```
+
+Which changed ions are in the NRF2 and glutathione sets:
+
+```{r metsigdb-ions}
+set_ions %>%
+    filter(set_source_id %in% config$metsigdb_nrf2_sets, ionIdx %in% changed$ionIdx) %>%
+    left_join(select(changed, ionIdx, logFC, names), by = "ionIdx") %>%
+    group_by(ionIdx, logFC, names) %>%
+    summarise(sets = paste(sort(unique(set_source_id)), collapse = ", "), .groups = "drop") %>%
+    mutate(names = substr(names, 1, 60), logFC = round(logFC, 2)) %>%
+    arrange(desc(logFC))
+```
+
 ## Network
 
 NFE2L2 targets (left) that reach a changed ion (right) through a reaction.
@@ -288,6 +379,14 @@ ggplot() +
   as regulated through ATF4, not as direct NFE2L2 targets.
 - The links are possibilities from prior knowledge, not measured fluxes: a
   reached ion may change for other reasons.
+- **MetSigDB points to the same pathway, independently of CollecTRI.** Over
+  all human pathway sets, glutathione synthesis and the gamma-glutamyl
+  cycle are among the most over-represented sets of changed ions (table
+  above), carried by γ-glutamylcysteine, glutathione, cysteinylglycine,
+  glycine and glutamate. Other top sets (glutathione conjugation, maresin
+  and protectin conjugates) share these metabolites. The Reactome sets
+  about NFE2L2 signalling contain few metabolites and no changed ion; one
+  (R-HSA-9818027) has fewer than three measured ions and is not tested.
 
 ## Write the links
 
@@ -298,6 +397,9 @@ release.
 links %>%
     arrange(ionIdx, enzyme, metabolite, structure, candidate, reaction) %>%
     readr::write_tsv(file.path(derived_dir, "12_nrf2_ion_links.tsv"))
+ora %>%
+    arrange(p, resource, set_source_id) %>%
+    readr::write_tsv(file.path(derived_dir, "12_metsigdb_ora.tsv"))
 jsonlite::write_json(
     identity[c("release", "built_at", "built_by", "database_format", "query_layer", "code_version", "sha256")],
     file.path(derived_dir, "12_omnipath_release.json"), auto_unbox = TRUE, pretty = TRUE

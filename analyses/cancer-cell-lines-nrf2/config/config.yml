@@ -101,3 +101,14 @@ model:
 changed:
   fdr: 0.05            # Benjamini-Hochberg adjusted p-value of step 10
   min_abs_log2fc: 0    # no fold-change cutoff
+
+# MetSigDB sets about NRF2 and glutathione (step 12, human), highlighted in
+# the over-representation check over all human pathway sets.
+metsigdb_nrf2_sets:
+  - hsa00480        # KEGG: Glutathione metabolism
+  - R-HSA-174403    # Reactome: Glutathione synthesis and recycling
+  - R-HSA-9755511   # Reactome: KEAP1-NFE2L2 pathway
+  - R-HSA-9759194   # Reactome: Nuclear events mediated by NFE2L2
+  - R-HSA-9818027   # Reactome: NFE2L2 regulating anti-oxidant/detoxification enzymes
+  - WP100           # WikiPathways: Glutathione metabolism
+  - WP4518          # WikiPathways: Gamma-glutamyl cycle for the biosynthesis and degradation of glutathione

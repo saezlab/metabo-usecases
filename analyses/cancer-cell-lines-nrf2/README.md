@@ -111,7 +111,7 @@ the files stay local and are not committed
 | 09 | `09_model_choice.Rmd`: candidate model terms besides NRF2 (batch, histology, KRAS, STK11, TP53), one value per DepMap model: association with NRF2 (Fisher), effect on the ions (limma F-test, share of ions with an effect), VIF of NRF2; decision: batch and STK11 | none (report only) |
 | 10 | `10_differential_nrf2.Rmd`: limma on one value per DepMap model (mean of its biological replicates), `~ NRF2 + batch + STK11`; checks (variance against intensity, p-value histogram); MetaProViz volcano plot | `10_nrf2_results.tsv` |
 | 11 | `11_changed_metabolites.Rmd`: changed ions (FDR < 0.05, no fold-change cutoff) with all candidates, annotation ambiguity, HMDB status and exclusion class | `11_changed_ions.tsv` |
-| 12 | `12_nrf2_metabolites.Rmd`: NFE2L2 targets (CollecTRI; CollecTRI2 additions marked) → human reactions they enable → metabolites → measured ions by structure (release 2026.11.27, beauty only); enrichment of changed ions; plot of targets and changed ions | `12_nrf2_ion_links.tsv`, `12_omnipath_release.json` |
+| 12 | `12_nrf2_metabolites.Rmd`: NFE2L2 targets (CollecTRI; CollecTRI2 additions marked) → human reactions they enable → metabolites → measured ions by structure (release 2026.11.27, beauty only); enrichment of changed ions; plot of targets and changed ions; MetSigDB over-representation over all human pathway sets, NRF2 and glutathione sets marked (`config$metsigdb_nrf2_sets`) | `12_nrf2_ion_links.tsv`, `12_metsigdb_ora.tsv`, `12_omnipath_release.json` |
 
 Audits (side analyses that inform a decision; not steps, run only by name):
 
