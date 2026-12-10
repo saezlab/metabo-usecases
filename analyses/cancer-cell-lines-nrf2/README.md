@@ -65,6 +65,12 @@ the files stay local and are not committed
   191 positive values (0.03 % of all values) and keeps the spread close to
   before. The fraction is our choice; 1 % and 5 % were compared.
 
+- **2026-12-10, metabolite annotation:** the HMDB candidates of Shorthouse
+  et al. are kept; OmniPath Metabo adds identifiers, structure groups and
+  plausibility flags, but no new candidates (no search by mass). A
+  candidate is plausible if its HMDB status is quantified, detected or
+  expected and it is not on the exclusion list of the release.
+
 ## Steps
 
 | Step | Notebook | Writes to `data/derived/cancer-cell-lines-nrf2/` |
@@ -76,7 +82,7 @@ the files stay local and are not committed
 | 05 | `05_qc.Rmd`: flags (no removals): injection totals, technical and biological replicate agreement, outliers and MDA-MB-231 CV per ion (both with MetaProViz), exclusion candidates (outlier and low agreement), non-positive values per ion | `05_ion_flags.tsv`; `05_sample_flags.tsv`, `05_line_flags.tsv` (not in git: the authors' sample labels) |
 | 06 | `06_sample_selection.Rmd`: excluded biological replicates, lines without batch or genotype, uncertain NRF2 status, lung lines, balance of the NRF2 group, `duplicateCorrelation()` | `06_sample_selection.tsv` (not in git: the authors' labels) |
 | 07 | `07_transform.Rmd`: values of zero or below, floor at 2 % of the ion's median, compared with half-minimum, log2, mean of the technical replicates | `07_ion_floor.tsv`; `07_log2_values.rds` (not in git) |
-| 08 | `08_metabolite_annotation.Rmd`: the HMDB candidates of each ion in OmniPath Metabo (release 2026.11.27, `omnipath.client`): entity, InChIKey, ChEBI, KEGG; structure groups (shared InChIKey first block); plausibility from HMDB status and the exclusion list (flags, nothing removed) | `08_ion_candidates.tsv`, `08_ion_summary.tsv`, `08_omnipath_release.json` |
+| 08 | `08_metabolite_annotation.Rmd`: the HMDB candidates of each ion in OmniPath Metabo (release 2026.11.27, `omnipath.client`): entity, InChIKey, ChEBI, KEGG; structure groups (shared InChIKey first block); plausibility from HMDB status (quantified, detected or expected) and the exclusion list (flags, nothing removed) | `08_ion_candidates.tsv`, `08_ion_summary.tsv`, `08_omnipath_release.json` |
 
 Audits (side analyses that inform a decision; not steps, run only by name):
 

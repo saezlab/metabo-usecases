@@ -221,8 +221,11 @@ count(candidate_plausibility, hmdb_status)
 count(candidate_plausibility, exclusion_class)
 ```
 
-A candidate counts as **plausible** if HMDB reports it as quantified or
-detected and it is not on the exclusion list.
+A candidate counts as **plausible** if HMDB reports it as quantified,
+detected or expected (decision 2026-12-10), i.e. not only predicted
+computationally, and it is not on the exclusion list. "Expected" is
+included because many lipids typical of cells (e.g. PC, PE and PG species)
+have only this status.
 
 ```{r candidates-table}
 candidate_table <- candidates %>%
@@ -230,7 +233,7 @@ candidate_table <- candidates %>%
     left_join(candidate_plausibility, by = "hmdb_id") %>%
     mutate(
         structure = coalesce(structure, hmdb_id),
-        plausible = hmdb_status %in% c("quantified", "detected") & is.na(exclusion_class)
+        plausible = hmdb_status %in% c("quantified", "detected", "expected") & is.na(exclusion_class)
     )
 
 # Structure groups within each ion: candidates that share a structure are
