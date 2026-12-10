@@ -118,6 +118,7 @@ Audits (side analyses that inform a decision; not steps, run only by name):
 | Audit | Notebook | Informs |
 |---|---|---|
 | `replicate-model` | `audit_replicate_model.Rmd`: blocked model (all biological replicates, `duplicateCorrelation()`) against line means; permutation test of the p-values, agreement on the real NRF2 labels, ions whose spread the floor increased | model choice (09) |
+| `nrf2-activity` | `audit_nrf2_activity.Rmd`: NFE2L2 activity from DepMap 24Q4 expression (CollecTRI, decoupleR ULM) in NRF2-altered against comparison lines; lines that do not fit; single target genes | NRF2 group (04, 06) |
 
 ## Inputs
 

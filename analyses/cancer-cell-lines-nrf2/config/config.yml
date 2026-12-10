@@ -38,6 +38,8 @@ depmap:
     Model.csv: {figshare_id: 51065297, md5: "675210d17675f3517b0ce39a3c274f16"}
     OmicsSomaticMutations.csv: {figshare_id: 51065732, md5: "7bdba347a1602fe96d5654a74d6e52f1"}
     OmicsAbsoluteCNGene.csv: {figshare_id: 51065303, md5: "16afffb33230de2fd13e15e753e28a9b"}
+    # Expression for the NRF2 activity audit (audit_nrf2_activity.Rmd)
+    OmicsExpressionProteinCodingGenesTPMLogp1.csv: {figshare_id: 51065489, md5: "71794802b750ce77c422dad0720a40af"}
 
 # Cell lines whose name EV1 does not annotate with Cellosaurus, assigned by hand
 manual_accessions:

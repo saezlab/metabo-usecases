@@ -1,0 +1,202 @@
+---
+title: "NRF2 cancer cell lines, audit: NRF2 activity from gene expression"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+The NRF2 group of the pipeline is defined by genotype (step 04): a KEAP1
+variant that changes the protein or a deletion, or a likely driver variant
+of NFE2L2. Not every such variant has to activate NRF2. This audit asks
+whether the lines of the NRF2 group show higher NRF2 activity in their gene
+expression, measured independently of the metabolomics: the expression of
+NFE2L2 target genes in DepMap RNA-seq.
+
+- **Expression:** DepMap 24Q4, `OmicsExpressionProteinCodingGenesTPMLogp1.csv`
+  (log2(TPM + 1), one row per DepMap model), the release of the genotypes.
+- **Targets:** CollecTRI through decoupleR (`get_collectri()`), the
+  collection used as main source in step 12.
+- **Activity:** decoupleR's univariate linear model (`run_ulm()`): per
+  line, the NFE2L2 targets' expression regressed on their mode of
+  regulation (+1 activated, −1 repressed); the t-value of the slope is the
+  activity score. Gene expression is centred per gene over the lines
+  compared, so the score is relative to these lines.
+
+The audit does not change the pipeline; it informs the reading of the NRF2
+group.
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+
+config <- yaml::read_yaml(here::here("analyses", "cancer-cell-lines-nrf2", "config", "config.yml"))
+raw_dir <- here::here(config$raw_directory)
+derived_dir <- here::here(config$derived_directory)
+
+selection <- readr::read_tsv(file.path(derived_dir, "06_sample_selection.tsv"), show_col_types = FALSE)
+variants <- readr::read_tsv(file.path(derived_dir, "04_gene_variants.tsv"), show_col_types = FALSE)
+```
+
+## Lines
+
+The 83 lung models of the comparison (step 06), and the lung line left out
+of it because its NRF2 status is uncertain (only a KEAP1 variant of unclear
+effect), to see where it falls.
+
+```{r lines}
+lines <- selection %>%
+    filter(selected | (excluded_by == "4 uncertain NRF2 status" & oncotree_lineage == "Lung")) %>%
+    distinct(cell_line, depmap_model, oncotree_lineage, KEAP1, NFE2L2, nrf2_altered, selected) %>%
+    group_by(depmap_model) %>%
+    slice(1) %>%
+    ungroup() %>%
+    mutate(group = case_when(
+        !selected ~ "uncertain (left out)",
+        nrf2_altered ~ "NRF2 altered",
+        TRUE ~ "comparison"
+    ),
+    alteration = case_when(
+        KEAP1 & NFE2L2 ~ "KEAP1 and NFE2L2",
+        KEAP1 ~ "KEAP1",
+        NFE2L2 ~ "NFE2L2",
+        TRUE ~ "none"
+    ))
+
+count(lines, group, alteration)
+```
+
+## Expression
+
+Downloaded from Figshare if missing and checked against Figshare's md5 sum.
+Only the rows of the lines above are kept.
+
+```{r expression}
+expression_file <- "OmicsExpressionProteinCodingGenesTPMLogp1.csv"
+figshare <- config$depmap$files[[expression_file]]
+path <- file.path(raw_dir, config$depmap$directory, expression_file)
+if (!file.exists(path)) {
+    options(timeout = max(3600, getOption("timeout")))
+    download.file(paste0(config$depmap$download_url, figshare$figshare_id), path, mode = "wb")
+}
+stopifnot(unname(tools::md5sum(path)) == figshare$md5)
+
+expression <- data.table::fread(path, data.table = FALSE)
+rownames(expression) <- expression[[1]]
+expression <- as.matrix(expression[intersect(lines$depmap_model, expression[[1]]), -1])
+
+# Column names are "SYMBOL (Entrez)"; keep the symbol.
+colnames(expression) <- sub(" \\(.*\\)$", "", colnames(expression))
+expression <- expression[, !duplicated(colnames(expression))]
+
+c(lines = nrow(lines), with_expression = nrow(expression), genes = ncol(expression))
+lines %>% filter(!depmap_model %in% rownames(expression))
+```
+
+## NFE2L2 activity
+
+```{r activity, message = FALSE, warning = FALSE}
+collectri <- decoupleR::get_collectri(organism = "human", split_complexes = FALSE)
+nfe2l2_targets <- collectri %>% filter(source == "NFE2L2")
+c(targets = nrow(nfe2l2_targets), measured = sum(nfe2l2_targets$target %in% colnames(expression)))
+
+# Genes in rows, lines in columns; each gene centred over the lines.
+centred <- t(expression)
+centred <- centred - rowMeans(centred)
+
+activity <- decoupleR::run_ulm(centred, net = nfe2l2_targets, .source = "source", .target = "target",
+                               .mor = "mor", minsize = 5) %>%
+    select(depmap_model = condition, activity = score, p_value) %>%
+    left_join(lines, by = "depmap_model")
+
+activity %>%
+    group_by(group) %>%
+    summarise(lines = n(), median_activity = round(median(activity), 2))
+```
+
+NRF2-altered against comparison lines (Wilcoxon rank-sum test):
+
+```{r activity-test}
+in_test <- filter(activity, group != "uncertain (left out)")
+wilcox.test(activity ~ nrf2_altered, data = in_test)
+```
+
+```{r activity-plot, fig.width = 7, fig.height = 4.5}
+ggplot(activity, aes(x = group, y = activity)) +
+    geom_boxplot(outlier.shape = NA, width = 0.5) +
+    geom_jitter(aes(colour = alteration), width = 0.15, height = 0, size = 2) +
+    scale_colour_manual(values = c(none = "grey60", KEAP1 = "#B2182B", NFE2L2 = "#2166AC",
+                                   `KEAP1 and NFE2L2` = "#762A83")) +
+    labs(x = NULL, y = "NFE2L2 activity (ULM score)", colour = "Alteration") +
+    theme_minimal()
+```
+
+## Lines that do not fit
+
+NRF2-altered lines with an activity below the median of the comparison
+lines, and comparison lines above the median of the NRF2-altered lines,
+with their KEAP1 and NFE2L2 variants.
+
+```{r misfits}
+comparison_median <- median(activity$activity[activity$group == "comparison"])
+altered_median <- median(activity$activity[activity$group == "NRF2 altered"])
+
+nrf2_variants <- variants %>%
+    filter(gene %in% c("KEAP1", "NFE2L2")) %>%
+    group_by(cell_line) %>%
+    summarise(variants = paste0(gene, " ", ProteinChange, " (", VariantInfo, ")", collapse = "; "))
+
+activity %>%
+    filter((group == "NRF2 altered" & activity < comparison_median) |
+           (group == "comparison" & activity > altered_median) |
+           group == "uncertain (left out)") %>%
+    left_join(nrf2_variants, by = "cell_line") %>%
+    transmute(cell_line, group, alteration, activity = round(activity, 2), variants) %>%
+    arrange(group, activity)
+```
+
+## Single target genes
+
+Four CollecTRI targets of NFE2L2 in glutathione synthesis, cystine import
+and detoxification (step 12), per group.
+
+```{r marker-genes, fig.width = 8, fig.height = 4}
+markers <- c("GCLC", "GCLM", "SLC7A11", "NQO1")
+
+as_tibble(expression[, markers], rownames = "depmap_model") %>%
+    pivot_longer(-depmap_model, names_to = "gene", values_to = "log2_tpm") %>%
+    left_join(select(lines, depmap_model, group), by = "depmap_model") %>%
+    mutate(gene = factor(gene, levels = markers)) %>%
+    ggplot(aes(x = group, y = log2_tpm)) +
+    geom_boxplot(outlier.shape = NA, width = 0.5) +
+    geom_jitter(width = 0.15, height = 0, size = 1, alpha = 0.6) +
+    facet_wrap(~ gene, nrow = 1, scales = "free_y") +
+    labs(x = NULL, y = "log2(TPM + 1)") +
+    theme_minimal() +
+    theme(axis.text.x = element_text(angle = 30, hjust = 1))
+```
+
+## Reading
+
+- **The genotype group agrees with the expression.** NRF2-altered lines
+  have a clearly higher NFE2L2 activity than the comparison lines (test
+  above), and the four single targets (GCLC, GCLM, SLC7A11, NQO1) are
+  higher too. This supports defining the NRF2 group by KEAP1 and NFE2L2
+  variants.
+- **Two NRF2-altered lines have low activity** (table "Lines that do not
+  fit"). Their variants may not activate NRF2. They stay in the group:
+  removing lines after seeing the activity would mix the definition by
+  genotype with one by expression.
+- **Some comparison lines have high activity** without a KEAP1 or NFE2L2
+  variant. *Hypothesis:* NRF2 can be activated by other means than these
+  two genes, which the genotype grouping does not capture; this dilutes
+  the contrast rather than creating false differences.
+- **The lung line left out for uncertain status** (NCI-H661, KEAP1 V168I)
+  has a low activity, in line with leaving it out (step 06).
+- Three lines have no expression data in DepMap 24Q4 and are not in this
+  audit (table under "Expression": two NRF2-altered, one comparison line).
+
+```{r session}
+sessionInfo()
+```
