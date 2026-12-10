@@ -11,7 +11,7 @@ the plan is in `docs/IMPLEMENTATION_PLAN.md` (Phase 4).
 The exploratory analysis of the same data stays in
 `analyses/cancer-cell-lines/`.
 
-**Status (2026-12-10):** steps 01–10 run. Steps 01–04 ran on beauty (5–30 s each; step 04
+**Status (2026-12-10):** steps 01–11 run (11: cutoff decision pending). Steps 01–04 ran on beauty (5–30 s each; step 04
 downloads about 600 MB of DepMap files on its first run). Step 05
 (MetaProViz 5.1.0 from devel, commit 746508c, about 80 s) and steps 06–07 were last run on a laptop. Step 08 runs on beauty only (it reads the release; about 5 s, with
 `OMNIPATH_DATA_ROOT` set). Next: the model choice (09), informed by the
@@ -101,6 +101,7 @@ the files stay local and are not committed
 | 08 | `08_metabolite_annotation.Rmd`: the HMDB candidates of each ion in OmniPath Metabo (release 2026.11.27, `omnipath.client`): entity, InChIKey, ChEBI, KEGG; structure groups (shared InChIKey first block); HMDB status and exclusion class as columns (the annotations stay unchanged); MetaProViz `compare_pk()` UpSet plot of the identifiers per ion before and after | `08_ion_candidates.tsv`, `08_ion_summary.tsv`, `08_omnipath_release.json` |
 | 09 | `09_model_choice.Rmd`: candidate model terms besides NRF2 (batch, histology, KRAS, STK11, TP53), one value per DepMap model: association with NRF2 (Fisher), effect on the ions (limma F-test, share of ions with an effect), VIF of NRF2; decision: batch and STK11 | none (report only) |
 | 10 | `10_differential_nrf2.Rmd`: limma on one value per DepMap model (mean of its biological replicates), `~ NRF2 + batch + STK11`; checks (variance against intensity, p-value histogram); MetaProViz volcano plot | `10_nrf2_results.tsv` |
+| 11 | `11_changed_metabolites.Rmd`: changed ions (FDR < 0.05, no fold-change cutoff; decision pending) with all candidates, annotation ambiguity, HMDB status and exclusion class | `11_changed_ions.tsv` |
 
 Audits (side analyses that inform a decision; not steps, run only by name):
 

@@ -1,0 +1,124 @@
+---
+title: "NRF2 cancer cell lines 11: changed metabolites"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+Which ions count as changed between NRF2 and comparison lines (step 10), and
+what they can be. An ion is a measured m/z, not a metabolite: it may have
+several candidate metabolites (step 08), and the data cannot tell them
+apart. This step therefore reports ions with all their candidates.
+
+**Decision (pending):** an ion is changed if its adjusted p-value (FDR) is
+below `config$changed$fdr`, with no fold-change cutoff
+(`config$changed$min_abs_log2fc`). This is the usual limma result: the FDR
+already accounts for the size of the effect relative to its uncertainty.
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+
+config <- yaml::read_yaml(here::here("analyses", "cancer-cell-lines-nrf2", "config", "config.yml"))
+derived_dir <- here::here(config$derived_directory)
+
+results <- readr::read_tsv(file.path(derived_dir, "10_nrf2_results.tsv"), show_col_types = FALSE)
+candidates <- readr::read_tsv(file.path(derived_dir, "08_ion_candidates.tsv"), show_col_types = FALSE)
+
+unlist(config$changed)
+```
+
+## Changed ions
+
+```{r changed}
+changed <- results %>%
+    filter(adj.P.Val < config$changed$fdr, abs(logFC) >= config$changed$min_abs_log2fc) %>%
+    mutate(direction = if_else(logFC > 0, "higher in NRF2", "lower in NRF2"))
+
+count(changed, direction)
+```
+
+## What the changed ions can be
+
+Per changed ion: its candidates, the number of structure groups (candidates
+with the same structure, e.g. stereoisomers, count once), and two pieces of
+information from OmniPath Metabo (step 08): the best HMDB status of the
+candidates and whether a candidate is on the exclusion list.
+
+HMDB status: *quantified* or *detected* means the metabolite has been
+measured in human samples; *expected* means it is assumed from biochemistry;
+*predicted* means it was generated computationally.
+
+```{r candidates}
+status_levels <- c("quantified", "detected", "expected", "predicted")
+
+ion_info <- candidates %>%
+    filter(ionIdx %in% changed$ionIdx) %>%
+    group_by(ionIdx) %>%
+    summarise(
+        structures = n_distinct(structure_group),
+        best_hmdb_status = status_levels[min(c(match(hmdb_status, status_levels), Inf), na.rm = TRUE)],
+        exclusion_class = paste(sort(unique(na.omit(exclusion_class))), collapse = ";"),
+        hmdb_ids = paste(hmdb_id, collapse = ";"),
+        kegg = paste(sort(unique(na.omit(kegg))), collapse = ";"),
+        chebi = paste(sort(unique(na.omit(unlist(strsplit(chebi, ";"))))), collapse = ";")
+    )
+
+changed <- changed %>%
+    left_join(ion_info, by = "ionIdx") %>%
+    mutate(annotation = case_when(
+        candidates == 1 ~ "one candidate",
+        structures == 1 ~ "one structure (isomers)",
+        TRUE ~ "several structures"
+    ))
+
+count(changed, annotation)
+count(changed, best_hmdb_status)
+```
+
+The changed ions, ordered by fold change:
+
+```{r table}
+changed %>%
+    arrange(desc(logFC)) %>%
+    transmute(ionIdx, mz = round(mz, 4), logFC = round(logFC, 2), FDR = signif(adj.P.Val, 2),
+              annotation, best_hmdb_status, exclusion_class, names) %>%
+    DT::datatable(options = list(scrollX = TRUE, scrollY = "400px", pageLength = 50))
+```
+
+## Plot
+
+Log2 fold change of each changed ion, labelled with its first candidate
+(`+n`: n more candidates); the colour shows how ambiguous the ion is.
+
+```{r plot, fig.width = 8, fig.height = 7}
+changed %>%
+    mutate(
+        first = gsub('"+', "'", sub(";.*", "", names)),
+        label = if_else(candidates > 1, paste0(first, " (+", candidates - 1, ")"), first),
+        label = reorder(paste0(ionIdx, ": ", label), logFC)
+    ) %>%
+    ggplot(aes(x = logFC, y = label, fill = annotation)) +
+    geom_col() +
+    geom_vline(xintercept = 0) +
+    scale_fill_manual(values = c("one candidate" = "#4D4D4D", "one structure (isomers)" = "#878787",
+                                 "several structures" = "#D6604D")) +
+    labs(x = "log2 fold change (NRF2 / comparison)", y = NULL, fill = "Annotation") +
+    theme_minimal()
+```
+
+## Write the changed ions
+
+```{r write}
+changed %>%
+    select(ionIdx, mz, direction, logFC, AveExpr, t, P.Value, adj.P.Val, candidates, structures,
+           annotation, names, hmdb_ids, chebi, kegg, best_hmdb_status, exclusion_class) %>%
+    arrange(adj.P.Val) %>%
+    readr::write_tsv(file.path(derived_dir, "11_changed_ions.tsv"))
+```
+
+```{r session}
+sessionInfo()
+```
