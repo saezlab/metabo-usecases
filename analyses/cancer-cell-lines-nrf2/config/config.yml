@@ -97,7 +97,7 @@ omnipath:
 model:
   covariates: [batch, STK11]
 
-# Changed metabolites (step 11; proposal 2026-12-10, decision pending).
+# Changed metabolites (step 11; decision 2026-12-10).
 changed:
   fdr: 0.05            # Benjamini-Hochberg adjusted p-value of step 10
   min_abs_log2fc: 0    # no fold-change cutoff

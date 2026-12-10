@@ -19,7 +19,7 @@ with all their candidates.
 an identification: a compound missing from HMDB v3.0, or one from the
 culture medium, can have the same mass.
 
-**Decision (pending):** an ion is changed if its adjusted p-value (FDR) is
+**Decision (2026-12-10):** an ion is changed if its adjusted p-value (FDR) is
 below `config$changed$fdr`, with no fold-change cutoff
 (`config$changed$min_abs_log2fc`). This is the usual limma result: the FDR
 already accounts for the size of the effect relative to its uncertainty.
