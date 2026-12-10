@@ -11,9 +11,9 @@ the plan is in `docs/IMPLEMENTATION_PLAN.md` (Phase 4).
 The exploratory analysis of the same data stays in
 `analyses/cancer-cell-lines/`.
 
-**Status (2026-12-08):** steps 01–07 run. Steps 01–04 ran on beauty (5–30 s each; step 04
+**Status (2026-12-10):** steps 01–07 run. Steps 01–04 ran on beauty (5–30 s each; step 04
 downloads about 600 MB of DepMap files on its first run). Step 05
-(MetaProViz 4.99.0, about 90 s) and steps 06–07 were last run on a laptop. Next:
+(MetaProViz 5.1.0 from devel, commit 746508c, about 80 s) and steps 06–07 were last run on a laptop. Next:
 the maintainer's decision on step 07, then the metabolite annotation.
 
 **Licence note.** The batch labels of the injections come from the

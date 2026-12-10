@@ -85,16 +85,25 @@ ggplot(tic, aes(x = coalesce(batch, "MCF7 (no batch)"), y = log2_total)) +
 
 ## Values used for the agreement checks
 
-Correlations and PCA need log2 values, so they use the ions with positive
-values in every injection of the mapped samples. How non-positive values
-are handled for the analysis is decided in the transform step.
+Correlations and PCA need log2 values, and a value of zero or below has no
+logarithm. The checks of agreement and outliers therefore use only the
+**QC ions**: ions whose value is above zero in every injection that has
+batch and replicate labels (all injections except MCF7). An ion with a single
+value of zero or below in any of these injections is left out here, but only
+here: all ions stay in the data, and the transform step (07) decides how to
+handle those values. Leaving out these ions does not bias the checks, which
+compare biological replicates with each other over the same set of ions.
 
 ```{r qc-ions}
+# Injections with batch and replicate labels (MCF7 has none).
 mapped <- intensities[as.character(injection_samples$dsIdx), ]
+
+# QC ions: above zero in every one of these injections.
 qc_ions <- colnames(mapped)[colSums(mapped <= 0) == 0]
 log_injections <- log2(mapped[, qc_ions])
 
-c(ions = ncol(intensities), ions_for_qc = length(qc_ions))
+c(injections = nrow(mapped), ions = ncol(intensities), ions_for_qc = length(qc_ions),
+  ions_left_out = ncol(intensities) - length(qc_ions))
 ```
 
 ## Technical replicates: agreement
@@ -149,11 +158,32 @@ dim(log_samples)
 head(sample_info)
 ```
 
+How many biological replicates each line has within a batch: the agreement
+check below needs at least two in the same batch. Lines grown in several
+batches are counted once per batch.
+
+```{r replicates-per-line}
+sample_info %>%
+    count(cell_line, batch, name = "biological_replicates") %>%
+    count(biological_replicates, name = "lines_in_batch")
+```
+
 ## Biological replicates: agreement
 
-Every biological replicate is correlated with every other one, of its own
-and of all other lines. Pairs from the same line should agree better than
-pairs from different lines.
+Every biological replicate is correlated with every other one (over the QC
+ions), of its own line and of all other lines. This answers two questions,
+one after the other:
+
+1. In general: do biological replicates of the same line agree better than
+   biological replicates of different lines? This gives the reference value
+   `different_lines_r`.
+2. Per biological replicate: which ones agree with their own line less than
+   `different_lines_r`? These get the flag `low_agreement`.
+
+### All pairs
+
+One row per pair of biological replicates, labelled "same line" or
+"different lines", and the median correlation of both kinds.
 
 ```{r sample-pairs}
 # Correlation matrix as a long table: one row per pair of
@@ -172,23 +202,34 @@ sample_pairs <- sample_pairs %>%
 sample_pairs %>%
     group_by(pair) %>%
     summarise(pairs = n(), median_r = median(r))
+
+# Reference value for the flag below: the median over pairs of different lines.
+different_lines_r <- median(sample_pairs$r[sample_pairs$pair == "different lines"])
+different_lines_r
 ```
+
+The distribution of both kinds of pairs; the dashed line is
+`different_lines_r`. Pairs of the same line lie mostly to its right.
 
 ```{r sample-pairs-plot, fig.width = 7, fig.height = 3}
 ggplot(sample_pairs, aes(x = r, fill = pair)) +
     geom_density(alpha = 0.5) +
+    geom_vline(xintercept = different_lines_r, linetype = "dashed") +
     labs(x = "Correlation between two biological replicates", y = "Density", fill = NULL) +
     theme_minimal()
 ```
 
+### Per biological replicate
+
 For each biological replicate, the median correlation with the other
-biological replicates of its line in the same batch. (Between batches, a
-low correlation can come from the batch.) It is flagged if this is lower
-than the median for pairs of different lines.
+biological replicates of its line in the same batch (`own_line_r`). Only the
+same batch is used, because between batches a low correlation can come
+from the batch. A biological replicate is flagged (`low_agreement`) if
+`own_line_r` is below `different_lines_r`: it then resembles its own line
+less than two unrelated lines typically resemble each other. Biological
+replicates without a partner in the same batch cannot be checked.
 
 ```{r replicate-agreement}
-different_lines_r <- median(sample_pairs$r[sample_pairs$pair == "different lines"])
-
 # Pairs of the same line and batch, listed once for each of the two partners.
 same_line_pairs <- sample_pairs %>%
     filter(pair == "same line") %>%
@@ -205,10 +246,21 @@ replicate_agreement <- bind_rows(
     mutate(low_agreement = own_line_r < different_lines_r) %>%
     arrange(own_line_r)
 
-different_lines_r
-c(biological_replicates = nrow(sample_info), compared = nrow(replicate_agreement))
-head(replicate_agreement, 10)
+c(biological_replicates = nrow(sample_info),
+  checked = nrow(replicate_agreement),
+  without_partner = nrow(sample_info) - nrow(replicate_agreement),
+  low_agreement = sum(replicate_agreement$low_agreement))
 ```
+
+The flagged biological replicates:
+
+```{r low-agreement}
+replicate_agreement %>%
+    filter(low_agreement) %>%
+    left_join(select(sample_info, sample, cell_line, batch), by = "sample")
+```
+
+### Lines in several batches
 
 Lines grown in several batches: the median correlation of their biological
 replicates within and between batches. Lines with a low value between
@@ -285,9 +337,9 @@ outlier_lines
 ```
 
 The T² value of every biological replicate in round 1, with the limit of the
-test (one test over all batches; the batches only spread the points). The
-plot is drawn here because MetaProViz 4.99.0 draws the limit of the last
-round into the plots of all rounds.
+test (`t2_limit`; one test over all batches, the batches only spread the
+points). The limit is recalculated here with the formula MetaProViz uses,
+so that it can be drawn and reused in the plot of both checks below.
 
 ```{r outliers-plot, fig.width = 7, fig.height = 3.5}
 # Limit of round 1: n biological replicates, p principal components, 99 % confidence
@@ -306,6 +358,16 @@ ggplot(sample_flags, aes(x = batch, y = hotelling_t2, colour = outlier)) +
     scale_colour_manual(values = c(`FALSE` = "grey70", `TRUE` = "firebrick")) +
     labs(x = NULL, y = "Hotelling's T²") +
     theme_minimal()
+```
+
+The same round as drawn by MetaProViz: biological replicates in input order
+(their 614 names on the x axis cannot be read), outliers in red, the limit
+as the red line. (Versions before devel commit
+746508c drew the limit of the last round into every round; MetaProViz
+issue #130.)
+
+```{r outliers-plot-metaproviz, fig.width = 7, fig.height = 4.5}
+outliers$Plot[["HotellingsPlot_round1"]]
 ```
 
 The first two principal components, by batch, tissue and outlier flag:
@@ -331,6 +393,15 @@ pca_plot + geom_point(aes(colour = outlier), size = 1.2) +
 
 Both checks in one plot. The proposed exclusions are in the upper left
 corner: far from the centre of all data, and unlike their own line.
+
+The two dashed lines are the cutoffs from above:
+
+- vertical, `different_lines_r`: the median correlation between biological
+  replicates of different lines (section *All pairs*). Left of it, a
+  replicate agrees with its own line less than unrelated lines typically do.
+- horizontal, `t2_limit`: the 99 % limit of Hotelling's T² in round 1
+  (section *PCA and outliers*). Above it, MetaProViz flags the replicate
+  as an outlier.
 
 ```{r both-checks-plot, fig.width = 7, fig.height = 4.5}
 sample_flags <- sample_flags %>%
@@ -377,12 +448,29 @@ candidate_evidence <- sample_flags %>%
 candidate_evidence
 ```
 
-Do the candidates deviate in the same way? For each of them, the difference
-to the mean of all biological replicates is calculated per ion, and these
-differences are correlated. Replicates of different lines that deviate in
-the same way point to a shared technical problem.
+### Do the candidates deviate in the same way?
+
+A candidate can be unusual for two reasons: something biological about
+that culture, or a technical problem during the measurement (e.g. on one
+plate). A technical problem usually shifts the same ions in the same
+direction in every sample it hits, whatever the cell line. Biology differs
+from line to line.
+
+The check: for every biological replicate, take its profile of differences
+from the average biological replicate (per ion: its log2 value minus the
+mean of all biological replicates). Then correlate these profiles:
+
+- A high correlation between two candidates **of different lines** means
+  they deviate in the same way, which points to a shared technical cause.
+- The other biological replicates of the candidates' lines are listed too,
+  as a reference: replicates of the same line share the line's own
+  deviation and correlate for that reason.
+
+Rows: all biological replicates of the candidates' lines; columns: the
+candidates.
 
 ```{r shared-deviation}
+# Per ion: log2 value minus the mean over all biological replicates.
 deviation <- scale(log_samples, center = TRUE, scale = FALSE)
 
 # Rows: all biological replicates of these lines; columns: the candidates.
@@ -402,9 +490,13 @@ sample_flags %>%
 
 ## Ions: non-positive values
 
-Intensities of zero or below have no logarithm; the transform step decides
-how to handle them. First, for every ion, the number of injections (of all
-1,298) with such a value, and how many ions have how many:
+Intensities of zero or below have no logarithm. This step only counts them;
+nothing is changed. The transform step (07) handles them: every value below
+a floor (a fixed share of the ion's median) is raised to the floor before
+the log2. The counts here show how many ions and lines that affects.
+
+First, for every ion, the number of injections (of all 1,298) with such a
+value, and how many ions have how many:
 
 ```{r non-positive}
 is_non_positive <- intensities <= 0
@@ -463,39 +555,109 @@ pca_scores %>%
     theme_minimal()
 ```
 
-MetaProViz calculates the coefficient of variation (CV = standard deviation /
-mean, in %) of every ion over them, on the original scale. The function is
-made for pool samples (one mixture measured repeatedly). These are separate
-cultures, so the CV also contains biological and batch variation and no ion
-is removed because of it.
+MetaProViz `pool_estimation()` calculates the coefficient of variation
+(CV = standard deviation / mean, in %) of every ion over them. The function
+is made for pool samples (one mixture measured repeatedly), to be run
+"prior to performing any data transformations" (MetaProViz vignette,
+`docs/literature_statements.md`, V1), so it gets the values on the original
+scale, with the technical replicates averaged. MDA-MB-231 is not a pool:
+its biological replicates are separate cultures from seven batches, so the
+CV also contains biological and batch variation. The 30 % cutoff (the
+MetaProViz default) is therefore information only; no ion is removed
+because of it.
+
+All biological replicates are passed, with MDA-MB-231 marked as the "pool",
+so that the MetaProViz PCA shows them among all other lines.
 
 ```{r cv, message = FALSE, warning = FALSE, results = "hide"}
-is_mda <- injection_samples$cell_line == "MDAMB231"
-mda_names <- injection_samples$sample[is_mda]
+# Mean of the technical replicates per biological replicate, on the original
+# scale, all ions.
+raw_samples <- rowsum(mapped, group = injection_samples$sample)
+raw_samples <- as.data.frame(raw_samples / as.vector(injections_per_sample[rownames(raw_samples)]))
 
-# Mean of the technical replicates per biological replicate, as above.
-mda_samples <- rowsum(mapped[is_mda, ], group = mda_names)
-mda_samples <- as.data.frame(mda_samples / as.vector(table(mda_names)[rownames(mda_samples)]))
+pool_metadata <- sample_info %>%
+    mutate(line = if_else(cell_line == "MDAMB231", "MDA-MB-231", "other lines")) %>%
+    as.data.frame()
+rownames(pool_metadata) <- pool_metadata$sample
+pool_metadata <- pool_metadata[rownames(raw_samples), ]
 
-pool <- pool_estimation(data = mda_samples, cutoff_cv = 30,
-                        save_plot = NULL, save_table = NULL, print_plot = FALSE)
+# MetaProViz needs ion names that are not plain numbers (as above).
+pool_data <- raw_samples
+colnames(pool_data) <- paste0("ion_", colnames(pool_data))
+
+pool <- pool_estimation(data = pool_data, metadata_sample = pool_metadata,
+                        metadata_info = c(Conditions = "line", PoolSamples = "MDA-MB-231"),
+                        cutoff_cv = 30, save_plot = NULL, save_table = NULL, print_plot = FALSE)
 ```
 
 ```{r cv-result}
 cv <- pool$DF$CV %>%
     as_tibble() %>%
-    transmute(ionIdx = as.integer(Metabolite), cv_percent = CV, high_cv = HighVar)
+    transmute(ionIdx = as.integer(sub("ion_", "", Metabolite)), cv_percent = CV, high_cv = HighVar)
 
-c(mda_biological_replicates = nrow(mda_samples))
+c(mda_biological_replicates = sum(pool_metadata$line == "MDA-MB-231"))
 summary(cv$cv_percent)
 count(cv, high_cv, name = "ions")
 ```
 
-The CV histogram of MetaProViz (dashed line: 30 %). Its title is fixed;
-"Pool samples" are the MDA-MB-231 biological replicates here.
+The three plots of MetaProViz. Their titles are fixed; "Pool samples" are the
+MDA-MB-231 biological replicates here. First the PCA (MetaProViz's own, on
+the values as passed, i.e. the original scale):
+
+```{r cv-plot-pca, fig.width = 7, fig.height = 4.5}
+pool$Plot[["PCAPlot_PoolSamples"]]
+```
+
+The CV histogram (dashed line: 30 %):
 
 ```{r cv-plot, fig.width = 6, fig.height = 4.5}
 pool$Plot[["Histogram_CV-PoolSamples"]]
+```
+
+The CV per ion below and above 30 % as violins. MetaProViz labels every ion
+above the cutoff with its name (here `ion_` and the ion index); with about
+200 such ions the labels overlap and cannot be read. The most variable ions
+are listed by name in the table further below.
+
+```{r cv-plot-violin, fig.width = 7, fig.height = 5}
+pool$Plot[["ViolinPlot_CV-PoolSamples"]]
+```
+
+How much of this CV comes from the batches? The same CV is calculated
+within each batch (over the MDA-MB-231 biological replicates of that batch,
+with the same formula), and the median over the batches is taken. The
+analysis uses the batch as a covariate (step 09), so the within-batch CV is
+closer to the variation the model sees. The table shows how many ions lie
+above a few cutoffs for both.
+
+```{r cv-within-batch}
+mda <- pool_metadata$line == "MDA-MB-231"
+
+# CV per ion within each batch, then the median over batches.
+cv_by_batch <- sapply(split(raw_samples[mda, ], pool_metadata$batch[mda]), function(x) {
+    apply(x, 2, function(v) 100 * sd(v) / mean(v))
+})
+cv <- cv %>%
+    mutate(cv_within_batch = apply(cv_by_batch, 1, median)[as.character(ionIdx)])
+
+c(batches = ncol(cv_by_batch))
+sapply(c(20, 30, 50, 100), function(cutoff) {
+    c(cutoff = cutoff,
+      ions_above_all_batches = sum(cv$cv_percent > cutoff),
+      ions_above_within_batch = sum(cv$cv_within_batch > cutoff))
+}) %>% t()
+```
+
+```{r cv-within-batch-plot, fig.width = 7, fig.height = 3.5}
+cv %>%
+    pivot_longer(c(cv_percent, cv_within_batch), names_to = "cv", values_to = "value") %>%
+    mutate(cv = recode(cv, cv_percent = "all batches", cv_within_batch = "within batch (median)")) %>%
+    ggplot(aes(x = value, fill = cv)) +
+    geom_histogram(bins = 60, alpha = 0.6, position = "identity") +
+    geom_vline(xintercept = 30, linetype = "dashed") +
+    scale_x_continuous(limits = c(0, 200)) +
+    labs(x = "CV over the MDA-MB-231 biological replicates (%)", y = "Ions", fill = NULL) +
+    theme_minimal()
 ```
 
 The most variable ions:

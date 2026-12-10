@@ -11,6 +11,9 @@ the pipeline grows.
 - **[C]** Cherkaoui S, et al. (2022) A functional analysis of 180 cancer cell
   lines reveals conserved intrinsic metabolic programs. *Mol Syst Biol*
   18:e11033. PMC9627673.
+- **[V]** MetaProViz vignette "Standard metabolomics", section
+  Pre-processing (`vignettes/pkgdown/standard-metabolomics.Rmd`, branch
+  `devel`, commit 746508c), <https://saezlab.github.io/MetaProViz/>.
 
 ## Data and processing (Shorthouse et al.)
 
@@ -40,3 +43,11 @@ the pipeline grows.
 
 The cell line names in C1 and C2 ("MDBADM231", "MDAMB321") are typos in the
 paper for MDA-MB-231.
+
+## Methods (MetaProViz documentation)
+
+| # | Quote | Source | Used in |
+|---|---|---|---|
+| V1 | "Since our example data contains pool samples, we will do `pool_estimation()` before applying the `processing()` function. This is important, since one should remove the features (=metabolites) that are too variable prior to performing any data transformations such as tic as part of the `processing()` function." | [V] Pre-processing | 05 |
+| V2 | "It is worth mentioning that the Coefficient of variation (CV) is calculated by dividing the standard deviation (SD) by the mean. Hence CV depends on the SD, which in turn works for normally distributed data." | [V] Pre-processing | 05 |
+| V3 | "pool = mixture of all experimental samples measured several times during the LC-MS run" | [V] Pre-processing | 05 |
