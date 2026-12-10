@@ -11,7 +11,7 @@ the plan is in `docs/IMPLEMENTATION_PLAN.md` (Phase 4).
 The exploratory analysis of the same data stays in
 `analyses/cancer-cell-lines/`.
 
-**Status (2026-12-10):** steps 01–10 run (10 on line means, under review). Steps 01–04 ran on beauty (5–30 s each; step 04
+**Status (2026-12-10):** steps 01–10 run. Steps 01–04 ran on beauty (5–30 s each; step 04
 downloads about 600 MB of DepMap files on its first run). Step 05
 (MetaProViz 5.1.0 from devel, commit 746508c, about 80 s) and steps 06–07 were last run on a laptop. Step 08 runs on beauty only (it reads the release; about 5 s, with
 `OMNIPATH_DATA_ROOT` set). Next: the model choice (09), informed by the
@@ -38,6 +38,15 @@ the files stay local and are not committed
   batch, so lines measured in two batches need no rule. This departs from
   Shorthouse et al., who averaged per line (S9). Step 06 shows the
   estimate for the selected lung lines (consensus 0.72).
+  *Replaced on 2026-12-10, see below.*
+
+- **2026-12-10, one value per cell line:** the NRF2 comparison (step 10)
+  uses the mean of the biological replicates of each DepMap model, as
+  Shorthouse et al. did (S9), instead of the blocked model above. The
+  replicate-model audit showed that the blocked model gives too many false
+  positives under permuted NRF2 labels (49 % of permutations with an ion at
+  5 % FDR), line means do not (3.5 %). A model with replicates in two
+  batches gets the batch with most of them (only NCI-H441).
 - **2026-12-04, batch:** the major batch (1–7, as in Cherkaoui et al., C1)
   is the batch covariate. The letter suffixes (sub-batches such as 4A)
   differ visibly in MDA-MB-231 (step 03) but are not documented; this is an
