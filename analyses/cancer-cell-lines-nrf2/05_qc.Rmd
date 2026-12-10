@@ -438,7 +438,6 @@ sample_flags <- sample_flags %>%
     left_join(technical_evidence, by = "sample") %>%
     left_join(total_evidence, by = "sample")
 
-candidates <- sample_flags$sample[sample_flags$exclusion_candidate]
 candidate_lines <- sample_flags$cell_line[sample_flags$exclusion_candidate]
 
 candidate_evidence <- sample_flags %>%
@@ -448,38 +447,11 @@ candidate_evidence <- sample_flags %>%
 candidate_evidence
 ```
 
-### Do the candidates deviate in the same way?
+### Flags per plate
 
-A candidate can be unusual for two reasons: something biological about
-that culture, or a technical problem during the measurement (e.g. on one
-plate). A technical problem usually shifts the same ions in the same
-direction in every sample it hits, whatever the cell line. Biology differs
-from line to line.
-
-The check: for every biological replicate, take its profile of differences
-from the average biological replicate (per ion: its log2 value minus the
-mean of all biological replicates). Then correlate these profiles:
-
-- A high correlation between two candidates **of different lines** means
-  they deviate in the same way, which points to a shared technical cause.
-- The other biological replicates of the candidates' lines are listed too,
-  as a reference: replicates of the same line share the line's own
-  deviation and correlate for that reason.
-
-Rows: all biological replicates of the candidates' lines; columns: the
-candidates.
-
-```{r shared-deviation}
-# Per ion: log2 value minus the mean over all biological replicates.
-deviation <- scale(log_samples, center = TRUE, scale = FALSE)
-
-# Rows: all biological replicates of these lines; columns: the candidates.
-cor(t(deviation[candidate_evidence$sample, ]), t(deviation[candidates, ])) %>%
-    round(2) %>%
-    as_tibble(rownames = "sample")
-```
-
-Both flags per plate:
+A technical problem during the measurement tends to affect the biological
+replicates measured on the same plate, whatever their line. The number of
+flagged biological replicates per plate:
 
 ```{r per-plate}
 sample_flags %>%
