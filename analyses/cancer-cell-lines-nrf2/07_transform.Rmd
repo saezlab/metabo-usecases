@@ -11,8 +11,9 @@ replicates (step 06) into the values for the statistics: log2, with the
 technical replicates averaged. The log2 is not defined for values of zero or
 below, so the step first decides how to handle them.
 
-**Proposal:** every ion gets a floor of 10 % of its median; values below the
-floor are set to the floor. The evidence is below.
+**Open decision:** half-minimum imputation or a floor at 5 % of each
+ion's median. This step shows both side by side; `config.yml`
+(`transform: method`) selects the one that is written.
 
 ```{r setup, message = FALSE}
 library(dplyr)
@@ -91,59 +92,109 @@ tibble(ion = if_else(affected, "with values <= 0", "all values > 0"), lowest_pos
               median = median(lowest_positive))
 ```
 
-## Options
+## Two options
 
-- **Remove the affected ions.** Loses the metabolites below.
-- **Half-minimum:** values of zero or below become half of the lowest positive
-  value of the ion (the common imputation, also in MetaProViz).
-- **Floor:** all values below a fraction of the ion's median are set to it.
+- **Half-minimum:** values of zero or below become half of the lowest
+  positive value of the ion. Only those values change. This is the common
+  imputation for values below the detection limit, also in MetaProViz
+  (`docs/literature_statements.md`, V4).
+- **Floor at 5 %:** every value below 5 % of the ion's median is raised to
+  that floor. This changes the values of zero or below **and** the positive
+  values just above zero, which are as uncertain (section above).
 
-Some of the ions that would be lost by removing them:
+Here this is a second round of handling low values: the published data
+were already processed by Shorthouse et al. (S3–S5), and the values of zero
+or below are not missing measurements but probably low values shifted by
+their corrections (hypothesis, M10). So the choice is open.
 
-```{r ions-lost}
-tibble(ionIdx = as.integer(colnames(raw))[affected], values_zero_or_below = colSums(raw <= 0)[affected]) %>%
-    left_join(ion_names, by = "ionIdx") %>%
-    arrange(desc(values_zero_or_below))
-```
-
-Half-minimum and floors of 5, 10 and 20 %, each followed by log2 and the mean
-of the technical replicates:
+(Removing the affected ions instead would lose metabolites such as citric
+acid, aspartic acid and glutamine, listed at the end of step 05.)
 
 ```{r options}
+fraction <- config$transform$floor_fraction
+floor_label <- paste0("floor ", 100 * fraction, " %")
+
+# Half-minimum: values of zero or below become half of the ion's lowest positive value.
+half_minimum <- apply(raw, 2, function(x) replace(x, x <= 0, min(x[x > 0]) / 2))
+
+# Floor: every value below `fraction` of the ion's median is raised to it.
+floored <- sweep(raw, 2, fraction * ion_median, pmax)
+
+replaced <- setNames(list(half_minimum, floored), c("half-minimum", floor_label))
+
+# Which values each option changes (TRUE = changed).
+changed <- setNames(list(raw <= 0, sweep(raw, 2, fraction * ion_median, "<")), names(replaced))
+```
+
+### How many values change?
+
+```{r changed-counts}
+tibble(
+    option = names(changed),
+    values_changed = sapply(changed, sum),
+    of_them_positive = sapply(changed, function(m) sum(m & raw > 0)),
+    percent_of_all_values = round(100 * sapply(changed, mean), 2),
+    ions_changed = sapply(changed, function(m) sum(colSums(m) > 0))
+)
+```
+
+### Example ions before and after
+
+The log2 values of every injection for the four example ions. "before"
+shows the published values, where those of zero or below have no log2 and
+are left out; the other rows show the same injections after each option.
+
+```{r examples-before-after, fig.width = 8, fig.height = 6}
+# Long table of the example ions: one row per injection and ion.
+example_long <- function(values, option) {
+    as_tibble(values[, examples]) %>%
+        setNames(example_names) %>%
+        pivot_longer(everything(), names_to = "ion", values_to = "value") %>%
+        mutate(option = option)
+}
+
+bind_rows(
+    filter(example_long(raw, "before"), value > 0),
+    example_long(half_minimum, "half-minimum"),
+    example_long(floored, floor_label)
+) %>%
+    mutate(option = factor(option, levels = c("before", names(replaced)))) %>%
+    ggplot(aes(x = log2(value))) +
+    geom_histogram(bins = 60) +
+    facet_grid(option ~ ion, scales = "free_x") +
+    labs(x = "log2 intensity", y = "Technical replicates") +
+    theme_minimal()
+```
+
+The number of values of zero or below in these examples (left out in "before"):
+
+```{r examples-counts}
+setNames(colSums(raw[, examples] <= 0), example_names)
+```
+
+### How far down do the lowest values go?
+
+For every ion, the distance of its lowest value from its median, in log2
+units after averaging the technical replicates (one unit is a factor of 2).
+Ions without values of zero or below show what is usual.
+
+```{r distance-plot, fig.width = 7, fig.height = 3.5}
 # log2, then the mean of the technical replicates of each biological replicate.
 log2_and_average <- function(values) {
     sums <- rowsum(log2(values), group = technical$sample)
     sums / as.vector(table(technical$sample)[rownames(sums)])
 }
+averaged <- lapply(replaced, log2_and_average)
 
-# Raise every value of an ion to at least `fraction` of the ion's median.
-apply_floor <- function(values, fraction) {
-    sweep(values, 2, fraction * ion_median, pmax)
-}
-
-half_minimum <- apply(raw, 2, function(x) replace(x, x <= 0, min(x[x > 0]) / 2))
-
-options_list <- list(
-    `half-minimum` = log2_and_average(half_minimum),
-    `floor 5 %` = log2_and_average(apply_floor(raw, 0.05)),
-    `floor 10 %` = log2_and_average(apply_floor(raw, 0.10)),
-    `floor 20 %` = log2_and_average(apply_floor(raw, 0.20))
-)
-```
-
-How far is the lowest value of an ion from its median, in log2 units? One unit
-is a factor of 2. Ions without values of zero or below show what is usual.
-
-```{r options-plot, fig.width = 7, fig.height = 3.5}
 distance_to_lowest <- function(values) apply(values, 2, function(x) median(x) - min(x))
 
 distances <- bind_rows(
-    lapply(options_list, function(values) tibble(distance = distance_to_lowest(values[, affected]))),
+    lapply(averaged, function(values) tibble(distance = distance_to_lowest(values[, affected]))),
     .id = "option"
 ) %>%
     bind_rows(tibble(option = "unaffected ions",
-                     distance = distance_to_lowest(options_list[["half-minimum"]][, !affected]))) %>%
-    mutate(option = factor(option, levels = c("unaffected ions", names(options_list))))
+                     distance = distance_to_lowest(averaged[[1]][, !affected]))) %>%
+    mutate(option = factor(option, levels = c("unaffected ions", names(replaced))))
 
 distances %>%
     group_by(option) %>%
@@ -155,60 +206,130 @@ ggplot(distances, aes(x = option, y = distance)) +
     theme_minimal()
 ```
 
-How many values does each floor change?
+### Spread of the affected ions
 
-```{r floor-counts}
-tibble(floor = c(0.05, 0.1, 0.2)) %>%
-    rowwise() %>%
-    mutate(
-        values_changed = sum(relative < floor),
-        percent = round(100 * mean(relative < floor), 2),
-        of_them_positive = sum(relative > 0 & relative < floor),
-        ions_changed = sum(colSums(relative < floor) > 0)
-    ) %>%
-    ungroup()
+The standard deviation of the log2 values of each affected ion over all
+injections: before (values of zero or below left out) against after each
+option. Points on the dashed line keep their spread; points above it get
+more spread from the replaced values. A larger spread makes a real
+difference between the groups harder to detect, and a few extreme values
+can also create one.
+
+```{r spread-plot, fig.width = 8, fig.height = 4}
+sd_before <- apply(raw[, affected], 2, function(x) sd(log2(x[x > 0])))
+
+spread <- bind_rows(lapply(replaced, function(values) {
+    tibble(sd_before = sd_before, sd_after = apply(log2(values[, affected]), 2, sd))
+}), .id = "option") %>%
+    mutate(option = factor(option, levels = names(replaced)))
+
+spread %>%
+    group_by(option) %>%
+    summarise(ions = n(), median_ratio = median(sd_after / sd_before),
+              ions_spread_doubled = sum(sd_after > 2 * sd_before))
+
+ggplot(spread, aes(x = sd_before, y = sd_after)) +
+    geom_point(size = 0.8) +
+    geom_abline(linetype = "dashed") +
+    facet_wrap(~ option) +
+    labs(x = "SD before (log2, values <= 0 left out)", y = "SD after (log2)") +
+    theme_minimal()
 ```
 
-The half-minimum makes the lowest values extreme, because the lowest positive
-value is itself close to zero. Such values would dominate a comparison of group
-means. A floor keeps them low without giving them an arbitrary size.
+### Agreement of the technical replicates
 
-## Apply the floor
+The two technical replicates of a biological replicate are injections of
+the same sample, so they should give nearly the same value. For every
+biological replicate and ion: the difference between its highest and lowest
+technical replicate (log2). Pairs where **both** values were replaced get
+the same value and a difference of 0, which says nothing. The informative
+pairs are those where only **one** value was replaced: there the replaced
+value can be compared with its partner injection, which was measured
+normally. A large difference means that the option put the value far from
+what the same sample gave in the other injection.
+
+```{r technical-agreement}
+# Highest minus lowest log2 value of the technical replicates, per biological
+# replicate (rows) and ion (columns).
+technical_range <- function(log_values) {
+    highest <- apply(log_values, 2, function(x) tapply(x, technical$sample, max))
+    lowest <- apply(log_values, 2, function(x) tapply(x, technical$sample, min))
+    highest - lowest
+}
+bind_rows(lapply(names(replaced), function(option) {
+    range <- technical_range(log2(replaced[[option]]))
+    # Number of replaced technical replicates per biological replicate and ion.
+    n_replaced <- rowsum(changed[[option]] * 1, group = technical$sample)[rownames(range), colnames(range)]
+    injections <- as.vector(table(technical$sample)[rownames(range)])
+    some <- n_replaced > 0 & n_replaced < injections
+    tibble(option = option,
+           pairs_both_replaced = sum(n_replaced > 0 & !some),
+           pairs_one_replaced = sum(some),
+           median_difference_one_replaced = median(range[some]),
+           above_2_fold = sum(range[some] > 1),
+           above_8_fold = sum(range[some] > 3),
+           median_difference_none_replaced = median(range[n_replaced == 0]))
+}))
+```
+
+### Summary of the comparison
+
+- **Values changed:** half-minimum changes only the values of zero or below;
+  the floor also raises low positive values, so it changes somewhat more.
+- **How low:** half-minimum puts the replaced values far below the rest of
+  the ion (several log2 units more than usual); the floor limits the
+  distance to log2(20), about 4.3.
+- **Spread:** half-minimum increases the spread of many affected ions
+  clearly; the floor only slightly.
+- **Technical replicates:** where only one injection of a pair was replaced,
+  even the floor leaves a large difference to the partner injection, and
+  half-minimum a much larger one. Values near zero are unreliable in
+  either case; the floor limits how much they can weigh.
+
+## Apply the selected option
 
 ```{r apply}
-fraction <- config$transform$floor_fraction
-fraction
+method <- config$transform$method
+stopifnot(method %in% c("half_minimum", "floor"))
+chosen <- if (method == "floor") floor_label else "half-minimum"
+chosen
 
-log2_values <- log2_and_average(apply_floor(raw, fraction))[selected$sample, ]
+log2_values <- averaged[[chosen]][selected$sample, ]
 stopifnot(all(is.finite(log2_values)))
 dim(log2_values)
 ```
 
-Per ion, the share of biological replicates with at least one value at the
-floor, in the NRF2 and the comparison group. For ions with a high share, the
-size of a difference is underestimated, because the true low values are
+Per ion, the share of biological replicates with at least one replaced
+value, in the NRF2 and the comparison group. For ions with a high share,
+the size of a difference is uncertain, because the true low values are
 unknown.
 
-```{r floor-per-ion}
-at_floor <- rowsum((relative < fraction) * 1, group = technical$sample)[selected$sample, ] > 0
+```{r replaced-per-ion}
+replaced_in_replicate <- rowsum(changed[[chosen]] * 1, group = technical$sample)[selected$sample, ] > 0
+replacement_value <- if (method == "floor") {
+    fraction * ion_median
+} else {
+    apply(raw, 2, function(x) min(x[x > 0]) / 2)
+}
 
-ion_floor <- tibble(
+ion_replacements <- tibble(
     ionIdx = as.integer(colnames(raw)),
-    floor = fraction * ion_median,
-    floored_replicates = colSums(at_floor),
-    floored_percent_nrf2 = 100 * colMeans(at_floor[selected$nrf2_altered, ]),
-    floored_percent_comparison = 100 * colMeans(at_floor[!selected$nrf2_altered, ])
+    method = method,
+    replacement_value = replacement_value,
+    replaced_replicates = colSums(replaced_in_replicate),
+    replaced_percent_nrf2 = 100 * colMeans(replaced_in_replicate[selected$nrf2_altered, ]),
+    replaced_percent_comparison = 100 * colMeans(replaced_in_replicate[!selected$nrf2_altered, ])
 )
 
-c(ions_without = sum(ion_floor$floored_replicates == 0),
-  ions_above_10_percent = sum(colMeans(at_floor) > 0.1),
-  ions_above_50_percent = sum(colMeans(at_floor) > 0.5))
+c(ions_without = sum(ion_replacements$replaced_replicates == 0),
+  ions_above_10_percent = sum(colMeans(replaced_in_replicate) > 0.1),
+  ions_above_50_percent = sum(colMeans(replaced_in_replicate) > 0.5))
 
-ion_floor %>%
+ion_replacements %>%
     left_join(ion_names, by = "ionIdx") %>%
-    arrange(desc(floored_replicates)) %>%
-    select(ionIdx, first_annotation, candidates, floored_replicates, floored_percent_nrf2,
-           floored_percent_comparison) %>%
+    arrange(desc(replaced_replicates)) %>%
+    select(ionIdx, first_annotation, candidates, replaced_replicates, replaced_percent_nrf2,
+           replaced_percent_comparison) %>%
     head(30)
 ```
 
@@ -234,7 +355,7 @@ One row per biological replicate, one column per ion.
 
 ```{r write}
 saveRDS(log2_values, file.path(derived_dir, "07_log2_values.rds"))
-readr::write_tsv(ion_floor, file.path(derived_dir, "07_ion_floor.tsv"))
+readr::write_tsv(ion_replacements, file.path(derived_dir, "07_ion_floor.tsv"))
 ```
 
 ```{r session}
