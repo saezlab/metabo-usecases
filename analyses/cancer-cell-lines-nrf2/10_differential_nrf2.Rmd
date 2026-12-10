@@ -1,0 +1,174 @@
+---
+title: "NRF2 cancer cell lines 10: NRF2 comparison"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+The comparison of the NRF2 lines with the other lung lines, per ion, with
+limma (Ritchie et al. 2015).
+
+- **One value per DepMap model:** the mean of its biological replicates
+  (log2 values of step 07). The replicate-model audit
+  (`audit_replicate_model.Rmd`) showed that this gives correct p-values,
+  whereas the model with all biological replicates and one consensus
+  correlation gave too many false positives.
+- **Model:** `~ NRF2 + batch + STK11` (step 09). The NRF2 effect is the
+  difference between NRF2 and comparison lines of the same batch and the
+  same STK11 status.
+
+This step fits the model and checks it; which ions count as changed is
+decided in step 11.
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(limma)
+library(MetaProViz)
+
+config <- yaml::read_yaml(here::here("analyses", "cancer-cell-lines-nrf2", "config", "config.yml"))
+derived_dir <- here::here(config$derived_directory)
+
+log2_values <- readRDS(file.path(derived_dir, "07_log2_values.rds"))
+selected <- readr::read_tsv(file.path(derived_dir, "06_sample_selection.tsv"), show_col_types = FALSE) %>%
+    filter(selected)
+log2_values <- log2_values[selected$sample, ]
+ion_summary <- readr::read_tsv(file.path(derived_dir, "08_ion_summary.tsv"), show_col_types = FALSE)
+
+config$model$covariates
+```
+
+## One row per DepMap model
+
+As in step 09: the mean of the biological replicates; a model whose
+replicates are in several batches gets the batch with most of them (only
+NCI-H441).
+
+```{r line-means}
+sums <- rowsum(log2_values, group = selected$depmap_model)
+line_means <- sums / as.vector(table(selected$depmap_model)[rownames(sums)])
+
+model_batch <- selected %>%
+    count(depmap_model, batch) %>%
+    group_by(depmap_model) %>%
+    slice_max(n, n = 1, with_ties = FALSE) %>%
+    ungroup() %>%
+    select(depmap_model, batch)
+
+models <- selected %>%
+    distinct(depmap_model, nrf2_altered, STK11) %>%
+    left_join(model_batch, by = "depmap_model")
+models <- models[match(rownames(line_means), models$depmap_model), ]
+
+stopifnot(identical(models$depmap_model, rownames(line_means)), !anyDuplicated(models$depmap_model))
+count(models, nrf2_altered, STK11)
+```
+
+## Fit
+
+The design has one column for the NRF2 group and one per covariate level;
+the NRF2 coefficient (`nrf2_alteredTRUE`) is the log2 fold change of NRF2
+lines against comparison lines.
+
+```{r fit}
+design <- model.matrix(reformulate(c("nrf2_altered", config$model$covariates)), data = models)
+colnames(design)
+
+fit <- lmFit(t(line_means), design)
+fit <- eBayes(fit)
+
+c(models = nrow(design), coefficients = ncol(design),
+  residual_df = unique(fit$df.residual), prior_df = round(fit$df.prior, 1))
+```
+
+## Checks
+
+**Variance and intensity.** `eBayes()` shrinks the variance of each ion
+towards a common value. It assumes that the variance does not depend on the
+intensity. The plot shows the residual standard deviation (square root) of
+each ion against its mean intensity, with the common value as a line; if the
+points follow a clear trend, `eBayes(trend = TRUE)` is the standard
+alternative.
+
+```{r plot-sa, fig.width = 6, fig.height = 4.5}
+plotSA(fit, main = "Residual standard deviation against mean intensity")
+```
+
+**p-values of the NRF2 coefficient.** Ions without an NRF2 effect give
+uniform p-values (the dashed line). A peak at small p-values means that NRF2
+lines differ in some ions; a dip or a peak elsewhere would point to a
+problem with the model.
+
+```{r pvalues, fig.width = 6, fig.height = 3.5}
+results <- topTable(fit, coef = "nrf2_alteredTRUE", number = Inf, sort.by = "none") %>%
+    as_tibble(rownames = "ionIdx") %>%
+    mutate(ionIdx = as.integer(ionIdx))
+
+ggplot(results, aes(x = P.Value)) +
+    geom_histogram(breaks = seq(0, 1, 0.05)) +
+    geom_hline(yintercept = nrow(results) / 20, linetype = "dashed") +
+    labs(x = "p-value per ion (NRF2)", y = "Ions") +
+    theme_minimal()
+
+c(p_below_0.05 = sum(results$P.Value < 0.05),
+  expected_without_effect = round(nrow(results) * 0.05),
+  fdr_below_0.05 = sum(results$adj.P.Val < 0.05))
+```
+
+## Results
+
+Per ion: log2 fold change (NRF2 against comparison), mean log2 intensity,
+moderated t, p-value and Benjamini–Hochberg adjusted p-value, with the
+candidate names of step 08.
+
+```{r results-table}
+results <- results %>%
+    left_join(select(ion_summary, ionIdx, mz, candidates, names), by = "ionIdx") %>%
+    select(ionIdx, mz, names, candidates, logFC, AveExpr, t, P.Value, adj.P.Val) %>%
+    arrange(P.Value)
+
+DT::datatable(
+    mutate(results, across(c(logFC, AveExpr, t), ~ round(.x, 2)), across(c(P.Value, adj.P.Val), ~ signif(.x, 2))),
+    options = list(scrollX = TRUE, scrollY = "400px", pageLength = 50)
+)
+```
+
+The volcano plot (MetaProViz `viz_volcano()`): log2 fold change against the
+adjusted p-value. The dashed lines are only for orientation (adjusted p-value
+0.05, no fold-change cutoff); step 11 decides what counts as changed. Ions at
+5 % FDR are labelled with their first candidate.
+
+```{r volcano, fig.width = 8, fig.height = 6, message = FALSE, warning = FALSE}
+# Row names are the plotted labels: ion number and first candidate name.
+volcano_data <- results %>%
+    # The source writes primes as runs of quotes (e.g. 1''); one quote each.
+    mutate(label = paste0(ionIdx, ": ", gsub('"+', "'", sub(";.*", "", names)))) %>%
+    select(label, Log2FC = logFC, p.adj = adj.P.Val) %>%
+    tibble::column_to_rownames("label")
+
+volcano <- viz_volcano(
+    data = volcano_data,
+    xlab = "log2 fold change (NRF2 / comparison)",
+    ylab = "-log10(adjusted p-value)",
+    cutoff_x = 0,
+    cutoff_y = 0.05,
+    select_label = rownames(volcano_data)[volcano_data$p.adj < 0.05],
+    connectors = TRUE,
+    plot_name = "NRF2 against comparison lines",
+    save_plot = NULL,
+    print_plot = FALSE
+)
+volcano$Plot[[1]]
+```
+
+## Write the results
+
+```{r write}
+readr::write_tsv(results, file.path(derived_dir, "10_nrf2_results.tsv"))
+```
+
+```{r session}
+sessionInfo()
+```
