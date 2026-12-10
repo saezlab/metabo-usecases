@@ -125,7 +125,7 @@ structures <- sql(
 )
 
 exclusion <- sql(
-    "SELECT entity_key AS chem_key, string_agg(DISTINCT exclusion_class, ';') AS exclusion_class
+    "SELECT entity_key AS chem_key, string_agg(DISTINCT exclusion_class, ';' ORDER BY exclusion_class) AS exclusion_class
      FROM exclusion_metabolite WHERE entity_key IN (", str_list(participants$chem_key), ")
      GROUP BY entity_key"
 )
