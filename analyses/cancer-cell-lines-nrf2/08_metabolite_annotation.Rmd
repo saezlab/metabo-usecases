@@ -1,0 +1,344 @@
+---
+title: "NRF2 cancer cell lines 08: metabolite annotation"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+Every ion of the data has one or more candidate metabolites: Shorthouse et
+al. matched its m/z ([M-H]⁻) to HMDB v3.0 (S10; step 01). This step looks the
+candidates up in OmniPath Metabo and adds, per candidate:
+
+1. **Identifiers:** the entity in OmniPath Metabo and its InChIKey, ChEBI and
+   KEGG identifiers, which the knowledge step (12) needs.
+2. **Structure:** candidates with the same structure (first block of the
+   InChIKey: connectivity, without stereochemistry and charge) are one
+   metabolite for the interpretation.
+3. **Plausibility in human cells,** from two sources in the same release:
+   the HMDB status of the metabolite (quantified, detected, expected or
+   predicted) and the exclusion list (e.g. atoms and inorganic ions).
+
+No candidate is removed and no new candidates are searched: every ion keeps
+all its candidates, with flags.
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(omnipath.client)
+
+config <- yaml::read_yaml(here::here("analyses", "cancer-cell-lines-nrf2", "config", "config.yml"))
+derived_dir <- here::here(config$derived_directory)
+
+ions <- readr::read_tsv(file.path(derived_dir, "01_ions.tsv"), show_col_types = FALSE)
+ion_annotations <- readr::read_tsv(file.path(derived_dir, "01_ion_annotations.tsv"), show_col_types = FALSE)
+
+c(ions = nrow(ions), candidates = nrow(ion_annotations), hmdb_ids = n_distinct(ion_annotations$hmdb))
+```
+
+## Open the release
+
+The data root comes from the environment variable `OMNIPATH_DATA_ROOT`
+(`docs/DB_ACCESS.md`), the release and the hash of its database from
+`config.yml`. The step stops if the database is a different one.
+
+```{r connect, message = FALSE}
+stopifnot(nzchar(Sys.getenv("OMNIPATH_DATA_ROOT")))
+spill_dir <- here::here(config$omnipath$spill_directory)
+dir.create(spill_dir, recursive = TRUE, showWarnings = FALSE)
+
+con <- op_connect(
+    database = Sys.getenv("OMNIPATH_DATA_ROOT"),
+    release = config$omnipath$release,
+    temp_directory = spill_dir,
+    memory_limit = config$omnipath$memory_limit
+)
+
+identity <- op_database_info(con)
+stopifnot(identical(identity$sha256, config$omnipath$release_sha256))
+unlist(identity[c("release", "built_at", "code_version", "sha256")])
+```
+
+## HMDB identifiers
+
+HMDB v3.0 used five digits (`HMDB01659`); current HMDB uses seven
+(`HMDB0001659`). The old form gets two zeros.
+
+```{r hmdb-ids}
+# The published KEGG identifier is kept as kegg_published.
+candidates <- ion_annotations %>%
+    rename(kegg_published = kegg) %>%
+    mutate(hmdb_id = sub("^HMDB(\\d{5})$", "HMDB00\\1", hmdb))
+
+# Every identifier must now have the current form.
+stopifnot(all(grepl("^HMDB\\d{7}$", candidates$hmdb_id)))
+head(distinct(candidates, hmdb, hmdb_id))
+```
+
+## Candidates as OmniPath Metabo entities
+
+The entities that carry each HMDB identifier.
+
+```{r entities}
+# SQL helper: a quoted list for IN (...); the values are identifiers checked above.
+sql_list <- function(x) paste0("'", unique(x), "'", collapse = ", ")
+
+hmdb_entities <- op_sql(con, sprintf(
+    "SELECT DISTINCT ei.id AS hmdb_id, e.entity_n, e.entity_key, e.label
+     FROM entity_identifier ei JOIN entity e USING (entity_n)
+     WHERE ei.ns = 'hmdb' AND ei.id IN (%s)",
+    sql_list(candidates$hmdb_id)
+)) %>%
+    as_tibble()
+
+entities_per_id <- count(hmdb_entities, hmdb_id, name = "entities")
+c(hmdb_ids = n_distinct(candidates$hmdb_id),
+  found = nrow(entities_per_id),
+  with_several_entities = sum(entities_per_id$entities > 1))
+```
+
+The identifiers that are not in the release:
+
+```{r not-found}
+candidates %>%
+    filter(!hmdb_id %in% hmdb_entities$hmdb_id) %>%
+    select(ionIdx, hmdb, name, formula)
+```
+
+Many HMDB identifiers belong to more than one entity. Two examples: acetone
+and citric acid. OmniPath Metabo keeps charge states as separate entities
+(citric acid, citrate anion), and some records of metabolic models have no
+InChIKey and were not merged with the main entity ("Citrate", acetone from
+iMM1415). This is why the candidates are grouped by structure below, not by
+entity.
+
+```{r several-entities}
+hmdb_entities %>%
+    filter(hmdb_id %in% c("HMDB0001659", "HMDB0000094")) %>%
+    select(hmdb_id, entity_n, label)
+```
+
+## Identifiers and structure
+
+InChIKey, ChEBI and KEGG compound identifiers of these entities. ChEBI
+identifiers come with and without the `CHEBI:` prefix and are unified; of
+KEGG, only compound identifiers (`C` and five digits) are kept.
+
+```{r identifiers}
+entity_list <- paste(unique(hmdb_entities$entity_n), collapse = ", ")
+
+entity_identifiers <- op_sql(con, sprintf(
+    "SELECT DISTINCT entity_n, ns, id FROM entity_identifier
+     WHERE ns IN ('inchikey', 'chebi', 'kegg') AND entity_n IN (%s)",
+    entity_list
+)) %>%
+    as_tibble() %>%
+    mutate(id = if_else(ns == "chebi" & !startsWith(id, "CHEBI:"), paste0("CHEBI:", id), id)) %>%
+    filter(ns != "kegg" | grepl("^C\\d{5}$", id)) %>%
+    distinct()
+
+count(entity_identifiers, ns)
+```
+
+Per candidate (HMDB identifier), the identifiers of all its entities
+together. The structure is the first block of the InChIKey (14 characters).
+A candidate without an InChIKey is its own structure group.
+
+```{r candidate-identifiers}
+collapse_ids <- function(x) if (length(x)) paste(sort(unique(x)), collapse = ";") else NA_character_
+
+candidate_identifiers <- hmdb_entities %>%
+    left_join(entity_identifiers, by = "entity_n", relationship = "many-to-many") %>%
+    group_by(hmdb_id) %>%
+    summarise(
+        entities = n_distinct(entity_n),
+        omnipath_label = first(label),
+        inchikey = collapse_ids(id[ns %in% "inchikey"]),
+        structure = collapse_ids(substr(id[ns %in% "inchikey"], 1, 14)),
+        chebi = collapse_ids(id[ns %in% "chebi"]),
+        kegg = collapse_ids(id[ns %in% "kegg"])
+    )
+
+# Does any candidate have more than one structure?
+c(candidates = nrow(candidate_identifiers),
+  without_inchikey = sum(is.na(candidate_identifiers$structure)),
+  several_structures = sum(grepl(";", candidate_identifiers$structure)))
+```
+
+Some candidates have more than one structure. These are forms of the same
+compound with a different connectivity, e.g. the open chain and the ring
+of a sugar, or two tautomers:
+
+```{r several-structures}
+candidate_identifiers %>%
+    filter(grepl(";", structure)) %>%
+    select(hmdb_id, omnipath_label, entities, structure) %>%
+    head(10)
+```
+
+Therefore, within an ion, candidates are put into one **structure group** if
+they share at least one structure (directly or through another candidate).
+
+## Plausibility in human cells
+
+**HMDB status**, as stored in the release (source `hmdb`): *quantified* or
+*detected* means the metabolite has been measured in human samples;
+*expected* means it is assumed from biochemistry; *predicted* means it was
+generated computationally. A candidate with several entities gets the best
+status among them.
+
+**Exclusion list** (`exclusion_metabolite` in the release): metabolites that
+are not informative in metabolic analyses, with their class.
+
+```{r plausibility}
+status_levels <- c("quantified", "detected", "expected", "predicted")
+
+hmdb_status <- op_sql(con, sprintf(
+    "SELECT DISTINCT entity_n, value AS hmdb_status FROM entity_annotation
+     WHERE term = 'hmdb:status' AND entity_n IN (%s)",
+    entity_list
+)) %>%
+    as_tibble()
+
+exclusion <- op_sql(con, sprintf(
+    "SELECT DISTINCT entity_key, exclusion_class FROM exclusion_metabolite WHERE entity_key IN (%s)",
+    sql_list(hmdb_entities$entity_key)
+)) %>%
+    as_tibble()
+
+candidate_plausibility <- hmdb_entities %>%
+    left_join(hmdb_status, by = "entity_n", relationship = "many-to-many") %>%
+    left_join(exclusion, by = "entity_key", relationship = "many-to-many") %>%
+    group_by(hmdb_id) %>%
+    summarise(
+        # Best status: the first of status_levels that occurs.
+        hmdb_status = status_levels[min(c(match(hmdb_status, status_levels), Inf), na.rm = TRUE)],
+        exclusion_class = collapse_ids(exclusion_class[!is.na(exclusion_class)])
+    )
+
+count(candidate_plausibility, hmdb_status)
+count(candidate_plausibility, exclusion_class)
+```
+
+A candidate counts as **plausible** if HMDB reports it as quantified or
+detected and it is not on the exclusion list.
+
+```{r candidates-table}
+candidate_table <- candidates %>%
+    left_join(candidate_identifiers, by = "hmdb_id") %>%
+    left_join(candidate_plausibility, by = "hmdb_id") %>%
+    mutate(
+        structure = coalesce(structure, hmdb_id),
+        plausible = hmdb_status %in% c("quantified", "detected") & is.na(exclusion_class)
+    )
+
+# Structure groups within each ion: candidates that share a structure are
+# merged, repeatedly, until no two groups share one. The group is named by
+# its first candidate.
+structure_groups <- function(hmdb_id, structure) {
+    sets <- strsplit(structure, ";")
+    group <- seq_along(sets)
+    repeat {
+        changed <- FALSE
+        for (i in seq_along(sets)) for (j in seq_along(sets)) {
+            if (group[i] != group[j] && any(sets[[i]] %in% sets[[j]])) {
+                group[group == max(group[i], group[j])] <- min(group[i], group[j])
+                changed <- TRUE
+            }
+        }
+        if (!changed) break
+    }
+    hmdb_id[group]
+}
+
+candidate_table <- candidate_table %>%
+    group_by(ionIdx) %>%
+    mutate(structure_group = structure_groups(hmdb_id, structure)) %>%
+    ungroup() %>%
+    select(ionIdx, mz, mz_difference, hmdb, hmdb_id, name, formula, entities, omnipath_label,
+           inchikey, structure, structure_group, chebi, kegg, kegg_published, hmdb_status,
+           exclusion_class, plausible)
+
+count(candidate_table, plausible)
+```
+
+## How ambiguous are the ions?
+
+Per ion: the number of candidates, of structure groups (`structures`), and
+of structure groups with at least one plausible candidate.
+
+```{r ion-summary}
+ion_summary <- candidate_table %>%
+    group_by(ionIdx) %>%
+    summarise(
+        candidates = n(),
+        structures = n_distinct(structure_group),
+        plausible_structures = n_distinct(structure_group[plausible]),
+        plausible_names = collapse_ids(name[plausible])
+    ) %>%
+    left_join(select(ions, ionIdx, mz), by = "ionIdx")
+
+stopifnot(nrow(ion_summary) == nrow(ions))
+
+bind_rows(
+    count(ion_summary, per_ion = pmin(candidates, 4), name = "ions") %>% mutate(counted = "candidates"),
+    count(ion_summary, per_ion = pmin(structures, 4), name = "ions") %>% mutate(counted = "structures"),
+    count(ion_summary, per_ion = pmin(plausible_structures, 4), name = "ions") %>%
+        mutate(counted = "plausible structures")
+) %>%
+    mutate(per_ion = if_else(per_ion == 4, "4 or more", as.character(per_ion))) %>%
+    pivot_wider(names_from = per_ion, values_from = ions, values_fill = 0) %>%
+    select(counted, any_of(c("0", "1", "2", "3", "4 or more")))
+```
+
+```{r ion-summary-plot, fig.width = 7, fig.height = 3.5}
+ion_summary %>%
+    pivot_longer(c(candidates, structures, plausible_structures), names_to = "counted", values_to = "n") %>%
+    mutate(counted = factor(counted, levels = c("candidates", "structures", "plausible_structures"))) %>%
+    ggplot(aes(x = pmin(n, 10))) +
+    geom_bar() +
+    facet_wrap(~ counted) +
+    scale_x_continuous(breaks = 0:10) +
+    labs(x = "Per ion (10 = 10 or more)", y = "Ions") +
+    theme_minimal()
+```
+
+Why do ions have no plausible candidate? The HMDB status and exclusion
+class of their candidates:
+
+```{r no-plausible}
+candidate_table %>%
+    semi_join(filter(ion_summary, plausible_structures == 0), by = "ionIdx") %>%
+    count(hmdb_status, on_exclusion_list = !is.na(exclusion_class), name = "candidates") %>%
+    arrange(desc(candidates))
+```
+
+Two examples: ion 1 (acetone or propanal, same formula) and the ion of
+citric acid (252).
+
+```{r examples}
+candidate_table %>%
+    filter(ionIdx %in% c(1, 252)) %>%
+    select(ionIdx, name, hmdb_id, structure_group, hmdb_status, exclusion_class, plausible)
+```
+
+## Write the annotation
+
+One row per ion and candidate, and one row per ion; the identity of the
+release goes into a manifest.
+
+```{r write}
+readr::write_tsv(candidate_table, file.path(derived_dir, "08_ion_candidates.tsv"))
+readr::write_tsv(ion_summary, file.path(derived_dir, "08_ion_summary.tsv"))
+jsonlite::write_json(
+    identity[c("release", "built_at", "built_by", "database_format", "query_layer", "code_version", "sha256")],
+    file.path(derived_dir, "08_omnipath_release.json"), auto_unbox = TRUE, pretty = TRUE
+)
+
+op_disconnect(con)
+```
+
+```{r session}
+sessionInfo()
+```

@@ -23,7 +23,8 @@ steps <- c(
     "04" = "04_genotypes.Rmd",
     "05" = "05_qc.Rmd",
     "06" = "06_sample_selection.Rmd",
-    "07" = "07_transform.Rmd"
+    "07" = "07_transform.Rmd",
+    "08" = "08_metabolite_annotation.Rmd"
 )
 
 audits <- c(

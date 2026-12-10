@@ -11,10 +11,10 @@ the plan is in `docs/IMPLEMENTATION_PLAN.md` (Phase 4).
 The exploratory analysis of the same data stays in
 `analyses/cancer-cell-lines/`.
 
-**Status (2026-12-10):** steps 01–07 run. Steps 01–04 ran on beauty (5–30 s each; step 04
+**Status (2026-12-10):** steps 01–08 run. Steps 01–04 ran on beauty (5–30 s each; step 04
 downloads about 600 MB of DepMap files on its first run). Step 05
-(MetaProViz 5.1.0 from devel, commit 746508c, about 80 s) and steps 06–07 were last run on a laptop. Next:
-the metabolite annotation (08); the model choice (09) waits for the
+(MetaProViz 5.1.0 from devel, commit 746508c, about 80 s) and steps 06–07 were last run on a laptop. Step 08 runs on beauty only (it reads the release; about 5 s, with
+`OMNIPATH_DATA_ROOT` set). Next: the model choice (09), informed by the
 replicate-model audit (`audit_replicate_model.Rmd`).
 
 **Licence note.** The batch labels of the injections come from the
@@ -76,6 +76,7 @@ the files stay local and are not committed
 | 05 | `05_qc.Rmd`: flags (no removals): injection totals, technical and biological replicate agreement, outliers and MDA-MB-231 CV per ion (both with MetaProViz), exclusion candidates (outlier and low agreement), non-positive values per ion | `05_ion_flags.tsv`; `05_sample_flags.tsv`, `05_line_flags.tsv` (not in git: the authors' sample labels) |
 | 06 | `06_sample_selection.Rmd`: excluded biological replicates, lines without batch or genotype, uncertain NRF2 status, lung lines, balance of the NRF2 group, `duplicateCorrelation()` | `06_sample_selection.tsv` (not in git: the authors' labels) |
 | 07 | `07_transform.Rmd`: values of zero or below, floor at 2 % of the ion's median, compared with half-minimum, log2, mean of the technical replicates | `07_ion_floor.tsv`; `07_log2_values.rds` (not in git) |
+| 08 | `08_metabolite_annotation.Rmd`: the HMDB candidates of each ion in OmniPath Metabo (release 2026.11.27, `omnipath.client`): entity, InChIKey, ChEBI, KEGG; structure groups (shared InChIKey first block); plausibility from HMDB status and the exclusion list (flags, nothing removed) | `08_ion_candidates.tsv`, `08_ion_summary.tsv`, `08_omnipath_release.json` |
 
 Audits (side analyses that inform a decision; not steps, run only by name):
 

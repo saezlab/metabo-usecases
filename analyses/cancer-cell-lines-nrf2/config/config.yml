@@ -80,3 +80,14 @@ transform:
   method: "floor"
   # For "floor": lowest value an ion can take, as a fraction of its median.
   floor_fraction: 0.02
+
+# OmniPath Metabo (step 08 on). The data root of the releases comes from the
+# environment variable OMNIPATH_DATA_ROOT (docs/DB_ACCESS.md). A step stops if
+# the database hash differs from the one recorded here.
+omnipath:
+  release: "2026.11.27"
+  release_sha256: "a44e0b7444d6bc82bb1547f19de7109b45f4beaaece703d509456057796f862d"
+  memory_limit: "16GB"
+  # Where DuckDB may write temporary files (relative to the repository root;
+  # build/ is gitignored).
+  spill_directory: "build/duckdb-spill"

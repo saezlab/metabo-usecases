@@ -1,0 +1,9 @@
+{
+  "release": "2026.11.27",
+  "built_at": "2026-11-27T17:29:06.120844Z",
+  "built_by": "build_release_database",
+  "database_format": 13,
+  "query_layer": "749526b74dba5dcb",
+  "code_version": "98b0aabea",
+  "sha256": "a44e0b7444d6bc82bb1547f19de7109b45f4beaaece703d509456057796f862d"
+}
