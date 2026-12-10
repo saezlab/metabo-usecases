@@ -144,8 +144,11 @@ gene_variants %>%
     left_join(select(gene_status, cell_line, protein_changing_variants), by = "cell_line")
 ```
 
-Do lung lines differ from the others in general? Adjusted R² per ion, on the
-mean of each cell line.
+Do lung lines differ from the others in general? If they did, lung lines
+alone would be a different population, and that could be a reason to
+analyse them separately. The check uses the lines that pass rules 1 to 3
+and one value per line (the mean of its biological replicates), because the
+question is about lines, not replicates.
 
 ```{r log-values}
 # log2 of the ions that are positive in all labelled injections, technical
@@ -158,12 +161,27 @@ log_samples <- log_samples / as.vector(table(injection_samples$sample)[rownames(
 dim(log_samples)
 ```
 
+The chunk computes two numbers per ion:
+
+- `lung_r2`: the adjusted R² of a linear model of the line means on "lung
+  or not". It is the share of the differences between lines that being a
+  lung line explains: 0 means nothing, 1 everything. The adjustment for
+  the number of lines can make it slightly negative when lung explains
+  nothing.
+- `lung_p`: the p-value of a t-test of lung against the other lines. The p-values
+  are adjusted for testing 912 ions (Benjamini-Hochberg), and the ions
+  below 5 % false discovery rate are counted.
+
+`lung_lines` and `other_lines` are the numbers of cell lines on each side.
+
 ```{r lineage-r2}
-# One row per cell line, for this comparison only.
+# One row per cell line: the mean of its biological replicates.
 line_means <- rowsum(log_samples[usable$sample, ], group = usable$cell_line)
 line_means <- line_means / as.vector(table(usable$cell_line)[rownames(line_means)])
 is_lung <- usable$oncotree_lineage[match(rownames(line_means), usable$cell_line)] == "Lung"
 
+# Per ion: share of the differences between lines explained by lung (adjusted R²),
+# and the p-value of lung against the other lines.
 lung_r2 <- apply(line_means, 2, function(y) summary(lm(y ~ is_lung))$adj.r.squared)
 lung_p <- apply(line_means, 2, function(y) t.test(y ~ is_lung)$p.value)
 
@@ -172,9 +190,11 @@ summary(lung_r2)
 c(ions = length(lung_p), ions_different_fdr_5_percent = sum(p.adjust(lung_p, "BH") < 0.05))
 ```
 
-Lung explains very little, in line with Shorthouse et al. (S11: no general
-separation by tissue). A general lung effect is therefore not the reason to
-limit the analysis to lung. The reasons for the decision are:
+Being a lung line explains almost nothing: the median adjusted R² is about
+0, the highest below 0.1, and only a few ions differ at 5 % false discovery
+rate. This agrees with Shorthouse et al. (S11: no general separation by
+tissue). A general lung effect is therefore not the reason to limit the
+analysis to lung. The reasons for the decision are:
 
 - 25 of the 28 NRF2 lines are lung; the other tissues add mostly lines to the
   comparison group.
@@ -208,8 +228,15 @@ selection %>%
 
 ## The selected lines
 
-Some names are repeat cultures of the same DepMap model (step 02). They are
-one cell line for the statistics, so the model is used to group replicates:
+### Repeat cultures
+
+A few line names in the data are repeat cultures of one cell line: for
+example, CORL88A and CORL88B both belong to the DepMap model ACH-000508
+(step 02). They are the same cell line, grown and measured twice, so for the
+statistics they count as one line. That is why the analysis groups
+biological replicates by `depmap_model`, not by the line name. The table
+lists the models with more than one name, with the batch and the number of
+biological replicates of each name:
 
 ```{r repeat-cultures}
 selected <- filter(selection, selected)
@@ -220,15 +247,27 @@ selected %>%
     count(depmap_model, cell_line, batch, nrf2_altered, name = "biological_replicates")
 ```
 
-NRF2 group by batch and by histology, counted as DepMap models. The model can
-only separate NRF2 from batch or histology if both groups occur in most of
-them.
+### Size and balance of the two groups
 
-```{r balance}
+First, the size of the two groups: the number of DepMap models (the
+independent units) and of biological replicates in the NRF2 group
+(`TRUE`) and the comparison group (`FALSE`).
+
+```{r group-size}
 selected %>%
     group_by(nrf2_altered) %>%
     summarise(models = n_distinct(depmap_model), biological_replicates = n())
+```
 
+Next, the models of each group per batch and per histology. The model of
+the analysis compares NRF2 and comparison lines **within** a batch (batch is
+a covariate). A batch that has lines of only one group therefore adds
+nothing to the NRF2 comparison; it only helps to estimate the variation.
+The same holds for histology if it becomes a covariate (step 09). If one
+group were much more frequent in some histology, histology and NRF2 status
+would be partly confounded.
+
+```{r balance}
 selected %>%
     distinct(depmap_model, batch, nrf2_altered) %>%
     count(batch, nrf2_altered) %>%
@@ -239,6 +278,12 @@ selected %>%
     count(histology, nrf2_altered) %>%
     pivot_wider(names_from = nrf2_altered, values_from = n, values_fill = 0, names_prefix = "nrf2_altered_")
 ```
+
+How to read the two tables: every batch except batch 6 has models of both
+groups, so batch 6 adds nothing to the NRF2 comparison. Every histology
+except "Other" (one model) has both groups. The NRF2 group is more frequent
+among squamous lines than among adenocarcinomas; whether histology becomes a
+covariate is decided in step 09.
 
 ## Evidence for the NRF2 group
 
@@ -264,10 +309,24 @@ anti_join(nrf2_lines, nrf2_variants, by = "cell_line")
 
 ## How similar are biological replicates?
 
-`duplicateCorrelation()` (limma) estimates, per ion, how strongly the
-replicates of one DepMap model correlate after batch and NRF2 group are taken
-into account, and one consensus value for all ions. 0 would mean that
-replicates count as independent lines, 1 that they add nothing (M3).
+The biological replicates of a line are not independent: they share the
+line's biology. limma accounts for this with `duplicateCorrelation()` (M3),
+blocked by DepMap model. How the value is obtained:
+
+1. **Per ion:** limma fits a mixed linear model by REML, with NRF2 group and
+   batch as fixed effects and the DepMap model as a random effect. The
+   remaining variation is split into a part between lines and a part
+   between the biological replicates of a line. The correlation is the
+   share between lines: between / (between + within).
+2. **Consensus:** the per-ion correlations are transformed with `atanh`
+   (Fisher z), averaged with 15 % trimmed from each end, and transformed
+   back. In the limma help: "a robust average of the individual
+   correlations". This one value is then used for all ions in the model.
+
+0 would mean that biological replicates of a line are as different as two
+lines (each counts as a line of its own); 1 that they are identical (they
+add nothing). A line with m biological replicates counts as
+m / (1 + (m − 1) × correlation) independent samples.
 
 ```{r duplicate-correlation}
 design <- model.matrix(~ nrf2_altered + batch, data = selected)
@@ -279,9 +338,31 @@ ion_correlation <- tanh(correlation$atanh.correlations)
 c(consensus = correlation$consensus.correlation)
 quantile(ion_correlation, c(0.1, 0.5, 0.9), na.rm = TRUE)
 
-# Number of independent samples that three replicates are worth.
+# Number of independent samples that three biological replicates are worth.
 c(three_replicates_count_as = 3 / (1 + 2 * correlation$consensus.correlation))
 ```
+
+Ions whose biological replicates correlate below 0, i.e. vary as much
+within a line as between lines:
+
+```{r negative-correlation}
+ion_names <- readr::read_tsv(file.path(derived_dir, "01_ion_annotations.tsv"), show_col_types = FALSE) %>%
+    group_by(ionIdx) %>%
+    summarise(first_annotation = first(name), candidates = n())
+
+tibble(ionIdx = as.integer(colnames(log_samples)), correlation = ion_correlation) %>%
+    filter(correlation < 0) %>%
+    left_join(ion_names, by = "ionIdx")
+```
+
+The distribution per ion; the dashed line is the consensus. The per-ion
+values spread widely, with one group of ions around 0.6 and another around
+0.9. For ions in the upper group, the biological replicates of a line are
+nearly identical and add little beyond the first; for ions in the lower
+group, they differ more and each one adds more information. limma uses
+the consensus for every ion, so for ions above it the replicates are
+counted as somewhat more independent than they are, and for ions below it
+as somewhat less (M12).
 
 ```{r duplicate-correlation-plot, fig.width = 7, fig.height = 3}
 ggplot(tibble(r = ion_correlation), aes(x = r)) +
