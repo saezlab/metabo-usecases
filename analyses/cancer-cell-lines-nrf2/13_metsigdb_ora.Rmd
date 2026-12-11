@@ -1,0 +1,330 @@
+---
+title: "NRF2 cancer cell lines 13: over-representation in MetSigDB"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+Which metabolite sets hold more changed ions (step 11) than expected by
+chance? The sets come from MetSigDB in the OmniPath Metabo release of
+step 08, read with the client (`op_metsigdb()`); the test is MetaProViz's
+over-representation analysis (`standard_ora()`), as in the SmartCare
+analysis of the same group.
+
+- **Resources**, each tested on its own (`config.yml`, `ora`): pathways of
+  KEGG, Reactome and WikiPathways (human), disease sets of MACdb, chemical
+  classes of ClassyFire.
+- **Features are ions**, not identifiers: an ion is in a set if one of its
+  candidates (step 08) has a structure (first InChIKey block) in the set.
+  An ion with several candidates counts once.
+- **Background:** all 1,099 measured ions, before any filtering.
+  MetaProViz (like clusterProfiler, from which it takes the test) keeps
+  only background ions that are in at least one set of the resource, so
+  the effective background differs per resource; it is shown below.
+- **Changed ions:** adjusted p-value below 0.05, no fold-change cutoff
+  (step 11).
+- **Excluded metabolites:** OmniPath Metabo's exclusion classes `ions` and
+  `atoms` are removed from the sets. Cofactors stay, since these data
+  measure them: glutathione is in the cofactor class.
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(omnipath.client)
+
+config <- yaml::read_yaml(here::here("analyses", "cancer-cell-lines-nrf2", "config", "config.yml"))
+derived_dir <- here::here(config$derived_directory)
+output_dir <- here::here("analyses", "cancer-cell-lines-nrf2", "output")
+
+candidates <- readr::read_tsv(file.path(derived_dir, "08_ion_candidates.tsv"), show_col_types = FALSE)
+results <- readr::read_tsv(file.path(derived_dir, "10_nrf2_results.tsv"), show_col_types = FALSE)
+changed <- readr::read_tsv(file.path(derived_dir, "11_changed_ions.tsv"), show_col_types = FALSE)
+c(ions = nrow(results), changed = nrow(changed))
+```
+
+## Open the release
+
+As in step 08: the data root comes from `OMNIPATH_DATA_ROOT`, and the step
+stops if the database is not the one recorded in `config.yml`.
+
+```{r connect, message = FALSE}
+stopifnot(nzchar(Sys.getenv("OMNIPATH_DATA_ROOT")))
+spill_dir <- here::here(config$omnipath$spill_directory)
+dir.create(spill_dir, recursive = TRUE, showWarnings = FALSE)
+
+con <- op_connect(
+    database = Sys.getenv("OMNIPATH_DATA_ROOT"),
+    release = config$omnipath$release,
+    temp_directory = spill_dir,
+    memory_limit = config$omnipath$memory_limit
+)
+
+identity <- op_database_info(con)
+stopifnot(identical(identity$sha256, config$omnipath$release_sha256))
+unlist(identity[c("release", "built_at", "sha256")])
+```
+
+## Sets that contain a measured ion
+
+The structures of all candidates of all ions.
+
+```{r ion-structures}
+ion_structures <- candidates %>%
+    separate_rows(structure, sep = ";") %>%
+    filter(!is.na(structure), nchar(structure) == 14) %>%
+    distinct(ionIdx, structure)
+
+c(ions_with_structure = n_distinct(ion_structures$ionIdx), structures = n_distinct(ion_structures$structure))
+```
+
+`op_metsigdb()` returns set members in pages; this reads all pages for one
+resource, only for the structures of measured ions.
+
+```{r read-metsigdb}
+read_members <- function(resource, organism = NULL, exclude = "none") {
+    pages <- list()
+    offset <- 0
+    repeat {
+        page <- op_metsigdb(
+            con,
+            resource = resource,
+            organism = organism,
+            metabolite_structure_key = unique(ion_structures$structure),
+            exclude_metabolites = exclude,
+            fields = c("resource", "set", "set_label", "set_type", "organism", "metabolite_structure_key"),
+            limit = 5000,
+            offset = offset
+        )
+        pages[[length(pages) + 1]] <- page$rows
+        if (!isTRUE(page$has_more)) break
+        offset <- offset + nrow(page$rows)
+    }
+    bind_rows(pages) %>% distinct()
+}
+
+members <- purrr::imap(config$ora$resources, function(settings, resource) {
+    read_members(resource, settings$organism, exclude = config$ora$exclude_metabolites)
+}) %>%
+    bind_rows()
+
+count(members, resource, set_type, organism, name = "members")
+```
+
+What the exclusion removes, against the same query without it:
+
+```{r exclusion-effect}
+members_unfiltered <- purrr::imap(config$ora$resources, function(settings, resource) {
+    read_members(resource, settings$organism)
+}) %>%
+    bind_rows()
+
+c(members_without_exclusion = nrow(members_unfiltered), members_with_exclusion = nrow(members))
+candidates %>%
+    filter(grepl("ions|atoms", exclusion_class)) %>%
+    select(ionIdx, name, exclusion_class)
+
+op_disconnect(con)
+```
+
+## Sets of ions
+
+Each member structure becomes the ions that have it.
+
+```{r set-ions}
+set_ions <- members %>%
+    inner_join(ion_structures, by = c("metabolite_structure_key" = "structure"), relationship = "many-to-many") %>%
+    distinct(resource, set, set_label, ionIdx)
+
+set_ions %>%
+    group_by(resource) %>%
+    summarise(sets = n_distinct(set), ions_in_sets = n_distinct(ionIdx),
+              changed_ions_in_sets = n_distinct(ionIdx[ionIdx %in% changed$ionIdx]))
+```
+
+## Over-representation analysis
+
+`standard_ora()` per resource. The input holds every measured ion with its
+adjusted p-value; `cutoff_percentage = 100` turns off MetaProViz's second
+selection by the top and bottom share of fold changes, so the changed ions
+are exactly those of step 11. The test is hypergeometric (one-sided), with
+Benjamini–Hochberg correction within each resource.
+
+```{r ora, message = FALSE, warning = FALSE}
+ora_input <- results %>%
+    transmute(ion = as.character(ionIdx), adj.P.Val, logFC) %>%
+    tibble::column_to_rownames("ion")
+
+run_ora <- function(resource_name) {
+    pathways <- set_ions %>%
+        filter(resource == resource_name) %>%
+        transmute(term = set, Metabolite = as.character(ionIdx), Description = set_label) %>%
+        as.data.frame()
+    ora <- MetaProViz::standard_ora(
+        data = ora_input,
+        metadata_info = c(pvalColumn = "adj.P.Val", percentageColumn = "logFC",
+                          PathwayTerm = "term", PathwayFeature = "Metabolite"),
+        cutoff_stat = config$changed$fdr,
+        cutoff_percentage = 100,
+        input_pathway = pathways,
+        pathway_name = paste0("13_", resource_name),
+        min_gssize = config$ora$min_set_size,
+        max_gssize = config$ora$max_set_size,
+        save_table = NULL,
+        path = file.path(output_dir, "13_ora")
+    )
+    stopifnot(setequal(ora$InputSelection$Metabolite[ora$InputSelection$Cluster_ChangedMetabolites],
+                       as.character(changed$ionIdx)))
+    ora$ClusterGosummary %>%
+        filter(!is.na(pvalue)) %>%
+        transmute(resource = resource_name, set = ID,
+                  ions = as.integer(sub("/.*", "", BgRatio)),
+                  background = as.integer(sub(".*/", "", BgRatio)),
+                  changed_ions = Count,
+                  changed_in_background = as.integer(sub(".*/", "", GeneRatio)),
+                  p = pvalue, fdr = p.adjust, changed_ion_ids = Metabolites_in_pathway) %>%
+        # standard_ora() drops the set labels from its summary
+        left_join(distinct(set_ions, resource, set, set_label), by = c("resource", "set")) %>%
+        relocate(set_label, .after = set)
+}
+
+ora <- purrr::map(names(config$ora$resources), run_ora) %>%
+    bind_rows() %>%
+    mutate(nrf2_set = set %in% config$metsigdb_nrf2_sets)
+
+ora %>%
+    group_by(resource) %>%
+    summarise(background = first(background), changed_in_background = first(changed_in_background),
+              sets_tested = n(), fdr_below_0.05 = sum(fdr < config$ora$fdr))
+```
+
+Background: ions of the resource's sets; changed: changed ions among them.
+The sets with an FDR below 0.05:
+
+```{r ora-hits}
+ora %>%
+    filter(fdr < config$ora$fdr) %>%
+    arrange(resource, p) %>%
+    transmute(resource, set, set_label, ions, changed_ions, nrf2_set,
+              p = signif(p, 2), fdr = signif(fdr, 2))
+```
+
+The NRF2 and glutathione sets of `config.yml` (step 12), where tested:
+
+```{r ora-nrf2-sets}
+ora %>%
+    filter(nrf2_set) %>%
+    transmute(resource, set, set_label, ions, changed_ions, p = signif(p, 2), fdr = signif(fdr, 2))
+```
+
+Which changed ions carry the hits:
+
+```{r hit-ions}
+ion_names <- changed %>%
+    transmute(ionIdx = as.character(ionIdx), name = substr(names, 1, 40), logFC = round(logFC, 2))
+
+ora %>%
+    filter(fdr < config$ora$fdr) %>%
+    separate_rows(changed_ion_ids, sep = "/") %>%
+    left_join(ion_names, by = c("changed_ion_ids" = "ionIdx")) %>%
+    group_by(resource, set_label) %>%
+    summarise(changed_ions = paste0(name, " (", logFC, ")", collapse = "; "), .groups = "drop")
+```
+
+```{r ora-plot, fig.width = 8, fig.height = 5}
+ora %>%
+    group_by(resource) %>%
+    slice_min(p, n = 5, with_ties = FALSE) %>%
+    ungroup() %>%
+    mutate(label = paste0(substr(set_label, 1, 55), " (", resource, ")"),
+           label = reorder(label, -log10(p))) %>%
+    ggplot(aes(x = -log10(p), y = label)) +
+    geom_segment(aes(x = 0, xend = -log10(p), yend = label), colour = "grey60") +
+    geom_point(aes(size = changed_ions, colour = fdr < config$ora$fdr)) +
+    scale_colour_manual(values = c(`TRUE` = "#9F0162", `FALSE` = "#BEBEBE"), name = "FDR < 0.05") +
+    labs(x = "-log10 p-value", y = NULL, size = "Changed ions",
+         title = "Five lowest p-values per resource") +
+    theme_bw()
+```
+
+## Comparison with step 12 and with the SmartCare analysis
+
+Step 12 ran a hand-written one-sided Fisher's exact test on the human
+pathway sets. On the sets tested in both, the p-values should be the same:
+the hypergeometric test is Fisher's one-sided test, and both use the ions
+of the resource's sets as background. Two things differ: step 12 tests sets
+with at least three ions (here: `r config$ora$min_set_size`) and corrects
+over all resources together (here: within each resource).
+
+```{r compare-step-12}
+step12 <- readr::read_tsv(file.path(derived_dir, "12_metsigdb_ora.tsv"), show_col_types = FALSE)
+
+comparison <- ora %>%
+    inner_join(step12, by = c("resource", "set" = "set_source_id"), suffix = c("", "_step12"))
+
+c(sets_in_both = nrow(comparison),
+  same_ions = sum(comparison$ions == comparison$ions_step12),
+  same_changed_ions = sum(comparison$changed_ions == comparison$changed_ions_step12),
+  max_relative_p_difference = max(abs(comparison$p - comparison$p_step12) / comparison$p_step12))
+```
+
+The SmartCare analysis (figure 2 of that manuscript) calls the same
+function with the same selection (adjusted p-value ≤ 0.05,
+`cutoff_percentage = 100`), so the test is the same. It differs in its
+inputs:
+
+| | SmartCare | This step |
+|---|---|---|
+| Sets | MetaProViz download functions (`metsigdb_kegg()` etc.), 2026-07 | MetSigDB in the release 2026.11.27, through the client |
+| Feature | one identifier per row, the identifier type chosen per resource (KEGG for KEGG, ChEBI for Reactome, HMDB for WikiPathways) | the ion; membership by structure of any candidate |
+| Several features with one identifier | the most significant kept | not needed: one row per ion |
+| Excluded metabolites | none | `ions`, `atoms` |
+| Minimum set size | 10 | `r config$ora$min_set_size` |
+
+Matching by structure instead of by one identifier type means an ion finds
+its sets whatever identifier a resource uses; and testing ions instead of
+identifiers counts each measurement once, also when it has several
+candidates.
+
+## Reading
+
+- **Glutathione synthesis is the clearest pathway result.** Reactome
+  "Glutathione synthesis and recycling" and the WikiPathways gamma-glutamyl
+  cycle pass FDR 0.05 in their resource, carried by γ-glutamylcysteine,
+  glutathione, cysteinylglycine, glycine and glutamate (table above). KEGG
+  "Glutathione metabolism" holds the same five changed ions but among 23
+  measured ions and does not pass.
+- **The other pathway hits share these ions**: glutathione conjugation,
+  cysteine degradation, ophthalmate biosynthesis (γ-glutamyl peptides made
+  by the same enzymes, GCL and GSS) and glycine metabolism.
+- **No MACdb disease set and no KEGG pathway passes.** The lowest MACdb
+  p-value is small-cell lung cancer.
+- **ClassyFire classes describe chemistry, not biology.** Most of the
+  changed ions are amines and amino acid derivatives, and the classes are
+  nested (organic nitrogen ⊃ organonitrogen ⊃ amines ⊃ primary amines), so
+  one group of ions makes many hits. Thiols and cysteine derivatives are
+  the glutathione ions again.
+- **Same test as step 12 and as SmartCare.** On the 281 sets tested in both
+  steps, the p-values are identical; only the set-size filter and the
+  scope of the correction differ.
+- **The exclusion of ions and atoms removes nothing here:** of the measured
+  candidates only CE(18:1(11Z)) is in the `ions` class (a mistake in the
+  release, noted for the database), and no member structure of a tested
+  set is an ion or atom.
+
+## Write the results
+
+```{r write}
+ora %>%
+    arrange(resource, p, set) %>%
+    readr::write_tsv(file.path(derived_dir, "13_metsigdb_ora.tsv"))
+jsonlite::write_json(
+    identity[c("release", "built_at", "built_by", "database_format", "query_layer", "code_version", "sha256")],
+    file.path(derived_dir, "13_omnipath_release.json"), auto_unbox = TRUE, pretty = TRUE
+)
+```
+
+```{r session}
+sessionInfo()
+```

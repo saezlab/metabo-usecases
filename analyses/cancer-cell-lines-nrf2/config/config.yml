@@ -114,3 +114,22 @@ metsigdb_nrf2_sets:
   - R-HSA-9818027   # Reactome: NFE2L2 regulating anti-oxidant/detoxification enzymes
   - WP100           # WikiPathways: Glutathione metabolism
   - WP4518          # WikiPathways: Gamma-glutamyl cycle for the biosynthesis and degradation of glutathione
+
+# Over-representation analysis on MetSigDB (step 13), with
+# MetaProViz::standard_ora per resource. Sets per resource: human
+# pathways (KEGG, WikiPathways by taxon; Reactome is human only), MACdb
+# disease sets and ClassyFire chemical classes (no organism).
+ora:
+  resources:
+    KEGG: {organism: 9606}
+    Reactome: {organism: 9606}
+    WikiPathways: {organism: 9606}
+    MACdb: {}
+    ClassyFire: {}
+  # Exclusion classes of OmniPath Metabo removed from the sets; cofactors
+  # stay, as they are measured in these data (glutathione is a cofactor).
+  exclude_metabolites: [ions, atoms]
+  fdr: 0.05
+  # Measured ions per set (MetaProViz counts members in the universe).
+  min_set_size: 5
+  max_set_size: 1000

@@ -28,7 +28,8 @@ steps <- c(
     "09" = "09_model_choice.Rmd",
     "10" = "10_differential_nrf2.Rmd",
     "11" = "11_changed_metabolites.Rmd",
-    "12" = "12_nrf2_metabolites.Rmd"
+    "12" = "12_nrf2_metabolites.Rmd",
+    "13" = "13_metsigdb_ora.Rmd"
 )
 
 audits <- c(

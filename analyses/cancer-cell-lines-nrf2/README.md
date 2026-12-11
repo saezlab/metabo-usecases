@@ -112,6 +112,7 @@ the files stay local and are not committed
 | 10 | `10_differential_nrf2.Rmd`: limma on one value per DepMap model (mean of its biological replicates), `~ NRF2 + batch + STK11`; checks (variance against intensity, p-value histogram); MetaProViz volcano plot | `10_nrf2_results.tsv` |
 | 11 | `11_changed_metabolites.Rmd`: changed ions (FDR < 0.05, no fold-change cutoff) with all candidates, annotation ambiguity, HMDB status and exclusion class | `11_changed_ions.tsv` |
 | 12 | `12_nrf2_metabolites.Rmd`: NFE2L2 targets (CollecTRI; CollecTRI2 additions marked) → human reactions they enable → metabolites → measured ions by structure (release 2026.11.27, beauty only); enrichment of changed ions; plot of targets and changed ions; MetSigDB over-representation over all human pathway sets, NRF2 and glutathione sets marked (`config$metsigdb_nrf2_sets`) | `12_nrf2_ion_links.tsv`, `12_metsigdb_ora.tsv`, `12_omnipath_release.json` |
+| 13 | `13_metsigdb_ora.Rmd`: over-representation of changed ions in MetSigDB sets (KEGG, Reactome, WikiPathways human; MACdb; ClassyFire), read with `op_metsigdb()`, ions and atoms excluded; `MetaProViz::standard_ora()` per resource with ions as features and all measured ions as background; check against step 12 (release 2026.11.27, beauty only) | `13_metsigdb_ora.tsv`, `13_omnipath_release.json` |
 
 Audits (side analyses that inform a decision; not steps, run only by name):
 
