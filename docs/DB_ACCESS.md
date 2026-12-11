@@ -162,8 +162,11 @@ client.database_info()
 - DuckDB spills to `temp_directory`: use a folder of your own, never one
   in metsig1. Opening the same file twice in one process needs the same
   settings.
-- MetSigDB works in local mode; the exclusion metabolites are still
-  API-only.
+- MetSigDB and the exclusion metabolites (`op_exclusion_metabolites()`,
+  `op_exclusion_metabolite_report()`) work in local mode since `monorepo`
+  commit `e3fd08997` (2026-12-11; installed on beauty in
+  `~/dev/metabo-usecases-main/.Rlib`). `total` counts assignment rows: a
+  metabolite in one class through two sources counts twice.
 - **API mode** (`op_connect()` without `database`) asks the public dev API,
   which serves only up to `2026.10.25.1`.
 - `pip install omnipath-client` installs an unrelated older package.
