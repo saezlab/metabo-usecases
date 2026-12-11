@@ -1,0 +1,340 @@
+---
+title: "NRF2 cancer cell lines, exploration: prior knowledge networks with MetaProViz"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+An exploration, not a step of the pipeline: what do MetaProViz's network
+plots show for the changed ions (step 11)? Nothing here feeds the figure or
+a decision; it is for looking at the results from another angle and for
+judging the plot functions.
+
+- `viz_pk_network()`: measured metabolites and the prior knowledge terms
+  they are linked to (genes, pathways, diseases), one edge per link.
+- `viz_shared_pk_network()`: metabolites connected by the terms they share.
+- `cluster_pk()` with `viz_graph()`: terms connected by the metabolites they
+  share, e.g. the over-represented sets of step 13.
+
+Nodes of measured ions are the changed ions, coloured by log2 fold change
+(NRF2 / comparison) and labelled with their first candidate (`*`: several
+candidates). Prior knowledge comes from the release of step 08, as in steps
+12–14.
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(omnipath.client)
+
+config <- yaml::read_yaml(here::here("analyses", "cancer-cell-lines-nrf2", "config", "config.yml"))
+derived_dir <- here::here(config$derived_directory)
+plot_dir <- here::here("analyses", "cancer-cell-lines-nrf2", "output", "explore_pk_networks")
+dir.create(plot_dir, recursive = TRUE, showWarnings = FALSE)
+
+candidates <- readr::read_tsv(file.path(derived_dir, "08_ion_candidates.tsv"), show_col_types = FALSE)
+changed <- readr::read_tsv(file.path(derived_dir, "11_changed_ions.tsv"), show_col_types = FALSE)
+links <- readr::read_tsv(file.path(derived_dir, "12_nrf2_ion_links.tsv"), show_col_types = FALSE)
+ora <- readr::read_tsv(file.path(derived_dir, "13_metsigdb_ora.tsv"), show_col_types = FALSE)
+
+# One row per changed ion: the node attributes of the measured side.
+ions <- changed %>%
+    transmute(
+        ion = as.character(ionIdx),
+        label = paste0(gsub('"+', "'", sub(";.*", "", names)), if_else(candidates > 1, "*", "")),
+        logFC,
+        nrf2_linked = ionIdx %in% links$ionIdx[links$changed & links$collectri]
+    )
+
+# Shared settings: ions are matched by their own id, plots are returned, not saved.
+network_defaults <- list(id_type = "none", seed = 1, save_plot = NULL, print_plot = FALSE)
+nrow(ions)
+```
+
+## Open the release
+
+```{r connect, message = FALSE}
+stopifnot(nzchar(Sys.getenv("OMNIPATH_DATA_ROOT")))
+spill_dir <- here::here(config$omnipath$spill_directory)
+dir.create(spill_dir, recursive = TRUE, showWarnings = FALSE)
+
+con <- op_connect(
+    database = Sys.getenv("OMNIPATH_DATA_ROOT"),
+    release = config$omnipath$release,
+    temp_directory = spill_dir,
+    memory_limit = config$omnipath$memory_limit
+)
+identity <- op_database_info(con)
+stopifnot(identical(identity$sha256, config$omnipath$release_sha256))
+
+sql <- function(...) as_tibble(op_sql(con, paste0(...)))
+int_list <- function(x) paste(unique(x), collapse = ", ")
+str_list <- function(x) paste0("'", gsub("'", "''", unique(x)), "'", collapse = ", ")
+```
+
+The entities of the changed ions' candidates and all their relations, with
+the partner's label and type (as in step 14).
+
+```{r relations}
+ion_structures <- candidates %>%
+    filter(ionIdx %in% changed$ionIdx) %>%
+    separate_rows(structure, sep = ";") %>%
+    filter(!is.na(structure), nchar(structure) == 14) %>%
+    distinct(ion = as.character(ionIdx), structure)
+
+entities <- sql(
+    "SELECT DISTINCT entity_n, substr(id, 1, 14) AS structure FROM entity_identifier
+     WHERE ns = 'inchikey' AND substr(id, 1, 14) IN (", str_list(ion_structures$structure), ")"
+)
+
+relations <- sql(
+    "SELECT DISTINCT r.relation_n, r.predicate, c.entity_n,
+            CASE WHEN c.entity_n = r.subject_n THEN r.object_n ELSE r.subject_n END AS partner_n,
+            CASE WHEN c.entity_n = r.subject_n THEN r.object_type ELSE r.subject_type END AS partner_type,
+            r.resources
+     FROM relation r
+     JOIN (SELECT unnest([", int_list(entities$entity_n), "]) AS entity_n) c
+       ON c.entity_n = r.subject_n OR c.entity_n = r.object_n"
+)
+
+partners <- sql(
+    "SELECT entity_n AS partner_n, label AS partner FROM entity WHERE entity_n IN (", int_list(relations$partner_n), ")"
+)
+
+ion_partners <- ion_structures %>%
+    inner_join(entities, by = "structure", relationship = "many-to-many") %>%
+    inner_join(relations, by = "entity_n", relationship = "many-to-many") %>%
+    left_join(partners, by = "partner_n") %>%
+    mutate(resources = purrr::map_chr(resources, ~ paste(sort(.x), collapse = ",")))
+
+count(ion_partners, partner_type, sort = TRUE)
+```
+
+## 1. NFE2L2 targets and changed ions
+
+The links of step 12 as a network: CollecTRI targets of NFE2L2 (term nodes)
+and the changed ions they reach through a reaction. Line type: in CollecTRI
+or only in CollecTRI2.
+
+```{r targets-network, fig.width = 10, fig.height = 8}
+target_links <- links %>%
+    filter(changed) %>%
+    distinct(ion = as.character(ionIdx), enzyme, collection = if_else(collectri, "CollecTRI", "CollecTRI2 only"))
+
+targets_network <- do.call(MetaProViz::viz_pk_network, c(list(
+    feature_metadata = ions,
+    input_pk = target_links,
+    metadata_info = c(InputID = "ion", InputLabel = "label", PriorID = "ion", PriorTerm = "enzyme",
+                      MetaboliteColor = "logFC", EdgeLinetype = "collection"),
+    label_mode = "all",
+    plot_name = "NFE2L2 targets to changed ions"
+), network_defaults))
+targets_network$Plot$pk_network
+```
+
+## 2. Pathway sets and changed ions
+
+MetSigDB membership of the changed ions in the over-represented pathway
+sets of step 13 (FDR < 0.05) and the NRF2 and glutathione sets. Term nodes
+are sets, coloured by resource and sized by the number of changed ions.
+
+```{r pathway-network, fig.width = 10, fig.height = 8}
+pathway_sets <- ora %>%
+    filter(resource %in% c("KEGG", "Reactome", "WikiPathways"), fdr < config$ora$fdr | nrf2_set) %>%
+    mutate(term = paste0(set_label, " (", resource, ")"))
+
+pathway_links <- pathway_sets %>%
+    separate_rows(changed_ion_ids, sep = "/") %>%
+    transmute(ion = changed_ion_ids, term, resource)
+
+pathway_network <- do.call(MetaProViz::viz_pk_network, c(list(
+    feature_metadata = ions,
+    input_pk = pathway_links,
+    metadata_info = c(InputID = "ion", InputLabel = "label", PriorID = "ion", PriorTerm = "term",
+                      MetaboliteColor = "logFC", TermColor = "resource", TermSize = "changed_ions"),
+    term_metadata = select(pathway_sets, term, resource, changed_ions),
+    label_mode = "all",
+    label_max_chars = 35,
+    plot_name = "Over-represented pathway sets"
+), network_defaults))
+pathway_network$Plot$pk_network
+```
+
+## 3. Over-represented sets clustered by shared ions
+
+`cluster_pk()` on the enrichment table of step 13 (pathway sets with FDR <
+0.05): sets are nodes, an edge joins two sets whose changed ions overlap
+(Jaccard similarity of at least 0.5), clusters are communities of this
+graph. Node size: changed ions. A first try with FDR < 0.25 and connected
+components gave one cluster of 81 sets: the sets share glutathione,
+glycine and glutamate, so nearly all of them are connected.
+
+```{r ora-clusters, fig.width = 9, fig.height = 7}
+ora_clusters <- MetaProViz::cluster_pk(
+    data = ora %>%
+        filter(resource %in% c("KEGG", "Reactome", "WikiPathways"), fdr < config$ora$fdr) %>%
+        mutate(term = paste0(set_label, " (", resource, ")")) %>%
+        as.data.frame(),
+    metadata_info = c(metabolite_column = "changed_ion_ids", pathway_column = "term"),
+    input_format = "enrichment",
+    delimiter = "/",
+    similarity = "jaccard",
+    threshold = 0.5,
+    clust = "community",
+    node_size_column = "changed_ions",
+    save_plot = NULL,
+    path = plot_dir
+)
+ora_clusters$cluster_summary
+ora_clusters$graph_plot
+```
+
+## 4. Proteins and changed ions
+
+Too many proteins to show at once (thousands of relations, mostly from
+STITCH). Two subsets: (a) proteins that are CollecTRI targets of NFE2L2,
+(b) proteins linked to at least five changed ions. Edge colour: the
+predicate of the relation.
+
+```{r nfe2l2-targets}
+nfe2l2_targets <- sql(
+    "SELECT DISTINCT o.label AS target
+     FROM relation r JOIN entity s ON s.entity_n = r.subject_n JOIN entity o ON o.entity_n = r.object_n
+     WHERE s.label = 'NFE2L2' AND r.taxon = '9606' AND list_contains(r.resources, 'collectri')"
+)$target
+
+protein_links <- ion_partners %>%
+    filter(partner_type %in% c("protein", "gene")) %>%
+    distinct(ion, protein = partner, predicate)
+
+c(proteins = n_distinct(protein_links$protein),
+  nfe2l2_targets_linked = n_distinct(protein_links$protein[protein_links$protein %in% nfe2l2_targets]))
+```
+
+```{r protein-network-targets, fig.width = 10, fig.height = 8}
+protein_network_targets <- do.call(MetaProViz::viz_pk_network, c(list(
+    feature_metadata = ions,
+    input_pk = filter(protein_links, protein %in% nfe2l2_targets),
+    metadata_info = c(InputID = "ion", InputLabel = "label", PriorID = "ion", PriorTerm = "protein",
+                      MetaboliteColor = "logFC", EdgeColor = "predicate"),
+    label_mode = "all",
+    plot_name = "Changed ions and NFE2L2 target proteins (any relation)"
+), network_defaults))
+protein_network_targets$Plot$pk_network
+```
+
+```{r protein-network-shared, fig.width = 10, fig.height = 8}
+shared_proteins <- protein_links %>%
+    group_by(protein) %>%
+    filter(n_distinct(ion) >= 5) %>%
+    ungroup()
+
+c(proteins = n_distinct(shared_proteins$protein))
+
+protein_network_shared <- do.call(MetaProViz::viz_pk_network, c(list(
+    feature_metadata = ions,
+    input_pk = shared_proteins,
+    metadata_info = c(InputID = "ion", InputLabel = "label", PriorID = "ion", PriorTerm = "protein",
+                      MetaboliteColor = "logFC", EdgeColor = "predicate"),
+    label_mode = "all",
+    plot_name = "Proteins linked to at least five changed ions"
+), network_defaults))
+protein_network_shared$Plot$pk_network
+```
+
+## 5. Diseases and changed ions
+
+MACdb associations of the changed ions with lung diseases (name contains
+lung, NSCLC or SCLC); all diseases with at least three changed ions gave
+47 terms and an unreadable plot.
+
+```{r disease-network, fig.width = 10, fig.height = 8}
+disease_links <- ion_partners %>%
+    filter(partner_type == "ontology_class", grepl("macdb", resources)) %>%
+    distinct(ion, disease = partner) %>%
+    group_by(disease) %>%
+    ungroup() %>%
+    filter(grepl("lung|NSCLC|SCLC", disease, ignore.case = TRUE))
+
+c(diseases = n_distinct(disease_links$disease), ions = n_distinct(disease_links$ion))
+
+disease_network <- do.call(MetaProViz::viz_pk_network, c(list(
+    feature_metadata = ions,
+    input_pk = disease_links,
+    metadata_info = c(InputID = "ion", InputLabel = "label", PriorID = "ion", PriorTerm = "disease",
+                      MetaboliteColor = "logFC"),
+    label_mode = "all",
+    label_max_chars = 30,
+    plot_name = "MACdb lung diseases and changed ions"
+), network_defaults))
+disease_network$Plot$pk_network
+```
+
+## 6. Changed ions connected by shared knowledge
+
+`viz_shared_pk_network()`: changed ions are nodes; two ions are joined if
+they share terms, edge weight = number of shared terms. First by shared
+pathway sets (all sets of section 2), then by shared NFE2L2 targets (section
+1).
+
+```{r shared-pathways, fig.width = 9, fig.height = 7}
+shared_pathways <- do.call(MetaProViz::viz_shared_pk_network, c(list(
+    feature_metadata = ions,
+    input_pk = pathway_links,
+    metadata_info = c(InputID = "ion", InputLabel = "label", PriorID = "ion", PriorTerm = "term",
+                      MetaboliteColor = "logFC"),
+    plot_name = "Changed ions sharing pathway sets"
+), network_defaults))
+shared_pathways$Plot[[1]]
+```
+
+```{r shared-targets, fig.width = 9, fig.height = 7}
+shared_targets <- do.call(MetaProViz::viz_shared_pk_network, c(list(
+    feature_metadata = ions,
+    input_pk = target_links,
+    metadata_info = c(InputID = "ion", InputLabel = "label", PriorID = "ion", PriorTerm = "enzyme",
+                      MetaboliteColor = "logFC"),
+    plot_name = "Changed ions sharing NFE2L2 targets"
+), network_defaults))
+shared_targets$Plot[[1]]
+
+op_disconnect(con)
+```
+
+## Notes
+
+What the plots show (from the plots above, no new analysis):
+
+- **Targets (1):** glutathione is the hub of the CollecTRI targets (GPX,
+  GST, GSR, TXNRD); D-glutamic acid\* is a second hub, mostly through
+  CollecTRI2-only targets (glutaminase, transporters). GCLC and GSS join
+  glutathione, γ-glutamylcysteine, glycine and D-glutamic acid\* into one
+  component; FAD, glycylproline\* and others are separate.
+- **Pathway sets (2, 3, 6):** the over-represented sets are held together
+  by the same few ions (glutathione, glycine, D-glutamic acid\*,
+  γ-glutamylcysteine, cysteinylglycine). Clustering by shared ions splits
+  them into a glutathione group, a cysteine-degradation group and the
+  rest.
+- **Proteins (4):** 102 of the NFE2L2 targets are linked to a changed ion
+  by any relation; most edges are `affects` (mainly STITCH, see step 14).
+  The proteins linked to at least five changed ions include NFE2L2 and
+  HMOX1, but also general proteins (MAPK1, MAPK3, CASP3, CXCL8).
+- **Lung diseases (5):** glycine, D-glutamic acid\* and
+  (R)-b-aminoisobutyric acid\* carry most MACdb lung associations.
+
+About the functions (MetaProViz 4.99.0 on beauty):
+
+- `viz_pk_network()` and `viz_shared_pk_network()` work with any IDs
+  (`id_type = "none"`) and take the colours and line types from columns as
+  documented. With hundreds of terms they become unreadable: the input
+  must be filtered first, as done here.
+- `cluster_pk()` draws all edges above `plot_threshold` (default 0), not
+  only those above `threshold`, and warns "No shared levels found between
+  `names(values)` of the manual scale and the data's fill values"; the
+  colours are still drawn. The plot title is always "ClusterGraph" unless
+  `plot_name` is set.
+
+```{r session}
+sessionInfo()
+```

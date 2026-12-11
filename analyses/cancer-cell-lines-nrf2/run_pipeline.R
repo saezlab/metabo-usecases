@@ -35,7 +35,8 @@ steps <- c(
 
 audits <- c(
     "replicate-model" = "audit_replicate_model.Rmd",
-    "nrf2-activity" = "audit_nrf2_activity.Rmd"
+    "nrf2-activity" = "audit_nrf2_activity.Rmd",
+    "pk-networks" = "explore_pk_networks.Rmd"
 )
 notebooks <- c(steps, audits)
 
