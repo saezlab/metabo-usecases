@@ -1,0 +1,241 @@
+ionIdx	name	kind	resource	relations
+15	Glycine	Proteins	bindingdb	7
+15	Glycine	Proteins	brenda	183
+15	Glycine	Proteins	cellchat	12
+15	Glycine	Proteins	cellinker	77
+15	Glycine	Proteins	cellphonedb	2
+15	Glycine	Proteins	chembl	6
+15	Glycine	Proteins	drugcentral	3
+15	Glycine	Proteins	guidetopharma	7
+15	Glycine	Proteins	imm1415	8
+15	Glycine	Proteins	mebocost	30
+15	Glycine	Proteins	metachatdb	26
+15	Glycine	Proteins	metatlas	114
+15	Glycine	Proteins	mrclinksdb	29
+15	Glycine	Proteins	pathwaycommons	125
+15	Glycine	Proteins	reactome	27
+15	Glycine	Proteins	recon3d	13
+15	Glycine	Proteins	rhea	109
+15	Glycine	Proteins	signor	11
+15	Glycine	Proteins	slc	14
+15	Glycine	Proteins	stitch	447
+15	Glycine	Proteins	tcdb	37
+15	Glycine	Proteins	wikipathways	21
+15	Glycine	Reactions	imm1415	54
+15	Glycine	Reactions	kegg	79
+15	Glycine	Reactions	metatlas	278
+15	Glycine	Reactions	reactome	36
+15	Glycine	Reactions	recon3d	210
+15	Glycine	Reactions	rhea	161
+15	Glycine	Pathways	kegg	151
+15	Glycine	Pathways	ramp	1246
+15	Glycine	Pathways	reactome	64
+15	Glycine	Pathways	wikipathways	34
+15	Glycine	Diseases	macdb	96
+15	Glycine	Locations	hmdb	24
+15	Glycine	Locations	imm1415	5
+15	Glycine	Chemical classes	cellphonedb	1
+15	Glycine	Chemical classes	foodb	4
+15	Glycine	Chemical classes	hmdb	57
+15	Glycine	Chemical classes	metachatdb	1
+15	Glycine	Chemical classes	mrclinksdb	3
+15	Glycine	Chemical classes	ramp	3
+15	Glycine	Chemical classes	refmet	3
+15	Glycine	Chemicals	chebi	27
+15	Glycine	Chemicals	signor	5
+15	Glycine	Chemicals	wikipathways	33
+15	Glycine	Foods	foodb	817
+15	Glycine	Literature figures	pfocr	1121
+15	Glycine	Other	chembl	3
+15	Glycine	Other	drugcentral	1
+15	Glycine	Other	guidetopharma	1
+15	Glycine	Other	imm1415	2
+15	Glycine	Other	metatlas	25
+15	Glycine	Other	recon3d	5
+15	Glycine	Other	signor	2
+39	(R)-b-aminoisobutyric acid*	Proteins	bindingdb	33
+39	(R)-b-aminoisobutyric acid*	Proteins	brenda	102
+39	(R)-b-aminoisobutyric acid*	Proteins	cellchat	52
+39	(R)-b-aminoisobutyric acid*	Proteins	cellinker	65
+39	(R)-b-aminoisobutyric acid*	Proteins	cellphonedb	17
+39	(R)-b-aminoisobutyric acid*	Proteins	chembl	32
+39	(R)-b-aminoisobutyric acid*	Proteins	drugcentral	14
+39	(R)-b-aminoisobutyric acid*	Proteins	guidetopharma	3
+39	(R)-b-aminoisobutyric acid*	Proteins	imm1415	6
+39	(R)-b-aminoisobutyric acid*	Proteins	mebocost	47
+39	(R)-b-aminoisobutyric acid*	Proteins	metachatdb	28
+39	(R)-b-aminoisobutyric acid*	Proteins	metatlas	52
+39	(R)-b-aminoisobutyric acid*	Proteins	mrclinksdb	43
+39	(R)-b-aminoisobutyric acid*	Proteins	pathwaycommons	223
+39	(R)-b-aminoisobutyric acid*	Proteins	reactome	11
+39	(R)-b-aminoisobutyric acid*	Proteins	recon3d	7
+39	(R)-b-aminoisobutyric acid*	Proteins	rhea	59
+39	(R)-b-aminoisobutyric acid*	Proteins	signor	13
+39	(R)-b-aminoisobutyric acid*	Proteins	slc	7
+39	(R)-b-aminoisobutyric acid*	Proteins	stitch	750
+39	(R)-b-aminoisobutyric acid*	Proteins	tcdb	32
+39	(R)-b-aminoisobutyric acid*	Proteins	wikipathways	31
+39	(R)-b-aminoisobutyric acid*	Reactions	imm1415	29
+39	(R)-b-aminoisobutyric acid*	Reactions	kegg	29
+39	(R)-b-aminoisobutyric acid*	Reactions	metatlas	67
+39	(R)-b-aminoisobutyric acid*	Reactions	reactome	18
+39	(R)-b-aminoisobutyric acid*	Reactions	recon3d	58
+39	(R)-b-aminoisobutyric acid*	Reactions	rhea	67
+39	(R)-b-aminoisobutyric acid*	Pathways	kegg	166
+39	(R)-b-aminoisobutyric acid*	Pathways	ramp	124
+39	(R)-b-aminoisobutyric acid*	Pathways	reactome	31
+39	(R)-b-aminoisobutyric acid*	Pathways	wikipathways	41
+39	(R)-b-aminoisobutyric acid*	Diseases	macdb	120
+39	(R)-b-aminoisobutyric acid*	Locations	hmdb	57
+39	(R)-b-aminoisobutyric acid*	Locations	imm1415	9
+39	(R)-b-aminoisobutyric acid*	Chemical classes	cellphonedb	1
+39	(R)-b-aminoisobutyric acid*	Chemical classes	foodb	20
+39	(R)-b-aminoisobutyric acid*	Chemical classes	hmdb	139
+39	(R)-b-aminoisobutyric acid*	Chemical classes	lipidmaps	21
+39	(R)-b-aminoisobutyric acid*	Chemical classes	metachatdb	1
+39	(R)-b-aminoisobutyric acid*	Chemical classes	mrclinksdb	3
+39	(R)-b-aminoisobutyric acid*	Chemical classes	ramp	48
+39	(R)-b-aminoisobutyric acid*	Chemical classes	refmet	24
+39	(R)-b-aminoisobutyric acid*	Chemicals	chebi	54
+39	(R)-b-aminoisobutyric acid*	Chemicals	signor	1
+39	(R)-b-aminoisobutyric acid*	Chemicals	wikipathways	24
+39	(R)-b-aminoisobutyric acid*	Foods	foodb	1455
+39	(R)-b-aminoisobutyric acid*	Literature figures	pfocr	612
+39	(R)-b-aminoisobutyric acid*	Other	chembl	22
+39	(R)-b-aminoisobutyric acid*	Other	guidetopharma	1
+39	(R)-b-aminoisobutyric acid*	Other	signor	1
+117	D-Glutamic acid*	Proteins	bindingdb	51
+117	D-Glutamic acid*	Proteins	brenda	305
+117	D-Glutamic acid*	Proteins	cellchat	76
+117	D-Glutamic acid*	Proteins	cellinker	135
+117	D-Glutamic acid*	Proteins	cellphonedb	25
+117	D-Glutamic acid*	Proteins	chembl	64
+117	D-Glutamic acid*	Proteins	dgidb	1
+117	D-Glutamic acid*	Proteins	drugcentral	43
+117	D-Glutamic acid*	Proteins	guidetopharma	19
+117	D-Glutamic acid*	Proteins	intact	2
+117	D-Glutamic acid*	Proteins	mebocost	56
+117	D-Glutamic acid*	Proteins	metachatdb	46
+117	D-Glutamic acid*	Proteins	metatlas	89
+117	D-Glutamic acid*	Proteins	mrclinksdb	60
+117	D-Glutamic acid*	Proteins	pathwaycommons	414
+117	D-Glutamic acid*	Proteins	pmidb	14
+117	D-Glutamic acid*	Proteins	reactome	33
+117	D-Glutamic acid*	Proteins	rhea	164
+117	D-Glutamic acid*	Proteins	signor	51
+117	D-Glutamic acid*	Proteins	slc	14
+117	D-Glutamic acid*	Proteins	stitch	2628
+117	D-Glutamic acid*	Proteins	tcdb	104
+117	D-Glutamic acid*	Proteins	wikipathways	90
+117	D-Glutamic acid*	Reactions	imm1415	2
+117	D-Glutamic acid*	Reactions	kegg	249
+117	D-Glutamic acid*	Reactions	metatlas	260
+117	D-Glutamic acid*	Reactions	reactome	96
+117	D-Glutamic acid*	Reactions	recon3d	2
+117	D-Glutamic acid*	Reactions	rhea	295
+117	D-Glutamic acid*	Pathways	kegg	306
+117	D-Glutamic acid*	Pathways	ramp	26
+117	D-Glutamic acid*	Pathways	reactome	116
+117	D-Glutamic acid*	Pathways	wikipathways	77
+117	D-Glutamic acid*	Diseases	macdb	113
+117	D-Glutamic acid*	Locations	hmdb	54
+117	D-Glutamic acid*	Locations	imm1415	6
+117	D-Glutamic acid*	Chemical classes	cellphonedb	1
+117	D-Glutamic acid*	Chemical classes	foodb	8
+117	D-Glutamic acid*	Chemical classes	hmdb	136
+117	D-Glutamic acid*	Chemical classes	metachatdb	1
+117	D-Glutamic acid*	Chemical classes	mrclinksdb	3
+117	D-Glutamic acid*	Chemical classes	ramp	24
+117	D-Glutamic acid*	Chemical classes	refmet	15
+117	D-Glutamic acid*	Chemicals	chebi	76
+117	D-Glutamic acid*	Chemicals	signor	11
+117	D-Glutamic acid*	Chemicals	wikipathways	69
+117	D-Glutamic acid*	Foods	foodb	1301
+117	D-Glutamic acid*	Literature figures	pfocr	1166
+117	D-Glutamic acid*	Other	chembl	22
+117	D-Glutamic acid*	Other	metatlas	8
+117	D-Glutamic acid*	Other	signor	5
+201	Glycylproline*	Proteins	brenda	5
+201	Glycylproline*	Proteins	metatlas	8
+201	Glycylproline*	Proteins	pathwaycommons	2
+201	Glycylproline*	Proteins	recon3d	2
+201	Glycylproline*	Proteins	rhea	5
+201	Glycylproline*	Proteins	slc	1
+201	Glycylproline*	Proteins	wikipathways	2
+201	Glycylproline*	Reactions	metatlas	7
+201	Glycylproline*	Reactions	recon3d	13
+201	Glycylproline*	Reactions	rhea	6
+201	Glycylproline*	Pathways	ramp	2
+201	Glycylproline*	Pathways	wikipathways	1
+201	Glycylproline*	Diseases	macdb	17
+201	Glycylproline*	Locations	hmdb	11
+201	Glycylproline*	Chemical classes	hmdb	58
+201	Glycylproline*	Chemical classes	ramp	9
+201	Glycylproline*	Chemical classes	refmet	6
+201	Glycylproline*	Chemicals	chebi	8
+201	Glycylproline*	Chemicals	wikipathways	1
+201	Glycylproline*	Foods	foodb	1
+201	Glycylproline*	Literature figures	pfocr	1
+372	Gamma-Glutamylcysteine	Proteins	brenda	7
+372	Gamma-Glutamylcysteine	Proteins	pathwaycommons	7
+372	Gamma-Glutamylcysteine	Proteins	stitch	21
+372	Gamma-Glutamylcysteine	Proteins	wikipathways	9
+372	Gamma-Glutamylcysteine	Reactions	imm1415	2
+372	Gamma-Glutamylcysteine	Reactions	kegg	6
+372	Gamma-Glutamylcysteine	Reactions	metatlas	6
+372	Gamma-Glutamylcysteine	Reactions	reactome	4
+372	Gamma-Glutamylcysteine	Reactions	recon3d	6
+372	Gamma-Glutamylcysteine	Reactions	rhea	5
+372	Gamma-Glutamylcysteine	Pathways	kegg	33
+372	Gamma-Glutamylcysteine	Pathways	reactome	9
+372	Gamma-Glutamylcysteine	Pathways	wikipathways	7
+372	Gamma-Glutamylcysteine	Diseases	macdb	7
+372	Gamma-Glutamylcysteine	Locations	hmdb	8
+372	Gamma-Glutamylcysteine	Locations	imm1415	1
+372	Gamma-Glutamylcysteine	Chemical classes	foodb	4
+372	Gamma-Glutamylcysteine	Chemical classes	hmdb	38
+372	Gamma-Glutamylcysteine	Chemical classes	ramp	6
+372	Gamma-Glutamylcysteine	Chemical classes	refmet	3
+372	Gamma-Glutamylcysteine	Chemicals	chebi	9
+372	Gamma-Glutamylcysteine	Chemicals	wikipathways	6
+372	Gamma-Glutamylcysteine	Foods	foodb	482
+372	Gamma-Glutamylcysteine	Literature figures	pfocr	2
+474	Glutathione	Proteins	bindingdb	4
+474	Glutathione	Proteins	brenda	797
+474	Glutathione	Proteins	chembl	3
+474	Glutathione	Proteins	complexportal	3
+474	Glutathione	Proteins	drugcentral	1
+474	Glutathione	Proteins	intact	7
+474	Glutathione	Proteins	mebocost	8
+474	Glutathione	Proteins	metachatdb	6
+474	Glutathione	Proteins	metatlas	42
+474	Glutathione	Proteins	pathwaycommons	298
+474	Glutathione	Proteins	reactome	4
+474	Glutathione	Proteins	rhea	39
+474	Glutathione	Proteins	signor	1
+474	Glutathione	Proteins	slc	2
+474	Glutathione	Proteins	spike	10
+474	Glutathione	Proteins	stitch	586
+474	Glutathione	Proteins	tcdb	37
+474	Glutathione	Proteins	wikipathways	29
+474	Glutathione	Reactions	kegg	96
+474	Glutathione	Reactions	metatlas	245
+474	Glutathione	Reactions	reactome	51
+474	Glutathione	Reactions	rhea	120
+474	Glutathione	Pathways	kegg	51
+474	Glutathione	Pathways	reactome	95
+474	Glutathione	Pathways	wikipathways	27
+474	Glutathione	Diseases	macdb	28
+474	Glutathione	Locations	hmdb	10
+474	Glutathione	Locations	imm1415	4
+474	Glutathione	Chemical classes	foodb	4
+474	Glutathione	Chemical classes	hmdb	41
+474	Glutathione	Chemical classes	metachatdb	1
+474	Glutathione	Chemical classes	ramp	6
+474	Glutathione	Chemical classes	refmet	3
+474	Glutathione	Chemicals	chebi	23
+474	Glutathione	Chemicals	intact	2
+474	Glutathione	Chemicals	wikipathways	19
+474	Glutathione	Foods	foodb	481
+474	Glutathione	Literature figures	pfocr	1500
+474	Glutathione	Other	metatlas	6

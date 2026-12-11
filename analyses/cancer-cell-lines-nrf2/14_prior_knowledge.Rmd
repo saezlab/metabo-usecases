@@ -1,0 +1,314 @@
+---
+title: "NRF2 cancer cell lines 14: prior knowledge on the changed metabolites"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+How much does OmniPath Metabo know about the metabolites that changed? For
+the preprint, this was shown for one metabolite (azelate): its relations
+by interaction type and resource, and its cancer associations in MACdb.
+Here the same is done for
+
+a) the **NRF2-linked ions**: changed ions that a CollecTRI target of NFE2L2
+   reaches through a reaction (step 12), and
+b) **all changed ions** (step 11).
+
+An ion stands for all its candidates (step 08): a relation counts for the
+ion if one side of it is a chemical entity with the structure (first
+InChIKey block) of one of the candidates. Several entities can share a
+structure (charge forms, entries of different resources); a relation is
+counted once.
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(omnipath.client)
+
+config <- yaml::read_yaml(here::here("analyses", "cancer-cell-lines-nrf2", "config", "config.yml"))
+derived_dir <- here::here(config$derived_directory)
+
+candidates <- readr::read_tsv(file.path(derived_dir, "08_ion_candidates.tsv"), show_col_types = FALSE)
+changed <- readr::read_tsv(file.path(derived_dir, "11_changed_ions.tsv"), show_col_types = FALSE)
+links <- readr::read_tsv(file.path(derived_dir, "12_nrf2_ion_links.tsv"), show_col_types = FALSE)
+
+nrf2_linked <- links %>%
+    filter(changed, collectri) %>%
+    distinct(ionIdx) %>%
+    pull(ionIdx)
+
+c(changed_ions = nrow(changed), nrf2_linked_ions = length(nrf2_linked))
+```
+
+## Open the release
+
+As in step 08: the data root comes from `OMNIPATH_DATA_ROOT`, and the step
+stops if the database is not the one recorded in `config.yml`.
+
+```{r connect, message = FALSE}
+stopifnot(nzchar(Sys.getenv("OMNIPATH_DATA_ROOT")))
+spill_dir <- here::here(config$omnipath$spill_directory)
+dir.create(spill_dir, recursive = TRUE, showWarnings = FALSE)
+
+con <- op_connect(
+    database = Sys.getenv("OMNIPATH_DATA_ROOT"),
+    release = config$omnipath$release,
+    temp_directory = spill_dir,
+    memory_limit = config$omnipath$memory_limit
+)
+
+identity <- op_database_info(con)
+stopifnot(identical(identity$sha256, config$omnipath$release_sha256))
+unlist(identity[c("release", "built_at", "sha256")])
+
+# SQL helpers: lists for IN (...); the values come from the release itself.
+sql <- function(...) as_tibble(op_sql(con, paste0(...)))
+int_list <- function(x) paste(unique(x), collapse = ", ")
+str_list <- function(x) paste0("'", gsub("'", "''", unique(x)), "'", collapse = ", ")
+```
+
+## Entities of the changed ions
+
+```{r entities}
+ion_structures <- candidates %>%
+    filter(ionIdx %in% changed$ionIdx) %>%
+    separate_rows(structure, sep = ";") %>%
+    filter(!is.na(structure), nchar(structure) == 14) %>%
+    distinct(ionIdx, structure)
+
+entities <- sql(
+    "SELECT DISTINCT entity_n, substr(id, 1, 14) AS structure
+     FROM entity_identifier
+     WHERE ns = 'inchikey' AND substr(id, 1, 14) IN (", str_list(ion_structures$structure), ")"
+)
+
+ion_entities <- ion_structures %>%
+    inner_join(entities, by = "structure", relationship = "many-to-many") %>%
+    distinct(ionIdx, entity_n)
+
+c(structures = n_distinct(ion_structures$structure),
+  structures_found = n_distinct(entities$structure),
+  entities = n_distinct(entities$entity_n))
+```
+
+## Relations
+
+Every relation with one of these entities on either side, with the type of
+the partner on the other side and the resources that report it.
+
+```{r relations}
+relations <- sql(
+    "SELECT DISTINCT r.relation_n, r.predicate, c.entity_n,
+            CASE WHEN c.entity_n = r.subject_n THEN r.object_n ELSE r.subject_n END AS partner_n,
+            CASE WHEN c.entity_n = r.subject_n THEN r.object_type ELSE r.subject_type END AS partner_type,
+            r.resources
+     FROM relation r
+     JOIN (SELECT unnest([", int_list(entities$entity_n), "]) AS entity_n) c
+       ON c.entity_n = r.subject_n OR c.entity_n = r.object_n"
+)
+
+partners <- sql(
+    "SELECT entity_n AS partner_n, label AS partner FROM entity
+     WHERE entity_n IN (", int_list(relations$partner_n), ")"
+)
+
+c(relations = n_distinct(relations$relation_n))
+count(relations, partner_type, predicate, sort = TRUE)
+```
+
+Ontology classes are of several kinds; the resource tells which (MACdb:
+diseases; HMDB `located_in`: tissues, biofluids and cell compartments;
+the others: chemical classes). Examples:
+
+```{r ontology-examples}
+relations %>%
+    filter(partner_type == "ontology_class") %>%
+    left_join(partners, by = "partner_n") %>%
+    mutate(resources = purrr::map_chr(resources, paste, collapse = ",")) %>%
+    group_by(predicate, resources) %>%
+    summarise(relations = n_distinct(relation_n),
+              examples = paste(head(unique(partner), 4), collapse = " | "), .groups = "drop") %>%
+    arrange(desc(relations)) %>%
+    head(12)
+```
+
+## Kinds of knowledge
+
+Each relation gets one kind, from its partner:
+
+| Kind | Partner |
+|---|---|
+| Proteins | protein, gene, complex or other physical entity |
+| Reactions | reaction (molecular activity) |
+| Pathways | pathway |
+| Diseases | MACdb ontology class |
+| Locations | ontology class through `located_in` (tissue, biofluid, compartment) |
+| Chemical classes | other ontology class |
+| Chemicals | other chemical entity (ChEBI ontology, related chemicals) |
+| Foods | food |
+| Literature figures | figure of a publication (PFOCR) |
+| Other | anything else |
+
+```{r kinds}
+kind_levels <- c("Proteins", "Reactions", "Pathways", "Diseases", "Locations",
+                 "Chemical classes", "Chemicals", "Foods", "Literature figures", "Other")
+
+relations <- relations %>%
+    mutate(kind = case_when(
+        partner_type %in% c("protein", "gene", "macromolecular_complex", "physical_entity") ~ "Proteins",
+        partner_type == "molecular_activity" ~ "Reactions",
+        partner_type == "pathway" ~ "Pathways",
+        partner_type == "ontology_class" & purrr::map_lgl(resources, ~ "macdb" %in% .x) ~ "Diseases",
+        partner_type == "ontology_class" & predicate == "located_in" ~ "Locations",
+        partner_type == "ontology_class" ~ "Chemical classes",
+        partner_type == "chemical_entity" ~ "Chemicals",
+        partner_type == "food" ~ "Foods",
+        partner_type == "information_content_entity" ~ "Literature figures",
+        TRUE ~ "Other"
+    ),
+    kind = factor(kind, levels = kind_levels))
+
+count(relations %>% distinct(relation_n, kind), kind)
+```
+
+## Knowledge per ion
+
+Relations and resources per ion and kind. A relation of an entity counts
+for every ion that has the entity's structure among its candidates.
+
+```{r per-ion}
+ion_relations <- ion_entities %>%
+    inner_join(relations, by = "entity_n", relationship = "many-to-many") %>%
+    distinct(ionIdx, relation_n, kind, resources)
+
+ion_labels <- changed %>%
+    transmute(ionIdx, logFC, candidates,
+              name = gsub('"+', "'", names),
+              name = if_else(candidates > 1, paste0(sub(";.*", "", name), "*"), name),
+              nrf2_linked = ionIdx %in% nrf2_linked)
+
+knowledge <- ion_relations %>%
+    unnest(resources) %>%
+    group_by(ionIdx, kind) %>%
+    summarise(relations = n_distinct(relation_n), resources = n_distinct(resources), .groups = "drop") %>%
+    complete(ionIdx = changed$ionIdx, kind, fill = list(relations = 0L, resources = 0L)) %>%
+    left_join(ion_labels, by = "ionIdx")
+
+ion_totals <- ion_relations %>%
+    unnest(resources) %>%
+    group_by(ionIdx) %>%
+    summarise(relations = n_distinct(relation_n), resources = n_distinct(resources), .groups = "drop") %>%
+    right_join(ion_labels, by = "ionIdx") %>%
+    mutate(across(c(relations, resources), ~ coalesce(.x, 0L))) %>%
+    arrange(desc(nrf2_linked), desc(relations))
+
+ion_totals %>% select(name, nrf2_linked, logFC, candidates, relations, resources)
+```
+
+```{r knowledge-plot, fig.width = 9, fig.height = 7}
+ion_order <- ion_totals %>% arrange(nrf2_linked, relations) %>% pull(name)
+
+knowledge %>%
+    filter(relations > 0) %>%
+    mutate(name = factor(name, levels = ion_order)) %>%
+    ggplot(aes(x = kind, y = name)) +
+    geom_point(aes(size = relations, colour = resources)) +
+    scale_size_area(max_size = 7, breaks = c(1, 10, 100, 1000)) +
+    scale_colour_gradient(low = "#99DDFF", high = "#006384") +
+    labs(x = NULL, y = NULL, size = "Relations", colour = "Resources",
+         title = "NRF2-linked ions at the top; * several candidates") +
+    theme_bw() +
+    theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+## Resources per NRF2-linked ion
+
+As for azelate in the preprint: the relations of each NRF2-linked ion by
+kind, per resource.
+
+```{r nrf2-resources}
+nrf2_resources <- ion_relations %>%
+    filter(ionIdx %in% nrf2_linked) %>%
+    unnest(resources) %>%
+    count(ionIdx, kind, resource = resources, name = "relations") %>%
+    left_join(select(ion_labels, ionIdx, name), by = "ionIdx")
+
+nrf2_resources %>%
+    group_by(name) %>%
+    summarise(resources = n_distinct(resource),
+              top = paste(head(resource[order(-relations)], 5), collapse = ", "))
+```
+
+## Disease associations of the NRF2-linked ions
+
+MACdb associations (metabolite–disease from metabolomics studies). Lung
+diseases are marked.
+
+```{r macdb}
+macdb <- ion_relations %>%
+    filter(ionIdx %in% nrf2_linked, kind == "Diseases") %>%
+    distinct(ionIdx, relation_n) %>%
+    left_join(distinct(relations, relation_n, partner_n), by = "relation_n") %>%
+    left_join(partners, by = "partner_n") %>%
+    left_join(select(ion_labels, ionIdx, name), by = "ionIdx") %>%
+    mutate(lung = grepl("lung|NSCLC|SCLC", partner, ignore.case = TRUE))
+
+macdb %>%
+    group_by(name) %>%
+    summarise(associations = n_distinct(relation_n), diseases = n_distinct(partner),
+              lung_diseases = paste(sort(unique(partner[lung])), collapse = "; "),
+              lung_associations = n_distinct(relation_n[lung]))
+
+op_disconnect(con)
+```
+
+## Reading
+
+- **Every changed ion has prior knowledge in the release**, from 18 to
+  about 8,600 relations and from 3 to 33 resources (table "Knowledge per
+  ion"). Common metabolites (glutamate, glycine, glutathione, FAD) are
+  known from many angles; rare ones (6-succinoaminopurine,
+  ethenodeoxyadenosine) mostly by chemical class.
+- **The NRF2-linked ions are among the best known**: glutathione, glycine
+  and glutamate each have thousands of relations from about 30 resources,
+  including reactions, pathways and protein interactions.
+  γ-Glutamylcysteine, the product of the NRF2 target GCLC, has fewer (675)
+  but still 17 resources.
+- **All six NRF2-linked ions have lung cancer associations in MACdb**
+  (table above), e.g. glutathione with lung cancer and non-small cell lung
+  cancer. These come from metabolomics studies of patient samples and
+  report a change, not a mechanism.
+- **Ions with several candidates add up the knowledge of all candidates**
+  (marked `*`): "D-Glutamic acid*" includes L-glutamate, which carries
+  most of its relations. Their counts say what is known about the
+  candidates, not which candidate was measured.
+- MACdb terms are diseases and clinical traits (e.g. Gleason score); the
+  kind "Diseases" holds both. Foods come almost all from FooDB, literature
+  figures from PFOCR.
+
+## Write the results
+
+```{r write}
+knowledge %>%
+    select(ionIdx, name, nrf2_linked, kind, relations, resources) %>%
+    arrange(ionIdx, kind) %>%
+    readr::write_tsv(file.path(derived_dir, "14_ion_knowledge.tsv"))
+nrf2_resources %>%
+    select(ionIdx, name, kind, resource, relations) %>%
+    arrange(ionIdx, kind, resource) %>%
+    readr::write_tsv(file.path(derived_dir, "14_nrf2_ion_resources.tsv"))
+macdb %>%
+    distinct(ionIdx, name, disease = partner, lung) %>%
+    arrange(ionIdx, disease) %>%
+    readr::write_tsv(file.path(derived_dir, "14_nrf2_ion_diseases.tsv"))
+jsonlite::write_json(
+    identity[c("release", "built_at", "built_by", "database_format", "query_layer", "code_version", "sha256")],
+    file.path(derived_dir, "14_omnipath_release.json"), auto_unbox = TRUE, pretty = TRUE
+)
+```
+
+```{r session}
+sessionInfo()
+```

@@ -1,0 +1,298 @@
+ionIdx	name	disease	lung
+15	Glycine	Acute Myeloid Leukemia	FALSE
+15	Glycine	Adenocarcinoma (AC)	FALSE
+15	Glycine	Advanced Stage Melanoma	FALSE
+15	Glycine	Alpha-Fetoprotein therapy	FALSE
+15	Glycine	Astrocytomas Recurrence	FALSE
+15	Glycine	Benign Lung Nodules	TRUE
+15	Glycine	Bladder Cancer	FALSE
+15	Glycine	Blast Crisis	FALSE
+15	Glycine	Breast Cancer	FALSE
+15	Glycine	Breast Cancer Death	FALSE
+15	Glycine	Cachectic Colorectal Cancer	FALSE
+15	Glycine	Castration-Resistant Prostate Cancer (CRPC)	FALSE
+15	Glycine	Cervical Intraepithelial Neoplasia	FALSE
+15	Glycine	Chemotherapy	FALSE
+15	Glycine	Chromophobe Renal Cell Carcinoma (chRCC)	FALSE
+15	Glycine	Chronic Myeloid Leukemia	FALSE
+15	Glycine	Clear Cell Renal Cell Carcinoma (ccRCC)	FALSE
+15	Glycine	Clear Cell Renal Cell Carcinoma (ccRCC) Stage	FALSE
+15	Glycine	Clear Cell Renal Cell Carcinoma (ccRCC) metastasis	FALSE
+15	Glycine	Colon Cancer	FALSE
+15	Glycine	Colorectal Cancer (CRC)	FALSE
+15	Glycine	Colorectal Cancer (CRC) Operation	FALSE
+15	Glycine	Colorectal Cancer (CRC) stage	FALSE
+15	Glycine	Diffuse Large B-Cell Lymphoma (DLBCL)	FALSE
+15	Glycine	ERPR status	FALSE
+15	Glycine	ERPRstatus,Triple Negative	FALSE
+15	Glycine	Early Breast Cancer	FALSE
+15	Glycine	Early Stage Lung Cancer(LC)	TRUE
+15	Glycine	Early Stage Renal Cell Carcinoma (RCC)	FALSE
+15	Glycine	Epithelial Ovarian Cancer	FALSE
+15	Glycine	Esophageal Cancer	FALSE
+15	Glycine	Extranodal Extension	FALSE
+15	Glycine	FLT3-ITD/TKD	FALSE
+15	Glycine	Gemcitabine Treatment	FALSE
+15	Glycine	Gleason Score	FALSE
+15	Glycine	Glutamine Starvation	FALSE
+15	Glycine	Hematological Toxicity	FALSE
+15	Glycine	Hepatocellular Carcinoma	FALSE
+15	Glycine	Her2 Status	FALSE
+15	Glycine	Hormone-Sensitive Prostate Cancer (HSPC)	FALSE
+15	Glycine	Intraveinous Bevacizumab And Interferon Α	FALSE
+15	Glycine	Ki-67 Expression	FALSE
+15	Glycine	Kidney Cancer	FALSE
+15	Glycine	Limonene Intervention	FALSE
+15	Glycine	Luminal A	FALSE
+15	Glycine	Luminal Subtype	FALSE
+15	Glycine	Lung Cancer(LC)	TRUE
+15	Glycine	Lung Cancer(LC)  with emphysema(E)	TRUE
+15	Glycine	Lung Cancer(LC) Operation	TRUE
+15	Glycine	Lung Cancer(LC) Stage	TRUE
+15	Glycine	Lung Cancer(LC) With chronic bronchitis(CB)	TRUE
+15	Glycine	Lung Cancer(LC) with Chronic obstructive pulmonary disease (COPD)	TRUE
+15	Glycine	Lymph Node Metastasis	FALSE
+15	Glycine	MWA(microwave ablation)	FALSE
+15	Glycine	Mammographic Breast Density	FALSE
+15	Glycine	Meningiomas Recurrence	FALSE
+15	Glycine	Metabotype	FALSE
+15	Glycine	Metastatic Colorectal Cancer (CRC)	FALSE
+15	Glycine	Neoadjuvant Chemotherapy response	FALSE
+15	Glycine	Neoadjuvant Therapy	FALSE
+15	Glycine	Non-Hodgkin’S Lymphoma	FALSE
+15	Glycine	Non-Small Cell Lung Cancer (NSCLC)	TRUE
+15	Glycine	Non–Small Cell Carcinoma	FALSE
+15	Glycine	Oligodendroglioma (OLGD) Survival	FALSE
+15	Glycine	Oral Cancer	FALSE
+15	Glycine	Oral Carbohydrates	FALSE
+15	Glycine	Oral Cavity Squamous Cell Carcinoma	FALSE
+15	Glycine	Ovarian Cancer	FALSE
+15	Glycine	Ovarian Cancer grade	FALSE
+15	Glycine	Pancreatic Cancer	FALSE
+15	Glycine	Papillary Thyroid Cancer	FALSE
+15	Glycine	Prostate Cancer (Pca)	FALSE
+15	Glycine	Prostate Cancer (Pca) Bone Metastases	FALSE
+15	Glycine	Prostate Cancer (Pca) Perineural Invasion	FALSE
+15	Glycine	Prostate Cancer (Pca) Stage	FALSE
+15	Glycine	Prostate Recurrence	FALSE
+15	Glycine	Qi deficiency (QD)	FALSE
+15	Glycine	RUNX1-RUNX1T1	FALSE
+15	Glycine	Race	FALSE
+15	Glycine	Radiotherapy	FALSE
+15	Glycine	Rectal Cancer	FALSE
+15	Glycine	Renal Cell Carcinoma (RCC) stage	FALSE
+15	Glycine	Renal cell carcinoma (RCC)	FALSE
+15	Glycine	Renal cell carcinoma (RCC) Grade	FALSE
+15	Glycine	Response Status	FALSE
+15	Glycine	Response to TKI Treatment	FALSE
+15	Glycine	Small-Cell Lung Cancer (SCLC)	TRUE
+15	Glycine	Squamous Cell Carcinoma (SCC)	FALSE
+15	Glycine	TGFβ role in Pancreatic ductal adenocarcinoma (PDAC)	FALSE
+15	Glycine	Temsirolimus And Intraveinous Bevacizumab	FALSE
+15	Glycine	Treatment Response	FALSE
+15	Glycine	Triple Negative	FALSE
+15	Glycine	Yin deficiency (YD)	FALSE
+15	Glycine	androgen deprivation therapy (ADT)	FALSE
+15	Glycine	glioblastoma(GBM) Recurrence	FALSE
+15	Glycine	prostatic intraepithelial neoplasia (PIN)	FALSE
+39	(R)-b-aminoisobutyric acid*	AML response	FALSE
+39	(R)-b-aminoisobutyric acid*	Acinar Cell Adenocarcinoma (ACA)	FALSE
+39	(R)-b-aminoisobutyric acid*	Acute Myeloid Leukemia	FALSE
+39	(R)-b-aminoisobutyric acid*	Adenocarcinoma (AC)	FALSE
+39	(R)-b-aminoisobutyric acid*	Barrett’S Esophagus Cancer	FALSE
+39	(R)-b-aminoisobutyric acid*	Bladder Cancer	FALSE
+39	(R)-b-aminoisobutyric acid*	Breast Cancer	FALSE
+39	(R)-b-aminoisobutyric acid*	Breast Cancer Death	FALSE
+39	(R)-b-aminoisobutyric acid*	Chemotherapy	FALSE
+39	(R)-b-aminoisobutyric acid*	Clear Cell Renal Cell Carcinoma (ccRCC)	FALSE
+39	(R)-b-aminoisobutyric acid*	Clear Cell Renal Cell Carcinoma (ccRCC) Stage	FALSE
+39	(R)-b-aminoisobutyric acid*	Clear Cell Renal Cell Carcinoma (ccRCC) metastasis	FALSE
+39	(R)-b-aminoisobutyric acid*	Colon Cancer	FALSE
+39	(R)-b-aminoisobutyric acid*	Colorectal Cancer (CRC)	FALSE
+39	(R)-b-aminoisobutyric acid*	Colorectal Cancer (CRC) Operation	FALSE
+39	(R)-b-aminoisobutyric acid*	Colorectal Cancer (CRC) Recurrence	FALSE
+39	(R)-b-aminoisobutyric acid*	Colorectal Cancer (CRC) lymph node metastasis	FALSE
+39	(R)-b-aminoisobutyric acid*	Colorectal Cancer (CRC) stage	FALSE
+39	(R)-b-aminoisobutyric acid*	Colorectal Neoplasia	FALSE
+39	(R)-b-aminoisobutyric acid*	ERPR status	FALSE
+39	(R)-b-aminoisobutyric acid*	ERPRstatus,Triple Negative	FALSE
+39	(R)-b-aminoisobutyric acid*	Early Stage Adenocarcinoma (Adc)	FALSE
+39	(R)-b-aminoisobutyric acid*	Early Stage Lung Cancer(LC)	TRUE
+39	(R)-b-aminoisobutyric acid*	Early Stage Squemous Cell Carcinoma (SCC)	FALSE
+39	(R)-b-aminoisobutyric acid*	Epithelial Ovarian Cancer	FALSE
+39	(R)-b-aminoisobutyric acid*	Esophageal Cancer	FALSE
+39	(R)-b-aminoisobutyric acid*	Fatigue	FALSE
+39	(R)-b-aminoisobutyric acid*	Gender	FALSE
+39	(R)-b-aminoisobutyric acid*	Geriatric Assessment	FALSE
+39	(R)-b-aminoisobutyric acid*	Gleason Score	FALSE
+39	(R)-b-aminoisobutyric acid*	Intraductal Papillary Mucinous Neoplasm(IPMN) progression	FALSE
+39	(R)-b-aminoisobutyric acid*	Kidney Cancer	FALSE
+39	(R)-b-aminoisobutyric acid*	Liver Cancer	FALSE
+39	(R)-b-aminoisobutyric acid*	Lung Cancer(LC)	TRUE
+39	(R)-b-aminoisobutyric acid*	Lung Cancer(LC)  with emphysema(E)	TRUE
+39	(R)-b-aminoisobutyric acid*	Lung Cancer(LC) With chronic bronchitis(CB)	TRUE
+39	(R)-b-aminoisobutyric acid*	Lung Cancer(LC) with Chronic obstructive pulmonary disease (COPD)	TRUE
+39	(R)-b-aminoisobutyric acid*	Metastatic Colorectal Cancer (CRC)	FALSE
+39	(R)-b-aminoisobutyric acid*	Non-Small Cell Lung Cancer (NSCLC)	TRUE
+39	(R)-b-aminoisobutyric acid*	Non-Small Cell Lung Cancer (NSCLC) Progression	TRUE
+39	(R)-b-aminoisobutyric acid*	Non-Small Cell Lung Cancer (NSCLC) Survival	TRUE
+39	(R)-b-aminoisobutyric acid*	Non‑Metastatic Colorectal Cancer (CRC)	FALSE
+39	(R)-b-aminoisobutyric acid*	Non–Small Cell Carcinoma	FALSE
+39	(R)-b-aminoisobutyric acid*	Oral Cancer	FALSE
+39	(R)-b-aminoisobutyric acid*	Oral Squamous Cell Carcinoma	FALSE
+39	(R)-b-aminoisobutyric acid*	Ovarian Cancer	FALSE
+39	(R)-b-aminoisobutyric acid*	Ovarian Cancer grade	FALSE
+39	(R)-b-aminoisobutyric acid*	Pancreatic Cancer	FALSE
+39	(R)-b-aminoisobutyric acid*	Pancreatic Cancer Xenograft	FALSE
+39	(R)-b-aminoisobutyric acid*	Papillary Thyroid Cancer	FALSE
+39	(R)-b-aminoisobutyric acid*	Prostate Anatomical Glandular Zones	FALSE
+39	(R)-b-aminoisobutyric acid*	Prostate Cancer (Pca)	FALSE
+39	(R)-b-aminoisobutyric acid*	Prostate Cancer (Pca) Perineural Invasion	FALSE
+39	(R)-b-aminoisobutyric acid*	Prostate Cancer (Pca) Stage	FALSE
+39	(R)-b-aminoisobutyric acid*	Qi deficiency (QD)	FALSE
+39	(R)-b-aminoisobutyric acid*	Race	FALSE
+39	(R)-b-aminoisobutyric acid*	Rectal Cancer	FALSE
+39	(R)-b-aminoisobutyric acid*	Renal cell carcinoma (RCC)	FALSE
+39	(R)-b-aminoisobutyric acid*	Sex	FALSE
+39	(R)-b-aminoisobutyric acid*	Small-Cell Lung Cancer (SCLC)	TRUE
+39	(R)-b-aminoisobutyric acid*	Squamous Cell Carcinoma (SCC)	FALSE
+39	(R)-b-aminoisobutyric acid*	Triple Negative	FALSE
+39	(R)-b-aminoisobutyric acid*	Yin deficiency (YD)	FALSE
+39	(R)-b-aminoisobutyric acid*	glioblastoma(GBM)	FALSE
+39	(R)-b-aminoisobutyric acid*	prostatic intraepithelial neoplasia (PIN)	FALSE
+117	D-Glutamic acid*	Acute Lymphoblastic Leukemia	FALSE
+117	D-Glutamic acid*	Adenocarcinoma (AC)	FALSE
+117	D-Glutamic acid*	Advanced Stage Melanoma	FALSE
+117	D-Glutamic acid*	Astrocytomas Recurrence	FALSE
+117	D-Glutamic acid*	Benign Lung Nodules	TRUE
+117	D-Glutamic acid*	Bladder Cancer	FALSE
+117	D-Glutamic acid*	Breast Cancer	FALSE
+117	D-Glutamic acid*	Breast Cancer Death	FALSE
+117	D-Glutamic acid*	Breast Cancer Recurrence	FALSE
+117	D-Glutamic acid*	Castration-Resistant Prostate Cancer (CRPC)	FALSE
+117	D-Glutamic acid*	Chemotherapy	FALSE
+117	D-Glutamic acid*	Chronic Lymphocytic Leukemia (CLL)	FALSE
+117	D-Glutamic acid*	Chronic Myeloid Leukemia	FALSE
+117	D-Glutamic acid*	Clear Cell Renal Cell Carcinoma (ccRCC)	FALSE
+117	D-Glutamic acid*	Clear Cell Renal Cell Carcinoma (ccRCC) Stage	FALSE
+117	D-Glutamic acid*	Clear Cell Renal Cell Carcinoma (ccRCC) metastasis	FALSE
+117	D-Glutamic acid*	Colorectal Cancer (CRC)	FALSE
+117	D-Glutamic acid*	Colorectal Cancer (CRC) Operation	FALSE
+117	D-Glutamic acid*	Colorectal Cancer (CRC) chemotherapy	FALSE
+117	D-Glutamic acid*	Colorectal Cancer (CRC) stage	FALSE
+117	D-Glutamic acid*	Colorectal Cancer Sample Source	FALSE
+117	D-Glutamic acid*	ERPR status	FALSE
+117	D-Glutamic acid*	ERPRstatus,Triple Negative	FALSE
+117	D-Glutamic acid*	Early Breast Cancer	FALSE
+117	D-Glutamic acid*	Early Stage Adenocarcinoma (Adc)	FALSE
+117	D-Glutamic acid*	Early Stage Lung Cancer(LC)	TRUE
+117	D-Glutamic acid*	Early Stage Squemous Cell Carcinoma (SCC)	FALSE
+117	D-Glutamic acid*	Epithelial Ovarian Cancer	FALSE
+117	D-Glutamic acid*	Extranodal Extension	FALSE
+117	D-Glutamic acid*	Gleason Score	FALSE
+117	D-Glutamic acid*	Glutamine Starvation	FALSE
+117	D-Glutamic acid*	Hepatocellular Carcinoma	FALSE
+117	D-Glutamic acid*	Her2 Status	FALSE
+117	D-Glutamic acid*	Hormone-Sensitive Prostate Cancer (HSPC)	FALSE
+117	D-Glutamic acid*	IP3R expression	FALSE
+117	D-Glutamic acid*	Ki-67 Expression	FALSE
+117	D-Glutamic acid*	Kidney Cancer	FALSE
+117	D-Glutamic acid*	Luminal A	FALSE
+117	D-Glutamic acid*	Luminal Subtype	FALSE
+117	D-Glutamic acid*	Lung Cancer(LC)	TRUE
+117	D-Glutamic acid*	Lung Cancer(LC) Radiotherapy	TRUE
+117	D-Glutamic acid*	Lung Cancer(LC) Stage	TRUE
+117	D-Glutamic acid*	Lymph Node Metastasis	FALSE
+117	D-Glutamic acid*	MWA(microwave ablation)	FALSE
+117	D-Glutamic acid*	Malignant Glioma	FALSE
+117	D-Glutamic acid*	Malignant pleural effusion (MPE)	FALSE
+117	D-Glutamic acid*	Mammographic Breast Density	FALSE
+117	D-Glutamic acid*	Meningiomas Recurrence	FALSE
+117	D-Glutamic acid*	Metabotype	FALSE
+117	D-Glutamic acid*	Metastatic Breast Cancer	FALSE
+117	D-Glutamic acid*	Metastatic Colorectal Cancer (CRC)	FALSE
+117	D-Glutamic acid*	Neoadjuvant Chemotherapy response	FALSE
+117	D-Glutamic acid*	Non-Early-Stage Lung Cancer	TRUE
+117	D-Glutamic acid*	Non-Small Cell Lung Cancer (NSCLC)	TRUE
+117	D-Glutamic acid*	Non-Small Cell Lung Cancer (NSCLC) stage	TRUE
+117	D-Glutamic acid*	Non–Small Cell Carcinoma	FALSE
+117	D-Glutamic acid*	Oral Cancer	FALSE
+117	D-Glutamic acid*	Oral Carbohydrates	FALSE
+117	D-Glutamic acid*	Oral Cavity Squamous Cell Carcinoma	FALSE
+117	D-Glutamic acid*	Oral Squamous Cell Carcinoma	FALSE
+117	D-Glutamic acid*	Ovarian Cancer	FALSE
+117	D-Glutamic acid*	Ovarian Cancer grade	FALSE
+117	D-Glutamic acid*	Pancreatic Cancer	FALSE
+117	D-Glutamic acid*	Pancreatic Cancer Xenograft	FALSE
+117	D-Glutamic acid*	Papillary Thyroid Cancer	FALSE
+117	D-Glutamic acid*	Primary Central Nervous System Lymphoma	FALSE
+117	D-Glutamic acid*	Prostate Cancer (Pca)	FALSE
+117	D-Glutamic acid*	Prostate Cancer (Pca) Bone Metastases	FALSE
+117	D-Glutamic acid*	Prostate Cancer (Pca) Perineural Invasion	FALSE
+117	D-Glutamic acid*	Prostate Cancer (Pca) Stage	FALSE
+117	D-Glutamic acid*	Prostate Recurrence	FALSE
+117	D-Glutamic acid*	Race	FALSE
+117	D-Glutamic acid*	Radiation Therapy	FALSE
+117	D-Glutamic acid*	Radiotherapy	FALSE
+117	D-Glutamic acid*	Renal cell carcinoma (RCC)	FALSE
+117	D-Glutamic acid*	Renal cell carcinoma (RCC) Grade	FALSE
+117	D-Glutamic acid*	Response Status	FALSE
+117	D-Glutamic acid*	Response to TKI Treatment	FALSE
+117	D-Glutamic acid*	Secondary Central Nervous System Involvement Of Systemic Lymphoma	FALSE
+117	D-Glutamic acid*	Small-Cell Lung Cancer (SCLC)	TRUE
+117	D-Glutamic acid*	Squamous Cell Carcinoma (SCC)	FALSE
+117	D-Glutamic acid*	TGFβ role in Pancreatic ductal adenocarcinoma (PDAC)	FALSE
+117	D-Glutamic acid*	Transurethral Resection	FALSE
+117	D-Glutamic acid*	Treatment Response	FALSE
+117	D-Glutamic acid*	Triple Negative	FALSE
+117	D-Glutamic acid*	androgen deprivation therapy (ADT)	FALSE
+117	D-Glutamic acid*	glioblastoma(GBM) Recurrence	FALSE
+117	D-Glutamic acid*	in vivo MRS (magic angle spinning)	FALSE
+201	Glycylproline*	Acinar Cell Adenocarcinoma (ACA)	FALSE
+201	Glycylproline*	Adenocarcinoma (AC)	FALSE
+201	Glycylproline*	Advanced Colorectal Cancer (CRC)	FALSE
+201	Glycylproline*	Breast Cancer Death	FALSE
+201	Glycylproline*	Clear Cell Renal Cell Carcinoma (ccRCC)	FALSE
+201	Glycylproline*	Clear Cell Renal Cell Carcinoma (ccRCC) Stage	FALSE
+201	Glycylproline*	Clear Cell Renal Cell Carcinoma (ccRCC) metastasis	FALSE
+201	Glycylproline*	Colorectal Cancer (CRC)	FALSE
+201	Glycylproline*	Kidney Cancer	FALSE
+201	Glycylproline*	Lung Cancer(LC)	TRUE
+201	Glycylproline*	Selenium therapy	FALSE
+201	Glycylproline*	Squamous Cell Carcinoma (SCC)	FALSE
+201	Glycylproline*	TGFβ role in Pancreatic ductal adenocarcinoma (PDAC)	FALSE
+372	Gamma-Glutamylcysteine	Basal And Luminal Muscle Invasive Bladder Cancer Subtypes	FALSE
+372	Gamma-Glutamylcysteine	Clear Cell Renal Cell Carcinoma (ccRCC)	FALSE
+372	Gamma-Glutamylcysteine	Clear Cell Renal Cell Carcinoma (ccRCC) Stage	FALSE
+372	Gamma-Glutamylcysteine	Clear Cell Renal Cell Carcinoma (ccRCC) metastasis	FALSE
+372	Gamma-Glutamylcysteine	Non-Small Cell Lung Cancer (NSCLC)	TRUE
+372	Gamma-Glutamylcysteine	Papillary Thyroid Cancer	FALSE
+372	Gamma-Glutamylcysteine	Squamous Cell Carcinoma (SCC)	FALSE
+474	Glutathione	Adenocarcinoma (AC)	FALSE
+474	Glutathione	Basal And Luminal Muscle Invasive Bladder Cancer Subtypes	FALSE
+474	Glutathione	Breast Cancer	FALSE
+474	Glutathione	Clear Cell Renal Cell Carcinoma (ccRCC)	FALSE
+474	Glutathione	Clear Cell Renal Cell Carcinoma (ccRCC) Stage	FALSE
+474	Glutathione	Clear Cell Renal Cell Carcinoma (ccRCC) metastasis	FALSE
+474	Glutathione	Colorectal Cancer (CRC) Operation	FALSE
+474	Glutathione	Colorectal Cancer (CRC) stage	FALSE
+474	Glutathione	ERG Rearrangement	FALSE
+474	Glutathione	Early Stage Adenocarcinoma (Adc)	FALSE
+474	Glutathione	Early Stage Squemous Cell Carcinoma (SCC)	FALSE
+474	Glutathione	Extranodal Extension	FALSE
+474	Glutathione	Glutamine Starvation	FALSE
+474	Glutathione	Luminal A	FALSE
+474	Glutathione	Lung Cancer(LC)	TRUE
+474	Glutathione	Metastatic Colorectal Cancer (CRC)	FALSE
+474	Glutathione	Non-Small Cell Lung Cancer (NSCLC)	TRUE
+474	Glutathione	Non‑Metastatic Colorectal Cancer (CRC)	FALSE
+474	Glutathione	Oral Cancer	FALSE
+474	Glutathione	Oral Carbohydrates	FALSE
+474	Glutathione	Ovarian Cancer	FALSE
+474	Glutathione	Pancreatic Cancer	FALSE
+474	Glutathione	Papillary Thyroid Cancer	FALSE
+474	Glutathione	Prostate Anatomical Glandular Zones	FALSE
+474	Glutathione	Prostate Cancer (Pca)	FALSE
+474	Glutathione	Squamous Cell Carcinoma (SCC)	FALSE
+474	Glutathione	TGFβ role in Pancreatic ductal adenocarcinoma (PDAC)	FALSE
+474	Glutathione	Triple Negative	FALSE
