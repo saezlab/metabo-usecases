@@ -176,11 +176,14 @@ To-dos from the review (2026-12-11):
 - [x] No mentions of other projects (e.g. the SmartCare analysis) in the
   notebooks: removed from step 13; a search of all tracked Rmd and
   README files on 2026-12-11 found no others. Check new notebooks too.
-- [ ] Exclusion list: CHEBI:37136, a cholesteryl ester (CE(18:1(11Z))),
-  is in the `ions` class. It comes from MetaProViz's list of ions
-  (`R/GetPriorKnowledge.R`), vendored into pypath
-  (`exclusion_metabolites/seed/metaproviz_seed.yaml`). Fix: a veto in the
-  seed's `overrides.yaml` and in MetaProViz, then a new release.
+- [ ] Exclusion list: CE(18:1(11Z)) is in the `ions` class because HMDB
+  cross-references it to CHEBI:37136 (barium(2+)), a correct seed of
+  MetaProViz's ion list. Similar cases: "Vitamin B12" (CHEBI:49415),
+  "glycochenodeoxycholic acid 7-sulfate" (CHEBI:15858). The KEGG seed
+  C00162 ("fatty acid") is a wrong seed. Proposed: change the build
+  (pypath `exclusion_metabolites`) so that seeds match only identifiers
+  that the namespace's own resource assigns (ChEBI IDs from ChEBI, KEGG IDs
+  from KEGG), drop C00162 from the seeds; then a new release.
 
 Next: literature backing of `docs/claims_to_support.md` (in progress),
 full reproducibility run of steps 01–12 in a fresh clone, the figure
