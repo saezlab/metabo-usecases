@@ -223,6 +223,49 @@ knowledge %>%
     theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ```
 
+## Categories for the figure
+
+For a bar plot, the ten kinds are merged into seven categories, so that
+each gets its own colour of the lead palette (`docs/FIGURE_STYLE.md`):
+
+| Category | Kinds |
+|---|---|
+| Proteins | Proteins |
+| Reactions and pathways | Reactions, Pathways |
+| Diseases | Diseases |
+| Chemistry | Chemical classes, Chemicals |
+| Foods | Foods |
+| Literature figures | Literature figures |
+| Other | Locations, Other |
+
+Where each category comes from: relations of the changed ions per category
+and resource. A relation reported by several resources counts for each.
+
+```{r categories}
+category_of_kind <- c(
+    Proteins = "Proteins", Reactions = "Reactions and pathways", Pathways = "Reactions and pathways",
+    Diseases = "Diseases", `Chemical classes` = "Chemistry", Chemicals = "Chemistry",
+    Foods = "Foods", `Literature figures` = "Literature figures", Locations = "Other", Other = "Other"
+)
+category_levels <- c("Proteins", "Reactions and pathways", "Diseases", "Chemistry", "Foods",
+                     "Literature figures", "Other")
+
+category_resources <- ion_relations %>%
+    distinct(relation_n, kind, resources) %>%
+    mutate(category = factor(category_of_kind[as.character(kind)], levels = category_levels)) %>%
+    unnest(resources) %>%
+    count(category, resource = resources, name = "relations") %>%
+    group_by(category) %>%
+    mutate(share = relations / sum(relations)) %>%
+    arrange(category, desc(relations)) %>%
+    ungroup()
+
+category_resources %>%
+    group_by(category) %>%
+    summarise(resources = n(),
+              main = paste0(head(resource, 5), " (", round(100 * head(share, 5)), " %)", collapse = ", "))
+```
+
 ## Resources per NRF2-linked ion
 
 As for azelate in the preprint: the relations of each NRF2-linked ion by
@@ -292,9 +335,12 @@ op_disconnect(con)
 
 ```{r write}
 knowledge %>%
-    select(ionIdx, name, nrf2_linked, kind, relations, resources) %>%
+    mutate(category = category_of_kind[as.character(kind)]) %>%
+    select(ionIdx, name, nrf2_linked, kind, category, relations, resources) %>%
     arrange(ionIdx, kind) %>%
     readr::write_tsv(file.path(derived_dir, "14_ion_knowledge.tsv"))
+category_resources %>%
+    readr::write_tsv(file.path(derived_dir, "14_category_resources.tsv"))
 nrf2_resources %>%
     select(ionIdx, name, kind, resource, relations) %>%
     arrange(ionIdx, kind, resource) %>%

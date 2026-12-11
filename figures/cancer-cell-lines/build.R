@@ -8,7 +8,8 @@
 #   volcano          NRF2 against comparison lines, per ion (step 10)
 #   targets-to-ions  NFE2L2 targets that reach a changed ion through a reaction (steps 11, 12)
 #   ora              pathway sets over-represented among changed ions (step 13)
-#   knowledge        prior knowledge in the release on the changed ions (step 14)
+#   knowledge-bars   prior knowledge on the changed ions: total and share per category (step 14)
+#   knowledge        the same as a heatmap per kind (step 14); saved, not in the composite
 #
 # Style: docs/FIGURE_STYLE.md (lead palette, text at least 6 pt).
 # Status: draft (2026-12-11); no provenance sidecar yet.
@@ -231,7 +232,7 @@ ora_data <- ora %>%
     filter(resource %in% c("KEGG", "Reactome", "WikiPathways"), fdr < 0.05 | nrf2_set) %>%
     mutate(passes = if_else(fdr < 0.05, "yes", "no"),
            set_type = if_else(nrf2_set, "glutathione / NRF2 set", "other"),
-           label = stringr::str_wrap(set_label, 34),
+           label = stringr::str_wrap(set_label, 48),
            label = reorder(label, -fdr))
 
 ora_panel <- ggplot(ora_data, aes(x = -log10(fdr), y = label)) +
@@ -288,15 +289,73 @@ save_panel(knowledge_panel, "knowledge",
            knowledge_data %>% transmute(ionIdx, name = as.character(name), nrf2_linked, kind, relations, resources),
            width_mm = 89, height_mm = 95)
 
+# ---- Prior knowledge as bars ---------------------------------------------
+#
+# Per changed ion: all relations (log scale) and their share per category
+# (step 14 merges the ten kinds into seven categories). Lead palette in
+# order, grey for "Other"; there is no direction of change in this panel.
+
+category_levels <- c("Proteins", "Reactions and pathways", "Diseases", "Chemistry", "Foods",
+                     "Literature figures", "Other")
+category_colours <- setNames(
+    c(lead[["teal"]], lead[["magenta"]], lead[["amber"]], lead[["lime"]], lead[["coral"]],
+      lead[["green"]], colour_none),
+    category_levels
+)
+
+category_data <- knowledge_data %>%
+    group_by(ionIdx, name, group, category) %>%
+    summarise(relations = sum(relations), .groups = "drop") %>%
+    mutate(category = factor(category, levels = category_levels))
+
+total_data <- category_data %>%
+    group_by(ionIdx, name, group) %>%
+    summarise(relations = sum(relations), .groups = "drop")
+
+bars_theme <- theme_bw_metabo(width_mm = 89) +
+    theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank())
+
+knowledge_totals <- ggplot(total_data, aes(x = relations, y = name)) +
+    geom_col(fill = colour_none, width = 0.7) +
+    facet_grid(group ~ ., scales = "free_y", space = "free_y") +
+    scale_x_log10(breaks = c(1, 100, 10000), labels = c("1", "100", "10,000"),
+                  expand = expansion(mult = c(0, 0.05))) +
+    labs(x = "Relations", y = NULL) +
+    bars_theme +
+    theme(strip.text.y = element_blank(), strip.background = element_blank(),
+          plot.margin = margin(2, 4, 2, 2, "mm"))
+
+knowledge_shares <- ggplot(category_data, aes(x = relations, y = name, fill = category)) +
+    geom_col(position = "fill", width = 0.7) +
+    facet_grid(group ~ ., scales = "free_y", space = "free_y") +
+    scale_fill_manual(values = category_colours, name = NULL) +
+    scale_x_continuous(labels = scales::percent, breaks = c(0, 0.5, 1), expand = c(0, 0)) +
+    labs(x = "Share of relations", y = NULL) +
+    bars_theme +
+    theme(axis.text.y = element_blank(), axis.ticks.y = element_blank(), legend.position = "bottom") +
+    guides(fill = guide_legend(nrow = 3))
+
+knowledge_bars_panel <- patchwork::wrap_plots(knowledge_totals, knowledge_shares, widths = c(1, 1.3)) +
+    patchwork::plot_layout(guides = "collect") &
+    theme(legend.position = "bottom")
+
+save_panel(knowledge_bars_panel, "knowledge-bars",
+           category_data %>%
+               left_join(rename(total_data, total = relations), by = c("ionIdx", "name", "group")) %>%
+               transmute(ionIdx, name = as.character(name), group, category, relations,
+                         share = relations / total, total),
+           width_mm = 100, height_mm = 105)
+
 # ---- Composite -----------------------------------------------------------
 #
 # Top row: identifiers, volcano. Below: targets to ions (left, two rows
 # high), over-represented sets over prior knowledge (right).
 
 top_row <- patchwork::wrap_elements(full = identifiers_panel) | patchwork::wrap_elements(full = volcano_panel)
-right_column <- patchwork::wrap_elements(full = ora_panel) / patchwork::wrap_elements(full = knowledge_panel) +
-    patchwork::plot_layout(heights = c(75, 95))
-bottom_rows <- patchwork::wrap_elements(full = targets_panel) | right_column
+right_column <- patchwork::wrap_elements(full = ora_panel) / patchwork::wrap_elements(full = knowledge_bars_panel) +
+    patchwork::plot_layout(heights = c(70, 100))
+bottom_rows <- (patchwork::wrap_elements(full = targets_panel) | right_column) +
+    patchwork::plot_layout(widths = c(80, 100))
 
 composite <- (top_row / bottom_rows) +
     patchwork::plot_layout(heights = c(75, 170)) +

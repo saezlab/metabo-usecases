@@ -1,0 +1,204 @@
+ionIdx,name,group,category,relations,share,total
+15,Glycine,NRF2-linked,Chemistry,129,0.02399107308908313,5377
+15,Glycine,NRF2-linked,Diseases,96,0.017853821833736284,5377
+15,Glycine,NRF2-linked,Foods,817,0.1519434628975265,5377
+15,Glycine,NRF2-linked,Literature figures,1121,0.20848056537102475,5377
+15,Glycine,NRF2-linked,Other,64,0.011902547889157523,5377
+15,Glycine,NRF2-linked,Proteins,1126,0.20941045192486515,5377
+15,Glycine,NRF2-linked,Reactions and pathways,2024,0.37641807699460667,5377
+39,(R)-b-aminoisobutyric acid*,NRF2-linked,Chemistry,288,0.06352007057785619,4534
+39,(R)-b-aminoisobutyric acid*,NRF2-linked,Diseases,120,0.02646669607410675,4534
+39,(R)-b-aminoisobutyric acid*,NRF2-linked,Foods,1455,0.3209086898985443,4534
+39,(R)-b-aminoisobutyric acid*,NRF2-linked,Literature figures,612,0.1349801499779444,4534
+39,(R)-b-aminoisobutyric acid*,NRF2-linked,Other,86,0.018967798853109837,4534
+39,(R)-b-aminoisobutyric acid*,NRF2-linked,Proteins,1426,0.3145125716806352,4534
+39,(R)-b-aminoisobutyric acid*,NRF2-linked,Reactions and pathways,547,0.12064402293780327,4534
+44,Hypotaurine,other changed,Chemistry,26,0.11555555555555555,225
+44,Hypotaurine,other changed,Diseases,23,0.10222222222222223,225
+44,Hypotaurine,other changed,Foods,0,0,225
+44,Hypotaurine,other changed,Literature figures,41,0.18222222222222223,225
+44,Hypotaurine,other changed,Other,10,0.044444444444444446,225
+44,Hypotaurine,other changed,Proteins,41,0.18222222222222223,225
+44,Hypotaurine,other changed,Reactions and pathways,84,0.37333333333333335,225
+62,Homocysteine thiolactone,other changed,Chemistry,21,0.4375,48
+62,Homocysteine thiolactone,other changed,Diseases,0,0,48
+62,Homocysteine thiolactone,other changed,Foods,1,0.020833333333333332,48
+62,Homocysteine thiolactone,other changed,Literature figures,3,0.0625,48
+62,Homocysteine thiolactone,other changed,Other,1,0.020833333333333332,48
+62,Homocysteine thiolactone,other changed,Proteins,14,0.2916666666666667,48
+62,Homocysteine thiolactone,other changed,Reactions and pathways,8,0.16666666666666666,48
+75,Methylimidazole acetaldehyde,other changed,Chemistry,20,0.2857142857142857,70
+75,Methylimidazole acetaldehyde,other changed,Diseases,0,0,70
+75,Methylimidazole acetaldehyde,other changed,Foods,0,0,70
+75,Methylimidazole acetaldehyde,other changed,Literature figures,0,0,70
+75,Methylimidazole acetaldehyde,other changed,Other,1,0.014285714285714285,70
+75,Methylimidazole acetaldehyde,other changed,Proteins,23,0.32857142857142857,70
+75,Methylimidazole acetaldehyde,other changed,Reactions and pathways,26,0.37142857142857144,70
+98,2-Aminobenzoic acid*,other changed,Chemistry,166,0.09958008398320337,1667
+98,2-Aminobenzoic acid*,other changed,Diseases,33,0.01979604079184163,1667
+98,2-Aminobenzoic acid*,other changed,Foods,1029,0.6172765446910617,1667
+98,2-Aminobenzoic acid*,other changed,Literature figures,85,0.05098980203959208,1667
+98,2-Aminobenzoic acid*,other changed,Other,27,0.016196760647870425,1667
+98,2-Aminobenzoic acid*,other changed,Proteins,173,0.10377924415116976,1667
+98,2-Aminobenzoic acid*,other changed,Reactions and pathways,154,0.09238152369526095,1667
+117,D-Glutamic acid*,NRF2-linked,Chemistry,329,0.03844805422461143,8557
+117,D-Glutamic acid*,NRF2-linked,Diseases,113,0.013205562697206965,8557
+117,D-Glutamic acid*,NRF2-linked,Foods,1301,0.15203926609793153,8557
+117,D-Glutamic acid*,NRF2-linked,Literature figures,1166,0.13626270889330372,8557
+117,D-Glutamic acid*,NRF2-linked,Other,94,0.010985158349888979,8557
+117,D-Glutamic acid*,NRF2-linked,Proteins,4139,0.4836975575552179,8557
+117,D-Glutamic acid*,NRF2-linked,Reactions and pathways,1415,0.16536169218183944,8557
+143,L-Canaline,other changed,Chemistry,27,0.05018587360594796,538
+143,L-Canaline,other changed,Diseases,0,0,538
+143,L-Canaline,other changed,Foods,482,0.895910780669145,538
+143,L-Canaline,other changed,Literature figures,1,0.0018587360594795538,538
+143,L-Canaline,other changed,Other,0,0,538
+143,L-Canaline,other changed,Proteins,26,0.048327137546468404,538
+143,L-Canaline,other changed,Reactions and pathways,2,0.0037174721189591076,538
+190,Pyridoxamine,other changed,Chemistry,59,0.09090909090909091,649
+190,Pyridoxamine,other changed,Diseases,6,0.009244992295839754,649
+190,Pyridoxamine,other changed,Foods,482,0.7426810477657936,649
+190,Pyridoxamine,other changed,Literature figures,13,0.020030816640986132,649
+190,Pyridoxamine,other changed,Other,9,0.01386748844375963,649
+190,Pyridoxamine,other changed,Proteins,31,0.04776579352850539,649
+190,Pyridoxamine,other changed,Reactions and pathways,49,0.07550077041602465,649
+201,Glycylproline*,NRF2-linked,Chemistry,79,0.512987012987013,154
+201,Glycylproline*,NRF2-linked,Diseases,17,0.11038961038961038,154
+201,Glycylproline*,NRF2-linked,Foods,1,0.006493506493506494,154
+201,Glycylproline*,NRF2-linked,Literature figures,1,0.006493506493506494,154
+201,Glycylproline*,NRF2-linked,Other,11,0.07142857142857142,154
+201,Glycylproline*,NRF2-linked,Proteins,23,0.14935064935064934,154
+201,Glycylproline*,NRF2-linked,Reactions and pathways,22,0.14285714285714285,154
+214,Cysteinylglycine,other changed,Chemistry,51,0.07348703170028818,694
+214,Cysteinylglycine,other changed,Diseases,8,0.011527377521613832,694
+214,Cysteinylglycine,other changed,Foods,481,0.6930835734870316,694
+214,Cysteinylglycine,other changed,Literature figures,6,0.008645533141210375,694
+214,Cysteinylglycine,other changed,Other,10,0.01440922190201729,694
+214,Cysteinylglycine,other changed,Proteins,78,0.11239193083573487,694
+214,Cysteinylglycine,other changed,Reactions and pathways,60,0.08645533141210375,694
+217,Isoxanthopterin,other changed,Chemistry,19,0.6333333333333333,30
+217,Isoxanthopterin,other changed,Diseases,1,0.03333333333333333,30
+217,Isoxanthopterin,other changed,Foods,2,0.06666666666666667,30
+217,Isoxanthopterin,other changed,Literature figures,0,0,30
+217,Isoxanthopterin,other changed,Other,2,0.06666666666666667,30
+217,Isoxanthopterin,other changed,Proteins,5,0.16666666666666666,30
+217,Isoxanthopterin,other changed,Reactions and pathways,1,0.03333333333333333,30
+221,Nicotinuric acid,other changed,Chemistry,24,0.5333333333333333,45
+221,Nicotinuric acid,other changed,Diseases,5,0.1111111111111111,45
+221,Nicotinuric acid,other changed,Foods,0,0,45
+221,Nicotinuric acid,other changed,Literature figures,2,0.044444444444444446,45
+221,Nicotinuric acid,other changed,Other,3,0.06666666666666667,45
+221,Nicotinuric acid,other changed,Proteins,0,0,45
+221,Nicotinuric acid,other changed,Reactions and pathways,11,0.24444444444444444,45
+233,DL-O-Phosphoserine*,other changed,Chemistry,84,0.058577405857740586,1434
+233,DL-O-Phosphoserine*,other changed,Diseases,7,0.0048814504881450485,1434
+233,DL-O-Phosphoserine*,other changed,Foods,481,0.33542538354253837,1434
+233,DL-O-Phosphoserine*,other changed,Literature figures,10,0.00697350069735007,1434
+233,DL-O-Phosphoserine*,other changed,Other,12,0.008368200836820083,1434
+233,DL-O-Phosphoserine*,other changed,Proteins,753,0.5251046025104602,1434
+233,DL-O-Phosphoserine*,other changed,Reactions and pathways,87,0.060669456066945605,1434
+251,N-Acetyl-L-methionine,other changed,Chemistry,40,0.2597402597402597,154
+251,N-Acetyl-L-methionine,other changed,Diseases,16,0.1038961038961039,154
+251,N-Acetyl-L-methionine,other changed,Foods,0,0,154
+251,N-Acetyl-L-methionine,other changed,Literature figures,1,0.006493506493506494,154
+251,N-Acetyl-L-methionine,other changed,Other,3,0.01948051948051948,154
+251,N-Acetyl-L-methionine,other changed,Proteins,87,0.564935064935065,154
+251,N-Acetyl-L-methionine,other changed,Reactions and pathways,7,0.045454545454545456,154
+257,4-Aminohippuric acid,other changed,Chemistry,27,0.18493150684931506,146
+257,4-Aminohippuric acid,other changed,Diseases,2,0.0136986301369863,146
+257,4-Aminohippuric acid,other changed,Foods,0,0,146
+257,4-Aminohippuric acid,other changed,Literature figures,37,0.2534246575342466,146
+257,4-Aminohippuric acid,other changed,Other,6,0.0410958904109589,146
+257,4-Aminohippuric acid,other changed,Proteins,35,0.23972602739726026,146
+257,4-Aminohippuric acid,other changed,Reactions and pathways,39,0.2671232876712329,146
+372,Gamma-Glutamylcysteine,NRF2-linked,Chemistry,61,0.09037037037037036,675
+372,Gamma-Glutamylcysteine,NRF2-linked,Diseases,7,0.01037037037037037,675
+372,Gamma-Glutamylcysteine,NRF2-linked,Foods,482,0.7140740740740741,675
+372,Gamma-Glutamylcysteine,NRF2-linked,Literature figures,2,0.002962962962962963,675
+372,Gamma-Glutamylcysteine,NRF2-linked,Other,9,0.013333333333333334,675
+372,Gamma-Glutamylcysteine,NRF2-linked,Proteins,44,0.06518518518518518,675
+372,Gamma-Glutamylcysteine,NRF2-linked,Reactions and pathways,70,0.1037037037037037,675
+381,6-Succinoaminopurine,other changed,Chemistry,18,1,18
+381,6-Succinoaminopurine,other changed,Diseases,0,0,18
+381,6-Succinoaminopurine,other changed,Foods,0,0,18
+381,6-Succinoaminopurine,other changed,Literature figures,0,0,18
+381,6-Succinoaminopurine,other changed,Other,0,0,18
+381,6-Succinoaminopurine,other changed,Proteins,0,0,18
+381,6-Succinoaminopurine,other changed,Reactions and pathways,0,0,18
+414,Ethenodeoxyadenosine,other changed,Chemistry,32,0.9411764705882353,34
+414,Ethenodeoxyadenosine,other changed,Diseases,0,0,34
+414,Ethenodeoxyadenosine,other changed,Foods,0,0,34
+414,Ethenodeoxyadenosine,other changed,Literature figures,0,0,34
+414,Ethenodeoxyadenosine,other changed,Other,2,0.058823529411764705,34
+414,Ethenodeoxyadenosine,other changed,Proteins,0,0,34
+414,Ethenodeoxyadenosine,other changed,Reactions and pathways,0,0,34
+474,Glutathione,NRF2-linked,Chemistry,93,0.019893048128342247,4675
+474,Glutathione,NRF2-linked,Diseases,28,0.005989304812834224,4675
+474,Glutathione,NRF2-linked,Foods,481,0.10288770053475936,4675
+474,Glutathione,NRF2-linked,Literature figures,1500,0.32085561497326204,4675
+474,Glutathione,NRF2-linked,Other,20,0.0042780748663101605,4675
+474,Glutathione,NRF2-linked,Proteins,1871,0.4002139037433155,4675
+474,Glutathione,NRF2-linked,Reactions and pathways,682,0.14588235294117646,4675
+479,Catechin*,other changed,Chemistry,237,0.10528653931585961,2251
+479,Catechin*,other changed,Diseases,1,4.44247001332741e-4,2251
+479,Catechin*,other changed,Foods,520,0.2310084406930253,2251
+479,Catechin*,other changed,Literature figures,160,0.07107952021323856,2251
+479,Catechin*,other changed,Other,28,0.012438916037316748,2251
+479,Catechin*,other changed,Proteins,1158,0.5144380275433141,2251
+479,Catechin*,other changed,Reactions and pathways,147,0.06530430919591293,2251
+481,Hawkinsin,other changed,Chemistry,34,0.8947368421052632,38
+481,Hawkinsin,other changed,Diseases,0,0,38
+481,Hawkinsin,other changed,Foods,0,0,38
+481,Hawkinsin,other changed,Literature figures,0,0,38
+481,Hawkinsin,other changed,Other,2,0.05263157894736842,38
+481,Hawkinsin,other changed,Proteins,0,0,38
+481,Hawkinsin,other changed,Reactions and pathways,2,0.05263157894736842,38
+530,AICAR,other changed,Chemistry,71,0.09208819714656291,771
+530,AICAR,other changed,Diseases,0,0,771
+530,AICAR,other changed,Foods,482,0.6251621271076524,771
+530,AICAR,other changed,Literature figures,0,0,771
+530,AICAR,other changed,Other,6,0.007782101167315175,771
+530,AICAR,other changed,Proteins,148,0.191958495460441,771
+530,AICAR,other changed,Reactions and pathways,64,0.08300907911802853,771
+549,Petunidin,other changed,Chemistry,34,0.2595419847328244,131
+549,Petunidin,other changed,Diseases,0,0,131
+549,Petunidin,other changed,Foods,88,0.6717557251908397,131
+549,Petunidin,other changed,Literature figures,3,0.022900763358778626,131
+549,Petunidin,other changed,Other,1,0.007633587786259542,131
+549,Petunidin,other changed,Proteins,0,0,131
+549,Petunidin,other changed,Reactions and pathways,5,0.03816793893129771,131
+586,Orotidylic acid,other changed,Chemistry,49,0.08085808580858085,606
+586,Orotidylic acid,other changed,Diseases,0,0,606
+586,Orotidylic acid,other changed,Foods,481,0.7937293729372937,606
+586,Orotidylic acid,other changed,Literature figures,8,0.013201320132013201,606
+586,Orotidylic acid,other changed,Other,3,0.0049504950495049506,606
+586,Orotidylic acid,other changed,Proteins,23,0.037953795379537955,606
+586,Orotidylic acid,other changed,Reactions and pathways,42,0.06930693069306931,606
+623,Acetyl adenylate,other changed,Chemistry,22,0.15384615384615385,143
+623,Acetyl adenylate,other changed,Diseases,1,0.006993006993006993,143
+623,Acetyl adenylate,other changed,Foods,0,0,143
+623,Acetyl adenylate,other changed,Literature figures,41,0.2867132867132867,143
+623,Acetyl adenylate,other changed,Other,0,0,143
+623,Acetyl adenylate,other changed,Proteins,5,0.03496503496503497,143
+623,Acetyl adenylate,other changed,Reactions and pathways,74,0.5174825174825175,143
+833,ADP-ribose 1'-2' cyclic phosphate,other changed,Chemistry,47,0.08867924528301886,530
+833,ADP-ribose 1'-2' cyclic phosphate,other changed,Diseases,0,0,530
+833,ADP-ribose 1'-2' cyclic phosphate,other changed,Foods,481,0.9075471698113208,530
+833,ADP-ribose 1'-2' cyclic phosphate,other changed,Literature figures,0,0,530
+833,ADP-ribose 1'-2' cyclic phosphate,other changed,Other,0,0,530
+833,ADP-ribose 1'-2' cyclic phosphate,other changed,Proteins,0,0,530
+833,ADP-ribose 1'-2' cyclic phosphate,other changed,Reactions and pathways,2,0.0037735849056603774,530
+976,FAD,other changed,Chemistry,93,0.01784001534624976,5213
+976,FAD,other changed,Diseases,8,0.0015346249760214848,5213
+976,FAD,other changed,Foods,481,0.09226932668329177,5213
+976,FAD,other changed,Literature figures,192,0.036830999424515634,5213
+976,FAD,other changed,Other,15,0.0028774218300402837,5213
+976,FAD,other changed,Proteins,3384,0.6491463648570881,5213
+976,FAD,other changed,Reactions and pathways,1040,0.19950124688279303,5213
+995,6-Hydroxy flavin adenine dinucleotide,other changed,Chemistry,35,0.9459459459459459,37
+995,6-Hydroxy flavin adenine dinucleotide,other changed,Diseases,0,0,37
+995,6-Hydroxy flavin adenine dinucleotide,other changed,Foods,0,0,37
+995,6-Hydroxy flavin adenine dinucleotide,other changed,Literature figures,0,0,37
+995,6-Hydroxy flavin adenine dinucleotide,other changed,Other,0,0,37
+995,6-Hydroxy flavin adenine dinucleotide,other changed,Proteins,1,0.02702702702702703,37
+995,6-Hydroxy flavin adenine dinucleotide,other changed,Reactions and pathways,1,0.02702702702702703,37

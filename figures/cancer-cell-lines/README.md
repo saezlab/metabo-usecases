@@ -23,7 +23,8 @@ composite (patchwork, as in `figures/database-content/`).
 | B | `volcano` | log2 fold change and adjusted p-value per ion; changed ions coloured, ions reached by CollecTRI targets and the four largest fold changes labelled (`*`: ambiguous ion) | `10_nrf2_results.tsv`, `11_changed_ions.tsv`, `12_nrf2_ion_links.tsv` |
 | C | `targets-to-ions` | NFE2L2 targets (CollecTRI bold and solid; CollecTRI2 additions plain and dashed) that reach a changed ion through a reaction | `11_changed_ions.tsv`, `12_nrf2_ion_links.tsv` |
 | D | `ora` | pathway sets (KEGG, Reactome, WikiPathways) over-represented among changed ions, and the glutathione and NRF2 sets of the config | `13_metsigdb_ora.tsv` |
-| E | `knowledge` | relations in the release per changed ion and kind of partner; NRF2-linked ions on top | `14_ion_knowledge.tsv` |
+| E | `knowledge-bars` | relations in the release per changed ion (log scale) and their share per category of partner; NRF2-linked ions on top | `14_ion_knowledge.tsv` |
+| – | `knowledge` | the same as a heatmap per kind of partner; saved on its own, not in the composite | `14_ion_knowledge.tsv` |
 
 ## Inputs
 
