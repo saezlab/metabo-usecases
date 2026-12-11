@@ -181,6 +181,7 @@ output of each analysis now goes to `analyses/<name>/output/` (gitignored).
 | `omnipath_metabo_case1/data/ExtendedDataTable_…xlsx` | `c3fceb6` | Manual copy that differed from the output of `04_differential_analysis.Rmd` |
 | Azelate preview PNGs + figure index | `069aef7` | Regenerated into `analyses/azelate/output/`; Figure 6 draws those panels in R |
 | `cosmos-figure/` | `56ee69e` | Not referenced |
+| MetSigDB over-representation in `analyses/cancer-cell-lines-nrf2/12_nrf2_metabolites.Rmd` and its output `12_metsigdb_ora.tsv` | `7440e09` | Replaced by step 13 (`13_metsigdb_ora.Rmd`, MetaProViz); same p-values |
 | tracked `.DS_Store`, `.gitkeep` in `logs/`, `manifests/`, `inst/extdata/{cosmos,manual}/` | various | OS noise; folders are created on demand |
 
 ## Conventions
