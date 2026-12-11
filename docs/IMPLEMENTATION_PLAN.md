@@ -179,11 +179,15 @@ To-dos from the review (2026-12-11):
 - [ ] Exclusion list: CE(18:1(11Z)) is in the `ions` class because HMDB
   cross-references it to CHEBI:37136 (barium(2+)), a correct seed of
   MetaProViz's ion list. Similar cases: "Vitamin B12" (CHEBI:49415),
-  "glycochenodeoxycholic acid 7-sulfate" (CHEBI:15858). The KEGG seed
-  C00162 ("fatty acid") is a wrong seed. Proposed: change the build
-  (pypath `exclusion_metabolites`) so that seeds match only identifiers
-  that the namespace's own resource assigns (ChEBI IDs from ChEBI, KEGG IDs
-  from KEGG), drop C00162 from the seeds; then a new release.
+  "glycochenodeoxycholic acid 7-sulfate" (CHEBI:15858). Proposed: change
+  the build (pypath `exclusion_metabolites`) so that seeds match only
+  identifiers that the namespace's own resource assigns (ChEBI IDs from
+  ChEBI, KEGG IDs from KEGG); then a new release.
+- [x] The wrong KEGG seed C00162 ("fatty acid") is removed from the ion
+  seeds in MetaProViz (`f3873e86`, devel) and pypath (`d25b981f6`,
+  monorepo), 2026-12-11. On release 2026.11.27 this removes exactly the 4
+  fatty acid entities from the `ions` class; it takes effect with the next
+  release.
 
 Next: literature backing of `docs/claims_to_support.md` (in progress),
 full reproducibility run of steps 01–12 in a fresh clone, the figure
