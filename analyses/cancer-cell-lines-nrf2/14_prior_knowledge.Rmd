@@ -6,10 +6,9 @@ output:
     df_print: paged
 ---
 
-How much does OmniPath Metabo know about the metabolites that changed? For
-the preprint, this was shown for one metabolite (azelate): its relations
-by interaction type and resource, and its cancer associations in MACdb.
-Here the same is done for
+How much does OmniPath Metabo know about the metabolites that changed:
+their relations by kind of partner and by resource, and their disease
+associations in MACdb? For
 
 a) the **NRF2-linked ions**: changed ions that a CollecTRI target of NFE2L2
    reaches through a reaction (step 12), and
@@ -261,15 +260,51 @@ category_resources <- ion_relations %>%
     ungroup()
 
 category_resources %>%
-    group_by(category) %>%
-    summarise(resources = n(),
-              main = paste0(head(resource, 5), " (", round(100 * head(share, 5)), " %)", collapse = ", "))
+    mutate(share = round(100 * share, 1))
+```
+
+## Relations per resource
+
+Per resource: the relations of the NRF2-linked ions and of the other
+changed ions, stacked. A relation counts once per group, and in both
+groups if it belongs to ions of both (e.g. a reaction with glutathione
+and FAD). The x axis is linear, so resources with few relations are thin;
+the numbers are in the table below the plot.
+
+```{r resource-groups}
+resource_groups <- ion_relations %>%
+    mutate(group = if_else(ionIdx %in% nrf2_linked, "NRF2-linked", "other changed")) %>%
+    distinct(group, relation_n, resources) %>%
+    unnest(resources) %>%
+    count(resource = resources, group, name = "relations") %>%
+    group_by(resource) %>%
+    mutate(total = sum(relations)) %>%
+    ungroup()
+```
+
+```{r resource-plot, fig.width = 8, fig.height = 9}
+resource_groups %>%
+    mutate(resource = reorder(resource, total),
+           group = factor(group, levels = c("other changed", "NRF2-linked"))) %>%
+    ggplot(aes(x = relations, y = resource, fill = group)) +
+    geom_col(width = 0.7) +
+    scale_fill_manual(values = c(`NRF2-linked` = "#006384", `other changed` = "#BEBEBE"),
+                      breaks = c("NRF2-linked", "other changed"), name = NULL) +
+    scale_x_continuous(labels = scales::comma, expand = expansion(mult = c(0, 0.05))) +
+    labs(x = "Relations", y = NULL) +
+    theme_bw() +
+    theme(legend.position = "bottom", panel.grid.major.y = element_blank())
+```
+
+```{r resource-table}
+resource_groups %>%
+    pivot_wider(names_from = group, values_from = relations, values_fill = 0) %>%
+    arrange(desc(total))
 ```
 
 ## Resources per NRF2-linked ion
 
-As for azelate in the preprint: the relations of each NRF2-linked ion by
-kind, per resource.
+The relations of each NRF2-linked ion by kind, per resource.
 
 ```{r nrf2-resources}
 nrf2_resources <- ion_relations %>%

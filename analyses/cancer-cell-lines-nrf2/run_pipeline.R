@@ -13,6 +13,8 @@
 #
 # Audits are side analyses that inform a decision; they are not part of the
 # steps and run only when named.
+# replicate-model runs a permutation test (200 x 2 models, about 15 min):
+# do not run it with the others unless its notebook changed.
 #
 # Rendering needs pandoc on the PATH (on beauty: nix-shell -p pandoc).
 
