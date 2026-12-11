@@ -9,8 +9,7 @@ output:
 Which metabolite sets hold more changed ions (step 11) than expected by
 chance? The sets come from MetSigDB in the OmniPath Metabo release of
 step 08, read with the client (`op_metsigdb()`); the test is MetaProViz's
-over-representation analysis (`standard_ora()`), as in the SmartCare
-analysis of the same group.
+over-representation analysis (`standard_ora()`).
 
 - **Resources**, each tested on its own (`config.yml`, `ora`): pathways of
   KEGG, Reactome and WikiPathways (human), disease sets of MACdb, chemical
@@ -18,10 +17,13 @@ analysis of the same group.
 - **Features are ions**, not identifiers: an ion is in a set if one of its
   candidates (step 08) has a structure (first InChIKey block) in the set.
   An ion with several candidates counts once.
-- **Background:** all 1,099 measured ions, before any filtering.
-  MetaProViz (like clusterProfiler, from which it takes the test) keeps
-  only background ions that are in at least one set of the resource, so
-  the effective background differs per resource; it is shown below.
+- **Background:** all 1,099 measured ions, before any filtering, given to
+  MetaProViz as the universe. The test (taken from clusterProfiler/DOSE)
+  then keeps only the ions of the universe that are in at least one set of
+  the resource being tested, of any size. The background is therefore
+  smaller than 1,099 and differs per resource (table under
+  "Over-representation analysis"). The set sizes are counted within this
+  background as well: a set's size is its number of measured ions.
 - **Changed ions:** adjusted p-value below 0.05, no fold-change cutoff
   (step 11).
 - **Excluded metabolites:** OmniPath Metabo's exclusion classes `ions` and
@@ -68,7 +70,10 @@ unlist(identity[c("release", "built_at", "sha256")])
 
 ## Sets that contain a measured ion
 
-The structures of all candidates of all ions.
+The structures of all candidates of all ions. Step 08 took the candidates
+of each ion from the published annotation (HMDB identifiers), looked them
+up in the release and kept their InChIKeys; the structure is the first
+block of the InChIKey (connectivity, without stereochemistry and charge).
 
 ```{r ion-structures}
 ion_structures <- candidates %>%
@@ -130,7 +135,26 @@ op_disconnect(con)
 
 ## Sets of ions
 
-Each member structure becomes the ions that have it.
+Each member structure becomes the ions that have it. Ions and structures
+are many-to-many: an ion has several candidates, and a structure could
+belong to several ions. The first is handled by counting each ion once per
+set (`distinct()` below), however many of its candidates are members. The
+second could count one metabolite twice, as two ions; how often a
+structure belongs to more than one ion, and whether any changed ion is
+involved:
+
+```{r shared-structures}
+shared_structures <- ion_structures %>%
+    group_by(structure) %>%
+    filter(n_distinct(ionIdx) > 1) %>%
+    ungroup()
+
+c(structures = n_distinct(ion_structures$structure),
+  structures_in_several_ions = n_distinct(shared_structures$structure),
+  ions_involved = n_distinct(shared_structures$ionIdx),
+  changed_ions_involved = sum(unique(shared_structures$ionIdx) %in% changed$ionIdx))
+```
+
 
 ```{r set-ions}
 set_ions <- members %>%
@@ -210,7 +234,7 @@ ora %>%
               p = signif(p, 2), fdr = signif(fdr, 2))
 ```
 
-The NRF2 and glutathione sets of `config.yml` (step 12), where tested:
+The NRF2 and glutathione sets of `config.yml`, where tested:
 
 ```{r ora-nrf2-sets}
 ora %>%
@@ -248,45 +272,6 @@ ora %>%
     theme_bw()
 ```
 
-## Comparison with step 12 and with the SmartCare analysis
-
-Step 12 ran a hand-written one-sided Fisher's exact test on the human
-pathway sets. On the sets tested in both, the p-values should be the same:
-the hypergeometric test is Fisher's one-sided test, and both use the ions
-of the resource's sets as background. Two things differ: step 12 tests sets
-with at least three ions (here: `r config$ora$min_set_size`) and corrects
-over all resources together (here: within each resource).
-
-```{r compare-step-12}
-step12 <- readr::read_tsv(file.path(derived_dir, "12_metsigdb_ora.tsv"), show_col_types = FALSE)
-
-comparison <- ora %>%
-    inner_join(step12, by = c("resource", "set" = "set_source_id"), suffix = c("", "_step12"))
-
-c(sets_in_both = nrow(comparison),
-  same_ions = sum(comparison$ions == comparison$ions_step12),
-  same_changed_ions = sum(comparison$changed_ions == comparison$changed_ions_step12),
-  max_relative_p_difference = max(abs(comparison$p - comparison$p_step12) / comparison$p_step12))
-```
-
-The SmartCare analysis (figure 2 of that manuscript) calls the same
-function with the same selection (adjusted p-value ≤ 0.05,
-`cutoff_percentage = 100`), so the test is the same. It differs in its
-inputs:
-
-| | SmartCare | This step |
-|---|---|---|
-| Sets | MetaProViz download functions (`metsigdb_kegg()` etc.), 2026-07 | MetSigDB in the release 2026.11.27, through the client |
-| Feature | one identifier per row, the identifier type chosen per resource (KEGG for KEGG, ChEBI for Reactome, HMDB for WikiPathways) | the ion; membership by structure of any candidate |
-| Several features with one identifier | the most significant kept | not needed: one row per ion |
-| Excluded metabolites | none | `ions`, `atoms` |
-| Minimum set size | 10 | `r config$ora$min_set_size` |
-
-Matching by structure instead of by one identifier type means an ion finds
-its sets whatever identifier a resource uses; and testing ions instead of
-identifiers counts each measurement once, also when it has several
-candidates.
-
 ## Reading
 
 - **Glutathione synthesis is the clearest pathway result.** Reactome
@@ -305,13 +290,12 @@ candidates.
   nested (organic nitrogen ⊃ organonitrogen ⊃ amines ⊃ primary amines), so
   one group of ions makes many hits. Thiols and cysteine derivatives are
   the glutathione ions again.
-- **Same test as step 12 and as SmartCare.** On the 281 sets tested in both
-  steps, the p-values are identical; only the set-size filter and the
-  scope of the correction differ.
-- **The exclusion of ions and atoms removes nothing here:** of the measured
-  candidates only CE(18:1(11Z)) is in the `ions` class (a mistake in the
-  release, noted for the database), and no member structure of a tested
-  set is an ion or atom.
+- **The exclusion of ions and atoms removes only a few member rows**
+  (table under "Sets that contain a measured ion"). Of the measured
+  candidates only CE(18:1(11Z)), a cholesteryl ester, is in the `ions`
+  class, and it is not a candidate of a changed ion. This is a mistake in the release: its ChEBI identifier
+  (CHEBI:37136) is in MetaProViz's list of ions, from which the release's
+  exclusion list is built. No changed ion is affected.
 
 ## Write the results
 

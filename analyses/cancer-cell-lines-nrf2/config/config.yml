@@ -104,8 +104,8 @@ changed:
   fdr: 0.05            # Benjamini-Hochberg adjusted p-value of step 10
   min_abs_log2fc: 0    # no fold-change cutoff
 
-# MetSigDB sets about NRF2 and glutathione (step 12, human), highlighted in
-# the over-representation check over all human pathway sets.
+# MetSigDB sets about NRF2 and glutathione (human), marked in the
+# over-representation analysis of step 13 and in the figure.
 metsigdb_nrf2_sets:
   - hsa00480        # KEGG: Glutathione metabolism
   - R-HSA-174403    # Reactome: Glutathione synthesis and recycling

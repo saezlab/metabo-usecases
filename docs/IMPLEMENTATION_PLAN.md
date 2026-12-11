@@ -149,9 +149,14 @@ Steps (checkpoint ✋):
     all candidates (annotation level 4). (done)
 12. `12_nrf2_metabolites` ✋: NFE2L2 targets (CollecTRI; CollecTRI2
     additions marked) → human reactions → metabolites → ions by structure;
-    MetSigDB over-representation over all human pathway sets. (done:
-    glutathione synthesis via GCLC/GSS; Reactome "Glutathione synthesis and
-    recycling" ranks first of 1,280 sets)
+    (done: glutathione synthesis via GCLC/GSS. Its MetSigDB
+    over-representation check was removed on 2026-12-11; step 13 replaces it.)
+13. `13_metsigdb_ora`: over-representation of changed ions in MetSigDB
+    (KEGG, Reactome, WikiPathways, MACdb, ClassyFire) with
+    `MetaProViz::standard_ora()`; ions and atoms excluded. (done
+    2026-12-11; reviewed 2026-12-11. Open: minimum set size 5 or 3.)
+14. `14_prior_knowledge`: what the release knows about the changed ions,
+    per kind and category of partner. (done 2026-12-11; in review)
 
 Audits (separate from the pipeline, run by name): model comparison
 (`audit_replicate_model.Rmd`, done 2026-12-10: line means calibrated, the
@@ -162,6 +167,20 @@ NFE2L2 activity); switch to the Cherkaoui et al. data (not needed for now).
 NFE2L2 targets on 2026.11.27 (step 12, human): CollecTRI 205, CollecTRI2
 1,132, 171 in both. (An earlier count over all sources and predicates is
 superseded.)
+
+Exploration (run by name, not a step): MetaProViz network plots of the
+changed ions (`explore_pk_networks.Rmd`, 2026-12-11).
+
+To-dos from the review (2026-12-11):
+
+- [x] No mentions of other projects (e.g. the SmartCare analysis) in the
+  notebooks: removed from step 13; a search of all tracked Rmd and
+  README files on 2026-12-11 found no others. Check new notebooks too.
+- [ ] Exclusion list: CHEBI:37136, a cholesteryl ester (CE(18:1(11Z))),
+  is in the `ions` class. It comes from MetaProViz's list of ions
+  (`R/GetPriorKnowledge.R`), vendored into pypath
+  (`exclusion_metabolites/seed/metaproviz_seed.yaml`). Fix: a veto in the
+  seed's `overrides.yaml` and in MetaProViz, then a new release.
 
 Next: literature backing of `docs/claims_to_support.md` (in progress),
 full reproducibility run of steps 01–12 in a fresh clone, the figure
