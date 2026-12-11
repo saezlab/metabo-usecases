@@ -7,8 +7,11 @@
 #   identifiers      identifiers per ion before (published) and after OmniPath Metabo (step 08)
 #   volcano          NRF2 against comparison lines, per ion (step 10)
 #   targets-to-ions  NFE2L2 targets that reach a changed ion through a reaction (steps 11, 12)
+#   ora              pathway sets over-represented among changed ions (step 13)
+#   knowledge        prior knowledge in the release on the changed ions (step 14)
 #
-# Status: draft (2026-12-10); no provenance sidecar or caption yet.
+# Style: docs/FIGURE_STYLE.md (lead palette, text at least 6 pt).
+# Status: draft (2026-12-11); no provenance sidecar yet.
 
 suppressPackageStartupMessages({
     library(metabo.figures)
@@ -27,12 +30,21 @@ candidates <- readr::read_tsv(file.path(derived_dir, "08_ion_candidates.tsv"), s
 results <- readr::read_tsv(file.path(derived_dir, "10_nrf2_results.tsv"), show_col_types = FALSE)
 changed <- readr::read_tsv(file.path(derived_dir, "11_changed_ions.tsv"), show_col_types = FALSE)
 links <- readr::read_tsv(file.path(derived_dir, "12_nrf2_ion_links.tsv"), show_col_types = FALSE)
+ora <- readr::read_tsv(file.path(derived_dir, "13_metsigdb_ora.tsv"), show_col_types = FALSE)
+knowledge <- readr::read_tsv(file.path(derived_dir, "14_ion_knowledge.tsv"), show_col_types = FALSE)
 
 # Names in the source write primes as runs of quotes; one quote each.
 first_name <- function(names) gsub('"+', "'", sub(";.*", "", names))
 
-colour_up <- "#B2182B"
-colour_down <- "#2166AC"
+# Lead palette (docs/FIGURE_STYLE.md): first entries in order, grey for
+# "none". Direction of change is the same in every panel.
+lead <- palette_lead()
+colour_up <- lead[["teal"]]
+colour_down <- lead[["magenta"]]
+colour_none <- lead[["unknown"]]
+
+# Text drawn in the plot: 6 pt, the minimum of the style, in mm.
+text_mm <- font_sizes()$body / .pt
 
 # Output formats; SVG needs svglite (not available for every R build).
 formats <- c("pdf", if (requireNamespace("svglite", quietly = TRUE)) "svg", "png")
@@ -76,8 +88,8 @@ combination_dots <- combinations %>%
            source = if_else(grepl("published", identifier), "published", "OmniPath Metabo"))
 
 identifier_bars <- ggplot(combinations, aes(x = combination, y = ions)) +
-    geom_col(fill = "grey30", width = 0.7) +
-    geom_text(aes(label = ions), vjust = -0.3, size = 2.3) +
+    geom_col(fill = colour_none, width = 0.7) +
+    geom_text(aes(label = ions), vjust = -0.3, size = text_mm) +
     scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
     labs(x = NULL, y = "Ions") +
     theme_bw_metabo(width_mm = 89) +
@@ -85,16 +97,18 @@ identifier_bars <- ggplot(combinations, aes(x = combination, y = ions)) +
           panel.grid.major.x = element_blank())
 
 identifier_matrix <- ggplot(combination_dots, aes(x = combination, y = identifier)) +
-    geom_line(data = filter(combination_dots, present), aes(group = combination), colour = "grey30") +
+    geom_line(data = filter(combination_dots, present), aes(group = combination), colour = "grey40") +
     geom_point(aes(colour = if_else(present, source, "absent")), size = 2) +
-    scale_colour_manual(values = c(published = "grey30", `OmniPath Metabo` = colour_up, absent = "grey88"),
+    scale_colour_manual(values = c(published = lead[["teal"]], `OmniPath Metabo` = lead[["magenta"]],
+                                   absent = colour_none),
                         breaks = c("published", "OmniPath Metabo", "absent"),
                         labels = c("published (Shorthouse et al.)", "added by OmniPath Metabo", "absent"),
                         name = NULL) +
     labs(x = NULL, y = NULL) +
     theme_bw_metabo(width_mm = 89) +
     theme(axis.text.x = element_blank(), axis.ticks.x = element_blank(),
-          panel.grid = element_blank(), legend.position = "bottom")
+          panel.grid = element_blank(), legend.position = "bottom") +
+    guides(colour = guide_legend(nrow = 2))
 
 identifiers_panel <- patchwork::wrap_plots(identifier_bars, identifier_matrix, ncol = 1, heights = c(2, 1.5))
 save_panel(identifiers_panel, "identifiers",
@@ -127,13 +141,15 @@ volcano_panel <- ggplot(volcano_data, aes(x = logFC, y = -log10(adj.P.Val), colo
     geom_vline(xintercept = 0, linewidth = 0.3, colour = "grey50") +
     geom_point(data = filter(volcano_data, !changed), size = 0.7, alpha = 0.6) +
     geom_point(data = filter(volcano_data, changed), size = 1.4) +
-    ggrepel::geom_text_repel(aes(label = label), size = 2.1, max.overlaps = Inf, min.segment.length = 0,
-                             segment.size = 0.2, box.padding = 0.25, na.rm = TRUE, show.legend = FALSE) +
-    scale_colour_manual(values = c(`not changed` = "grey70", `higher in NRF2` = colour_up,
+    ggrepel::geom_text_repel(aes(label = label), size = text_mm, max.overlaps = Inf, min.segment.length = 0,
+                             segment.size = 0.2, box.padding = 0.4, point.padding = 0.2, na.rm = TRUE, show.legend = FALSE) +
+    scale_colour_manual(values = c(`not changed` = colour_none, `higher in NRF2` = colour_up,
                                    `lower in NRF2` = colour_down), name = NULL) +
+    scale_y_continuous(expand = expansion(mult = c(0.03, 0.1))) +
     labs(x = "log2 fold change (NRF2 / comparison)", y = "-log10 adjusted p-value") +
     theme_bw_metabo(width_mm = 89) +
-    theme(legend.position = "bottom")
+    # top margin: room for the panel tag of the composite
+    theme(legend.position = "bottom", plot.margin = margin(5, 2, 2, 2, "mm"))
 
 save_panel(volcano_panel, "volcano",
            select(volcano_data, ionIdx, name = label, logFC, adj.P.Val, direction),
@@ -152,7 +168,7 @@ ion_nodes <- changed %>%
     arrange(desc(logFC)) %>%
     mutate(
         y = rev(seq(0, 1, length.out = n())),
-        label = paste0(first_name(names), if_else(candidates > 1, paste0(" (+", candidates - 1, ")"), ""))
+        label = paste0(first_name(names), if_else(candidates > 1, "*", ""))
     )
 
 link_pairs <- changed_links %>%
@@ -168,45 +184,125 @@ target_nodes <- link_pairs %>%
 link_pairs <- link_pairs %>%
     left_join(select(target_nodes, enzyme, y_target = y, collection), by = "enzyme")
 
+# CollecTRI or CollecTRI2-only is shown by line type and label weight, so
+# that colour keeps one meaning (direction of change) in the whole figure.
+ion_nodes <- ion_nodes %>%
+    mutate(direction = if_else(logFC > 0, "higher in NRF2", "lower in NRF2"))
+
 targets_panel <- ggplot() +
-    geom_segment(data = link_pairs, aes(x = 0, xend = 1, y = y_target, yend = y_ion, colour = collection),
-                 alpha = 0.4, linewidth = 0.3) +
-    geom_text(data = target_nodes, aes(x = -0.03, y = y, label = enzyme, colour = collection),
-              hjust = 1, size = 1.9) +
-    geom_point(data = ion_nodes, aes(x = 1, y = y, fill = logFC, shape = excluded), size = 2.6, stroke = 0.3) +
-    geom_text(data = ion_nodes, aes(x = 1.06, y = y, label = label), hjust = 0, size = 2.2) +
-    annotate("text", x = c(-0.12, 1.25), y = 1.05, label = c("NFE2L2 targets", "Changed ions"),
-             size = 2.5, fontface = "bold") +
-    scale_colour_manual(values = c(CollecTRI = colour_up, `CollecTRI2 only` = "grey55"), name = "Target in") +
-    scale_fill_gradient2(low = colour_down, mid = "white", high = colour_up, midpoint = 0,
-                         name = "log2 FC") +
+    geom_segment(data = link_pairs, aes(x = 0, xend = 1, y = y_target, yend = y_ion, linetype = collection),
+                 colour = "grey40", alpha = 0.5, linewidth = 0.3) +
+    geom_text(data = target_nodes,
+              aes(x = -0.03, y = y, label = enzyme, fontface = if_else(collectri, "bold", "plain")),
+              hjust = 1, size = text_mm) +
+    geom_point(data = ion_nodes, aes(x = 1, y = y, fill = direction, shape = excluded), size = 2.6, stroke = 0.3) +
+    geom_text(data = ion_nodes, aes(x = 1.06, y = y, label = label), hjust = 0, size = text_mm) +
+    annotate("text", x = c(-0.12, 1.25), y = 1.04, label = c("NFE2L2 targets", "Changed ions"),
+             size = text_mm, fontface = "bold") +
+    scale_linetype_manual(values = c(CollecTRI = "solid", `CollecTRI2 only` = "22"),
+                          labels = c("CollecTRI (bold)", "CollecTRI2 only"), name = "Target in") +
+    scale_fill_manual(values = c(`higher in NRF2` = colour_up, `lower in NRF2` = colour_down), name = NULL) +
     scale_shape_manual(values = c(`FALSE` = 21, `TRUE` = 22), labels = c("no", "yes"),
                        name = "Exclusion list") +
-    coord_cartesian(xlim = c(-0.45, 1.9), ylim = c(-0.02, 1.07), clip = "off") +
-    theme_void(base_size = 7) +
+    guides(fill = guide_legend(override.aes = list(shape = 21))) +
+    coord_cartesian(xlim = c(-0.45, 1.9), ylim = c(-0.01, 1.06), clip = "off") +
+    theme_void(base_size = font_sizes()$body) +
     theme(legend.position = "bottom", legend.box = "vertical",
-          legend.key.size = unit(3, "mm"), legend.text = element_text(size = 6),
-          legend.title = element_text(size = 6.5))
+          legend.key.size = unit(3, "mm"),
+          legend.text = element_text(size = font_sizes()$legend),
+          legend.title = element_text(size = font_sizes()$legend, face = "bold"))
 
 save_panel(targets_panel, "targets-to-ions",
            link_pairs %>%
                left_join(select(ion_nodes, ionIdx, ion_label = label, logFC, excluded), by = "ionIdx") %>%
                select(target = enzyme, collection, ionIdx, ion_label, logFC, excluded),
-           width_mm = 89, height_mm = 150)
+           width_mm = 89, height_mm = 165)
+
+# ---- Over-represented pathway sets --------------------------------------
+#
+# Pathway sets (KEGG, Reactome, WikiPathways) with FDR < 0.05 in their
+# resource, and the NRF2 and glutathione sets of the analysis config (step 12)
+# also when they do not pass. ClassyFire chemical classes and MACdb are left
+# out here (step 13 shows them).
+
+ora_data <- ora %>%
+    filter(resource %in% c("KEGG", "Reactome", "WikiPathways"), fdr < 0.05 | nrf2_set) %>%
+    mutate(passes = if_else(fdr < 0.05, "yes", "no"),
+           set_type = if_else(nrf2_set, "glutathione / NRF2 set", "other"),
+           label = stringr::str_wrap(set_label, 34),
+           label = reorder(label, -fdr))
+
+ora_panel <- ggplot(ora_data, aes(x = -log10(fdr), y = label)) +
+    geom_vline(xintercept = -log10(0.05), linetype = "dashed", linewidth = 0.3, colour = "grey50") +
+    geom_segment(aes(x = 0, xend = -log10(fdr), yend = label), colour = "grey60", linewidth = 0.3) +
+    geom_point(aes(size = changed_ions, fill = passes, shape = set_type), stroke = 0.3) +
+    facet_grid(resource ~ ., scales = "free_y", space = "free_y") +
+    scale_fill_manual(values = c(yes = lead[["teal"]], no = colour_none), name = "FDR < 0.05") +
+    scale_shape_manual(values = c(`glutathione / NRF2 set` = 24, other = 21), name = NULL) +
+    scale_size_area(max_size = 3, breaks = c(2, 3, 4, 5), name = "Changed ions") +
+    guides(fill = guide_legend(override.aes = list(shape = 21, size = 2)),
+           shape = guide_legend(override.aes = list(size = 2))) +
+    scale_x_continuous(expand = expansion(mult = c(0, 0.08))) +
+    labs(x = "-log10 FDR (within resource)", y = NULL) +
+    theme_bw_metabo(width_mm = 89) +
+    theme(legend.position = "bottom", legend.box = "vertical", panel.grid.major.y = element_blank(),
+          strip.text.y = element_text(angle = 0, hjust = 0))
+
+save_panel(ora_panel, "ora",
+           ora_data %>% transmute(resource, set, set_label, ions, changed_ions, fdr, nrf2_set),
+           width_mm = 89, height_mm = 75)
+
+# ---- Prior knowledge on the changed ions ---------------------------------
+#
+# Relations of each changed ion in the release by kind of partner (step 14);
+# NRF2-linked ions (reached by a CollecTRI target, step 12) on top.
+
+kind_levels <- c("Proteins", "Reactions", "Pathways", "Diseases", "Locations",
+                 "Chemical classes", "Chemicals", "Foods", "Literature figures", "Other")
+
+knowledge_data <- knowledge %>%
+    left_join(select(changed, ionIdx, candidates), by = "ionIdx") %>%
+    mutate(name = gsub('"+', "'", name),
+           group = factor(if_else(nrf2_linked, "NRF2-linked", "other changed"),
+                          levels = c("NRF2-linked", "other changed")),
+           kind = factor(kind, levels = kind_levels)) %>%
+    group_by(ionIdx) %>%
+    mutate(total = sum(relations)) %>%
+    ungroup() %>%
+    mutate(name = reorder(name, total))
+
+knowledge_panel <- ggplot(filter(knowledge_data, relations > 0), aes(x = kind, y = name, fill = relations)) +
+    geom_tile(colour = "white", linewidth = 0.3) +
+    facet_grid(group ~ ., scales = "free_y", space = "free_y") +
+    scale_fill_gradient(low = lead[["sky"]], high = lead[["teal"]], trans = "log10",
+                        breaks = c(1, 10, 100, 1000), name = "Relations") +
+    guides(fill = guide_colourbar(barwidth = unit(30, "mm"), barheight = unit(2.4, "mm"))) +
+    labs(x = NULL, y = NULL) +
+    theme_bw_metabo(width_mm = 89) +
+    theme(axis.text.x = element_text(angle = 45, hjust = 1), panel.grid = element_blank(),
+          legend.position = "bottom", strip.text.y = element_text(angle = 0, hjust = 0))
+
+save_panel(knowledge_panel, "knowledge",
+           knowledge_data %>% transmute(ionIdx, name = as.character(name), nrf2_linked, kind, relations, resources),
+           width_mm = 89, height_mm = 95)
 
 # ---- Composite -----------------------------------------------------------
 #
-# Left column: identifiers over volcano; right column: targets to ions.
+# Top row: identifiers, volcano. Below: targets to ions (left, two rows
+# high), over-represented sets over prior knowledge (right).
 
-left_column <- patchwork::wrap_elements(full = identifiers_panel) /
-    patchwork::wrap_elements(full = volcano_panel) +
-    patchwork::plot_layout(heights = c(75, 80))
+top_row <- patchwork::wrap_elements(full = identifiers_panel) | patchwork::wrap_elements(full = volcano_panel)
+right_column <- patchwork::wrap_elements(full = ora_panel) / patchwork::wrap_elements(full = knowledge_panel) +
+    patchwork::plot_layout(heights = c(75, 95))
+bottom_rows <- patchwork::wrap_elements(full = targets_panel) | right_column
 
-composite <- (left_column | patchwork::wrap_elements(full = targets_panel)) +
-    patchwork::plot_annotation(tag_levels = "A",
-                               theme = theme(plot.tag = element_text(size = 12, face = "bold")))
+composite <- (top_row / bottom_rows) +
+    patchwork::plot_layout(heights = c(75, 170)) +
+    patchwork::plot_annotation(tag_levels = "A") &
+    # panel tags as the style defines them (bold capitals)
+    theme(plot.tag = theme_bw_metabo(width_mm = 180)$plot.tag)
 
 for (ext in formats) {
     ggsave(file.path(out_dir, paste0("cancer-cell-lines.", ext)), composite,
-           width = 180, height = 160, units = "mm", dpi = 300, bg = "white")
+           width = 180, height = 245, units = "mm", dpi = 300, bg = "white")
 }

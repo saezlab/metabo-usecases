@@ -1,0 +1,291 @@
+ionIdx,name,nrf2_linked,kind,relations,resources
+15,Glycine,TRUE,Proteins,1126,22
+15,Glycine,TRUE,Reactions,529,6
+15,Glycine,TRUE,Pathways,1495,4
+15,Glycine,TRUE,Diseases,96,1
+15,Glycine,TRUE,Locations,25,2
+15,Glycine,TRUE,Chemical classes,64,7
+15,Glycine,TRUE,Chemicals,65,3
+15,Glycine,TRUE,Foods,817,1
+15,Glycine,TRUE,Literature figures,1121,1
+15,Glycine,TRUE,Other,39,7
+39,(R)-b-aminoisobutyric acid*,TRUE,Proteins,1426,22
+39,(R)-b-aminoisobutyric acid*,TRUE,Reactions,185,6
+39,(R)-b-aminoisobutyric acid*,TRUE,Pathways,362,4
+39,(R)-b-aminoisobutyric acid*,TRUE,Diseases,120,1
+39,(R)-b-aminoisobutyric acid*,TRUE,Locations,62,2
+39,(R)-b-aminoisobutyric acid*,TRUE,Chemical classes,209,8
+39,(R)-b-aminoisobutyric acid*,TRUE,Chemicals,79,3
+39,(R)-b-aminoisobutyric acid*,TRUE,Foods,1455,1
+39,(R)-b-aminoisobutyric acid*,TRUE,Literature figures,612,1
+39,(R)-b-aminoisobutyric acid*,TRUE,Other,24,3
+44,Hypotaurine,FALSE,Proteins,41,8
+44,Hypotaurine,FALSE,Reactions,19,6
+44,Hypotaurine,FALSE,Pathways,65,4
+44,Hypotaurine,FALSE,Diseases,23,1
+44,Hypotaurine,FALSE,Locations,10,2
+44,Hypotaurine,FALSE,Chemical classes,13,4
+44,Hypotaurine,FALSE,Chemicals,13,2
+44,Hypotaurine,FALSE,Foods,0,0
+44,Hypotaurine,FALSE,Literature figures,41,1
+44,Hypotaurine,FALSE,Other,0,0
+62,Homocysteine thiolactone,FALSE,Proteins,14,3
+62,Homocysteine thiolactone,FALSE,Reactions,7,2
+62,Homocysteine thiolactone,FALSE,Pathways,1,1
+62,Homocysteine thiolactone,FALSE,Diseases,0,0
+62,Homocysteine thiolactone,FALSE,Locations,1,1
+62,Homocysteine thiolactone,FALSE,Chemical classes,16,3
+62,Homocysteine thiolactone,FALSE,Chemicals,5,2
+62,Homocysteine thiolactone,FALSE,Foods,1,1
+62,Homocysteine thiolactone,FALSE,Literature figures,3,1
+62,Homocysteine thiolactone,FALSE,Other,0,0
+75,Methylimidazole acetaldehyde,FALSE,Proteins,23,3
+75,Methylimidazole acetaldehyde,FALSE,Reactions,5,6
+75,Methylimidazole acetaldehyde,FALSE,Pathways,21,4
+75,Methylimidazole acetaldehyde,FALSE,Diseases,0,0
+75,Methylimidazole acetaldehyde,FALSE,Locations,1,1
+75,Methylimidazole acetaldehyde,FALSE,Chemical classes,15,4
+75,Methylimidazole acetaldehyde,FALSE,Chemicals,5,2
+75,Methylimidazole acetaldehyde,FALSE,Foods,0,0
+75,Methylimidazole acetaldehyde,FALSE,Literature figures,0,0
+75,Methylimidazole acetaldehyde,FALSE,Other,0,0
+98,2-Aminobenzoic acid*,FALSE,Proteins,173,11
+98,2-Aminobenzoic acid*,FALSE,Reactions,79,5
+98,2-Aminobenzoic acid*,FALSE,Pathways,75,3
+98,2-Aminobenzoic acid*,FALSE,Diseases,33,1
+98,2-Aminobenzoic acid*,FALSE,Locations,25,2
+98,2-Aminobenzoic acid*,FALSE,Chemical classes,116,4
+98,2-Aminobenzoic acid*,FALSE,Chemicals,50,2
+98,2-Aminobenzoic acid*,FALSE,Foods,1029,1
+98,2-Aminobenzoic acid*,FALSE,Literature figures,85,1
+98,2-Aminobenzoic acid*,FALSE,Other,2,1
+117,D-Glutamic acid*,TRUE,Proteins,4139,23
+117,D-Glutamic acid*,TRUE,Reactions,890,6
+117,D-Glutamic acid*,TRUE,Pathways,525,4
+117,D-Glutamic acid*,TRUE,Diseases,113,1
+117,D-Glutamic acid*,TRUE,Locations,59,2
+117,D-Glutamic acid*,TRUE,Chemical classes,173,7
+117,D-Glutamic acid*,TRUE,Chemicals,156,3
+117,D-Glutamic acid*,TRUE,Foods,1301,1
+117,D-Glutamic acid*,TRUE,Literature figures,1166,1
+117,D-Glutamic acid*,TRUE,Other,35,3
+143,L-Canaline,FALSE,Proteins,26,3
+143,L-Canaline,FALSE,Reactions,1,1
+143,L-Canaline,FALSE,Pathways,1,1
+143,L-Canaline,FALSE,Diseases,0,0
+143,L-Canaline,FALSE,Locations,0,0
+143,L-Canaline,FALSE,Chemical classes,20,4
+143,L-Canaline,FALSE,Chemicals,7,1
+143,L-Canaline,FALSE,Foods,482,1
+143,L-Canaline,FALSE,Literature figures,1,1
+143,L-Canaline,FALSE,Other,0,0
+190,Pyridoxamine,FALSE,Proteins,31,8
+190,Pyridoxamine,FALSE,Reactions,23,6
+190,Pyridoxamine,FALSE,Pathways,26,3
+190,Pyridoxamine,FALSE,Diseases,6,1
+190,Pyridoxamine,FALSE,Locations,9,2
+190,Pyridoxamine,FALSE,Chemical classes,34,4
+190,Pyridoxamine,FALSE,Chemicals,25,2
+190,Pyridoxamine,FALSE,Foods,482,1
+190,Pyridoxamine,FALSE,Literature figures,13,1
+190,Pyridoxamine,FALSE,Other,0,0
+201,Glycylproline*,TRUE,Proteins,23,7
+201,Glycylproline*,TRUE,Reactions,19,3
+201,Glycylproline*,TRUE,Pathways,3,2
+201,Glycylproline*,TRUE,Diseases,17,1
+201,Glycylproline*,TRUE,Locations,11,1
+201,Glycylproline*,TRUE,Chemical classes,70,3
+201,Glycylproline*,TRUE,Chemicals,9,2
+201,Glycylproline*,TRUE,Foods,1,1
+201,Glycylproline*,TRUE,Literature figures,1,1
+201,Glycylproline*,TRUE,Other,0,0
+214,Cysteinylglycine,FALSE,Proteins,78,8
+214,Cysteinylglycine,FALSE,Reactions,19,6
+214,Cysteinylglycine,FALSE,Pathways,41,4
+214,Cysteinylglycine,FALSE,Diseases,8,1
+214,Cysteinylglycine,FALSE,Locations,10,2
+214,Cysteinylglycine,FALSE,Chemical classes,39,4
+214,Cysteinylglycine,FALSE,Chemicals,12,2
+214,Cysteinylglycine,FALSE,Foods,481,1
+214,Cysteinylglycine,FALSE,Literature figures,6,1
+214,Cysteinylglycine,FALSE,Other,0,0
+217,Isoxanthopterin,FALSE,Proteins,5,3
+217,Isoxanthopterin,FALSE,Reactions,1,2
+217,Isoxanthopterin,FALSE,Pathways,0,0
+217,Isoxanthopterin,FALSE,Diseases,1,1
+217,Isoxanthopterin,FALSE,Locations,2,1
+217,Isoxanthopterin,FALSE,Chemical classes,18,3
+217,Isoxanthopterin,FALSE,Chemicals,1,1
+217,Isoxanthopterin,FALSE,Foods,2,1
+217,Isoxanthopterin,FALSE,Literature figures,0,0
+217,Isoxanthopterin,FALSE,Other,0,0
+221,Nicotinuric acid,FALSE,Proteins,0,0
+221,Nicotinuric acid,FALSE,Reactions,1,1
+221,Nicotinuric acid,FALSE,Pathways,10,3
+221,Nicotinuric acid,FALSE,Diseases,5,1
+221,Nicotinuric acid,FALSE,Locations,3,1
+221,Nicotinuric acid,FALSE,Chemical classes,21,4
+221,Nicotinuric acid,FALSE,Chemicals,3,2
+221,Nicotinuric acid,FALSE,Foods,0,0
+221,Nicotinuric acid,FALSE,Literature figures,2,1
+221,Nicotinuric acid,FALSE,Other,0,0
+233,DL-O-Phosphoserine*,FALSE,Proteins,753,14
+233,DL-O-Phosphoserine*,FALSE,Reactions,35,6
+233,DL-O-Phosphoserine*,FALSE,Pathways,52,3
+233,DL-O-Phosphoserine*,FALSE,Diseases,7,1
+233,DL-O-Phosphoserine*,FALSE,Locations,11,2
+233,DL-O-Phosphoserine*,FALSE,Chemical classes,51,5
+233,DL-O-Phosphoserine*,FALSE,Chemicals,33,3
+233,DL-O-Phosphoserine*,FALSE,Foods,481,1
+233,DL-O-Phosphoserine*,FALSE,Literature figures,10,1
+233,DL-O-Phosphoserine*,FALSE,Other,1,1
+251,N-Acetyl-L-methionine,FALSE,Proteins,87,3
+251,N-Acetyl-L-methionine,FALSE,Reactions,7,1
+251,N-Acetyl-L-methionine,FALSE,Pathways,0,0
+251,N-Acetyl-L-methionine,FALSE,Diseases,16,1
+251,N-Acetyl-L-methionine,FALSE,Locations,3,1
+251,N-Acetyl-L-methionine,FALSE,Chemical classes,22,4
+251,N-Acetyl-L-methionine,FALSE,Chemicals,18,1
+251,N-Acetyl-L-methionine,FALSE,Foods,0,0
+251,N-Acetyl-L-methionine,FALSE,Literature figures,1,1
+251,N-Acetyl-L-methionine,FALSE,Other,0,0
+257,4-Aminohippuric acid,FALSE,Proteins,35,9
+257,4-Aminohippuric acid,FALSE,Reactions,1,1
+257,4-Aminohippuric acid,FALSE,Pathways,38,2
+257,4-Aminohippuric acid,FALSE,Diseases,2,1
+257,4-Aminohippuric acid,FALSE,Locations,6,1
+257,4-Aminohippuric acid,FALSE,Chemical classes,23,4
+257,4-Aminohippuric acid,FALSE,Chemicals,4,1
+257,4-Aminohippuric acid,FALSE,Foods,0,0
+257,4-Aminohippuric acid,FALSE,Literature figures,37,1
+257,4-Aminohippuric acid,FALSE,Other,0,0
+372,Gamma-Glutamylcysteine,TRUE,Proteins,44,4
+372,Gamma-Glutamylcysteine,TRUE,Reactions,21,6
+372,Gamma-Glutamylcysteine,TRUE,Pathways,49,3
+372,Gamma-Glutamylcysteine,TRUE,Diseases,7,1
+372,Gamma-Glutamylcysteine,TRUE,Locations,9,2
+372,Gamma-Glutamylcysteine,TRUE,Chemical classes,46,4
+372,Gamma-Glutamylcysteine,TRUE,Chemicals,15,2
+372,Gamma-Glutamylcysteine,TRUE,Foods,482,1
+372,Gamma-Glutamylcysteine,TRUE,Literature figures,2,1
+372,Gamma-Glutamylcysteine,TRUE,Other,0,0
+381,6-Succinoaminopurine,FALSE,Proteins,0,0
+381,6-Succinoaminopurine,FALSE,Reactions,0,0
+381,6-Succinoaminopurine,FALSE,Pathways,0,0
+381,6-Succinoaminopurine,FALSE,Diseases,0,0
+381,6-Succinoaminopurine,FALSE,Locations,0,0
+381,6-Succinoaminopurine,FALSE,Chemical classes,17,2
+381,6-Succinoaminopurine,FALSE,Chemicals,1,1
+381,6-Succinoaminopurine,FALSE,Foods,0,0
+381,6-Succinoaminopurine,FALSE,Literature figures,0,0
+381,6-Succinoaminopurine,FALSE,Other,0,0
+414,Ethenodeoxyadenosine,FALSE,Proteins,0,0
+414,Ethenodeoxyadenosine,FALSE,Reactions,0,0
+414,Ethenodeoxyadenosine,FALSE,Pathways,0,0
+414,Ethenodeoxyadenosine,FALSE,Diseases,0,0
+414,Ethenodeoxyadenosine,FALSE,Locations,2,1
+414,Ethenodeoxyadenosine,FALSE,Chemical classes,30,3
+414,Ethenodeoxyadenosine,FALSE,Chemicals,2,1
+414,Ethenodeoxyadenosine,FALSE,Foods,0,0
+414,Ethenodeoxyadenosine,FALSE,Literature figures,0,0
+414,Ethenodeoxyadenosine,FALSE,Other,0,0
+474,Glutathione,TRUE,Proteins,1871,18
+474,Glutathione,TRUE,Reactions,509,4
+474,Glutathione,TRUE,Pathways,173,3
+474,Glutathione,TRUE,Diseases,28,1
+474,Glutathione,TRUE,Locations,14,2
+474,Glutathione,TRUE,Chemical classes,49,5
+474,Glutathione,TRUE,Chemicals,44,3
+474,Glutathione,TRUE,Foods,481,1
+474,Glutathione,TRUE,Literature figures,1500,1
+474,Glutathione,TRUE,Other,6,1
+479,Catechin*,FALSE,Proteins,1158,8
+479,Catechin*,FALSE,Reactions,3,2
+479,Catechin*,FALSE,Pathways,144,3
+479,Catechin*,FALSE,Diseases,1,1
+479,Catechin*,FALSE,Locations,16,1
+479,Catechin*,FALSE,Chemical classes,84,6
+479,Catechin*,FALSE,Chemicals,153,2
+479,Catechin*,FALSE,Foods,520,2
+479,Catechin*,FALSE,Literature figures,160,1
+479,Catechin*,FALSE,Other,12,1
+481,Hawkinsin,FALSE,Proteins,0,0
+481,Hawkinsin,FALSE,Reactions,0,0
+481,Hawkinsin,FALSE,Pathways,2,2
+481,Hawkinsin,FALSE,Diseases,0,0
+481,Hawkinsin,FALSE,Locations,2,1
+481,Hawkinsin,FALSE,Chemical classes,24,4
+481,Hawkinsin,FALSE,Chemicals,10,2
+481,Hawkinsin,FALSE,Foods,0,0
+481,Hawkinsin,FALSE,Literature figures,0,0
+481,Hawkinsin,FALSE,Other,0,0
+530,AICAR,FALSE,Proteins,148,7
+530,AICAR,FALSE,Reactions,29,6
+530,AICAR,FALSE,Pathways,35,3
+530,AICAR,FALSE,Diseases,0,0
+530,AICAR,FALSE,Locations,5,2
+530,AICAR,FALSE,Chemical classes,51,3
+530,AICAR,FALSE,Chemicals,20,3
+530,AICAR,FALSE,Foods,482,1
+530,AICAR,FALSE,Literature figures,0,0
+530,AICAR,FALSE,Other,1,1
+549,Petunidin,FALSE,Proteins,0,0
+549,Petunidin,FALSE,Reactions,2,1
+549,Petunidin,FALSE,Pathways,3,1
+549,Petunidin,FALSE,Diseases,0,0
+549,Petunidin,FALSE,Locations,1,1
+549,Petunidin,FALSE,Chemical classes,31,5
+549,Petunidin,FALSE,Chemicals,3,1
+549,Petunidin,FALSE,Foods,88,1
+549,Petunidin,FALSE,Literature figures,3,1
+549,Petunidin,FALSE,Other,0,0
+586,Orotidylic acid,FALSE,Proteins,23,5
+586,Orotidylic acid,FALSE,Reactions,12,6
+586,Orotidylic acid,FALSE,Pathways,30,3
+586,Orotidylic acid,FALSE,Diseases,0,0
+586,Orotidylic acid,FALSE,Locations,3,2
+586,Orotidylic acid,FALSE,Chemical classes,34,4
+586,Orotidylic acid,FALSE,Chemicals,15,3
+586,Orotidylic acid,FALSE,Foods,481,1
+586,Orotidylic acid,FALSE,Literature figures,8,1
+586,Orotidylic acid,FALSE,Other,0,0
+623,Acetyl adenylate,FALSE,Proteins,5,2
+623,Acetyl adenylate,FALSE,Reactions,7,4
+623,Acetyl adenylate,FALSE,Pathways,67,2
+623,Acetyl adenylate,FALSE,Diseases,1,1
+623,Acetyl adenylate,FALSE,Locations,0,0
+623,Acetyl adenylate,FALSE,Chemical classes,18,3
+623,Acetyl adenylate,FALSE,Chemicals,4,1
+623,Acetyl adenylate,FALSE,Foods,0,0
+623,Acetyl adenylate,FALSE,Literature figures,41,1
+623,Acetyl adenylate,FALSE,Other,0,0
+833,ADP-ribose 1'-2' cyclic phosphate,FALSE,Proteins,0,0
+833,ADP-ribose 1'-2' cyclic phosphate,FALSE,Reactions,2,1
+833,ADP-ribose 1'-2' cyclic phosphate,FALSE,Pathways,0,0
+833,ADP-ribose 1'-2' cyclic phosphate,FALSE,Diseases,0,0
+833,ADP-ribose 1'-2' cyclic phosphate,FALSE,Locations,0,0
+833,ADP-ribose 1'-2' cyclic phosphate,FALSE,Chemical classes,44,3
+833,ADP-ribose 1'-2' cyclic phosphate,FALSE,Chemicals,3,1
+833,ADP-ribose 1'-2' cyclic phosphate,FALSE,Foods,481,1
+833,ADP-ribose 1'-2' cyclic phosphate,FALSE,Literature figures,0,0
+833,ADP-ribose 1'-2' cyclic phosphate,FALSE,Other,0,0
+976,FAD,FALSE,Proteins,3384,12
+976,FAD,FALSE,Reactions,749,5
+976,FAD,FALSE,Pathways,291,4
+976,FAD,FALSE,Diseases,8,1
+976,FAD,FALSE,Locations,15,2
+976,FAD,FALSE,Chemical classes,68,4
+976,FAD,FALSE,Chemicals,25,3
+976,FAD,FALSE,Foods,481,1
+976,FAD,FALSE,Literature figures,192,1
+976,FAD,FALSE,Other,0,0
+995,6-Hydroxy flavin adenine dinucleotide,FALSE,Proteins,1,1
+995,6-Hydroxy flavin adenine dinucleotide,FALSE,Reactions,1,1
+995,6-Hydroxy flavin adenine dinucleotide,FALSE,Pathways,0,0
+995,6-Hydroxy flavin adenine dinucleotide,FALSE,Diseases,0,0
+995,6-Hydroxy flavin adenine dinucleotide,FALSE,Locations,0,0
+995,6-Hydroxy flavin adenine dinucleotide,FALSE,Chemical classes,31,2
+995,6-Hydroxy flavin adenine dinucleotide,FALSE,Chemicals,4,1
+995,6-Hydroxy flavin adenine dinucleotide,FALSE,Foods,0,0
+995,6-Hydroxy flavin adenine dinucleotide,FALSE,Literature figures,0,0
+995,6-Hydroxy flavin adenine dinucleotide,FALSE,Other,0,0

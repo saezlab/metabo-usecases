@@ -1,0 +1,12 @@
+resource,set,set_label,ions,changed_ions,fdr,nrf2_set
+KEGG,hsa00480,Glutathione metabolism,23,5,0.08072192812901766,TRUE
+Reactome,R-HSA-174403,Glutathione synthesis and recycling,10,5,0.00372868748649615,TRUE
+Reactome,R-HSA-156590,Glutathione conjugation,11,5,0.00372868748649615,FALSE
+Reactome,R-HSA-442660,SLC-mediated transport of neurotransmitters,5,3,0.03677315263730765,FALSE
+Reactome,R-HSA-1614558,Degradation of cysteine and homocysteine,11,4,0.03677315263730765,FALSE
+WikiPathways,WP4518,Gamma-glutamyl cycle for the biosynthesis and degradation of glutathione,7,4,0.00462228542687132,TRUE
+WikiPathways,WP4504,Cysteine and methionine catabolism,18,5,0.01263471249101613,FALSE
+WikiPathways,WP4487,Ophthalmate biosynthesis in hepatocytes,5,3,0.01263471249101613,FALSE
+WikiPathways,WP1495,Glycine metabolism,7,3,0.03140886108910742,FALSE
+WikiPathways,WP5026,Proline and hydroxyproline pathways,8,3,0.03912379159084932,FALSE
+WikiPathways,WP100,Glutathione metabolism,5,2,0.08842977789666713,TRUE
