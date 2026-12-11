@@ -39,8 +39,10 @@ first_name <- function(names) gsub('"+', "'", sub(";.*", "", names))
 # Lead palette (docs/FIGURE_STYLE.md): first entries in order, grey for
 # "none". Direction of change is the same in every panel.
 lead <- palette_lead()
-colour_up <- lead[["teal"]]
-colour_down <- lead[["magenta"]]
+# Higher in NRF2 in the red (magenta), lower in the blue (teal), as in the
+# first draft.
+colour_up <- lead[["magenta"]]
+colour_down <- lead[["teal"]]
 colour_none <- lead[["unknown"]]
 
 # Text drawn in the plot: 6 pt, the minimum of the style, in mm.
