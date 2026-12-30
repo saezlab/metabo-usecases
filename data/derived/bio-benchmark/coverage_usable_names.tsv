@@ -1,0 +1,443 @@
+dataset	field	term	names	with_structure	in_op	share_in_op
+workbench	organism	Mus musculus	43027	13473	13429	0.31210635182559787
+workbench	organism	Homo sapiens	40021	14341	14304	0.3574123585117813
+workbench	organism	Rattus norvegicus	11383	6404	6401	0.5623297900377756
+workbench	organism	Escherichia coli	6110	4194	4192	0.6860883797054009
+workbench	organism	Xenopus laevis	5931	500	500	0.08430281571404485
+workbench	organism	Sus scrofa	5306	4731	4730	0.8914436486995854
+workbench	organism	Ovis aries	4096	3485	3484	0.8505859375
+workbench	organism	Danio rerio	4003	1349	1349	0.33699725206095427
+workbench	organism	Bos taurus	3468	2259	2259	0.6513840830449827
+workbench	organism	Rumex patientia L.× Rumex tianschanicus A. LOS	3333	3222	3221	0.9663966396639664
+workbench	organism	Caenorhabditis elegans	3271	1161	1161	0.3549373280342403
+workbench	organism	Plasmodium falciparum	2869	1781	1780	0.6204252352736145
+workbench	organism	Lactobacillus fermentum	2469	2398	2397	0.9708383961117861
+workbench	organism	Staphylococcus aureus	2188	1943	1943	0.8880255941499086
+workbench	organism	Larimichthys crocea	2161	64	64	0.02961591855622397
+workbench	organism	Triticum aestivum	1996	1876	1868	0.935871743486974
+workbench	organism	Bombyx mori	1778	602	602	0.33858267716535434
+workbench	organism	Cervus nippon	1755	1674	1674	0.9538461538461539
+workbench	organism	Drosophila melanogaster	1702	821	821	0.48237367802585196
+workbench	organism	Canis lupus familiaris	1467	528	528	0.35991820040899797
+workbench	organism	Akkermansia muciniphila	1377	1354	1354	0.9832970225127088
+workbench	organism	Nothobranchius furzeri	1329	291	291	0.21896162528216703
+workbench	organism	Pseudomonas aeruginosa	1326	1266	1266	0.9547511312217195
+workbench	organism	Astragalus mongholicus	1282	1234	1226	0.9563182527301092
+workbench	organism	Oryza sativa	1186	1139	1138	0.9595278246205734
+workbench	organism	Other Organism	1070	1044	1041	0.9728971962616823
+workbench	organism	Paramecium bursaria	1038	46	46	0.04431599229287091
+workbench	organism	Arabidopsis thaliana	1017	698	698	0.6863323500491643
+workbench	organism	Oreochromis mossambicus	1008	46	46	0.04563492063492063
+workbench	organism	Gallus gallus	987	844	844	0.8551165146909828
+workbench	organism	Macaca fascicularis	960	461	461	0.48020833333333335
+workbench	organism	Ophiocordyceps sinensis	953	607	606	0.6358866736621196
+workbench	organism	Rumex patientia	942	889	889	0.9437367303609342
+workbench	organism	Trypanosoma brucei brucei	926	584	584	0.6306695464362851
+workbench	organism	Saccharomyces cerevisiae	915	813	813	0.8885245901639345
+workbench	organism	Lycopersicon esculentum	889	74	74	0.08323959505061868
+workbench	organism	Zea mays	874	822	822	0.9405034324942791
+workbench	organism	Bacteria	849	716	716	0.8433451118963486
+workbench	organism	Lactuca sativa L.	822	796	795	0.9671532846715328
+workbench	organism	Glycine max	805	768	767	0.9527950310559006
+workbench	organism	Candida albicans	789	321	321	0.4068441064638783
+workbench	organism	Propsilocerus akamusi	782	632	632	0.8081841432225064
+workbench	organism	Gentiana crassicaulis	777	756	749	0.963963963963964
+workbench	organism	Apis mellifera	776	399	398	0.5128865979381443
+workbench	organism	Haliotis discus hannai	775	754	754	0.9729032258064516
+workbench	organism	Myotis lucifugus	736	63	63	0.08559782608695653
+workbench	organism	Toxoplasma gondii	711	557	557	0.7834036568213784
+workbench	organism	Equus caballus	694	219	219	0.31556195965417866
+workbench	organism	Panax notoginseng	684	678	678	0.9912280701754386
+workbench	organism	Acinetobacter baumannii	678	599	598	0.8820058997050148
+workbench	organism	Streptococcus pyogenes	676	154	154	0.22781065088757396
+workbench	organism	Prunus armeniaca	640	609	608	0.95
+workbench	organism	Macaca mulatta	627	604	604	0.9633173843700159
+workbench	organism	Capsicum	616	586	586	0.9512987012987013
+workbench	organism	Eriobotrya japonica	612	583	583	0.9526143790849673
+workbench	organism	Oryctolagus cuniculus	608	157	157	0.2582236842105263
+workbench	organism	Mycoplasma mycoides	601	26	26	0.04326123128119801
+workbench	organism	Vitis vinifera	587	540	540	0.919931856899489
+workbench	organism	Capsicum Chinense	574	553	553	0.9634146341463414
+workbench	organism	Aedes albopictus	562	211	211	0.37544483985765126
+workbench	organism	Solanum lycopersicum	541	527	526	0.9722735674676525
+workbench	organism	Papio hamadryas	527	511	511	0.96963946869070206
+workbench	organism	Mesocricetus auratus	508	191	191	0.37598425196850394
+workbench	organism	Lacticaseibacillus rhamnosus GG	503	486	486	0.9662027833001988
+workbench	organism	Treponema pectinovorum	491	477	477	0.9714867617107943
+workbench	organism	Panax ginseng	451	435	435	0.9645232815964523
+workbench	organism	Artemisia argyi	449	444	444	0.9888641425389755
+workbench	organism	Agaricus bisporus	448	423	423	0.9441964285714286
+workbench	organism	Capra hircus	447	439	439	0.9821029082774049
+workbench	organism	Phoenix dactylifera	418	395	395	0.9449760765550239
+workbench	organism	Metacarcinus magister	413	189	189	0.4576271186440678
+workbench	organism	Capsicum annuum	401	393	392	0.9775561097256857
+workbench	organism	Hevea brasiliensis	391	380	380	0.9718670076726342
+workbench	organism	Auxenochlorella pyrenoidosa	390	387	387	0.9923076923076923
+workbench	organism	Corydalis yanhusuo	388	345	344	0.8865979381443299
+workbench	organism	Tamiasciurus hudsonicus	375	356	356	0.9493333333333334
+workbench	organism	Veillonella parvula	365	285	285	0.7808219178082192
+workbench	organism	Xenopus tropicalis	363	356	356	0.9807162534435262
+workbench	organism	Plasmodium berghei ANKA	347	313	313	0.9020172910662824
+workbench	organism	Dorea longicatena	339	305	305	0.8997050147492626
+workbench	organism	Cucumis sativus	324	317	317	0.9783950617283951
+workbench	organism	Eggerthella lenta	300	292	292	0.9733333333333334
+workbench	organism	Sarcophaga crassipalpis	287	286	286	0.9965156794425087
+workbench	organism	Coelastrella tenuitheca	278	274	274	0.9856115107913669
+workbench	organism	Mycobacterium tuberculosis	261	253	253	0.9693486590038314
+workbench	organism	Schistosoma mansoni	260	216	216	0.8307692307692308
+workbench	organism	Porphyromonas gingivalis ATCC33277	237	233	233	0.9831223628691983
+workbench	organism	Felis catus	235	226	226	0.9617021276595744
+workbench	organism	Chromochloris zofingiensis	206	184	184	0.8932038834951457
+workbench	organism	Sorex araneus	205	198	198	0.9658536585365853
+workbench	organism	Aphaenogaster picea	188	177	177	0.9414893617021277
+workbench	organism	Oncorhynchus mykiss	187	63	63	0.33689839572192515
+workbench	organism	Megachile rotundata	176	168	168	0.9545454545454546
+workbench	organism	Acinetobacter	172	166	166	0.9651162790697675
+workbench	organism	Nicotiana tabacum	171	161	161	0.9415204678362573
+workbench	organism	Pontastacus leptodactylus	169	164	164	0.9704142011834319
+workbench	organism	Seawater	164	157	157	0.9573170731707317
+workbench	organism	Porphyromonas gingivalis	163	162	162	0.9938650306748467
+workbench	organism	Bacillus licheniformis	160	160	160	1
+workbench	organism	Synechococcus elongatus	160	154	154	0.9625
+workbench	organism	Mirounga angustirostris	159	152	152	0.9559748427672956
+workbench	organism	Auxenochlorella protothecoides	153	150	150	0.9803921568627451
+workbench	organism	Panicum maximum(Megathyrsis maximus (Jacq.))	148	147	147	0.9932432432432432
+workbench	organism	Abiotic	147	144	144	0.9795918367346939
+workbench	organism	Fusobacterium nucleatum	146	144	144	0.9863013698630136
+workbench	organism	Marine microbes	145	140	140	0.9655172413793104
+workbench	organism	Sinorhizobium meliloti	144	88	88	0.6111111111111112
+workbench	organism	Callinectes sapidus	143	137	137	0.958041958041958
+workbench	organism	Propionibacterium acidipropionici	142	138	138	0.971830985915493
+workbench	organism	Plants	136	132	132	0.9705882352941176
+workbench	organism	Solanum tuberosum	132	130	130	0.9848484848484849
+workbench	organism	Pinus koraiensis	129	127	127	0.9844961240310077
+workbench	organism	Duponchelia fovealis	128	127	127	0.9921875
+workbench	organism	Synechocystis sp. PCC 6803	128	125	125	0.9765625
+workbench	organism	Aurantiochytrium limacinum	127	124	124	0.9763779527559056
+workbench	organism	Bacillus subtilis	119	113	113	0.9495798319327731
+workbench	organism	Haloxylon salicornicum	119	118	118	0.9915966386554622
+workbench	organism	Hordeum vulgare	118	111	111	0.940677966101695
+workbench	organism	Bos indicus	116	111	111	0.9568965517241379
+workbench	organism	Chlorella minutissima	115	109	109	0.9478260869565217
+workbench	organism	Clathrus transvaalensis	115	108	108	0.9391304347826087
+workbench	organism	Amaranthus caudatus L.	113	110	110	0.9734513274336283
+workbench	organism	Sisymbrium officinale	113	94	94	0.831858407079646
+workbench	organism	Vigna unguiculata	113	109	109	0.9646017699115044
+workbench	organism	Mycobacterium tuberculosis H37Rv	112	8	8	0.07142857142857142
+workbench	organism	Salmonella enterica	111	98	98	0.8828828828828829
+workbench	organism	Brassica napus	108	107	107	0.9907407407407407
+workbench	organism	Streptococcus	106	104	104	0.9811320754716981
+workbench	organism	Oryza sativa Japonica Group	105	90	90	0.8571428571428571
+workbench	organism	Nitzschia lecointei	103	98	98	0.9514563106796117
+workbench	organism	Beauveria bassiana	102	101	101	0.9901960784313726
+workbench	organism	Triticum durum	102	100	100	0.9803921568627451
+workbench	organism	Leptospira interrogans	101	100	100	0.9900990099009901
+workbench	organism	Lens culinaris	98	97	97	0.9897959183673469
+workbench	organism	Bacteroides thetaiotaomicron VPI-5482	97	7	7	0.07216494845360824
+workbench	organism	Lama glama	97	93	93	0.9587628865979382
+workbench	organism	Lentilactobacillus kefiri	96	96	96	1
+workbench	organism	Soil	93	91	91	0.978494623655914
+workbench	organism	Marine plankton	92	86	86	0.9347826086956522
+workbench	organism	Acropora cervicornis	91	84	84	0.9230769230769231
+workbench	organism	Streptococcus mutans	90	55	55	0.6111111111111112
+workbench	organism	Cobetia marina	86	85	85	0.9883720930232558
+workbench	organism	Megalobrama amblycephala	85	74	74	0.8705882352941177
+workbench	organism	Synthetic	83	53	53	0.6385542168674698
+workbench	organism	Cryptococcus neoformans	82	52	52	0.6341463414634146
+workbench	organism	Synechococcus	80	79	79	0.9875
+workbench	organism	Ceratodon purpurues	76	70	70	0.9210526315789473
+workbench	organism	Chlamydomonas reinhardtii	76	74	74	0.9736842105263158
+workbench	organism	Haemophilus influenzae	76	75	75	0.9868421052631579
+workbench	organism	Plankton	74	71	71	0.9594594594594594
+workbench	organism	Prochlorococcus marinus	70	69	69	0.9857142857142858
+workbench	organism	Lake water	69	66	66	0.9565217391304348
+workbench	organism	Mortierella alpina	68	68	68	1
+workbench	organism	Palaemon serratus	68	55	55	0.8088235294117647
+workbench	organism	Staphylococcus epidermidis	67	67	67	1
+workbench	organism	Salmonella typhimurium	66	66	66	1
+workbench	organism	Symbiodiniaceae	64	63	63	0.984375
+workbench	organism	Other	62	61	61	0.9838709677419355
+workbench	organism	Quercus ilex	62	61	61	0.9838709677419355
+workbench	organism	Brassica nigra	57	55	55	0.9649122807017544
+workbench	organism	Rubrivivax benzoatilyticus	55	54	54	0.9818181818181818
+workbench	organism	Algae	52	2	2	0.038461538461538464
+workbench	organism	Cherax tenuimanus	52	51	51	0.9807692307692307
+workbench	organism	Phaeodactylum tricornutum	52	51	51	0.9807692307692307
+workbench	organism	Tursiops truncatus	51	51	51	1
+workbench	organism	Hydrochoerus hydrochaeris	49	47	47	0.9591836734693877
+workbench	organism	Synechococcus elongatus PCC 11801	49	49	49	1
+workbench	organism	Ovis canadensis canadensis	47	47	47	1
+workbench	organism	Microchloropsis gaditana	45	42	42	0.9333333333333333
+workbench	organism	Ruegeria pomeroyi	43	42	42	0.9767441860465116
+workbench	organism	Saccharum spp	42	42	42	1
+workbench	organism	Candida auris	41	40	40	0.975609756097561
+workbench	organism	Bacillus cereus	37	37	37	1
+workbench	organism	Zingiberaceae	37	36	36	0.972972972972973
+workbench	organism	Other abiotic sample	35	35	35	1
+workbench	organism	Nannochloropsis gaditana	34	33	33	0.9705882352941176
+workbench	organism	Synechococcus sp CC9605	34	4	4	0.11764705882352941
+workbench	organism	Scenedesmus obliquus	33	32	32	0.9696969696969697
+workbench	organism	Carassius cuvieri	32	32	32	1
+workbench	organism	Gracilaria edulis	29	28	28	0.9655172413793104
+workbench	organism	Ralstonia solanacearum	29	29	29	1
+workbench	organism	Rothia mucilaginosa	29	28	28	0.9655172413793104
+workbench	organism	Thermococcus kodakarensis	29	28	28	0.9655172413793104
+workbench	organism	Picochlorum celeri	27	27	27	1
+workbench	organism	Acer Saccharum	26	26	26	1
+workbench	organism	Lacticaseibacillus casei	25	25	25	1
+workbench	organism	Malus domestica, Pyrus communis, Apple-pear intergeneric hybrid	24	20	20	0.8333333333333334
+workbench	organism	Salmonella enterica subsp. enterica serovar Typhimurium	21	20	20	0.9523809523809523
+workbench	organism	Synechococcus elongatus PCC 11802	21	21	21	1
+workbench	organism	Paradoxurus hermaphroditus	20	13	13	0.65
+workbench	source	Liver	22011	6786	6742	0.3063013947571669
+workbench	source	Blood	21081	10796	10752	0.5100327308951188
+workbench	source	Cultured cells	20324	5927	5926	0.29157646132651055
+workbench	source	Eye tissue	15555	2933	2933	0.18855673416907748
+workbench	source	Feces	11806	9507	9501	0.8047602913772658
+workbench	source	Bacterial cells	9651	6818	6815	0.7061444409905709
+workbench	source	Muscle	7972	3026	3025	0.37945308580030107
+workbench	source	Heart	7215	1631	1631	0.22605682605682606
+workbench	source	Brain	5931	2121	2121	0.35761254425897826
+workbench	source	Adipose tissue	5420	1347	1347	0.2485239852398524
+workbench	source	Lung	5013	2038	2038	0.4065429882306004
+workbench	source	Macrophages	5013	1884	1884	0.3758228605625374
+workbench	source	Pancreas	4733	1249	1249	0.2638918233678428
+workbench	source	T-cells	4257	1056	1056	0.24806201550387597
+workbench	source	Urine	4223	3496	3496	0.8278475017759886
+workbench	source	Optic nerve	4170	391	391	0.09376498800959232
+workbench	source	Kidney	3931	1922	1922	0.4889341134571356
+workbench	source	Culture media	3784	3130	3129	0.8269027484143763
+workbench	source	Cecum	3732	3189	3189	0.8545016077170418
+workbench	source	Muscular macrophages	3621	1296	1296	0.35791217895608946
+workbench	source	Rumen fluid	3463	3394	3393	0.9797863124458562
+workbench	source	Stem cells	3364	701	701	0.20838287752675386
+workbench	source	Roots	2897	2020	2012	0.6945115636865723
+workbench	source	Intestine	2844	1955	1954	0.6870604781997187
+workbench	source	Tissue	2806	2034	2034	0.7248752672843906
+workbench	source	Tumor cells	2750	1113	1113	0.4047272727272727
+workbench	source	Cerebrospinal fluid	2691	2159	2159	0.8023039762170197
+workbench	source	Human iPSC	2554	1152	1151	0.45066562255285825
+workbench	source	Brain cortex	2542	1422	1422	0.5594020456333596
+workbench	source	Cancer cells	2502	332	332	0.13269384492406075
+workbench	source	Worms	2391	1026	1026	0.42910915934755334
+workbench	source	Plant	2370	1657	1655	0.6983122362869199
+workbench	source	Leaves	2231	2128	2125	0.9524876736889287
+workbench	source	Epithelial cells	2193	1004	1004	0.4578203374373005
+workbench	source	Bacterial media	2156	2075	2074	0.9619666048237476
+workbench	source	Whole animals	1911	669	669	0.3500784929356358
+workbench	source	Plasmodium cells	1893	1069	1068	0.5641838351822503
+workbench	source	Cecal content	1885	1760	1739	0.9225464190981433
+workbench	source	Colon	1849	1150	1150	0.6219578150351541
+workbench	source	Embryonic cells	1802	536	536	0.2974472807991121
+workbench	source	B-cells	1660	402	402	0.2421686746987952
+workbench	source	Cells	1660	1294	1294	0.7795180722891566
+workbench	source	Seeds	1653	1542	1534	0.9280096793708409
+workbench	source	Fibroblast cells	1633	1161	1161	0.7109614206981016
+workbench	source	Breast cancer cells	1629	305	305	0.18723143032535297
+workbench	source	Placenta	1621	1371	1371	0.8457742134484886
+workbench	source	Aorta Tissue	1609	1468	1468	0.9123679303915475
+workbench	source	Renal cancer cells	1575	72	72	0.045714285714285714
+workbench	source	Yeast cells	1487	940	940	0.6321452589105582
+workbench	source	Testes	1409	1015	1015	0.7203690560681334
+workbench	source	Tongue	1370	28	28	0.020437956204379562
+workbench	source	Whole insect	1316	1152	1152	0.8753799392097265
+workbench	source	Unspecified	1306	727	727	0.5566615620214395
+workbench	source	Whole Plant	1282	1234	1226	0.9563182527301092
+workbench	source	Hippocampus	1261	361	361	0.28628072957969863
+workbench	source	Mitochondria	1237	193	193	0.15602263540824576
+workbench	source	Skin	1237	547	547	0.4421988682295877
+workbench	source	Aortic valve tissue	1189	59	59	0.0496215306980656
+workbench	source	Bone marrow	1142	725	725	0.6348511383537653
+workbench	source	HEK cells	1135	88	88	0.07753303964757709
+workbench	source	Spleen	1130	609	609	0.5389380530973451
+workbench	source	Rhizosphere	1072	1019	1019	0.9505597014925373
+workbench	source	Cocoon shell	1055	269	269	0.25497630331753557
+workbench	source	Ovarian cancer cells	1053	643	643	0.610636277302944
+workbench	source	Paramecium	1038	46	46	0.04431599229287091
+workbench	source	iPSC cells	1035	871	871	0.8415458937198068
+workbench	source	Leaf	1024	956	956	0.93359375
+workbench	source	Bone	979	248	248	0.2533197139938713
+workbench	source	Astrocyte cells	965	431	431	0.4466321243523316
+workbench	source	Intestinal crypt cells	964	48	48	0.04979253112033195
+workbench	source	Jejunum	957	736	736	0.7690700104493208
+workbench	source	Fungi	953	607	606	0.6358866736621196
+workbench	source	Hepatopancreas	879	854	854	0.9715585893060296
+workbench	source	White adipose	879	370	370	0.42093287827076226
+workbench	source	Keratinocytes	872	348	348	0.39908256880733944
+workbench	source	Hep G2 cells	852	140	140	0.1643192488262911
+workbench	source	Insect tissue	843	530	529	0.627520759193357
+workbench	source	Brown adipose	842	302	302	0.3586698337292161
+workbench	source	Colonic mucosa	825	687	687	0.8327272727272728
+workbench	source	LNCaP cells	815	119	119	0.1460122699386503
+workbench	source	Leukemia cells	811	619	619	0.7632552404438965
+workbench	source	Plant tissues	724	692	692	0.9558011049723757
+workbench	source	Extracellular vescicles	710	122	122	0.17183098591549295
+workbench	source	Eggs	691	300	299	0.43270622286541244
+workbench	source	Adipocytes	684	31	31	0.04532163742690058
+workbench	source	Saliva	677	646	646	0.9542097488921714
+workbench	source	Head	675	245	245	0.362962962962963
+workbench	source	Mesenteric lymph	659	259	259	0.3930197268588771
+workbench	source	Prothoracic gland	649	92	92	0.14175654853620956
+workbench	source	Apricot Fruit	640	609	608	0.95
+workbench	source	Cyst fluid	624	280	280	0.44871794871794873
+workbench	source	Pepper pericarp	616	586	586	0.9512987012987013
+workbench	source	Fruit	612	583	583	0.9526143790849673
+workbench	source	Microglia	599	416	416	0.6944908180300501
+workbench	source	Fungal cells	598	543	543	0.9080267558528428
+workbench	source	Follicular fluid	595	399	399	0.6705882352941176
+workbench	source	Prostate	575	316	316	0.5495652173913044
+workbench	source	Capsicum Chinense	574	553	553	0.9634146341463414
+workbench	source	Soil	562	544	544	0.9679715302491103
+workbench	source	Penile tissue	561	30	30	0.053475935828877004
+workbench	source	Thyroid	552	336	336	0.6086956521739131
+workbench	source	Algae	547	488	488	0.8921389396709324
+workbench	source	Neurons	545	72	72	0.13211009174311927
+workbench	source	Ovaries	545	204	204	0.3743119266055046
+workbench	source	Grape Berries	539	494	494	0.9165120593692022
+workbench	source	Larvae	534	453	453	0.848314606741573
+workbench	source	Erythrocytes	532	472	472	0.8872180451127819
+workbench	source	Bovine meat	527	479	479	0.9089184060721063
+workbench	source	Infected Red Blood Cells	521	467	467	0.8963531669865643
+workbench	source	Hemolymph	493	375	375	0.7606490872210954
+workbench	source	Brain Cancer Cells	491	334	334	0.6802443991853361
+workbench	source	Uterus	489	480	480	0.9815950920245399
+workbench	source	Fly Head	486	296	296	0.6090534979423868
+workbench	source	Interstitial fluid	475	258	258	0.5431578947368421
+workbench	source	Uterine fluid	471	353	353	0.7494692144373672
+workbench	source	Breast milk	452	264	264	0.584070796460177
+workbench	source	Glioma cells	450	336	336	0.7466666666666667
+workbench	source	Myotubes	449	443	443	0.9866369710467706
+workbench	source	Lymphoma cells	443	419	419	0.945823927765237
+workbench	source	Amniotic fluid	428	405	405	0.9462616822429907
+workbench	source	Esophagus	426	42	42	0.09859154929577464
+workbench	source	Latex	426	381	381	0.8943661971830986
+workbench	source	Algae-bacteria co-culture supernatant	425	419	419	0.9858823529411764
+workbench	source	Date palm fruit	418	395	395	0.9449760765550239
+workbench	source	Water	388	372	372	0.9587628865979382
+workbench	source	Mononuclear cells	380	185	185	0.4868421052631579
+workbench	source	Glial cells	376	214	214	0.5691489361702128
+workbench	source	Maize starchy endosperm	368	355	355	0.9646739130434783
+workbench	source	Brain Cancer Cells, Nonmalignant Brain Tissue	357	336	336	0.9411764705882353
+workbench	source	Tail	352	346	346	0.9829545454545454
+workbench	source	Bee heads	329	214	214	0.6504559270516718
+workbench	source	Spermatozoa	328	133	133	0.4054878048780488
+workbench	source	Scalp	311	296	296	0.9517684887459807
+workbench	source	Media	303	289	289	0.9537953795379538
+workbench	source	Milk	294	290	290	0.9863945578231292
+workbench	source	Microalgae	278	274	274	0.9856115107913669
+workbench	source	Neutrophils	266	217	217	0.8157894736842105
+workbench	source	Whole worm lysate	266	222	222	0.8345864661654135
+workbench	source	Maize kernel	242	230	230	0.9504132231404959
+workbench	source	Duodenum	241	216	216	0.8962655601659751
+workbench	source	Organoids	226	2	2	0.008849557522123894
+workbench	source	Tumor interstitial fluid	222	216	216	0.972972972972973
+workbench	source	Parasite	219	202	202	0.9223744292237442
+workbench	source	Adrenal gland	218	151	151	0.6926605504587156
+workbench	source	Hypothalamus	216	153	153	0.7083333333333334
+workbench	source	Cancer ascites	213	151	151	0.7089201877934272
+workbench	source	Vena cava	212	146	146	0.6886792452830188
+workbench	source	Colorectal Cancer Cells	207	202	202	0.9758454106280193
+workbench	source	Cortex	207	143	143	0.6908212560386473
+workbench	source	Dorsal Root Ganglia	205	203	203	0.9902439024390244
+workbench	source	Semen	204	122	122	0.5980392156862745
+workbench	source	Dendritic cells	201	22	22	0.10945273631840796
+workbench	source	Breast	200	193	193	0.965
+workbench	source	Retina	200	182	182	0.91
+workbench	source	Vastus lateralis	195	131	131	0.6717948717948717
+workbench	source	Food	194	179	179	0.9226804123711341
+workbench	source	Rumen contents	193	191	191	0.9896373056994818
+workbench	source	Sputum	193	182	182	0.9430051813471503
+workbench	source	Whole Tissue	188	177	177	0.9414893617021277
+workbench	source	Tumor tissue	173	168	168	0.9710982658959537
+workbench	source	Brain tissue	172	157	157	0.9127906976744186
+workbench	source	Adipocyte spheroids	171	5	5	0.029239766081871343
+workbench	source	Stomach	166	11	11	0.06626506024096386
+workbench	source	Red blood cells	158	136	136	0.8607594936708861
+workbench	source	Suspended Marine Particulate Matter	158	150	150	0.9493670886075949
+workbench	source	Plaque samples	156	142	142	0.9102564102564102
+workbench	source	Oocytes	153	151	151	0.9869281045751634
+workbench	source	Vitreous	147	22	22	0.14965986394557823
+workbench	source	Insect head	144	32	32	0.2222222222222222
+workbench	source	Bladder	143	132	132	0.9230769230769231
+workbench	source	Synthetic	143	140	140	0.9790209790209791
+workbench	source	Vascular smooth muscle cells	143	127	127	0.8881118881118881
+workbench	source	Diet	139	133	133	0.9568345323741008
+workbench	source	HeLa cells	137	23	23	0.1678832116788321
+workbench	source	Prostate cancer cells	137	132	132	0.9635036496350365
+workbench	source	Splenocytes	135	129	129	0.9555555555555556
+workbench	source	Rectum	130	127	127	0.9769230769230769
+workbench	source	Tomato	128	126	126	0.984375
+workbench	source	Ulcer biopsies	118	117	117	0.9915254237288136
+workbench	source	Plant Leaves and Roots	113	110	110	0.9734513274336283
+workbench	source	SI	113	108	108	0.9557522123893806
+workbench	source	Mouse tissue	111	106	106	0.954954954954955
+workbench	source	AML cells	110	99	99	0.9
+workbench	source	Lymph fluid	109	106	106	0.9724770642201835
+workbench	source	Plant shoots	109	108	108	0.9908256880733946
+workbench	source	Biofilm	106	105	105	0.9905660377358491
+workbench	source	Colorectal Tissue	106	96	96	0.9056603773584906
+workbench	source	Sperm	106	105	105	0.9905660377358491
+workbench	source	Wine	106	104	104	0.9811320754716981
+workbench	source	Cardiomyocyte cells	105	100	100	0.9523809523809523
+workbench	source	Diatom cells	103	98	98	0.9514563106796117
+workbench	source	Multiple tissues	103	99	99	0.9611650485436893
+workbench	source	Intracellular Granulocyte	101	97	97	0.9603960396039604
+workbench	source	Ecdysteroidogenic cells	100	100	100	1
+workbench	source	Marine particulate matter	100	98	98	0.98
+workbench	source	Plankton	94	88	88	0.9361702127659575
+workbench	source	Intestinal fluid	93	89	89	0.956989247311828
+workbench	source	Brain organoids	88	87	87	0.9886363636363636
+workbench	source	Umbilical cord plasma	78	72	72	0.9230769230769231
+workbench	source	Corpus Luteum	77	68	68	0.8831168831168831
+workbench	source	Hepatocytes	72	71	71	0.9861111111111112
+workbench	source	Shrimp organs	68	55	55	0.8088235294117647
+workbench	source	Tear	66	65	65	0.9848484848484849
+workbench	source	Adipose Tissue	65	61	61	0.9384615384615385
+workbench	source	Microbial culture	64	64	64	1
+workbench	source	Stool	63	63	63	1
+workbench	source	Proximal tubular cells	55	53	53	0.9636363636363636
+workbench	source	Back of Eye	53	28	28	0.5283018867924528
+workbench	source	Human tissue	48	34	34	0.7083333333333334
+workbench	source	Spinal cord	47	39	39	0.8297872340425532
+workbench	source	Endothelial cells	45	43	43	0.9555555555555556
+workbench	source	Breath	41	40	40	0.975609756097561
+workbench	source	Tumor allograft	39	1	1	0.02564102564102564
+workbench	source	Pituitary gland	37	37	37	1
+workbench	source	Rhizome	37	36	36	0.972972972972973
+workbench	source	Breast tissue	36	36	36	1
+workbench	source	Epithelial lining fluid	36	34	34	0.9444444444444444
+workbench	source	Fecal Culture Media	35	35	35	1
+workbench	source	Foreskin	35	35	35	1
+workbench	source	Seedlings	35	33	33	0.9428571428571428
+workbench	source	Vaginal epithelium	32	11	11	0.34375
+workbench	source	Anther	31	31	31	1
+workbench	source	Standard phosphatidylcholines	31	3	3	0.0967741935483871
+workbench	source	Ileum	30	0	0	0
+workbench	source	Plant stem	29	29	29	1
+workbench	source	Ribonucleic acid	29	28	28	0.9655172413793104
+workbench	source	Seaweed	29	28	28	0.9655172413793104
+workbench	source	Holobiont	28	28	28	1
+workbench	source	Bee Brain	27	27	27	1
+workbench	source	Bee Gut	26	26	26	1
+workbench	source	Flushing	26	26	26	1
+workbench	source	Smooth muscle	25	23	23	0.92
+motrpac	organism	Rattus norvegicus	2430	518	518	0.21316872427983538
+motrpac	tissue	KIDNEY	1259	381	381	0.30262112787926926
+motrpac	tissue	LIVER	1258	416	416	0.33068362480127184
+motrpac	tissue	LUNG	1253	365	365	0.29130087789305664
+motrpac	tissue	HEART	1184	382	382	0.32263513513513514
+motrpac	tissue	BAT	1120	291	291	0.2598214285714286
+motrpac	tissue	WAT-SC	1078	357	357	0.33116883116883117
+motrpac	tissue	HIPPOC	1073	286	286	0.26654240447343897
+motrpac	tissue	PLASMA	1064	315	315	0.29605263157894735
+motrpac	tissue	SKM-GN	1036	328	328	0.3166023166023166
+motrpac	tissue	COLON	234	165	165	0.7051282051282052
+motrpac	tissue	OVARY	226	155	155	0.6858407079646017
+motrpac	tissue	SPLEEN	225	156	156	0.6933333333333334
+motrpac	tissue	SMLINT	223	150	150	0.672645739910314
+motrpac	tissue	ADRNL	217	145	145	0.6682027649769585
+motrpac	tissue	TESTES	216	149	149	0.6898148148148148
+motrpac	tissue	HYPOTH	215	149	149	0.6930232558139535
+motrpac	tissue	VENACV	211	142	142	0.6729857819905213
+motrpac	tissue	CORTEX	207	140	140	0.6763285024154589
+motrpac	tissue	SKM-VL	196	130	130	0.6632653061224489

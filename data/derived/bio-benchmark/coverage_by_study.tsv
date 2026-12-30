@@ -1,0 +1,649 @@
+dataset	source	study	names	names_with_structure	names_in_op	compounds	in_op	share_of_structures	share_of_names
+bloodexposome	PMC metabolomics papers	PMC10016319	799	674	671	651	648	0.9953917050691244	0.8397997496871089
+bloodexposome	PMC metabolomics papers	PMC10067211	1540	742	739	720	717	0.9958333333333333	0.4798701298701299
+bloodexposome	PMC metabolomics papers	PMC10110566	1459	647	646	627	626	0.9984051036682615	0.4427690198766278
+bloodexposome	PMC metabolomics papers	PMC10140184	12	12	12	12	12	1	1
+bloodexposome	PMC metabolomics papers	PMC10310484	29	27	27	27	27	1	0.9310344827586207
+bloodexposome	PMC metabolomics papers	PMC3475673	385	382	382	376	376	1	0.9922077922077922
+bloodexposome	PMC metabolomics papers	PMC3866250	319	307	307	295	295	1	0.9623824451410659
+bloodexposome	PMC metabolomics papers	PMC3893258	467	449	449	427	427	1	0.961456102783726
+bloodexposome	PMC metabolomics papers	PMC4181624	357	342	342	329	329	1	0.957983193277311
+bloodexposome	PMC metabolomics papers	PMC4183431	220	210	210	202	202	1	0.9545454545454546
+bloodexposome	PMC metabolomics papers	PMC4237504	423	399	398	380	379	0.9973684210526316	0.9408983451536643
+bloodexposome	PMC metabolomics papers	PMC4418690	263	251	251	235	235	1	0.9543726235741445
+bloodexposome	PMC metabolomics papers	PMC4453549	279	272	272	265	265	1	0.974910394265233
+bloodexposome	PMC metabolomics papers	PMC4482414	255	244	244	232	232	1	0.9568627450980393
+bloodexposome	PMC metabolomics papers	PMC4511588	397	373	372	356	355	0.9971910112359551	0.9370277078085643
+bloodexposome	PMC metabolomics papers	PMC4552728	274	263	263	250	250	1	0.9598540145985401
+bloodexposome	PMC metabolomics papers	PMC4560789	155	148	148	146	146	1	0.9548387096774194
+bloodexposome	PMC metabolomics papers	PMC4686761	169	165	165	162	162	1	0.9763313609467456
+bloodexposome	PMC metabolomics papers	PMC4746818	284	278	278	264	264	1	0.9788732394366197
+bloodexposome	PMC metabolomics papers	PMC4786287	206	197	197	189	189	1	0.9563106796116505
+bloodexposome	PMC metabolomics papers	PMC4921943	288	280	280	272	272	1	0.9722222222222222
+bloodexposome	PMC metabolomics papers	PMC4945754	522	489	489	469	469	1	0.9367816091954023
+bloodexposome	PMC metabolomics papers	PMC5220358	673	624	624	595	595	1	0.9271916790490342
+bloodexposome	PMC metabolomics papers	PMC5270674	322	309	309	294	294	1	0.9596273291925466
+bloodexposome	PMC metabolomics papers	PMC5294873	299	278	277	210	209	0.9952380952380953	0.9264214046822743
+bloodexposome	PMC metabolomics papers	PMC5329120	312	304	304	294	294	1	0.9743589743589743
+bloodexposome	PMC metabolomics papers	PMC5348560	55	54	54	48	48	1	0.9818181818181818
+bloodexposome	PMC metabolomics papers	PMC5371216	196	191	191	185	185	1	0.9744897959183674
+bloodexposome	PMC metabolomics papers	PMC5384021	626	565	565	545	545	1	0.902555910543131
+bloodexposome	PMC metabolomics papers	PMC5460135	337	330	329	320	319	0.996875	0.9762611275964391
+bloodexposome	PMC metabolomics papers	PMC5469498	295	283	283	275	275	1	0.9593220338983051
+bloodexposome	PMC metabolomics papers	PMC5471736	220	209	209	198	198	1	0.95
+bloodexposome	PMC metabolomics papers	PMC5480855	346	319	319	306	306	1	0.9219653179190751
+bloodexposome	PMC metabolomics papers	PMC5489720	645	555	550	538	533	0.9907063197026023	0.8527131782945736
+bloodexposome	PMC metabolomics papers	PMC5489793	266	260	260	249	249	1	0.9774436090225563
+bloodexposome	PMC metabolomics papers	PMC5509712	382	353	352	268	267	0.996268656716418	0.9214659685863874
+bloodexposome	PMC metabolomics papers	PMC5593891	452	419	419	407	407	1	0.9269911504424779
+bloodexposome	PMC metabolomics papers	PMC5605379	671	628	624	598	594	0.9933110367892977	0.9299552906110283
+bloodexposome	PMC metabolomics papers	PMC5622092	423	401	401	389	389	1	0.9479905437352246
+bloodexposome	PMC metabolomics papers	PMC5677115	601	551	551	529	529	1	0.9168053244592346
+bloodexposome	PMC metabolomics papers	PMC5684564	320	311	311	293	293	1	0.971875
+bloodexposome	PMC metabolomics papers	PMC5729474	587	485	481	470	467	0.9936170212765958	0.8194207836456558
+bloodexposome	PMC metabolomics papers	PMC5787552	774	672	671	642	641	0.9984423676012462	0.8669250645994832
+bloodexposome	PMC metabolomics papers	PMC5799319	273	268	268	257	257	1	0.9816849816849816
+bloodexposome	PMC metabolomics papers	PMC5802761	250	239	239	233	233	1	0.956
+bloodexposome	PMC metabolomics papers	PMC5803339	781	638	634	616	613	0.9951298701298701	0.8117797695262484
+bloodexposome	PMC metabolomics papers	PMC5807057	282	276	276	271	271	1	0.9787234042553191
+bloodexposome	PMC metabolomics papers	PMC585576	332	320	319	313	312	0.9968051118210862	0.9608433734939759
+bloodexposome	PMC metabolomics papers	PMC585576i	2	2	2	2	2	1	1
+bloodexposome	PMC metabolomics papers	PMC5864065	1605	850	849	820	819	0.998780487804878	0.5289719626168224
+bloodexposome	PMC metabolomics papers	PMC5874438	639	580	578	563	561	0.9964476021314387	0.9045383411580594
+bloodexposome	PMC metabolomics papers	PMC5881178	373	350	349	334	333	0.9970059880239521	0.935656836461126
+bloodexposome	PMC metabolomics papers	PMC5918561	492	448	446	434	432	0.9953917050691244	0.9065040650406504
+bloodexposome	PMC metabolomics papers	PMC5931372	739	606	604	569	567	0.9964850615114236	0.8173207036535859
+bloodexposome	PMC metabolomics papers	PMC5966925	437	386	382	375	371	0.9893333333333333	0.8741418764302059
+bloodexposome	PMC metabolomics papers	PMC6016246	338	308	307	296	295	0.9966216216216216	0.908284023668639
+bloodexposome	PMC metabolomics papers	PMC6076258	569	533	531	515	513	0.996116504854369	0.9332161687170475
+bloodexposome	PMC metabolomics papers	PMC6097124	560	509	506	417	414	0.9928057553956835	0.9035714285714286
+bloodexposome	PMC metabolomics papers	PMC6105032	276	265	265	243	243	1	0.9601449275362319
+bloodexposome	PMC metabolomics papers	PMC6142242	824	719	716	656	653	0.9954268292682927	0.8689320388349514
+bloodexposome	PMC metabolomics papers	PMC6156639	301	289	289	279	279	1	0.9601328903654485
+bloodexposome	PMC metabolomics papers	PMC6220292	423	401	401	389	389	1	0.9479905437352246
+bloodexposome	PMC metabolomics papers	PMC6240072	647	595	593	581	579	0.9965576592082617	0.9165378670788253
+bloodexposome	PMC metabolomics papers	PMC6280189	678	579	577	564	562	0.9964539007092199	0.8510324483775811
+bloodexposome	PMC metabolomics papers	PMC6293662	545	469	467	378	376	0.9947089947089947	0.8568807339449541
+bloodexposome	PMC metabolomics papers	PMC6311182	249	242	242	231	231	1	0.9718875502008032
+bloodexposome	PMC metabolomics papers	PMC6314828	597	473	469	457	454	0.9934354485776805	0.7855946398659966
+bloodexposome	PMC metabolomics papers	PMC631559	832	708	707	680	679	0.9985294117647059	0.8497596153846154
+bloodexposome	PMC metabolomics papers	PMC6315861	71	56	56	55	55	1	0.7887323943661971
+bloodexposome	PMC metabolomics papers	PMC6327914	494	409	408	399	398	0.9974937343358395	0.8259109311740891
+bloodexposome	PMC metabolomics papers	PMC6329966	486	399	395	388	385	0.9922680412371134	0.8127572016460906
+bloodexposome	PMC metabolomics papers	PMC6338220	70	68	68	67	67	1	0.9714285714285714
+bloodexposome	PMC metabolomics papers	PMC635907	270	251	251	244	244	1	0.9296296296296296
+bloodexposome	PMC metabolomics papers	PMC6393545	141	137	137	133	133	1	0.9716312056737588
+bloodexposome	PMC metabolomics papers	PMC640551	766	645	641	594	591	0.9949494949494949	0.8368146214099217
+bloodexposome	PMC metabolomics papers	PMC6504779	611	511	509	490	489	0.9979591836734694	0.8330605564648118
+bloodexposome	PMC metabolomics papers	PMC6516633	264	227	227	223	223	1	0.8598484848484849
+bloodexposome	PMC metabolomics papers	PMC6547706	847	762	760	709	707	0.997179125528914	0.89728453364817
+bloodexposome	PMC metabolomics papers	PMC6639397	411	368	368	354	354	1	0.8953771289537713
+bloodexposome	PMC metabolomics papers	PMC6650503	516	395	392	386	384	0.9948186528497409	0.7596899224806202
+bloodexposome	PMC metabolomics papers	PMC6711505	562	526	523	509	506	0.9941060903732809	0.9306049822064056
+bloodexposome	PMC metabolomics papers	PMC6727485	490	448	446	363	361	0.9944903581267218	0.9102040816326531
+bloodexposome	PMC metabolomics papers	PMC6737076	948	242	242	236	236	1	0.2552742616033755
+bloodexposome	PMC metabolomics papers	PMC6760779	717	583	579	565	562	0.9946902654867257	0.8075313807531381
+bloodexposome	PMC metabolomics papers	PMC6795442	779	658	654	617	614	0.9951377633711507	0.8395378690629012
+bloodexposome	PMC metabolomics papers	PMC6797707	814	731	727	651	647	0.9938556067588326	0.8931203931203932
+bloodexposome	PMC metabolomics papers	PMC6839468	567	469	466	456	454	0.9956140350877193	0.8218694885361552
+bloodexposome	PMC metabolomics papers	PMC6855901	617	582	577	561	556	0.9910873440285205	0.9351701782820098
+bloodexposome	PMC metabolomics papers	PMC6861633	372	347	346	342	341	0.9970760233918129	0.9301075268817204
+bloodexposome	PMC metabolomics papers	PMC6881478	184	169	169	168	168	1	0.9184782608695652
+bloodexposome	PMC metabolomics papers	PMC6882557	743	653	652	629	628	0.9984101748807631	0.8775235531628532
+bloodexposome	PMC metabolomics papers	PMC6901481	1583	859	857	825	823	0.9975757575757576	0.5413771320277954
+bloodexposome	PMC metabolomics papers	PMC6918647	311	291	290	279	278	0.996415770609319	0.932475884244373
+bloodexposome	PMC metabolomics papers	PMC6919631	706	616	613	596	593	0.9949664429530202	0.8682719546742209
+bloodexposome	PMC metabolomics papers	PMC6952773	601	556	554	541	539	0.9963031423290203	0.9217970049916805
+bloodexposome	PMC metabolomics papers	PMC7013233	611	481	478	468	466	0.9957264957264957	0.7823240589198036
+bloodexposome	PMC metabolomics papers	PMC7040365	245	166	164	163	161	0.9877300613496932	0.6693877551020408
+bloodexposome	PMC metabolomics papers	PMC7045390	706	616	613	596	593	0.9949664429530202	0.8682719546742209
+bloodexposome	PMC metabolomics papers	PMC7059007	740	531	526	513	509	0.9922027290448343	0.7108108108108108
+bloodexposome	PMC metabolomics papers	PMC7084125	352	322	319	316	313	0.990506329113924	0.90625
+bloodexposome	PMC metabolomics papers	PMC7108859	734	614	611	586	583	0.9948805460750854	0.832425068119891
+bloodexposome	PMC metabolomics papers	PMC7109517	765	664	660	641	637	0.9937597503900156	0.8627450980392157
+bloodexposome	PMC metabolomics papers	PMC7111526	452	419	418	411	410	0.9975669099756691	0.9247787610619469
+bloodexposome	PMC metabolomics papers	PMC7183232	722	669	666	638	635	0.9952978056426333	0.9224376731301939
+bloodexposome	PMC metabolomics papers	PMC7224297	785	639	634	617	613	0.993517017828201	0.8076433121019109
+bloodexposome	PMC metabolomics papers	PMC7279360	558	462	459	448	446	0.9955357142857143	0.8225806451612904
+bloodexposome	PMC metabolomics papers	PMC7355886	1587	817	815	792	790	0.9974747474747475	0.5135475740390675
+bloodexposome	PMC metabolomics papers	PMC7393131	690	561	558	547	545	0.9963436928702011	0.808695652173913
+bloodexposome	PMC metabolomics papers	PMC7424819	568	525	524	508	507	0.9980314960629921	0.9225352112676056
+bloodexposome	PMC metabolomics papers	PMC7536395	670	557	556	541	540	0.9981515711645101	0.8298507462686567
+bloodexposome	PMC metabolomics papers	PMC7538157	587	498	497	483	482	0.9979296066252588	0.8466780238500852
+bloodexposome	PMC metabolomics papers	PMC7549759	664	577	573	535	532	0.994392523364486	0.8629518072289156
+bloodexposome	PMC metabolomics papers	PMC7554197	861	707	704	683	681	0.9970717423133236	0.8176538908246226
+bloodexposome	PMC metabolomics papers	PMC7582480	767	643	638	589	584	0.9915110356536503	0.8318122555410691
+bloodexposome	PMC metabolomics papers	PMC7584454	1275	969	958	932	922	0.9892703862660944	0.7513725490196078
+bloodexposome	PMC metabolomics papers	PMC7605522	499	424	421	412	410	0.9951456310679612	0.843687374749499
+bloodexposome	PMC metabolomics papers	PMC7611553	441	413	413	401	401	1	0.9365079365079365
+bloodexposome	PMC metabolomics papers	PMC7654619	1054	847	840	792	786	0.9924242424242424	0.7969639468690702
+bloodexposome	PMC metabolomics papers	PMC7663358	646	536	533	514	512	0.9961089494163424	0.8250773993808049
+bloodexposome	PMC metabolomics papers	PMC7676259	932	805	802	776	773	0.9961340206185567	0.8605150214592274
+bloodexposome	PMC metabolomics papers	PMC7710283	841	706	702	685	681	0.9941605839416059	0.8347205707491082
+bloodexposome	PMC metabolomics papers	PMC7751767	357	336	335	323	322	0.9969040247678018	0.938375350140056
+bloodexposome	PMC metabolomics papers	PMC7810407	499	476	474	452	450	0.995575221238938	0.9498997995991983
+bloodexposome	PMC metabolomics papers	PMC7839352	1006	846	839	820	813	0.9914634146341463	0.8339960238568589
+bloodexposome	PMC metabolomics papers	PMC7869513	1657	851	849	796	794	0.9974874371859297	0.512371756185878
+bloodexposome	PMC metabolomics papers	PMC7889607	769	589	586	565	563	0.9964601769911504	0.7620286085825748
+bloodexposome	PMC metabolomics papers	PMC7896350	549	459	456	447	444	0.9932885906040269	0.8306010928961749
+bloodexposome	PMC metabolomics papers	PMC7901874	551	503	502	450	449	0.9977777777777778	0.911070780399274
+bloodexposome	PMC metabolomics papers	PMC7932724	926	745	741	716	712	0.994413407821229	0.8002159827213823
+bloodexposome	PMC metabolomics papers	PMC7993200	536	490	489	479	478	0.9979123173277662	0.9123134328358209
+bloodexposome	PMC metabolomics papers	PMC8016339	640	519	516	501	499	0.9960079840319361	0.80625
+bloodexposome	PMC metabolomics papers	PMC8031419	1076	749	743	721	715	0.9916782246879334	0.6905204460966543
+bloodexposome	PMC metabolomics papers	PMC8064989	534	479	473	468	462	0.9871794871794872	0.8857677902621723
+bloodexposome	PMC metabolomics papers	PMC8101030	926	786	779	736	729	0.9904891304347826	0.8412526997840173
+bloodexposome	PMC metabolomics papers	PMC8102410	73	73	72	73	72	0.9863013698630136	0.9863013698630136
+bloodexposome	PMC metabolomics papers	PMC8138774	564	513	511	493	491	0.9959432048681541	0.9060283687943262
+bloodexposome	PMC metabolomics papers	PMC8138933	773	651	650	632	631	0.9984177215189873	0.8408796895213454
+bloodexposome	PMC metabolomics papers	PMC8216717	184	142	140	140	138	0.9857142857142858	0.7608695652173914
+bloodexposome	PMC metabolomics papers	PMC8233423	453	415	414	404	403	0.9975247524752475	0.9139072847682119
+bloodexposome	PMC metabolomics papers	PMC8239348	832	672	671	644	643	0.9984472049689441	0.8064903846153846
+bloodexposome	PMC metabolomics papers	PMC8254254	705	548	543	512	508	0.9921875	0.7702127659574468
+bloodexposome	PMC metabolomics papers	PMC826828	767	619	615	596	593	0.9949664429530202	0.8018252933507171
+bloodexposome	PMC metabolomics papers	PMC8274285	1097	883	878	841	837	0.995243757431629	0.8003646308113036
+bloodexposome	PMC metabolomics papers	PMC8277073	564	529	527	506	504	0.9960474308300395	0.9343971631205674
+bloodexposome	PMC metabolomics papers	PMC830072	291	275	275	264	264	1	0.9450171821305842
+bloodexposome	PMC metabolomics papers	PMC8348621	427	353	352	348	347	0.9971264367816092	0.8243559718969555
+bloodexposome	PMC metabolomics papers	PMC8421399	438	387	385	380	378	0.9947368421052631	0.8789954337899544
+bloodexposome	PMC metabolomics papers	PMC8454933	713	593	586	579	572	0.9879101899827288	0.8218793828892006
+bloodexposome	PMC metabolomics papers	PMC8498874	544	461	459	448	447	0.9977678571428571	0.84375
+bloodexposome	PMC metabolomics papers	PMC8546868	772	617	613	596	593	0.9949664429530202	0.7940414507772021
+bloodexposome	PMC metabolomics papers	PMC8547463	528	490	490	477	477	1	0.928030303030303
+bloodexposome	PMC metabolomics papers	PMC8555850	715	637	634	589	586	0.9949066213921901	0.8867132867132868
+bloodexposome	PMC metabolomics papers	PMC8557185	839	702	698	650	647	0.9953846153846154	0.831942789034565
+bloodexposome	PMC metabolomics papers	PMC8566229	323	311	311	293	293	1	0.9628482972136223
+bloodexposome	PMC metabolomics papers	PMC8575900	270	262	262	255	255	1	0.9703703703703703
+bloodexposome	PMC metabolomics papers	PMC8626085	453	422	421	408	407	0.9975490196078431	0.9293598233995585
+bloodexposome	PMC metabolomics papers	PMC8714427	1068	807	801	772	766	0.9922279792746114	0.75
+bloodexposome	PMC metabolomics papers	PMC8724764	1030	785	779	755	750	0.9933774834437086	0.7563106796116504
+bloodexposome	PMC metabolomics papers	PMC8748640	647	537	534	518	515	0.9942084942084942	0.8253477588871716
+bloodexposome	PMC metabolomics papers	PMC8782945	502	414	412	404	402	0.995049504950495	0.8207171314741036
+bloodexposome	PMC metabolomics papers	PMC8787637	829	680	677	656	653	0.9954268292682927	0.8166465621230398
+bloodexposome	PMC metabolomics papers	PMC8803325	541	443	440	405	402	0.9925925925925926	0.8133086876155268
+bloodexposome	PMC metabolomics papers	PMC8876468	851	691	688	672	670	0.9970238095238095	0.8084606345475911
+bloodexposome	PMC metabolomics papers	PMC8885646	994	802	797	777	773	0.9948519948519948	0.8018108651911469
+bloodexposome	PMC metabolomics papers	PMC8894426	748	619	612	602	596	0.9900332225913622	0.8181818181818182
+bloodexposome	PMC metabolomics papers	PMC8912878	264	223	222	217	216	0.9953917050691244	0.8409090909090909
+bloodexposome	PMC metabolomics papers	PMC8941097	11	4	3	4	3	0.75	0.2727272727272727
+bloodexposome	PMC metabolomics papers	PMC8948833	119	114	114	114	114	1	0.957983193277311
+bloodexposome	PMC metabolomics papers	PMC8953844	983	790	786	760	757	0.9960526315789474	0.7995930824008138
+bloodexposome	PMC metabolomics papers	PMC9008426	1030	785	779	755	750	0.9933774834437086	0.7563106796116504
+bloodexposome	PMC metabolomics papers	PMC9070647	192	185	185	177	177	1	0.9635416666666666
+bloodexposome	PMC metabolomics papers	PMC9090259	931	758	752	728	722	0.9917582417582418	0.807733619763695
+bloodexposome	PMC metabolomics papers	PMC9106988	1213	907	897	874	865	0.9897025171624714	0.7394888705688376
+bloodexposome	PMC metabolomics papers	PMC9170023	872	717	711	691	686	0.9927641099855282	0.8153669724770642
+bloodexposome	PMC metabolomics papers	PMC9184479	235	230	230	223	223	1	0.9787234042553191
+bloodexposome	PMC metabolomics papers	PMC9223436	735	636	634	620	618	0.9967741935483871	0.8625850340136054
+bloodexposome	PMC metabolomics papers	PMC9224983	296	276	275	272	271	0.9963235294117647	0.9290540540540541
+bloodexposome	PMC metabolomics papers	PMC9240069	902	721	716	699	695	0.994277539341917	0.7937915742793792
+bloodexposome	PMC metabolomics papers	PMC9241540	811	682	675	663	657	0.9909502262443439	0.8323057953144266
+bloodexposome	PMC metabolomics papers	PMC9244839	886	694	690	669	666	0.9955156950672646	0.7787810383747178
+bloodexposome	PMC metabolomics papers	PMC9294392	774	668	661	641	634	0.9890795631825273	0.8540051679586563
+bloodexposome	PMC metabolomics papers	PMC9310412	1103	845	839	808	803	0.9938118811881188	0.7606527651858568
+bloodexposome	PMC metabolomics papers	PMC9352748	531	487	485	478	476	0.99581589958159	0.9133709981167608
+bloodexposome	PMC metabolomics papers	PMC9382333	1055	816	810	786	781	0.9936386768447837	0.7677725118483413
+bloodexposome	PMC metabolomics papers	PMC9415780	518	471	469	461	459	0.9956616052060737	0.9054054054054054
+bloodexposome	PMC metabolomics papers	PMC9416667	304	289	288	279	278	0.996415770609319	0.9473684210526315
+bloodexposome	PMC metabolomics papers	PMC9467976	569	517	515	503	501	0.9960238568588469	0.9050966608084359
+bloodexposome	PMC metabolomics papers	PMC9487108	1634	852	851	821	820	0.9987819732034104	0.5208078335373317
+bloodexposome	PMC metabolomics papers	PMC9512222	617	548	547	532	531	0.9981203007518797	0.8865478119935171
+bloodexposome	PMC metabolomics papers	PMC9579151	557	491	487	474	471	0.9936708860759493	0.874326750448833
+bloodexposome	PMC metabolomics papers	PMC960903	615	502	499	489	487	0.9959100204498977	0.8113821138211382
+bloodexposome	PMC metabolomics papers	PMC9728907	582	505	502	493	490	0.9939148073022313	0.8625429553264605
+bloodexposome	PMC metabolomics papers	PMC9792899	878	709	701	648	641	0.9891975308641975	0.7984054669703873
+bloodexposome	PMC metabolomics papers	PMC9874974	634	571	571	553	553	1	0.9006309148264984
+bloodexposome	PMC metabolomics papers	PMC9878500	648	574	572	562	560	0.99644128113879	0.8827160493827161
+bloodexposome	PMC metabolomics papers	PMC9902429	763	600	599	579	578	0.998272884283247	0.7850589777195282
+bloodexposome	PMC metabolomics papers	PMC9902621	650	548	547	526	525	0.9980988593155894	0.8415384615384616
+bloodexposome	PMC metabolomics papers	PMC9921345	884	723	719	707	703	0.9943422913719944	0.8133484162895928
+bloodexposome	PMC metabolomics papers	PMC9930341	553	435	430	422	418	0.990521327014218	0.7775768535262206
+bloodexposome	PMC metabolomics papers	PMC9958671	950	717	710	688	681	0.9898255813953488	0.7473684210526316
+bloodexposome	Workbench blood studies	ST000004	540	286	284	280	278	0.9928571428571429	0.5259259259259259
+bloodexposome	Workbench blood studies	ST000017	749	550	549	457	456	0.9978118161925602	0.732977303070761
+bloodexposome	Workbench blood studies	ST000041	624	532	531	398	397	0.9974874371859297	0.8509615384615384
+bloodexposome	Workbench blood studies	ST000045	1001	82	82	70	70	1	0.08191808191808192
+bloodexposome	Workbench blood studies	ST000046	5549	460	460	385	385	1	0.08289781942692377
+bloodexposome	Workbench blood studies	ST000048	158	149	149	132	132	1	0.9430379746835443
+bloodexposome	Workbench blood studies	ST000062	149	146	146	136	136	1	0.9798657718120806
+bloodexposome	Workbench blood studies	ST000075	500	48	47	43	42	0.9767441860465116	0.094
+bloodexposome	Workbench blood studies	ST000082	831	65	64	62	61	0.9838709677419355	0.07701564380264742
+bloodexposome	Workbench blood studies	ST000090	3100	253	253	240	240	1	0.08161290322580646
+bloodexposome	Workbench blood studies	ST000091	44	0	0	0	0	NA	0
+bloodexposome	Workbench blood studies	ST000105	641	502	501	457	456	0.9978118161925602	0.781591263650546
+bloodexposome	Workbench blood studies	ST000106	822	639	638	464	463	0.9978448275862069	0.7761557177615572
+bloodexposome	Workbench blood studies	ST000107	30	25	25	25	25	1	0.8333333333333334
+bloodexposome	Workbench blood studies	ST000122	14	14	14	14	14	1	1
+bloodexposome	Workbench blood studies	ST000136	239	131	118	129	116	0.8992248062015504	0.49372384937238495
+bloodexposome	Workbench blood studies	ST000138	57	9	9	9	9	1	0.15789473684210525
+bloodexposome	Workbench blood studies	ST000158	26	23	23	16	16	1	0.8846153846153846
+bloodexposome	Workbench blood studies	ST000161	4	4	4	4	4	1	1
+bloodexposome	Workbench blood studies	ST000168	36	32	32	31	31	1	0.8888888888888888
+bloodexposome	Workbench blood studies	ST000169	4	4	4	4	4	1	1
+bloodexposome	Workbench blood studies	ST000188	4	4	4	4	4	1	1
+bloodexposome	Workbench blood studies	ST000191	8	7	7	7	7	1	0.875
+bloodexposome	Workbench blood studies	ST000206	8	7	7	7	7	1	0.875
+bloodexposome	Workbench blood studies	ST000228	2	0	0	0	0	NA	0
+bloodexposome	Workbench blood studies	ST000229	2	0	0	0	0	NA	0
+bloodexposome	Workbench blood studies	ST000244	78	69	69	64	64	1	0.8846153846153846
+bloodexposome	Workbench blood studies	ST000250	67	31	31	31	31	1	0.4626865671641791
+bloodexposome	Workbench blood studies	ST000270	134	110	110	103	103	1	0.8208955223880597
+bloodexposome	Workbench blood studies	ST000283	4	4	4	4	4	1	1
+bloodexposome	Workbench blood studies	ST000284	113	93	93	93	93	1	0.8230088495575221
+bloodexposome	Workbench blood studies	ST000292	1001	720	720	460	460	1	0.7192807192807192
+bloodexposome	Workbench blood studies	ST000296	8	8	8	8	8	1	1
+bloodexposome	Workbench blood studies	ST000299	30	14	14	11	11	1	0.4666666666666667
+bloodexposome	Workbench blood studies	ST000310	986	111	111	76	76	1	0.11257606490872211
+bloodexposome	Workbench blood studies	ST000311	848	544	544	360	360	1	0.6415094339622641
+bloodexposome	Workbench blood studies	ST000316	19	2	2	2	2	1	0.10526315789473684
+bloodexposome	Workbench blood studies	ST000322	192	29	29	28	28	1	0.15104166666666666
+bloodexposome	Workbench blood studies	ST000338	18	18	18	18	18	1	1
+bloodexposome	Workbench blood studies	ST000343	210	8	8	8	8	1	0.0380952380952381
+bloodexposome	Workbench blood studies	ST000350	160	115	115	114	114	1	0.71875
+bloodexposome	Workbench blood studies	ST000355	227	172	172	166	166	1	0.7577092511013216
+bloodexposome	Workbench blood studies	ST000356	271	202	202	192	192	1	0.7453874538745388
+bloodexposome	Workbench blood studies	ST000362	69	2	2	2	2	1	0.028985507246376812
+bloodexposome	Workbench blood studies	ST000368	152	150	150	143	143	1	0.9868421052631579
+bloodexposome	Workbench blood studies	ST000369	181	167	167	154	154	1	0.9226519337016574
+bloodexposome	Workbench blood studies	ST000374	30	19	19	19	19	1	0.6333333333333333
+bloodexposome	Workbench blood studies	ST000375	20	18	18	18	18	1	0.9
+bloodexposome	Workbench blood studies	ST000383	106	105	104	104	103	0.9903846153846154	0.9811320754716981
+bloodexposome	Workbench blood studies	ST000385	152	150	150	143	143	1	0.9868421052631579
+bloodexposome	Workbench blood studies	ST000386	181	167	167	154	154	1	0.9226519337016574
+bloodexposome	Workbench blood studies	ST000405	269	80	80	80	80	1	0.29739776951672864
+bloodexposome	Workbench blood studies	ST000417	73	60	60	58	58	1	0.821917808219178
+bloodexposome	Workbench blood studies	ST000421	1314	130	130	130	130	1	0.0989345509893455
+bloodexposome	Workbench blood studies	ST000422	4376	299	299	296	296	1	0.068327239488117
+bloodexposome	Workbench blood studies	ST000432	3	0	0	0	0	NA	0
+bloodexposome	Workbench blood studies	ST000433	22	0	0	0	0	NA	0
+bloodexposome	Workbench blood studies	ST000434	9	0	0	0	0	NA	0
+bloodexposome	Workbench blood studies	ST000435	44	29	29	28	28	1	0.6590909090909091
+bloodexposome	Workbench blood studies	ST000443	12	8	8	8	8	1	0.6666666666666666
+bloodexposome	Workbench blood studies	ST000450	447	315	314	313	312	0.9968051118210862	0.7024608501118568
+bloodexposome	Workbench blood studies	ST000456	188	80	80	80	80	1	0.425531914893617
+bloodexposome	Workbench blood studies	ST000457	188	80	80	80	80	1	0.425531914893617
+bloodexposome	Workbench blood studies	ST000481	98	66	66	64	64	1	0.673469387755102
+bloodexposome	Workbench blood studies	ST000483	42	37	37	36	36	1	0.8809523809523809
+bloodexposome	Workbench blood studies	ST000522	34	25	25	23	23	1	0.7352941176470589
+bloodexposome	Workbench blood studies	ST000524	42	37	37	36	36	1	0.8809523809523809
+bloodexposome	Workbench blood studies	ST000525	12	2	2	2	2	1	0.16666666666666666
+bloodexposome	Workbench blood studies	ST000526	12	0	0	0	0	NA	0
+bloodexposome	Workbench blood studies	ST000527	11	11	11	11	11	1	1
+bloodexposome	Workbench blood studies	ST000541	211	151	149	141	139	0.9858156028368794	0.7061611374407583
+bloodexposome	Workbench blood studies	ST000549	3443	355	354	349	348	0.997134670487106	0.10281731048504211
+bloodexposome	Workbench blood studies	ST000552	339	233	232	197	196	0.9949238578680203	0.6843657817109144
+bloodexposome	Workbench blood studies	ST000565	14	14	14	14	14	1	1
+bloodexposome	Workbench blood studies	ST000567	274	48	48	48	48	1	0.17518248175182483
+bloodexposome	Workbench blood studies	ST000568	263	166	166	131	131	1	0.6311787072243346
+bloodexposome	Workbench blood studies	ST000574	86	55	55	55	55	1	0.6395348837209303
+bloodexposome	Workbench blood studies	ST000586	153	107	107	105	105	1	0.6993464052287581
+bloodexposome	Workbench blood studies	ST000589	141	119	119	118	118	1	0.8439716312056738
+bloodexposome	Workbench blood studies	ST000600	23	19	19	18	18	1	0.8260869565217391
+bloodexposome	Workbench blood studies	ST000608	394	136	135	134	133	0.9925373134328358	0.3426395939086294
+bloodexposome	Workbench blood studies	ST000617	383	280	280	280	280	1	0.7310704960835509
+bloodexposome	Workbench blood studies	ST000640	12	2	2	2	2	1	0.16666666666666666
+bloodexposome	Workbench blood studies	ST000641	42	37	37	36	36	1	0.8809523809523809
+bloodexposome	Workbench blood studies	ST000658	129	126	126	120	120	1	0.9767441860465116
+bloodexposome	Workbench blood studies	ST000659	62	62	62	62	62	1	1
+bloodexposome	Workbench blood studies	ST000660	151	143	143	132	132	1	0.9470198675496688
+bloodexposome	Workbench blood studies	ST000661	2037	67	67	26	26	1	0.03289150711831124
+bloodexposome	Workbench blood studies	ST000663	575	35	35	28	28	1	0.06086956521739131
+bloodexposome	Workbench blood studies	ST000664	777	36	36	25	25	1	0.04633204633204633
+bloodexposome	Workbench blood studies	ST000667	804	36	36	30	30	1	0.04477611940298507
+bloodexposome	Workbench blood studies	ST000668	505	31	31	26	26	1	0.061386138613861385
+bloodexposome	Workbench blood studies	ST000670	540	32	32	28	28	1	0.05925925925925926
+bloodexposome	Workbench blood studies	ST000672	1092	42	42	30	30	1	0.038461538461538464
+bloodexposome	Workbench blood studies	ST000673	418	26	26	24	24	1	0.06220095693779904
+bloodexposome	Workbench blood studies	ST000676	861	45	45	34	34	1	0.05226480836236934
+bloodexposome	Workbench blood studies	ST000677	335	17	17	17	17	1	0.050746268656716415
+bloodexposome	Workbench blood studies	ST000691	60	53	53	50	50	1	0.8833333333333333
+bloodexposome	Workbench blood studies	ST000695	1413	246	246	135	135	1	0.1740976645435244
+bloodexposome	Workbench blood studies	ST000704	6	6	6	6	6	1	1
+bloodexposome	Workbench blood studies	ST000705	135	125	125	91	91	1	0.9259259259259259
+bloodexposome	Workbench blood studies	ST000720	8	8	8	8	8	1	1
+bloodexposome	Workbench blood studies	ST000721	228	205	205	148	148	1	0.8991228070175439
+bloodexposome	Workbench blood studies	ST000724	656	573	573	331	331	1	0.8734756097560976
+bloodexposome	Workbench blood studies	ST000725	346	308	308	203	203	1	0.8901734104046243
+bloodexposome	Workbench blood studies	ST000726	176	156	156	115	115	1	0.8863636363636364
+bloodexposome	Workbench blood studies	ST000729	20	20	20	20	20	1	1
+bloodexposome	Workbench blood studies	ST000745	81	78	78	76	76	1	0.9629629629629629
+bloodexposome	Workbench blood studies	ST000746	92	91	91	87	87	1	0.9891304347826086
+bloodexposome	Workbench blood studies	ST000756	568	174	174	93	93	1	0.30633802816901406
+bloodexposome	Workbench blood studies	ST000757	118	105	105	87	87	1	0.8898305084745762
+bloodexposome	Workbench blood studies	ST000762	8	8	8	8	8	1	1
+bloodexposome	Workbench blood studies	ST000763	673	280	280	175	175	1	0.4160475482912333
+bloodexposome	Workbench blood studies	ST000770	30	16	16	16	16	1	0.5333333333333333
+bloodexposome	Workbench blood studies	ST000775	1305	190	190	108	108	1	0.14559386973180077
+bloodexposome	Workbench blood studies	ST000779	570	27	27	23	23	1	0.04736842105263158
+bloodexposome	Workbench blood studies	ST000780	968	27	27	22	22	1	0.027892561983471075
+bloodexposome	Workbench blood studies	ST000781	769	41	41	29	29	1	0.053315994798439535
+bloodexposome	Workbench blood studies	ST000783	186	77	77	77	77	1	0.41397849462365593
+bloodexposome	Workbench blood studies	ST000802	86	71	71	70	70	1	0.8255813953488372
+bloodexposome	Workbench blood studies	ST000814	86	85	85	82	82	1	0.9883720930232558
+bloodexposome	Workbench blood studies	ST000818	630	243	243	181	181	1	0.38571428571428573
+bloodexposome	Workbench blood studies	ST000825	193	41	41	41	41	1	0.21243523316062177
+bloodexposome	Workbench blood studies	ST000829	21	21	21	21	21	1	1
+bloodexposome	Workbench blood studies	ST000830	28	15	15	15	15	1	0.5357142857142857
+bloodexposome	Workbench blood studies	ST000842	1082	283	283	198	198	1	0.26155268022181144
+bloodexposome	Workbench blood studies	ST000844	85	83	83	82	82	1	0.9764705882352941
+bloodexposome	Workbench blood studies	ST000845	14	12	12	10	10	1	0.8571428571428571
+bloodexposome	Workbench blood studies	ST000865	56	39	39	36	36	1	0.6964285714285714
+bloodexposome	Workbench blood studies	ST000872	65	65	65	65	65	1	1
+bloodexposome	Workbench blood studies	ST000876	111	99	99	99	99	1	0.8918918918918919
+bloodexposome	Workbench blood studies	ST000881	4	4	4	4	4	1	1
+bloodexposome	Workbench blood studies	ST000890	23	9	9	9	9	1	0.391304347826087
+bloodexposome	Workbench blood studies	ST000895	206	129	129	127	127	1	0.6262135922330098
+bloodexposome	Workbench blood studies	ST000899	671	508	508	495	495	1	0.7570789865871833
+bloodexposome	Workbench blood studies	ST000901	51	40	40	40	40	1	0.7843137254901961
+bloodexposome	Workbench blood studies	ST000903	238	198	198	198	198	1	0.8319327731092437
+bloodexposome	Workbench blood studies	ST000916	475	161	158	161	158	0.9813664596273292	0.33263157894736844
+bloodexposome	Workbench blood studies	ST000918	77	62	62	61	61	1	0.8051948051948052
+bloodexposome	Workbench blood studies	ST000919	267	171	171	147	147	1	0.6404494382022472
+bloodexposome	Workbench blood studies	ST000946	268	239	239	164	164	1	0.8917910447761194
+bloodexposome	Workbench blood studies	ST000947	5	2	2	2	2	1	0.4
+bloodexposome	Workbench blood studies	ST000948	5	2	2	2	2	1	0.4
+bloodexposome	Workbench blood studies	ST000954	317	190	189	157	156	0.9936305732484076	0.5962145110410094
+bloodexposome	Workbench blood studies	ST000958	12	11	11	11	11	1	0.9166666666666666
+bloodexposome	Workbench blood studies	ST000959	7	0	0	0	0	NA	0
+bloodexposome	Workbench blood studies	ST000960	12	2	2	2	2	1	0.16666666666666666
+bloodexposome	Workbench blood studies	ST000961	10	10	10	10	10	1	1
+bloodexposome	Workbench blood studies	ST000966	12	11	11	11	11	1	0.9166666666666666
+bloodexposome	Workbench blood studies	ST000967	62	18	18	18	18	1	0.2903225806451613
+bloodexposome	Workbench blood studies	ST000972	195	186	186	180	180	1	0.9538461538461539
+bloodexposome	Workbench blood studies	ST000974	699	477	477	461	461	1	0.6824034334763949
+bloodexposome	Workbench blood studies	ST000975	681	465	465	449	449	1	0.6828193832599119
+bloodexposome	Workbench blood studies	ST000976	535	391	391	380	380	1	0.7308411214953271
+bloodexposome	Workbench blood studies	ST000977	74	73	73	73	73	1	0.9864864864864865
+bloodexposome	Workbench blood studies	ST000978	293	175	175	133	133	1	0.5972696245733788
+bloodexposome	Workbench blood studies	ST000980	33	22	22	22	22	1	0.6666666666666666
+bloodexposome	Workbench blood studies	ST000982	16	15	15	15	15	1	0.9375
+bloodexposome	Workbench blood studies	ST000983	689	0	0	0	0	NA	0
+bloodexposome	Workbench blood studies	ST000984	689	0	0	0	0	NA	0
+bloodexposome	Workbench blood studies	ST000985	689	0	0	0	0	NA	0
+bloodexposome	Workbench blood studies	ST000986	689	0	0	0	0	NA	0
+bloodexposome	Workbench blood studies	ST000987	689	0	0	0	0	NA	0
+bloodexposome	Workbench blood studies	ST000988	689	0	0	0	0	NA	0
+bloodexposome	Workbench blood studies	ST000989	689	0	0	0	0	NA	0
+bloodexposome	Workbench blood studies	ST000990	689	0	0	0	0	NA	0
+bloodexposome	Workbench blood studies	ST000991	689	0	0	0	0	NA	0
+bloodexposome	Workbench blood studies	ST000992	663	176	172	139	135	0.9712230215827338	0.2594268476621418
+bloodexposome	Workbench blood studies	ST000995	42	37	37	36	36	1	0.8809523809523809
+bloodexposome	Workbench blood studies	ST000996	12	2	2	2	2	1	0.16666666666666666
+bloodexposome	Workbench blood studies	ST000997	11	9	9	9	9	1	0.8181818181818182
+bloodexposome	Workbench blood studies	ST000998	15	14	14	11	11	1	0.9333333333333333
+bloodexposome	Workbench blood studies	ST001004	117	117	117	117	117	1	1
+bloodexposome	Workbench blood studies	ST001011	12	2	2	2	2	1	0.16666666666666666
+bloodexposome	Workbench blood studies	ST001012	42	37	37	36	36	1	0.8809523809523809
+bloodexposome	Workbench blood studies	ST001013	12	11	11	11	11	1	0.9166666666666666
+bloodexposome	Workbench blood studies	ST001014	12	0	0	0	0	NA	0
+bloodexposome	Workbench blood studies	ST001015	11	9	9	9	9	1	0.8181818181818182
+bloodexposome	Workbench blood studies	ST001019	586	68	68	68	68	1	0.11604095563139932
+bloodexposome	Workbench blood studies	ST001037	294	287	235	286	234	0.8181818181818182	0.7993197278911565
+bloodexposome	Workbench blood studies	ST001051	148	139	139	133	133	1	0.9391891891891891
+bloodexposome	Workbench blood studies	ST001052	590	31	31	31	31	1	0.05254237288135593
+bloodexposome	Workbench blood studies	ST001058	11	2	2	2	2	1	0.18181818181818182
+bloodexposome	Workbench blood studies	ST001098	17	0	0	0	0	NA	0
+bloodexposome	Workbench blood studies	ST001101	147	142	142	133	133	1	0.9659863945578231
+bloodexposome	Workbench blood studies	ST001114	230	125	125	120	120	1	0.5434782608695652
+bloodexposome	Workbench blood studies	ST001118	115	114	114	109	109	1	0.991304347826087
+bloodexposome	Workbench blood studies	ST001131	134	132	132	125	125	1	0.9850746268656716
+bloodexposome	Workbench blood studies	ST001140	262	121	119	121	119	0.9834710743801653	0.4541984732824427
+bloodexposome	Workbench blood studies	ST001144	562	459	459	448	448	1	0.8167259786476868
+bloodexposome	Workbench blood studies	ST001151	170	169	165	168	164	0.9761904761904762	0.9705882352941176
+bloodexposome	Workbench blood studies	ST001153	218	189	189	186	186	1	0.8669724770642202
+bloodexposome	Workbench blood studies	ST001154	1148	1109	1001	921	814	0.8838219326818675	0.8719512195121951
+bloodexposome	Workbench blood studies	ST001157	730	507	507	493	493	1	0.6945205479452055
+bloodexposome	Workbench blood studies	ST001160	3	3	3	3	3	1	1
+bloodexposome	Workbench blood studies	ST001176	110	107	107	107	107	1	0.9727272727272728
+bloodexposome	Workbench blood studies	ST001193	83	83	83	83	83	1	1
+bloodexposome	Workbench blood studies	ST001200	57	57	57	57	57	1	1
+bloodexposome	Workbench blood studies	ST001206	113	87	87	84	84	1	0.7699115044247787
+bloodexposome	Workbench blood studies	ST001207	115	87	87	84	84	1	0.7565217391304347
+bloodexposome	Workbench blood studies	ST001212	656	426	426	415	415	1	0.649390243902439
+bloodexposome	Workbench blood studies	ST001213	113	87	87	84	84	1	0.7699115044247787
+bloodexposome	Workbench blood studies	ST001214	109	87	87	84	84	1	0.7981651376146789
+bloodexposome	Workbench blood studies	ST001215	113	87	87	84	84	1	0.7699115044247787
+bloodexposome	Workbench blood studies	ST001223	26	21	21	19	19	1	0.8076923076923077
+bloodexposome	Workbench blood studies	ST001226	16	15	15	12	12	1	0.9375
+bloodexposome	Workbench blood studies	ST001235	107	75	75	75	75	1	0.7009345794392523
+bloodexposome	Workbench blood studies	ST001236	205	107	107	105	105	1	0.5219512195121951
+bloodexposome	Workbench blood studies	ST001237	205	107	107	105	105	1	0.5219512195121951
+bloodexposome	Workbench blood studies	ST001240	60	44	44	44	44	1	0.7333333333333333
+bloodexposome	Workbench blood studies	ST001241	149	129	129	129	129	1	0.8657718120805369
+bloodexposome	Workbench blood studies	ST001243	91	83	83	83	83	1	0.9120879120879121
+bloodexposome	Workbench blood studies	ST001251	224	55	55	55	55	1	0.24553571428571427
+bloodexposome	Workbench blood studies	ST001253	747	519	518	511	510	0.9980430528375733	0.6934404283801874
+bloodexposome	Workbench blood studies	ST001259	131	73	73	73	73	1	0.5572519083969466
+bloodexposome	Workbench blood studies	ST001269	1320	0	0	0	0	NA	0
+bloodexposome	Workbench blood studies	ST001270	96	65	65	63	63	1	0.6770833333333334
+bloodexposome	Workbench blood studies	ST001312	480	0	0	0	0	NA	0
+bloodexposome	Workbench blood studies	ST001313	480	0	0	0	0	NA	0
+bloodexposome	Workbench blood studies	ST001315	436	360	351	360	351	0.975	0.805045871559633
+bloodexposome	Workbench blood studies	ST001323	276	90	80	88	78	0.8863636363636364	0.2898550724637681
+bloodexposome	Workbench blood studies	ST001325	269	183	182	174	173	0.9942528735632183	0.6765799256505576
+bloodexposome	Workbench blood studies	ST001335	83	83	83	83	83	1	1
+bloodexposome	Workbench blood studies	ST001336	483	299	234	268	204	0.7611940298507462	0.484472049689441
+bloodexposome	Workbench blood studies	ST001349	395	128	128	128	128	1	0.3240506329113924
+bloodexposome	Workbench blood studies	ST001360	698	114	100	111	97	0.8738738738738738	0.14326647564469913
+bloodexposome	Workbench blood studies	ST001361	9	9	9	9	9	1	1
+bloodexposome	Workbench blood studies	ST001378	9	3	3	3	3	1	0.3333333333333333
+bloodexposome	Workbench blood studies	ST001383	358	147	145	130	128	0.9846153846153847	0.40502793296089384
+bloodexposome	Workbench blood studies	ST001384	146	104	104	104	104	1	0.7123287671232876
+bloodexposome	Workbench blood studies	ST001400	668	501	501	487	487	1	0.75
+bloodexposome	Workbench blood studies	ST001411	991	653	652	633	632	0.9984202211690363	0.6579212916246215
+bloodexposome	Workbench blood studies	ST001412	842	614	613	594	593	0.9983164983164983	0.7280285035629454
+bloodexposome	Workbench blood studies	ST001420	600	441	440	437	436	0.9977116704805492	0.7333333333333333
+bloodexposome	Workbench blood studies	ST001422	5	5	5	5	5	1	1
+bloodexposome	Workbench blood studies	ST001467	38	38	38	38	38	1	1
+bloodexposome	Workbench blood studies	ST001490	1070	94	94	94	94	1	0.08785046728971962
+bloodexposome	Workbench blood studies	ST001493	37	0	0	0	0	NA	0
+bloodexposome	Workbench blood studies	ST001515	649	485	485	467	467	1	0.7473035439137135
+bloodexposome	Workbench blood studies	ST001516	668	501	501	487	487	1	0.75
+bloodexposome	Workbench blood studies	ST001517	652	496	496	482	482	1	0.7607361963190185
+bloodexposome	Workbench blood studies	ST001518	42	40	40	40	40	1	0.9523809523809523
+bloodexposome	Workbench blood studies	ST001521	530	362	359	356	353	0.9915730337078652	0.6773584905660377
+bloodexposome	Workbench blood studies	ST001523	132	129	129	118	118	1	0.9772727272727273
+bloodexposome	Workbench blood studies	ST001526	243	231	231	213	213	1	0.9506172839506173
+bloodexposome	Workbench blood studies	ST001606	225	218	218	205	205	1	0.9688888888888889
+bloodexposome	Workbench blood studies	ST001607	6	6	6	6	6	1	1
+bloodexposome	Workbench blood studies	ST001632	244	2	2	2	2	1	0.00819672131147541
+bloodexposome	Workbench blood studies	ST001639	1174	785	781	764	760	0.9947643979057592	0.6652470187393527
+bloodexposome	Workbench blood studies	ST001642	57	34	32	32	30	0.9375	0.5614035087719298
+bloodexposome	Workbench blood studies	ST001644	163	116	116	116	116	1	0.7116564417177914
+bloodexposome	Workbench blood studies	ST001669	199	189	189	182	182	1	0.949748743718593
+bloodexposome	Workbench blood studies	ST001685	6	0	0	0	0	NA	0
+bloodexposome	Workbench blood studies	ST001686	178	80	78	80	78	0.975	0.43820224719101125
+bloodexposome	Workbench blood studies	ST001690	111	91	90	89	88	0.9887640449438202	0.8108108108108109
+bloodexposome	Workbench blood studies	ST001700	157	156	156	144	144	1	0.9936305732484076
+bloodexposome	Workbench blood studies	ST001708	192	8	8	8	8	1	0.041666666666666664
+bloodexposome	Workbench blood studies	ST001710	176	80	78	80	78	0.975	0.4431818181818182
+bloodexposome	Workbench blood studies	ST001711	36	30	30	30	30	1	0.8333333333333334
+bloodexposome	Workbench blood studies	ST001712	100	55	55	55	55	1	0.55
+bloodexposome	Workbench blood studies	ST001727	4	4	4	4	4	1	1
+bloodexposome	Workbench blood studies	ST001735	117	104	104	104	104	1	0.8888888888888888
+bloodexposome	Workbench blood studies	ST001736	121	105	105	105	105	1	0.8677685950413223
+bloodexposome	Workbench blood studies	ST001742	28	27	27	27	27	1	0.9642857142857143
+bloodexposome	Workbench blood studies	ST001743	24	24	24	17	17	1	1
+bloodexposome	Workbench blood studies	ST001749	881	589	588	572	571	0.9982517482517482	0.6674233825198638
+bloodexposome	Workbench blood studies	ST001753	449	128	119	128	119	0.9296875	0.2650334075723831
+bloodexposome	Workbench blood studies	ST001754	346	241	240	207	206	0.9951690821256038	0.6936416184971098
+bloodexposome	Workbench blood studies	ST001773	222	189	189	187	187	1	0.8513513513513513
+bloodexposome	Workbench blood studies	ST001775	773	546	546	532	532	1	0.7063389391979301
+bloodexposome	Workbench blood studies	ST001789	689	469	467	469	467	0.9957356076759062	0.6777939042089985
+bloodexposome	Workbench blood studies	ST001797	28	0	0	0	0	NA	0
+bloodexposome	Workbench blood studies	ST001798	64	0	0	0	0	NA	0
+bloodexposome	Workbench blood studies	ST001799	11	0	0	0	0	NA	0
+bloodexposome	Workbench blood studies	ST001814	60	57	57	57	57	1	0.95
+bloodexposome	Workbench blood studies	ST001815	827	441	434	388	381	0.9819587628865979	0.524788391777509
+bloodexposome	Workbench blood studies	ST001827	1110	596	596	580	580	1	0.5369369369369369
+bloodexposome	Workbench blood studies	ST001828	337	199	197	193	191	0.9896373056994818	0.5845697329376854
+bloodexposome	Workbench blood studies	ST001831	858	0	0	0	0	NA	0
+bloodexposome	Workbench blood studies	ST001832	20	18	18	13	13	1	0.9
+bloodexposome	Workbench blood studies	ST001833	41	37	37	36	36	1	0.9024390243902439
+bloodexposome	Workbench blood studies	ST001835	498	393	393	382	382	1	0.7891566265060241
+bloodexposome	Workbench blood studies	ST001836	145	14	14	14	14	1	0.09655172413793103
+bloodexposome	Workbench blood studies	ST001842	157	151	151	140	140	1	0.9617834394904459
+bloodexposome	Workbench blood studies	ST001845	71	69	69	68	68	1	0.971830985915493
+bloodexposome	Workbench blood studies	ST001849	694	118	117	111	110	0.990990990990991	0.1685878962536023
+bloodexposome	Workbench blood studies	ST001853	21	6	6	6	6	1	0.2857142857142857
+bloodexposome	Workbench blood studies	ST001864	124	103	103	103	103	1	0.8306451612903226
+bloodexposome	Workbench blood studies	ST001865	362	305	305	295	295	1	0.8425414364640884
+bloodexposome	Workbench blood studies	ST001866	369	317	317	306	306	1	0.8590785907859079
+bloodexposome	Workbench blood studies	ST001906	78	70	70	68	68	1	0.8974358974358975
+bloodexposome	Workbench blood studies	ST001908	102	73	73	73	73	1	0.7156862745098039
+bloodexposome	Workbench blood studies	ST001931	108	108	108	108	108	1	1
+bloodexposome	Workbench blood studies	ST001932	79	79	79	79	79	1	1
+bloodexposome	Workbench blood studies	ST001933	187	181	181	174	174	1	0.9679144385026738
+bloodexposome	Workbench blood studies	ST001946	69	54	54	48	48	1	0.782608695652174
+bloodexposome	Workbench blood studies	ST001948	126	118	117	116	115	0.9913793103448276	0.9285714285714286
+bloodexposome	Workbench blood studies	ST001950	743	146	141	142	137	0.9647887323943662	0.18977119784656796
+bloodexposome	Workbench blood studies	ST001964	21	9	9	9	9	1	0.42857142857142855
+bloodexposome	Workbench blood studies	ST001968	270	250	250	238	238	1	0.9259259259259259
+bloodexposome	Workbench blood studies	ST001985	196	132	132	131	131	1	0.673469387755102
+bloodexposome	Workbench blood studies	ST001991	29	15	15	13	13	1	0.5172413793103449
+bloodexposome	Workbench blood studies	ST002000	99	98	98	94	94	1	0.98989898989899
+bloodexposome	Workbench blood studies	ST002001	71	69	69	68	68	1	0.971830985915493
+bloodexposome	Workbench blood studies	ST002002	477	150	145	138	133	0.9637681159420289	0.3039832285115304
+bloodexposome	Workbench blood studies	ST002003	237	167	166	163	162	0.9938650306748467	0.70042194092827
+bloodexposome	Workbench blood studies	ST002011	212	142	142	141	141	1	0.6698113207547169
+bloodexposome	Workbench blood studies	ST002016	681	364	363	360	359	0.9972222222222222	0.5330396475770925
+bloodexposome	Workbench blood studies	ST002017	812	582	582	567	567	1	0.7167487684729064
+bloodexposome	Workbench blood studies	ST002019	736	515	515	498	498	1	0.6997282608695652
+bloodexposome	Workbench blood studies	ST002025	164	157	157	154	154	1	0.9573170731707317
+bloodexposome	Workbench blood studies	ST002027	312	286	285	286	285	0.9965034965034965	0.9134615384615384
+bloodexposome	Workbench blood studies	ST002029	22	22	22	15	15	1	1
+bloodexposome	Workbench blood studies	ST002031	192	130	130	130	130	1	0.6770833333333334
+bloodexposome	Workbench blood studies	ST002032	160	103	103	103	103	1	0.64375
+bloodexposome	Workbench blood studies	ST002042	44	19	19	19	19	1	0.4318181818181818
+bloodexposome	Workbench blood studies	ST002063	284	107	105	106	104	0.9811320754716981	0.36971830985915494
+bloodexposome	Workbench blood studies	ST002081	845	43	43	43	43	1	0.05088757396449704
+bloodexposome	Workbench blood studies	ST002088	354	354	351	339	336	0.9911504424778761	0.9915254237288136
+bloodexposome	Workbench blood studies	ST002089	83	76	76	65	65	1	0.9156626506024096
+bloodexposome	Workbench blood studies	ST002091	727	63	63	63	63	1	0.08665749656121045
+bloodexposome	Workbench blood studies	ST002098	101	94	94	94	94	1	0.9306930693069307
+bloodexposome	Workbench blood studies	ST002100	70	66	66	66	66	1	0.9428571428571428
+bloodexposome	Workbench blood studies	ST002106	497	494	442	493	441	0.8945233265720081	0.8893360160965795
+bloodexposome	Workbench blood studies	ST002107	879	879	713	875	709	0.8102857142857143	0.8111490329920364
+bloodexposome	Workbench blood studies	ST002108	968	968	827	960	819	0.853125	0.8543388429752066
+bloodexposome	Workbench blood studies	ST002109	143	99	99	99	99	1	0.6923076923076923
+bloodexposome	Workbench blood studies	ST002110	142	96	96	96	96	1	0.676056338028169
+bloodexposome	Workbench blood studies	ST002132	455	155	155	145	145	1	0.34065934065934067
+bloodexposome	Workbench blood studies	ST002134	725	187	167	187	167	0.893048128342246	0.2303448275862069
+bloodexposome	Workbench blood studies	ST002135	725	187	167	187	167	0.893048128342246	0.2303448275862069
+bloodexposome	Workbench blood studies	ST002137	30	29	29	29	29	1	0.9666666666666667
+bloodexposome	Workbench blood studies	ST002153	607	459	459	433	433	1	0.7561779242174629
+bloodexposome	Workbench blood studies	ST002161	18	0	0	0	0	NA	0
+bloodexposome	Workbench blood studies	ST002171	511	367	367	365	365	1	0.7181996086105675
+bloodexposome	Workbench blood studies	ST002180	892	0	0	0	0	NA	0
+bloodexposome	Workbench blood studies	ST002194	67	55	55	52	52	1	0.8208955223880597
+bloodexposome	Workbench blood studies	ST002196	150	69	69	69	69	1	0.46
+bloodexposome	Workbench blood studies	ST002200	178	130	130	128	128	1	0.7303370786516854
+bloodexposome	Workbench blood studies	ST002216	207	187	187	186	186	1	0.9033816425120773
+bloodexposome	Workbench blood studies	ST002217	198	169	169	166	166	1	0.8535353535353535
+bloodexposome	Workbench blood studies	ST002235	43	0	0	0	0	NA	0
+bloodexposome	Workbench blood studies	ST002243	404	80	78	77	75	0.974025974025974	0.19306930693069307
+bloodexposome	Workbench blood studies	ST002244	131	127	127	127	127	1	0.9694656488549618
+bloodexposome	Workbench blood studies	ST002250	89	81	81	81	81	1	0.9101123595505618
+bloodexposome	Workbench blood studies	ST002254	350	271	271	229	229	1	0.7742857142857142
+bloodexposome	Workbench blood studies	ST002256	8	7	7	7	7	1	0.875
+bloodexposome	Workbench blood studies	ST002278	146	41	41	41	41	1	0.2808219178082192
+bloodexposome	Workbench blood studies	ST002279	42	39	39	39	39	1	0.9285714285714286
+bloodexposome	Workbench blood studies	ST002296	8	4	4	4	4	1	0.5
+bloodexposome	Workbench blood studies	ST002301	99	93	93	93	93	1	0.9393939393939394
+bloodexposome	Workbench blood studies	ST002309	426	355	346	355	346	0.9746478873239437	0.812206572769953
+bloodexposome	Workbench blood studies	ST002313	82	59	59	59	59	1	0.7195121951219512
+bloodexposome	Workbench blood studies	ST002354	171	128	128	124	124	1	0.7485380116959064
+bloodexposome	Workbench blood studies	ST002391	83	73	73	73	73	1	0.8795180722891566
+bloodexposome	Workbench blood studies	ST002420	40	35	35	35	35	1	0.875
+bloodexposome	Workbench blood studies	ST002427	95	74	73	74	73	0.9864864864864865	0.7684210526315789
+bloodexposome	Workbench blood studies	ST002428	92	91	90	91	90	0.989010989010989	0.9782608695652174
+bloodexposome	Workbench blood studies	ST002462	6	6	6	6	6	1	1
+bloodexposome	Workbench blood studies	ST002463	9	9	9	9	9	1	1
+bloodexposome	Workbench blood studies	ST002484	146	146	146	138	138	1	1
+bloodexposome	Workbench blood studies	ST002485	169	123	123	123	123	1	0.727810650887574
+bloodexposome	Workbench blood studies	ST002490	3	2	2	2	2	1	0.6666666666666666
+bloodexposome	Workbench blood studies	ST002491	6	6	6	6	6	1	1
+bloodexposome	Workbench blood studies	ST002494	28	28	28	28	28	1	1
+bloodexposome	Workbench blood studies	ST002498	1482	750	747	728	725	0.9958791208791209	0.5040485829959515
+bloodexposome	Workbench blood studies	ST002513	370	370	365	356	351	0.9859550561797753	0.9864864864864865
+bloodexposome	Workbench blood studies	ST002544	146	143	143	136	136	1	0.9794520547945206
+bloodexposome	Workbench blood studies	ST002545	220	80	77	80	77	0.9625	0.35
+bloodexposome	Workbench blood studies	ST002546	141	31	30	30	29	0.9666666666666667	0.2127659574468085
+bloodexposome	Workbench blood studies	ST002549	34	6	6	6	6	1	0.17647058823529413
+bloodexposome	Workbench blood studies	ST002556	265	258	258	244	244	1	0.9735849056603774
+bloodexposome	Workbench blood studies	ST002697	123	108	108	107	107	1	0.8780487804878049
+bloodexposome	Workbench blood studies	ST002700	494	80	72	78	70	0.8974358974358975	0.145748987854251
+bloodexposome	Workbench blood studies	ST002701	109	56	56	56	56	1	0.5137614678899083
+bloodexposome	Workbench blood studies	ST002711	432	354	353	342	341	0.9970760233918129	0.8171296296296297
+bloodexposome	Workbench blood studies	ST002732	144	73	71	73	71	0.9726027397260274	0.4930555555555556
+bloodexposome	Workbench blood studies	ST002758	901	422	411	402	391	0.972636815920398	0.45615982241953384
+bloodexposome	Workbench blood studies	ST002764	501	446	417	387	358	0.9250645994832042	0.8323353293413174
+massbankhuman	MassBank Human	HSA001	NA	NA	NA	71	64	0.9014084507042254	NA
+massbankhuman	MassBank Human	HSA002	NA	NA	NA	47	47	1	NA
+massbankhuman	MassBank Human	HSA003	NA	NA	NA	267	231	0.8651685393258427	NA
+massbankhuman	MassBank Human	HSA004	NA	NA	NA	64	49	0.765625	NA
+massbankhuman	MassBank Human	HSA007	NA	NA	NA	144	137	0.9513888888888888	NA
+massbankhuman	MassBank Human	HSA008	NA	NA	NA	30	29	0.9666666666666667	NA
+massbankhuman	MassBank Human	HSA009	NA	NA	NA	552	486	0.8804347826086957	NA
+massbankhuman	MassBank Human	HSA010	NA	NA	NA	913	785	0.859802847754655	NA
+massbankhuman	MassBank Human	HSA011	NA	NA	NA	226	191	0.8451327433628318	NA
+massbankhuman	MassBank Human	HSA012	NA	NA	NA	156	135	0.8653846153846154	NA
+massbankhuman	MassBank Human	HSA014	NA	NA	NA	41	38	0.926829268292683	NA
+massbankhuman	MassBank Human	HSA015	NA	NA	NA	117	107	0.9145299145299145	NA
+massbankhuman	MassBank Human	HSA017	NA	NA	NA	19	18	0.9473684210526315	NA
+massbankhuman	MassBank Human	HSA018	NA	NA	NA	46	44	0.9565217391304348	NA
+massbankhuman	MassBank Human	HSA019	NA	NA	NA	145	136	0.9379310344827586	NA
+massbankhuman	MassBank Human	HSA020	NA	NA	NA	206	174	0.8446601941747572	NA
+massbankhuman	MassBank Human	HSA021	NA	NA	NA	204	185	0.9068627450980392	NA
+massbankhuman	MassBank Human	HSA022	NA	NA	NA	370	306	0.827027027027027	NA
+massbankhuman	MassBank Human	HSA025	NA	NA	NA	7	6	0.8571428571428571	NA
+massbankhuman	MassBank Human	HSA031	NA	NA	NA	32	27	0.84375	NA
+massbankhuman	MassBank Human	HSA032	NA	NA	NA	138	128	0.927536231884058	NA
+massbankhuman	MassBank Human	HSA033	NA	NA	NA	33	31	0.9393939393939394	NA
+massbankhuman	MassBank Human	HSA034	NA	NA	NA	106	100	0.9433962264150944	NA
+massbankhuman	MassBank Human	HSA035	NA	NA	NA	13	12	0.9230769230769231	NA
+massbankhuman	MassBank Human	HSA036	NA	NA	NA	16	16	1	NA
+massbankhuman	MassBank Human	HSA037	NA	NA	NA	6	5	0.8333333333333334	NA
+massbankhuman	MassBank Human	HSA038	NA	NA	NA	14	13	0.9285714285714286	NA
+massbankhuman	MassBank Human	HSA039	NA	NA	NA	3	3	1	NA
+massbankhuman	MassBank Human	HSA040	NA	NA	NA	18	18	1	NA
+massbankhuman	MassBank Human	HSA041	NA	NA	NA	37	34	0.918918918918919	NA
+massbankhuman	MassBank Human	HSA042	NA	NA	NA	160	153	0.95625	NA
+massbankhuman	MassBank Human	HSA043	NA	NA	NA	96	92	0.9583333333333334	NA
+massbankhuman	MassBank Human	HSA044	NA	NA	NA	35	31	0.8857142857142857	NA
+massbankhuman	MassBank Human	HSA045	NA	NA	NA	60	55	0.9166666666666666	NA
+massbankhuman	MassBank Human	HSA046	NA	NA	NA	219	184	0.8401826484018264	NA
+massbankhuman	MassBank Human	HSA047	NA	NA	NA	90	83	0.9222222222222223	NA
+massbankhuman	MassBank Human	HSA048	NA	NA	NA	274	246	0.8978102189781022	NA
+massbankhuman	MassBank Human	HSA051	NA	NA	NA	58	48	0.8275862068965517	NA
+massbankhuman	MassBank Human	HSA052	NA	NA	NA	105	100	0.9523809523809523	NA
+massbankhuman	MassBank Human	HSA054	NA	NA	NA	13	13	1	NA
+massbankhuman	MassBank Human	HSA057	NA	NA	NA	7	5	0.7142857142857143	NA
+massbankhuman	MassBank Human	HSA059	NA	NA	NA	99	94	0.9494949494949495	NA
+massbankhuman	MassBank Human	HSA060	NA	NA	NA	149	142	0.9530201342281879	NA
+massbankhuman	MassBank Human	HSA063	NA	NA	NA	105	101	0.9619047619047619	NA
+massbankhuman	MassBank Human	HSA064	NA	NA	NA	140	129	0.9214285714285714	NA
+massbankhuman	MassBank Human	HSA065	NA	NA	NA	22	22	1	NA
+massbankhuman	MassBank Human	HSA066	NA	NA	NA	94	84	0.8936170212765957	NA
+massbankhuman	MassBank Human	HSA067	NA	NA	NA	23	22	0.9565217391304348	NA
+massbankhuman	MassBank Human	HSA068	NA	NA	NA	66	61	0.9242424242424242	NA
+massbankhuman	MassBank Human	HSA069	NA	NA	NA	25	25	1	NA
+massbankhuman	MassBank Human	HSA070	NA	NA	NA	93	86	0.9247311827956989	NA
+massbankhuman	MassBank Human	HSA073	NA	NA	NA	23	22	0.9565217391304348	NA
+massbankhuman	MassBank Human	HSA076	NA	NA	NA	156	146	0.9358974358974359	NA
+massbankhuman	MassBank Human	HSA077	NA	NA	NA	40	39	0.975	NA
+massbankhuman	MassBank Human	HSA078	NA	NA	NA	138	134	0.9710144927536232	NA
+massbankhuman	MassBank Human	HSA079	NA	NA	NA	306	283	0.9248366013071896	NA
+massbankhuman	MassBank Human	HSA080	NA	NA	NA	327	301	0.9204892966360856	NA
+massbankhuman	MassBank Human	HSA081	NA	NA	NA	14	14	1	NA
+massbankhuman	MassBank Human	HSA082	NA	NA	NA	39	37	0.9487179487179487	NA
+massbankhuman	MassBank Human	HSA087	NA	NA	NA	21	20	0.9523809523809523	NA
+massbankhuman	MassBank Human	HSA088	NA	NA	NA	375	353	0.9413333333333334	NA
+massbankhuman	MassBank Human	HSA089	NA	NA	NA	123	121	0.983739837398374	NA
+massbankhuman	MassBank Human	HSA090	NA	NA	NA	168	158	0.9404761904761905	NA
+massbankhuman	MassBank Human	HSA091	NA	NA	NA	100	97	0.97	NA
+massbankhuman	MassBank Human	HSA092	NA	NA	NA	113	107	0.9469026548672567	NA
+massbankhuman	MassBank Human	HSA093	NA	NA	NA	161	149	0.9254658385093167	NA
+massbankhuman	MassBank Human	HSA094	NA	NA	NA	181	162	0.8950276243093923	NA
+massbankhuman	MassBank Human	HSA099	NA	NA	NA	34	33	0.9705882352941176	NA
+massbankhuman	MassBank Human	HSA100	NA	NA	NA	113	97	0.8584070796460177	NA

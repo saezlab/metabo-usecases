@@ -17,3 +17,8 @@ derived_directory: "data/derived/bio-benchmark"
 
 # Compound-level tables (gitignored), written by prepare_datasets.py and step 05.
 build_directory: "build/bio-benchmark"
+
+# Source of the ClassyFire classes in step 07: build/bio-benchmark/classes/
+# <class_source>.parquet with the columns block1, superclass, class and
+# implausible. Open to change (docs/decision_log.md, D9).
+class_source: "gine2026"

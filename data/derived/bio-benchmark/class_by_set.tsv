@@ -1,0 +1,382 @@
+dataset	part	superclass	first_blocks	share	class_source
+massbankhuman	OP only	unclassified	2093017	0.8489308749554852	gine2026
+massbankhuman	OP only	Lipids and lipid-like molecules	206218	0.08364233409072656	gine2026
+massbankhuman	OP only	Organoheterocyclic compounds	51009	0.02068932789394656	gine2026
+massbankhuman	OP only	Benzenoids	33454	0.01356899322402102	gine2026
+massbankhuman	OP only	Organic acids and derivatives	26090	0.010582143636477205	gine2026
+massbankhuman	OP only	Phenylpropanoids and polyketides	18868	0.007652889464662779	gine2026
+massbankhuman	OP only	Organic oxygen compounds	17190	0.006972290115409856	gine2026
+massbankhuman	OP only	Organic Polymers	6355	0.0025775976546497754	gine2026
+massbankhuman	OP only	Organic nitrogen compounds	3081	0.0012496582807200562	gine2026
+massbankhuman	OP only	Nucleosides, nucleotides, and analogues	2347	9.519467656118052e-4	gine2026
+massbankhuman	OP only	Alkaloids and derivatives	2120	8.598752207486268e-4	gine2026
+massbankhuman	OP only	Organosulfur compounds	1460	5.921782180627336e-4	gine2026
+massbankhuman	OP only	Hydrocarbons	944	3.8288783414467157e-4	gine2026
+massbankhuman	OP only	Lignans, neolignans and related compounds	897	3.638245627412822e-4	gine2026
+massbankhuman	OP only	Mixed metal/non-metal compounds	766	3.106907637233246e-4	gine2026
+massbankhuman	OP only	Organohalogen compounds	441	1.7887026997648323e-4	gine2026
+massbankhuman	OP only	Homogeneous non-metal compounds	386	1.5656218641932546e-4	gine2026
+massbankhuman	OP only	Organic 1,3-dipolar compounds	200	8.112030384421008e-5	gine2026
+massbankhuman	OP only	Homogeneous metal compounds	184	7.463067953667328e-5	gine2026
+massbankhuman	OP only	Hydrocarbon derivatives	169	6.854665674835751e-5	gine2026
+massbankhuman	OP only	Organometallic compounds	126	5.110579142185235e-5	gine2026
+massbankhuman	OP only	Organophosphorus compounds	53	2.149688051871567e-5	gine2026
+massbankhuman	OP only	Organic salts	48	1.946887292261042e-5	gine2026
+massbankhuman	OP only	Acetylides	27	1.0951241018968361e-5	gine2026
+massbankhuman	OP only	Allenes	13	5.272819749873655e-6	gine2026
+massbankhuman	OP only	Miscellaneous inorganic compounds	9	3.6504136729894533e-6	gine2026
+massbankhuman	OP only	Inorganic salts	2	8.112030384421008e-7	gine2026
+massbankhuman	shared	Organic acids and derivatives	824	0.390521327014218	gine2026
+massbankhuman	shared	Lipids and lipid-like molecules	408	0.1933649289099526	gine2026
+massbankhuman	shared	Organoheterocyclic compounds	203	0.0962085308056872	gine2026
+massbankhuman	shared	Organic Polymers	141	0.06682464454976303	gine2026
+massbankhuman	shared	Benzenoids	140	0.06635071090047394	gine2026
+massbankhuman	shared	Organic oxygen compounds	104	0.04928909952606635	gine2026
+massbankhuman	shared	unclassified	98	0.046445497630331754	gine2026
+massbankhuman	shared	Organic nitrogen compounds	63	0.02985781990521327	gine2026
+massbankhuman	shared	Phenylpropanoids and polyketides	55	0.026066350710900472	gine2026
+massbankhuman	shared	Nucleosides, nucleotides, and analogues	51	0.024170616113744076	gine2026
+massbankhuman	shared	Alkaloids and derivatives	16	0.007582938388625593	gine2026
+massbankhuman	shared	Organosulfur compounds	4	0.0018957345971563982	gine2026
+massbankhuman	shared	Lignans, neolignans and related compounds	2	9.478672985781991e-4	gine2026
+massbankhuman	shared	Hydrocarbons	1	4.7393364928909954e-4	gine2026
+massbankhuman	dataset only	unclassified	241	0.5227765726681128	gine2026
+massbankhuman	dataset only	Organic acids and derivatives	64	0.13882863340563992	gine2026
+massbankhuman	dataset only	Organic oxygen compounds	50	0.10845986984815618	gine2026
+massbankhuman	dataset only	Organoheterocyclic compounds	29	0.06290672451193059	gine2026
+massbankhuman	dataset only	Lipids and lipid-like molecules	25	0.05422993492407809	gine2026
+massbankhuman	dataset only	Organic nitrogen compounds	22	0.04772234273318872	gine2026
+massbankhuman	dataset only	Benzenoids	20	0.04338394793926247	gine2026
+massbankhuman	dataset only	Alkaloids and derivatives	5	0.010845986984815618	gine2026
+massbankhuman	dataset only	Nucleosides, nucleotides, and analogues	2	0.004338394793926247	gine2026
+massbankhuman	dataset only	Organosulfur compounds	1	0.0021691973969631237	gine2026
+massbankhuman	dataset only	Hydrocarbons	1	0.0021691973969631237	gine2026
+massbankhuman	dataset only	Phenylpropanoids and polyketides	1	0.0021691973969631237	gine2026
+lotus	OP only	unclassified	2090305	0.8689119567286788	gine2026
+lotus	OP only	Lipids and lipid-like molecules	190498	0.07918748217743336	gine2026
+lotus	OP only	Organoheterocyclic compounds	40096	0.016667373334031687	gine2026
+lotus	OP only	Benzenoids	27982	0.011631744828234104	gine2026
+lotus	OP only	Organic acids and derivatives	19511	0.00811046291700649	gine2026
+lotus	OP only	Organic oxygen compounds	12782	0.0053133072115820286	gine2026
+lotus	OP only	Phenylpropanoids and polyketides	8069	0.003354175863734579	gine2026
+lotus	OP only	Organic Polymers	6016	0.002500771098801243	gine2026
+lotus	OP only	Organic nitrogen compounds	2901	0.0012059070740728733	gine2026
+lotus	OP only	Nucleosides, nucleotides, and analogues	2117	8.80008712792924e-4	gine2026
+lotus	OP only	Organosulfur compounds	1306	5.428868110097112e-4	gine2026
+lotus	OP only	Alkaloids and derivatives	952	3.957337244113669e-4	gine2026
+lotus	OP only	Mixed metal/non-metal compounds	754	3.1342776072076743e-4	gine2026
+lotus	OP only	Hydrocarbons	672	2.7934145252567075e-4	gine2026
+lotus	OP only	Organohalogen compounds	378	1.5712956704568977e-4	gine2026
+lotus	OP only	Homogeneous non-metal compounds	342	1.421648463746717e-4	gine2026
+lotus	OP only	Lignans, neolignans and related compounds	266	1.1057265829141133e-4	gine2026
+lotus	OP only	Organic 1,3-dipolar compounds	181	7.523929004039643e-5	gine2026
+lotus	OP only	Homogeneous metal compounds	153	6.360006285182681e-5	gine2026
+lotus	OP only	Hydrocarbon derivatives	119	4.946671555142086e-5	gine2026
+lotus	OP only	Organometallic compounds	114	4.738828212489057e-5	gine2026
+lotus	OP only	Organophosphorus compounds	52	2.1615707635914996e-5	gine2026
+lotus	OP only	Organic salts	47	1.953727420938471e-5	gine2026
+lotus	OP only	Acetylides	26	1.0807853817957498e-5	gine2026
+lotus	OP only	Allenes	9	3.7411801677545188e-6	gine2026
+lotus	OP only	Miscellaneous inorganic compounds	8	3.325493482448461e-6	gine2026
+lotus	OP only	Inorganic salts	2	8.313733706121153e-7	gine2026
+lotus	shared	Lipids and lipid-like molecules	16128	0.26043987985660305	gine2026
+lotus	shared	Organoheterocyclic compounds	11116	0.1795045699706101	gine2026
+lotus	shared	Phenylpropanoids and polyketides	10854	0.1752737137874237	gine2026
+lotus	shared	Organic acids and derivatives	7403	0.11954590963407939	gine2026
+lotus	shared	Benzenoids	5612	0.09062429351161064	gine2026
+lotus	shared	Organic oxygen compounds	4512	0.0728611568646449	gine2026
+lotus	shared	unclassified	2810	0.0453767399799761	gine2026
+lotus	shared	Alkaloids and derivatives	1184	0.019119594354552207	gine2026
+lotus	shared	Lignans, neolignans and related compounds	633	0.010221877725026645	gine2026
+lotus	shared	Organic Polymers	480	0.007751186900494138	gine2026
+lotus	shared	Nucleosides, nucleotides, and analogues	281	0.00453767399799761	gine2026
+lotus	shared	Hydrocarbons	273	0.004408487549656041	gine2026
+lotus	shared	Organic nitrogen compounds	243	0.003924038368375157	gine2026
+lotus	shared	Organosulfur compounds	158	0.002551432354745987	gine2026
+lotus	shared	Organohalogen compounds	63	0.0010173432806898557	gine2026
+lotus	shared	Hydrocarbon derivatives	50	8.07415302134806e-4	gine2026
+lotus	shared	Homogeneous non-metal compounds	44	7.105254658786293e-4	gine2026
+lotus	shared	Homogeneous metal compounds	31	5.005974873235798e-4	gine2026
+lotus	shared	Organic 1,3-dipolar compounds	19	3.068178148112263e-4	gine2026
+lotus	shared	Organometallic compounds	12	1.9377967251235347e-4	gine2026
+lotus	shared	Mixed metal/non-metal compounds	12	1.9377967251235347e-4	gine2026
+lotus	shared	Allenes	4	6.459322417078448e-5	gine2026
+lotus	shared	Organophosphorus compounds	1	1.614830604269612e-5	gine2026
+lotus	shared	Organic salts	1	1.614830604269612e-5	gine2026
+lotus	shared	Miscellaneous inorganic compounds	1	1.614830604269612e-5	gine2026
+lotus	shared	Acetylides	1	1.614830604269612e-5	gine2026
+lotus	dataset only	Lipids and lipid-like molecules	40003	0.44468035438366366	gine2026
+lotus	dataset only	Organoheterocyclic compounds	13136	0.14602207672384085	gine2026
+lotus	dataset only	Phenylpropanoids and polyketides	11108	0.12347847352682889	gine2026
+lotus	dataset only	Benzenoids	6502	0.07227737080225435	gine2026
+lotus	dataset only	Organic oxygen compounds	6152	0.0683867095009949	gine2026
+lotus	dataset only	Organic acids and derivatives	4656	0.05175691148189731	gine2026
+lotus	dataset only	unclassified	2971	0.03302615636011961	gine2026
+lotus	dataset only	Alkaloids and derivatives	2818	0.031325381562711904	gine2026
+lotus	dataset only	Lignans, neolignans and related compounds	1427	0.01586278193399215	gine2026
+lotus	dataset only	Hydrocarbons	387	0.00430195978167832	gine2026
+lotus	dataset only	Organic Polymers	229	0.002545604108538334	gine2026
+lotus	dataset only	Organic nitrogen compounds	166	0.001845285074311631	gine2026
+lotus	dataset only	Organosulfur compounds	145	0.001611845396236063	gine2026
+lotus	dataset only	Organohalogen compounds	143	0.001589613045943152	gine2026
+lotus	dataset only	Nucleosides, nucleotides, and analogues	51	5.66924932469236e-4	gine2026
+lotus	dataset only	Hydrocarbon derivatives	42	4.668793561511355e-4	gine2026
+lotus	dataset only	Organometallic compounds	11	1.2227792661101167e-4	gine2026
+lotus	dataset only	Organic 1,3-dipolar compounds	5	5.5580875732278035e-5	gine2026
+lotus	dataset only	Acetylides	5	5.5580875732278035e-5	gine2026
+lotus	dataset only	Organophosphorus compounds	1	1.1116175146455607e-5	gine2026
+lotus	dataset only	Mixed metal/non-metal compounds	1	1.1116175146455607e-5	gine2026
+bloodexposome	OP only	unclassified	2087296	0.8580793341557997	gine2026
+bloodexposome	OP only	Lipids and lipid-like molecules	202696	0.08332754372932444	gine2026
+bloodexposome	OP only	Organoheterocyclic compounds	43937	0.018062331219339936	gine2026
+bloodexposome	OP only	Benzenoids	27875	0.011459304976195479	gine2026
+bloodexposome	OP only	Organic acids and derivatives	21928	0.009014516215892894	gine2026
+bloodexposome	OP only	Phenylpropanoids and polyketides	16856	0.0069294365804036225	gine2026
+bloodexposome	OP only	Organic oxygen compounds	15191	0.006244961502901722	gine2026
+bloodexposome	OP only	Organic Polymers	6305	0.002591961179369058	gine2026
+bloodexposome	OP only	Organic nitrogen compounds	2450	0.0010071855494772706	gine2026
+bloodexposome	OP only	Nucleosides, nucleotides, and analogues	1788	7.350399030470857e-4	gine2026
+bloodexposome	OP only	Alkaloids and derivatives	1749	7.190071534839782e-4	gine2026
+bloodexposome	OP only	Organosulfur compounds	1188	4.883822174608153e-4	gine2026
+bloodexposome	OP only	Hydrocarbons	814	3.3463226011204016e-4	gine2026
+bloodexposome	OP only	Lignans, neolignans and related compounds	771	3.169551259783574e-4	gine2026
+bloodexposome	OP only	Mixed metal/non-metal compounds	649	2.668013965758158e-4	gine2026
+bloodexposome	OP only	Homogeneous non-metal compounds	245	1.0071855494772707e-4	gine2026
+bloodexposome	OP only	Organohalogen compounds	199	8.1808132386113e-5	gine2026
+bloodexposome	OP only	Organic 1,3-dipolar compounds	147	6.043113296863624e-5	gine2026
+bloodexposome	OP only	Hydrocarbon derivatives	146	6.0020036825992456e-05	gine2026
+bloodexposome	OP only	Homogeneous metal compounds	101	4.152071040702218e-5	gine2026
+bloodexposome	OP only	Organometallic compounds	84	3.4532075982077855e-5	gine2026
+bloodexposome	OP only	Organic salts	45	1.8499326418970277e-5	gine2026
+bloodexposome	OP only	Organophosphorus compounds	26	1.0688499708738383e-5	gine2026
+bloodexposome	OP only	Acetylides	17	6.988634424944327e-6	gine2026
+bloodexposome	OP only	Allenes	10	4.1109614264378395e-6	gine2026
+bloodexposome	OP only	Miscellaneous inorganic compounds	7	2.8776729985064877e-6	gine2026
+bloodexposome	OP only	Inorganic salts	1	4.1109614264378395e-7	gine2026
+bloodexposome	shared	Organoheterocyclic compounds	7275	0.20748367224709807	gine2026
+bloodexposome	shared	unclassified	5819	0.16595841770527336	gine2026
+bloodexposome	shared	Benzenoids	5719	0.16310640846476343	gine2026
+bloodexposome	shared	Organic acids and derivatives	4986	0.14220118073182558	gine2026
+bloodexposome	shared	Lipids and lipid-like molecules	3930	0.11208396315204061	gine2026
+bloodexposome	shared	Organic oxygen compounds	2103	0.05997775432792402	gine2026
+bloodexposome	shared	Phenylpropanoids and polyketides	2067	0.05895103100134044	gine2026
+bloodexposome	shared	Organic nitrogen compounds	694	0.019792944129138977	gine2026
+bloodexposome	shared	Nucleosides, nucleotides, and analogues	610	0.01739725636711063	gine2026
+bloodexposome	shared	Alkaloids and derivatives	387	0.011037275760773464	gine2026
+bloodexposome	shared	Organosulfur compounds	276	0.007871545503807432	gine2026
+bloodexposome	shared	Organohalogen compounds	242	0.006901862362034053	gine2026
+bloodexposome	shared	Organic Polymers	191	0.005447337649373984	gine2026
+bloodexposome	shared	Homogeneous non-metal compounds	141	0.004021333029119015	gine2026
+bloodexposome	shared	Hydrocarbons	131	0.0037361321050680203	gine2026
+bloodexposome	shared	Lignans, neolignans and related compounds	128	0.003650571827852722	gine2026
+bloodexposome	shared	Mixed metal/non-metal compounds	117	0.003336850811396629	gine2026
+bloodexposome	shared	Homogeneous metal compounds	83	0.0023671676696232495	gine2026
+bloodexposome	shared	Organic 1,3-dipolar compounds	53	0.0015115648974702678	gine2026
+bloodexposome	shared	Organometallic compounds	42	0.0011978438810141745	gine2026
+bloodexposome	shared	Organophosphorus compounds	27	7.700424949376836e-4	gine2026
+bloodexposome	shared	Hydrocarbon derivatives	23	6.55962125317286e-4	gine2026
+bloodexposome	shared	Acetylides	10	2.852009240509939e-4	gine2026
+bloodexposome	shared	Organic salts	3	8.556027721529818e-5	gine2026
+bloodexposome	shared	Allenes	3	8.556027721529818e-5	gine2026
+bloodexposome	shared	Miscellaneous inorganic compounds	2	5.7040184810198784e-5	gine2026
+bloodexposome	shared	Inorganic salts	1	2.8520092405099392e-5	gine2026
+bloodexposome	dataset only	unclassified	10490	0.5900219359919006	gine2026
+bloodexposome	dataset only	Organoheterocyclic compounds	1894	0.10653017605039654	gine2026
+bloodexposome	dataset only	Benzenoids	1691	0.0951122110354913	gine2026
+bloodexposome	dataset only	Organic acids and derivatives	1041	0.05855222453456325	gine2026
+bloodexposome	dataset only	Lipids and lipid-like molecules	765	0.04302829180493841	gine2026
+bloodexposome	dataset only	Organic oxygen compounds	449	0.025254513752179537	gine2026
+bloodexposome	dataset only	Phenylpropanoids and polyketides	342	0.019236177512795997	gine2026
+bloodexposome	dataset only	Organic nitrogen compounds	250	0.014061533269587716	gine2026
+bloodexposome	dataset only	Nucleosides, nucleotides, and analogues	152	0.008549412227909331	gine2026
+bloodexposome	dataset only	Organohalogen compounds	135	0.0075932279655773665	gine2026
+bloodexposome	dataset only	Organometallic compounds	130	0.007311997300185612	gine2026
+bloodexposome	dataset only	Mixed metal/non-metal compounds	90	0.005062151977051578	gine2026
+bloodexposome	dataset only	Organosulfur compounds	72	0.004049721581641262	gine2026
+bloodexposome	dataset only	Alkaloids and derivatives	62	0.0034872602508577537	gine2026
+bloodexposome	dataset only	Organic Polymers	46	0.00258732212160414	gine2026
+bloodexposome	dataset only	Hydrocarbons	37	0.002081106923898982	gine2026
+bloodexposome	dataset only	Organic 1,3-dipolar compounds	35	0.0019686146577422804	gine2026
+bloodexposome	dataset only	Lignans, neolignans and related compounds	35	0.0019686146577422804	gine2026
+bloodexposome	dataset only	Homogeneous non-metal compounds	18	0.0010124303954103155	gine2026
+bloodexposome	dataset only	Hydrocarbon derivatives	15	8.43691996175263e-4	gine2026
+bloodexposome	dataset only	Organic salts	12	6.749535969402103e-4	gine2026
+bloodexposome	dataset only	Organophosphorus compounds	12	6.749535969402103e-4	gine2026
+bloodexposome	dataset only	Homogeneous metal compounds	3	1.6873839923505258e-4	gine2026
+bloodexposome	dataset only	Inorganic salts	2	1.1249226615670173e-4	gine2026
+bloodexposome	dataset only	Acetylides	1	5.6246133078350866e-5	gine2026
+msnlib	OP only	unclassified	2092619	0.8519637818933895	gine2026
+msnlib	OP only	Lipids and lipid-like molecules	205588	0.0837006306412673	gine2026
+msnlib	OP only	Organoheterocyclic compounds	47361	0.019281989064542003	gine2026
+msnlib	OP only	Benzenoids	31187	0.01269710084153357	gine2026
+msnlib	OP only	Organic acids and derivatives	25857	0.010527108617678312	gine2026
+msnlib	OP only	Phenylpropanoids and polyketides	17652	0.007186623402531522	gine2026
+msnlib	OP only	Organic oxygen compounds	16709	0.0068027017013878996	gine2026
+msnlib	OP only	Organic Polymers	6478	0.0026373751643779288	gine2026
+msnlib	OP only	Organic nitrogen compounds	3020	0.0012295265508523224	gine2026
+msnlib	OP only	Nucleosides, nucleotides, and analogues	2220	9.038241532755483e-4	gine2026
+msnlib	OP only	Alkaloids and derivatives	1968	8.012278980388645e-4	gine2026
+msnlib	OP only	Organosulfur compounds	1398	5.691649397654129e-4	gine2026
+msnlib	OP only	Hydrocarbons	945	3.847359571375645e-4	gine2026
+msnlib	OP only	Lignans, neolignans and related compounds	819	3.3343782951922253e-4	gine2026
+msnlib	OP only	Mixed metal/non-metal compounds	766	3.1186004567976126e-4	gine2026
+msnlib	OP only	Organohalogen compounds	439	1.7872919067025482e-4	gine2026
+msnlib	OP only	Homogeneous non-metal compounds	386	1.5715140683079354e-4	gine2026
+msnlib	OP only	Organic 1,3-dipolar compounds	195	7.93899594093387e-5	gine2026
+msnlib	OP only	Homogeneous metal compounds	184	7.491155144265806e-5	gine2026
+msnlib	OP only	Hydrocarbon derivatives	163	6.636186350626773e-5	gine2026
+msnlib	OP only	Organometallic compounds	126	5.129812761834193e-5	gine2026
+msnlib	OP only	Organophosphorus compounds	51	2.0763527845519353e-5	gine2026
+msnlib	OP only	Organic salts	48	1.954214385460645e-5	gine2026
+msnlib	OP only	Acetylides	27	1.0992455918216128e-5	gine2026
+msnlib	OP only	Allenes	13	5.29266396062258e-6	gine2026
+msnlib	OP only	Miscellaneous inorganic compounds	9	3.664151972738709e-6	gine2026
+msnlib	OP only	Inorganic salts	2	8.142559939419354e-7	gine2026
+msnlib	shared	Organoheterocyclic compounds	3851	0.3391756209265457	gine2026
+msnlib	shared	Benzenoids	2407	0.21199577241500792	gine2026
+msnlib	shared	Phenylpropanoids and polyketides	1271	0.11194292760260702	gine2026
+msnlib	shared	Organic acids and derivatives	1057	0.09309494451294698	gine2026
+msnlib	shared	Lipids and lipid-like molecules	1038	0.09142152545358465	gine2026
+msnlib	shared	Organic oxygen compounds	585	0.05152369209089308	gine2026
+msnlib	shared	unclassified	496	0.04368504491809054	gine2026
+msnlib	shared	Nucleosides, nucleotides, and analogues	178	0.015677294345605074	gine2026
+msnlib	shared	Alkaloids and derivatives	168	0.014796547472256474	gine2026
+msnlib	shared	Organic nitrogen compounds	124	0.010921261229522635	gine2026
+msnlib	shared	Lignans, neolignans and related compounds	80	0.0070459749867887965	gine2026
+msnlib	shared	Organosulfur compounds	66	0.005812929364100757	gine2026
+msnlib	shared	Organic Polymers	18	0.0015853443720274794	gine2026
+msnlib	shared	Hydrocarbon derivatives	6	5.284481240091598e-4	gine2026
+msnlib	shared	Organic 1,3-dipolar compounds	5	4.403734366742998e-4	gine2026
+msnlib	shared	Organophosphorus compounds	2	1.7614937466971993e-4	gine2026
+msnlib	shared	Organohalogen compounds	2	1.7614937466971993e-4	gine2026
+msnlib	dataset only	Organoheterocyclic compounds	18014	0.5066801676370489	gine2026
+msnlib	dataset only	Benzenoids	9340	0.2627063820212078	gine2026
+msnlib	dataset only	Organic acids and derivatives	3807	0.10707957134419037	gine2026
+msnlib	dataset only	Lipids and lipid-like molecules	1339	0.03766208196214103	gine2026
+msnlib	dataset only	Organic nitrogen compounds	1123	0.03158664529013023	gine2026
+msnlib	dataset only	Organic oxygen compounds	683	0.01921075577307119	gine2026
+msnlib	dataset only	Phenylpropanoids and polyketides	512	0.014401035074395972	gine2026
+msnlib	dataset only	Organosulfur compounds	291	0.008184963294236774	gine2026
+msnlib	dataset only	unclassified	231	0.006497341996455995	gine2026
+msnlib	dataset only	Alkaloids and derivatives	115	0.003234607487413158	gine2026
+msnlib	dataset only	Lignans, neolignans and related compounds	38	0.001068826821927826	gine2026
+msnlib	dataset only	Organohalogen compounds	25	7.031755407419908e-4	gine2026
+msnlib	dataset only	Organic Polymers	17	4.781593677045538e-4	gine2026
+msnlib	dataset only	Nucleosides, nucleotides, and analogues	12	3.375242595561556e-4	gine2026
+msnlib	dataset only	Organic 1,3-dipolar compounds	3	8.43810648890389e-5	gine2026
+msnlib	dataset only	Organometallic compounds	2	5.6254043259359264e-5	gine2026
+msnlib	dataset only	Hydrocarbon derivatives	1	2.8127021629679632e-5	gine2026
+massspecgym	OP only	unclassified	2091898	0.8535544196036572	gine2026
+massspecgym	OP only	Lipids and lipid-like molecules	204342	0.08337740043283684	gine2026
+massspecgym	OP only	Organoheterocyclic compounds	46652	0.019035354870720188	gine2026
+massspecgym	OP only	Benzenoids	30807	0.012570140133376421	gine2026
+massspecgym	OP only	Organic acids and derivatives	24722	0.010087285499312879	gine2026
+massspecgym	OP only	Phenylpropanoids and polyketides	16977	0.0069271032247324145	gine2026
+massspecgym	OP only	Organic oxygen compounds	16616	0.00677980486435494	gine2026
+massspecgym	OP only	Organic Polymers	6490	0.0026481062572017064	gine2026
+massspecgym	OP only	Organic nitrogen compounds	2909	0.0011869554857010423	gine2026
+massspecgym	OP only	Nucleosides, nucleotides, and analogues	2156	8.797098752737873e-4	gine2026
+massspecgym	OP only	Alkaloids and derivatives	1703	6.948728745785063e-4	gine2026
+massspecgym	OP only	Organosulfur compounds	1390	5.671598917581467e-4	gine2026
+massspecgym	OP only	Hydrocarbons	943	3.847710632575053e-4	gine2026
+massspecgym	OP only	Lignans, neolignans and related compounds	807	3.2927916017901033e-4	gine2026
+massspecgym	OP only	Mixed metal/non-metal compounds	766	3.1254998351564053e-4	gine2026
+massspecgym	OP only	Organohalogen compounds	439	1.7912459890778877e-4	gine2026
+massspecgym	OP only	Homogeneous non-metal compounds	385	1.5709104915603343e-4	gine2026
+massspecgym	OP only	Organic 1,3-dipolar compounds	197	8.038165372399634e-5	gine2026
+massspecgym	OP only	Homogeneous metal compounds	184	7.507728063561079e-5	gine2026
+massspecgym	OP only	Hydrocarbon derivatives	158	6.44685344588397e-5	gine2026
+massspecgym	OP only	Organometallic compounds	123	5.018752999010938e-5	gine2026
+massspecgym	OP only	Organic salts	48	1.9585377557115858e-5	gine2026
+massspecgym	OP only	Organophosphorus compounds	45	1.8361291459796116e-5	gine2026
+massspecgym	OP only	Acetylides	27	1.101677487587767e-5	gine2026
+massspecgym	OP only	Allenes	13	5.304373088385545e-6	gine2026
+massspecgym	OP only	Miscellaneous inorganic compounds	9	3.6722582919592233e-6	gine2026
+massspecgym	OP only	Inorganic salts	2	8.160573982131608e-7	gine2026
+massspecgym	shared	Organoheterocyclic compounds	4560	0.2718168812589413	gine2026
+massspecgym	shared	Benzenoids	2787	0.1661301859799714	gine2026
+massspecgym	shared	Lipids and lipid-like molecules	2284	0.13614687649022414	gine2026
+massspecgym	shared	Organic acids and derivatives	2192	0.1306628516928946	gine2026
+massspecgym	shared	Phenylpropanoids and polyketides	1946	0.11599904625655699	gine2026
+massspecgym	shared	unclassified	1217	0.07254411063423939	gine2026
+massspecgym	shared	Organic oxygen compounds	678	0.04041487839771102	gine2026
+massspecgym	shared	Alkaloids and derivatives	433	0.025810681926561756	gine2026
+massspecgym	shared	Nucleosides, nucleotides, and analogues	242	0.014425369575584168	gine2026
+massspecgym	shared	Organic nitrogen compounds	235	0.014008106819265618	gine2026
+massspecgym	shared	Lignans, neolignans and related compounds	92	0.005484024797329518	gine2026
+massspecgym	shared	Organosulfur compounds	74	0.00441106342393896	gine2026
+massspecgym	shared	Hydrocarbon derivatives	11	6.556986170720077e-4	gine2026
+massspecgym	shared	Organophosphorus compounds	8	4.768717215069146e-4	gine2026
+massspecgym	shared	Organic Polymers	6	3.57653791130186e-4	gine2026
+massspecgym	shared	Organometallic compounds	3	1.78826895565093e-4	gine2026
+massspecgym	shared	Organic 1,3-dipolar compounds	3	1.78826895565093e-4	gine2026
+massspecgym	shared	Hydrocarbons	2	1.1921793037672866e-4	gine2026
+massspecgym	shared	Organohalogen compounds	2	1.1921793037672866e-4	gine2026
+massspecgym	shared	Homogeneous non-metal compounds	1	5.960896518836433e-5	gine2026
+massspecgym	dataset only	Organoheterocyclic compounds	4466	0.36766279739853464	gine2026
+massspecgym	dataset only	Benzenoids	2107	0.17345846711122087	gine2026
+massspecgym	dataset only	Organic acids and derivatives	1683	0.1385527290689059	gine2026
+massspecgym	dataset only	Phenylpropanoids and polyketides	1228	0.10109492055651602	gine2026
+massspecgym	dataset only	Lipids and lipid-like molecules	933	0.07680908866386763	gine2026
+massspecgym	dataset only	unclassified	653	0.053758129579319996	gine2026
+massspecgym	dataset only	Organic oxygen compounds	364	0.029966246809911914	gine2026
+massspecgym	dataset only	Alkaloids and derivatives	289	0.023791882769408083	gine2026
+massspecgym	dataset only	Organic nitrogen compounds	202	0.016629620482423644	gine2026
+massspecgym	dataset only	Organosulfur compounds	107	0.008808759364452128	gine2026
+massspecgym	dataset only	Lignans, neolignans and related compounds	58	0.004774841524656293	gine2026
+massspecgym	dataset only	Nucleosides, nucleotides, and analogues	23	0.0018934716390878407	gine2026
+massspecgym	dataset only	Organic Polymers	15	0.0012348728081007657	gine2026
+massspecgym	dataset only	Hydrocarbon derivatives	12	9.878982464806125e-4	gine2026
+massspecgym	dataset only	Organophosphorus compounds	3	2.469745616201531e-4	gine2026
+massspecgym	dataset only	Organohalogen compounds	2	1.6464970774676875e-4	gine2026
+massspecgym	dataset only	Organometallic compounds	1	8.232485387338437e-5	gine2026
+massspecgym	dataset only	Organic 1,3-dipolar compounds	1	8.232485387338437e-5	gine2026
+gnpssynthesis	OP only	unclassified	2092963	0.8489237784387396	gine2026
+gnpssynthesis	OP only	Lipids and lipid-like molecules	206324	0.08368678742175303	gine2026
+gnpssynthesis	OP only	Organoheterocyclic compounds	51083	0.020719703775932078	gine2026
+gnpssynthesis	OP only	Benzenoids	33357	0.013529885849573563	gine2026
+gnpssynthesis	OP only	Organic acids and derivatives	25998	0.010545012210846704	gine2026
+gnpssynthesis	OP only	Phenylpropanoids and polyketides	18821	0.007633959336116079	gine2026
+gnpssynthesis	OP only	Organic oxygen compounds	17264	0.0070024267562142275	gine2026
+gnpssynthesis	OP only	Organic Polymers	6236	0.0025293751883544904	gine2026
+gnpssynthesis	OP only	Organic nitrogen compounds	3133	0.0012707717230780338	gine2026
+gnpssynthesis	OP only	Nucleosides, nucleotides, and analogues	2393	9.706213639724656e-4	gine2026
+gnpssynthesis	OP only	Alkaloids and derivatives	2128	8.631350867252014e-4	gine2026
+gnpssynthesis	OP only	Organosulfur compounds	1464	5.938109807169619e-4	gine2026
+gnpssynthesis	OP only	Hydrocarbons	944	3.8289451215629236e-4	gine2026
+gnpssynthesis	OP only	Lignans, neolignans and related compounds	899	3.6464212545392674e-4	gine2026
+gnpssynthesis	OP only	Mixed metal/non-metal compounds	766	3.1069618253360163e-4	gine2026
+gnpssynthesis	OP only	Organohalogen compounds	441	1.7887338968318318e-4	gine2026
+gnpssynthesis	OP only	Homogeneous non-metal compounds	386	1.565649170469585e-4	gine2026
+gnpssynthesis	OP only	Organic 1,3-dipolar compounds	200	8.112171867718058e-5	gine2026
+gnpssynthesis	OP only	Homogeneous metal compounds	184	7.463198118300614e-5	gine2026
+gnpssynthesis	OP only	Hydrocarbon derivatives	169	6.85478522822176e-5	gine2026
+gnpssynthesis	OP only	Organometallic compounds	126	5.1106682766623765e-5	gine2026
+gnpssynthesis	OP only	Organophosphorus compounds	53	2.1497255449452855e-5	gine2026
+gnpssynthesis	OP only	Organic salts	48	1.946921248252334e-5	gine2026
+gnpssynthesis	OP only	Acetylides	27	1.0951432021419379e-5	gine2026
+gnpssynthesis	OP only	Allenes	13	5.272911714016738e-6	gine2026
+gnpssynthesis	OP only	Miscellaneous inorganic compounds	9	3.6504773404731263e-6	gine2026
+gnpssynthesis	OP only	Inorganic salts	2	8.112171867718058e-7	gine2026
+gnpssynthesis	shared	Organic acids and derivatives	916	0.4254528564793312	gine2026
+gnpssynthesis	shared	Lipids and lipid-like molecules	302	0.14026939154667906	gine2026
+gnpssynthesis	shared	Organic Polymers	260	0.12076172782164422	gine2026
+gnpssynthesis	shared	Benzenoids	237	0.110078959591268	gine2026
+gnpssynthesis	shared	unclassified	152	0.07059916395726892	gine2026
+gnpssynthesis	shared	Organoheterocyclic compounds	129	0.05991639572689271	gine2026
+gnpssynthesis	shared	Phenylpropanoids and polyketides	102	0.04737575476079889	gine2026
+gnpssynthesis	shared	Organic oxygen compounds	30	0.013934045517882025	gine2026
+gnpssynthesis	shared	Organic nitrogen compounds	11	0.005109150023223409	gine2026
+gnpssynthesis	shared	Alkaloids and derivatives	8	0.0037157454714352067	gine2026
+gnpssynthesis	shared	Nucleosides, nucleotides, and analogues	5	0.0023223409196470044	gine2026
+gnpssynthesis	shared	Hydrocarbons	1	4.6446818392940084e-4	gine2026
+gnpssynthesis	dataset only	unclassified	74786	0.9250426737253544	gine2026
+gnpssynthesis	dataset only	Benzenoids	2559	0.03165277193676867	gine2026
+gnpssynthesis	dataset only	Organic acids and derivatives	1377	0.017032382554486306	gine2026
+gnpssynthesis	dataset only	Organoheterocyclic compounds	811	0.010031417757217425	gine2026
+gnpssynthesis	dataset only	Lipids and lipid-like molecules	753	0.009314004403433688	gine2026
+gnpssynthesis	dataset only	Phenylpropanoids and polyketides	349	0.004316849318457314	gine2026
+gnpssynthesis	dataset only	Organic nitrogen compounds	123	0.001521411077851718	gine2026
+gnpssynthesis	dataset only	Organic oxygen compounds	53	6.555673750092769e-4	gine2026
+gnpssynthesis	dataset only	Alkaloids and derivatives	30	3.710758726467605e-4	gine2026
+gnpssynthesis	dataset only	Nucleosides, nucleotides, and analogues	5	6.184597877446008e-5	gine2026

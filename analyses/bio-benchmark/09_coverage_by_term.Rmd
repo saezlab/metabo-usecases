@@ -1,0 +1,277 @@
+---
+title: "Bio-benchmark 09: coverage by organism, sample and study"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+Step 05 gives one coverage per dataset. That hides differences: which
+organisms, tissues or studies are well covered by OmniPath Metabo (OP), and
+which are not? Here the structure coverage is split by every term that a
+dataset states.
+
+- The unit is the first InChIKey block. A compound found in several organisms
+  counts for each of them, so the terms must not be added up.
+- Terms with fewer than 20 compounds are left out: their shares say little.
+- `with_knowledge` is the share of the matched compounds with at least one kind
+  of biological knowledge (step 06).
+
+This differs from step 08, which asks if OP *states* the same organism or
+tissue. Here only the structure counts.
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(ggplot2)
+library(omnipath.client)
+
+source(here::here("analyses", "bio-benchmark", "R", "release.R"))
+source(here::here("analyses", "bio-benchmark", "R", "datasets.R"))
+settings <- analysis_settings()
+registry <- dataset_registry(settings)
+con <- open_release(settings)
+create_dataset_views(con, settings, registry$dataset)
+build <- settings$paths$build
+if (!all(file.exists(file.path(build, c("match.parquet", "knowledge.parquet"))))) stop("Run steps 05 and 06 first")
+invisible(DBI::dbExecute(con, sprintf("
+    CREATE TEMP TABLE compound AS
+    SELECT m.dataset, m.key, m.block1, m.outcome <> 'Not in OP' AS in_op,
+           m.outcome IN ('Exact', 'Same stereochemistry') AS same_stereochemistry, coalesce(k.kinds, 0) AS kinds
+    FROM read_parquet('%s/match.parquet') m LEFT JOIN read_parquet('%s/knowledge.parquet') k USING (dataset, block1)
+", build, build)))
+smallest <- 20
+```
+
+MassBank Human writes one sample in several ways ("Serum", "blood serum").
+`config/sample_types.tsv` merges the spellings.
+
+```{r terms}
+sample_types <- readr::read_tsv(file.path(settings$paths$analysis, "config", "sample_types.tsv"), show_col_types = FALSE)
+DBI::dbWriteTable(con, "sample_type", sample_types, temporary = TRUE)
+all_terms <- op_sql(con, "
+    WITH stated AS (
+        SELECT DISTINCT c.dataset, c.field, coalesce(s.sample, c.term) AS term, p.block1, p.in_op, p.same_stereochemistry, p.kinds
+        FROM stated_context c JOIN compound p ON p.dataset = c.dataset AND p.key = c.inchikey
+        LEFT JOIN sample_type s ON s.dataset = c.dataset AND s.term = c.term AND c.field = 'sample_type'
+        WHERE c.dataset IN ('massbankhuman', 'lotus', 'bloodexposome') AND c.field NOT IN ('organism', 'ncbi_taxon', 'study')
+          AND NOT (c.dataset = 'bloodexposome' AND c.field = 'sample_type')
+    ),
+    -- a compound with several stereoisomers counts once, with its best match
+    one AS (SELECT dataset, field, term, block1, bool_or(in_op) AS in_op, bool_or(same_stereochemistry) AS same,
+                   max(kinds) AS kinds FROM stated GROUP BY ALL)
+    SELECT dataset, field, term, count(*) AS compounds, count(*) FILTER (in_op) AS in_op,
+           count(*) FILTER (same) AS same_stereochemistry, count(*) FILTER (in_op AND kinds > 0) AS with_knowledge
+    FROM one GROUP BY ALL
+") |>
+    mutate(share_in_op = in_op / compounds, share_same_stereochemistry = same_stereochemistry / compounds,
+           share_with_knowledge = with_knowledge / in_op)
+unmapped <- op_sql(con, "SELECT DISTINCT term FROM stated_context WHERE dataset = 'massbankhuman' AND field = 'sample_type'")$term
+stopifnot(all(unmapped %in% sample_types$term))
+coverage_by_term <- all_terms |>
+    filter(compounds >= smallest) |>
+    arrange(match(dataset, registry$dataset), field, desc(compounds), term)
+summarise(all_terms, terms = n(), shown = sum(compounds >= smallest), median_share = median(share_in_op[compounds >= smallest]),
+          .by = c(dataset, field))
+```
+
+## Samples and evidence
+
+```{r samples-plot, fig.width = 8, fig.height = 4.5}
+# Same form for every split: share in OP as a point, compounds as text.
+term_plot <- function(data, title, colour = NULL) {
+    ggplot(data, aes(share_in_op, term)) +
+        geom_segment(aes(x = 0, xend = share_in_op, yend = term), colour = "grey80") +
+        geom_point(aes(colour = {{ colour }}), size = 2.6) +
+        geom_text(aes(x = 1.03, label = scales::label_comma()(compounds)), hjust = 0, size = 2.7, colour = "grey30") +
+        scale_x_continuous(labels = scales::percent, limits = c(0, 1.14), breaks = seq(0, 1, 0.25)) +
+        labs(x = "Share of the compounds in OP", y = NULL, colour = NULL, title = title, caption = "Right: compounds.") +
+        theme_bw() + theme(plot.title.position = "plot")
+}
+sample_plot <- coverage_by_term |>
+    filter(dataset %in% c("massbankhuman", "bloodexposome")) |>
+    mutate(term = reorder(term, share_in_op), dataset = registry$title[match(dataset, registry$dataset)]) |>
+    term_plot("Coverage by sample type and by evidence", dataset) +
+    facet_grid(dataset ~ ., scales = "free_y", space = "free_y", labeller = label_wrap_gen(10)) +
+    theme(strip.text.y = element_text(angle = 0)) +
+    scale_colour_manual(values = c("#006384", "#c8553d"), guide = "none")
+sample_plot
+ggsave(file.path(settings$paths$figures, "coverage_by_sample.png"), sample_plot, width = 8, height = 4.5, dpi = 200)
+```
+
+## Organisms (LOTUS)
+
+```{r lineage}
+# The broad group of every term, from the lineage that LOTUS gives. A name used
+# in two lineages (a genus of plants and of animals) takes the more frequent.
+lineage <- op_sql(con, sprintf("
+    WITH l AS (
+        SELECT *, CASE WHEN kingdom = 'Archaeplastida' THEN 'Plants and algae' WHEN kingdom = 'Fungi' THEN 'Fungi'
+                       WHEN kingdom = 'Metazoa' THEN 'Animals' WHEN domain = 'Bacteria' THEN 'Bacteria'
+                       WHEN domain = 'Archaea' THEN 'Archaea' ELSE 'Other' END AS \"group\"
+        FROM read_parquet('%s/lotus/lineage.parquet')
+    ),
+    long AS (UNPIVOT l ON domain, kingdom, phylum, class, genus, species INTO NAME rank VALUE term)
+    SELECT rank, term, \"group\", count(*) AS n FROM long GROUP BY ALL
+", build)) |>
+    slice_max(n, n = 1, by = c(rank, term), with_ties = FALSE) |> select(-n) |>
+    # these ranks are wider than one group
+    filter(rank != "domain")
+```
+
+```{r phylum-plot, fig.width = 9, fig.height = 8}
+group_colours <- c("Plants and algae" = "#5b8c5a", "Fungi" = "#b86b2b", "Animals" = "#c8553d", "Bacteria" = "#4a9ab5",
+                   "Archaea" = "#8d6a9f", "Other" = "#8f8f8f")
+rank_plot <- coverage_by_term |>
+    filter(dataset == "lotus", field == "phylum") |>
+    left_join(distinct(lineage, rank, term, group) |> filter(rank == "phylum"), by = "term") |>
+    mutate(term = reorder(term, share_in_op)) |>
+    term_plot("LOTUS: coverage by phylum", group) + scale_colour_manual(values = group_colours)
+rank_plot
+ggsave(file.path(settings$paths$figures, "coverage_by_phylum.png"), rank_plot, width = 9, height = 6.5, dpi = 200)
+```
+
+The species with the most compounds:
+
+```{r species-plot, fig.width = 9, fig.height = 9}
+species_plot <- coverage_by_term |>
+    filter(dataset == "lotus", field == "species") |>
+    slice_max(compounds, n = 45, with_ties = FALSE) |>
+    left_join(filter(lineage, rank == "species"), by = "term") |>
+    mutate(term = reorder(term, share_in_op)) |>
+    term_plot("LOTUS: coverage of the 45 species with most compounds", group) + scale_colour_manual(values = group_colours)
+species_plot
+ggsave(file.path(settings$paths$figures, "coverage_by_species.png"), species_plot, width = 9, height = 9, dpi = 200)
+```
+
+Within one group the species differ widely. The distribution over all species
+with at least `r smallest` compounds:
+
+```{r species-distribution, fig.width = 8, fig.height = 4}
+species_spread <- coverage_by_term |>
+    filter(dataset == "lotus", field == "species") |>
+    left_join(filter(lineage, rank == "species"), by = "term")
+spread_plot <- species_spread |>
+    mutate(group = reorder(paste0(group, " (", ave(share_in_op, group, FUN = length), ")"), share_in_op, median),
+           base = sub(" \\(.*$", "", group)) |>
+    ggplot(aes(share_in_op, group, fill = base)) +
+    geom_boxplot(outlier.size = 0.5, alpha = 0.8) +
+    scale_x_continuous(labels = scales::percent, limits = c(0, 1)) + scale_fill_manual(values = group_colours, guide = "none") +
+    labs(x = "Share of a species' compounds in OP", y = NULL, title = "LOTUS: coverage per species", caption = "In brackets: species.") +
+    theme_bw()
+spread_plot
+ggsave(file.path(settings$paths$figures, "coverage_species_spread.png"), spread_plot, width = 8, height = 3.5, dpi = 200)
+```
+
+## Studies
+
+One coverage per study for the two datasets made of studies: MassBank Human
+(one mzTab-M file each) and the Blood Exposome, whose detected compounds come
+from Workbench studies and from metabolomics papers.
+
+The Blood Exposome matches almost all *structures* of these studies. RefMet,
+which is in OP, does not explain this: without it 99% or more would still match.
+But the
+studies also list names without a structure, mostly lipids given as sum
+compositions, and those cannot be matched at all. Both shares are shown:
+
+- **of the structures**: compounds in OP among those with an InChIKey;
+- **of all names**: the same compounds among all names the study lists.
+
+```{r studies}
+study_coverage <- op_sql(con, sprintf("
+    WITH op AS (SELECT DISTINCT group_connectivity AS block1 FROM entity WHERE entity_type = 'chemical_entity'),
+    blood AS (
+        SELECT evidence AS source, study, name, left(inchikey, 14) AS block1, op.block1 IS NOT NULL AS in_op
+        FROM read_parquet('%s/bloodexposome/study_names.parquet') n LEFT JOIN op ON op.block1 = left(n.inchikey, 14)
+    )
+    SELECT 'bloodexposome' AS dataset, source, study, count(DISTINCT name) AS names,
+           count(DISTINCT name) FILTER (block1 IS NOT NULL) AS names_with_structure,
+           count(DISTINCT name) FILTER (in_op) AS names_in_op,
+           count(DISTINCT block1) AS compounds, count(DISTINCT block1) FILTER (in_op) AS in_op
+    FROM blood GROUP BY ALL
+    UNION ALL BY NAME
+    SELECT 'massbankhuman' AS dataset, 'MassBank Human' AS source, c.term AS study, count(DISTINCT p.block1) AS compounds,
+           count(DISTINCT p.block1) FILTER (p.in_op) AS in_op
+    FROM stated_context c JOIN compound p ON p.dataset = c.dataset AND p.key = c.inchikey
+    WHERE c.dataset = 'massbankhuman' AND c.field = 'study' GROUP BY ALL
+", build)) |>
+    mutate(share_of_structures = ifelse(compounds > 0, in_op / compounds, NA), share_of_names = names_in_op / names) |>
+    arrange(dataset, source, study)
+study_summary <- study_coverage |>
+    summarise(studies = n(), with_enough_structures = sum(compounds >= smallest),
+              median_of_structures = median(share_of_structures[compounds >= smallest]),
+              lowest_of_structures = min(share_of_structures[compounds >= smallest]),
+              median_of_names = median(share_of_names[names >= smallest]),
+              studies_below_half_of_names = mean(share_of_names[names >= smallest] < 0.5), .by = c(dataset, source))
+study_summary
+```
+
+```{r study-plot, fig.width = 9, fig.height = 4}
+study_plot <- study_coverage |>
+    tidyr::pivot_longer(c(share_of_structures, share_of_names), names_to = "measure", values_to = "share") |>
+    filter(!is.na(share), ifelse(measure == "share_of_structures", compounds, names) >= smallest) |>
+    mutate(measure = ifelse(measure == "share_of_structures", "of the structures", "of all names")) |>
+    ggplot(aes(share, source, colour = measure)) +
+    geom_boxplot(outlier.shape = NA, width = 0.6, position = position_dodge(0.75)) +
+    geom_point(position = position_jitterdodge(jitter.width = 0.18, dodge.width = 0.75, seed = 1), size = 0.7, alpha = 0.4) +
+    scale_x_continuous(labels = scales::percent, limits = c(0, 1)) +
+    scale_colour_manual(values = c("of the structures" = "#006384", "of all names" = "#c8553d")) +
+    labs(x = "Share of a study's compounds in OP", y = NULL, colour = NULL, title = "Coverage per study",
+         caption = sprintf("One point per study with at least %d compounds or names. MassBank Human records always have a structure.", smallest)) +
+    theme_bw() + theme(plot.title.position = "plot")
+study_plot
+ggsave(file.path(settings$paths$figures, "coverage_by_study.png"), study_plot, width = 9, height = 4, dpi = 200)
+```
+
+## Organisms and tissues of the names sets
+
+Workbench and MoTrPAC give names. A name with a structure in RefMet is nearly
+always in OP, because OP contains RefMet, so the structure coverage would be
+circular. What the terms do show is **how much of an organism's or tissue's
+names can be used at all**, that is, how many lead to a structure in OP.
+
+```{r names}
+usable_names <- op_sql(con, sprintf("
+    WITH c AS (
+        SELECT 'workbench' AS dataset, * FROM read_parquet('%s/workbench/context_name.parquet')
+        UNION ALL SELECT 'motrpac', * FROM read_parquet('%s/motrpac/context_name.parquet')
+    )
+    SELECT c.dataset, c.field, c.term, count(*) AS names, count(t.key) AS with_structure,
+           count(*) FILTER (p.in_op) AS in_op
+    FROM c JOIN structure t ON t.dataset = c.dataset AND t.s = c.s
+    LEFT JOIN compound p ON p.dataset = c.dataset AND p.key = t.key
+    WHERE t.name IS NOT NULL GROUP BY ALL
+", build, build)) |>
+    filter(names >= smallest) |>
+    mutate(share_in_op = in_op / names) |> arrange(match(dataset, registry$dataset), field, desc(names), term)
+usable_names |> slice_max(names, n = 12, by = c(dataset, field))
+```
+
+## Checks
+
+```{r checks}
+by_group <- readr::read_tsv(file.path(settings$paths$derived, "match_groups.tsv"), show_col_types = FALSE)
+same <- inner_join(by_group, all_terms, by = c("dataset", "field", "term"), suffix = c("_step05", ""))
+stopifnot(
+    nrow(filter(same, field == "evidence")) == 3,
+    same$first_blocks[same$field %in% c("evidence", "domain", "kingdom")] ==
+        same$compounds[same$field %in% c("evidence", "domain", "kingdom")],
+    same$in_op_step05[same$field %in% c("evidence", "domain", "kingdom")] ==
+        same$in_op[same$field %in% c("evidence", "domain", "kingdom")],
+    all_terms$same_stereochemistry <= all_terms$in_op, usable_names$in_op <= usable_names$with_structure,
+    na.omit(study_coverage$names_in_op <= study_coverage$names_with_structure),
+    !anyNA(species_spread$group), !anyDuplicated(coverage_by_term[c("dataset", "field", "term")])
+)
+```
+
+## Results
+
+```{r write}
+coverage_by_term <- coverage_by_term |>
+    left_join(transmute(lineage, dataset = "lotus", field = rank, term, group), by = c("dataset", "field", "term"))
+list(coverage_by_term = coverage_by_term, coverage_by_study = study_coverage, coverage_study_summary = study_summary,
+     coverage_usable_names = usable_names) |>
+    purrr::iwalk(\(table, name) readr::write_tsv(table, file.path(settings$paths$derived, paste0(name, ".tsv"))))
+DBI::dbDisconnect(con)
+sessionInfo()
+```

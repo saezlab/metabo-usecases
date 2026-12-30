@@ -1,0 +1,4 @@
+dataset	source	studies	with_enough_structures	median_of_structures	lowest_of_structures	median_of_names	studies_below_half_of_names
+bloodexposome	PMC metabolomics papers	200	197	0.996415770609319	0.9857142857142858	0.8741418764302059	0.015228426395939087
+bloodexposome	Workbench blood studies	379	276	1	0.7611940298507462	0.7156862745098039	0.32087227414330216
+massbankhuman	MassBank Human	69	58	0.9271827500883705	0.765625	NA	NA

@@ -6,11 +6,11 @@ measured against published datasets. It continues the coverage benchmark of
 which matched eight datasets by structure. This analysis adds the other
 prior knowledge of the release: pathway, organism, tissue, disease and more.
 
-**Status (2026-12-30):** steps 01 to 06 and 08 run on beauty against release
-`2026.12.01` through `omnipath.client`. Step 07 (chemical classes) waits for
-a decision. Step 08 is provisional until `config/context_map.tsv` is reviewed.
-The plan is in [`docs/analysis_plan.md`](docs/analysis_plan.md), the decisions
-in [`docs/decision_log.md`](docs/decision_log.md).
+**Status (2026-12-30):** steps 01 to 09 run on beauty against release
+`2026.12.01` through `omnipath.client`. The source of the chemical classes in
+step 07 is open to change (decision D9). The plan is in
+[`docs/analysis_plan.md`](docs/analysis_plan.md), the decisions in
+[`docs/decision_log.md`](docs/decision_log.md).
 
 ## Steps
 
@@ -22,11 +22,12 @@ in [`docs/decision_log.md`](docs/decision_log.md).
 | 04 | `04_inchikey_translation.Rmd`: from the published structure to an InChIKey | `translation*.tsv` |
 | 05 | `05_structure_matching.Rmd`: which structures OP holds, and at which level | `match_*.tsv` |
 | 06 | `06_knowledge_and_stereo.Rmd`: what OP knows about them, entities per compound | `knowledge_*.tsv`, `entities_*.tsv` |
-| 07 | not built: chemical classes and the three-way split | |
+| 07 | `07_chemical_classes.Rmd`: shared, dataset only, OP only, and their ClassyFire classes (source open to change) | `set_sizes.tsv`, `class_*.tsv` |
 | 08 | `08_context_agreement.Rmd`: do organism, biofluid and tissue agree? | `context_agreement.tsv`, `context_groups.tsv`, `context_mapped.tsv`, `context_blood_evidence.tsv`, `context_food*.tsv` |
+| 09 | `09_coverage_by_term.Rmd`: structure coverage by organism, sample type and study | `coverage_*.tsv` |
 
-Steps 01 and 02 stand alone. Steps 03 to 08 read the tables of
-`prepare_datasets.py`; 06 and 08 also need step 05. Chemical class, structural
+Steps 01 and 02 stand alone. Steps 03 to 09 read the tables of
+`prepare_datasets.py`; 06 to 09 also need step 05, and 09 needs 06. Chemical class, structural
 specificity and metabolic domain are computed in `analyses/database-content/`
 (release `2026.11.27`) and not repeated here.
 
@@ -39,6 +40,7 @@ specificity and metabolic domain are computed in `analyses/database-content/`
   not as tissue.
 - `config/datasets.yml`: the datasets, their versions, licences and checksums.
 - `config/context_map.tsv`: dataset term to OP term, written by hand.
+- `config/sample_types.tsv`: spellings of one sample type in MassBank Human.
 
 ## Reading the numbers
 

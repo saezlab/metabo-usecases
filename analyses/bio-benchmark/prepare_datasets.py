@@ -11,7 +11,14 @@ The tables go to build/bio-benchmark/<dataset>/ (gitignored, compound level):
 - structures.parquet: one row for each distinct structure as written, with
   the InChIKey and the route that led to it.
 - context.parquet: what the dataset states about a key (organism, tissue,
-  sample type), as written: `inchikey`, `field`, `term`.
+  sample type, study), as written: `inchikey`, `field`, `term`.
+- context_name.parquet (names sets only): the same for every name, with or
+  without a key: `s`, `field`, `term`.
+
+Two more tables: lotus/lineage.parquet (the ranks above each species) and
+bloodexposome/study_names.parquet (every name that a study lists, also those
+without a structure). `convert gine2026` writes the ClassyFire classes to
+classes/gine2026.parquet.
 
 One rule turns every structure into a key: a full InChIKey is kept as given,
 else the InChI is hashed, else the SMILES is converted, else the name is
@@ -205,7 +212,7 @@ def translate(row: tuple[str | None, str | None, str | None]) -> dict:
 
     from rdkit import RDLogger
 
-    RDLogger.DisableLog('*')
+    RDLogger.DisableLog('rdApp.*')
     given, inchi, smiles = row
     full = given if given and FULL_KEY.fullmatch(given) else None
     computed, route, used = None, None, None
@@ -429,6 +436,8 @@ def massbankhuman(folder: Path) -> Tables:
 
                 stated.append((record, 'sample_type', next(iter(types))))
 
+            stated.append((record, 'study', accession))
+
             if human:
 
                 stated.append((record, 'organism', 'Homo sapiens'))
@@ -472,6 +481,9 @@ def lotus(folder: Path) -> Tables:
             ('09', 'species'),
         )
     }
+    lineage = pd.DataFrame(ranks).dropna(subset = 'species').drop_duplicates()
+    BUILD.joinpath('lotus').mkdir(parents = True, exist_ok = True)
+    lineage.to_parquet(BUILD / 'lotus' / 'lineage.parquet')
     stated = context(
         records['record'],
         organism = frame['organism_name'],
@@ -495,7 +507,7 @@ def bloodexposome(folder: Path) -> Tables:
     )
     # Titles with a comma are not quoted in the Workbench table, and the
     # study id anchors the row.
-    row = re.compile(r'^.*,(\d+|NA|),([^,]*),ST\d+,.*$')
+    row = re.compile(r'^(.*),(\d+|NA|),([^,]*),(ST\d+),.*$')
     lines = (folder / 'metabolomics_wb_blood_july_2023.csv').read_text(
         encoding = 'utf-8',
     ).splitlines()[1:]
@@ -507,8 +519,8 @@ def bloodexposome(folder: Path) -> Tables:
     )
     groups = {
         'Workbench blood studies': (
-            {m[1] for m in found if m[1].isdigit()},
-            {k[0] for m in found if (k := FULL_KEY.search(m[2]))},
+            {m[2] for m in found if m[2].isdigit()},
+            {k[0] for m in found if (k := FULL_KEY.search(m[3]))},
         ),
         'PMC metabolomics papers': (
             set(pmc['CID'].dropna()),
@@ -526,6 +538,34 @@ def bloodexposome(folder: Path) -> Tables:
         name: frame['CID'].isin(cids) | frame['InChIKey'].isin(keys)
         for name, (cids, keys) in groups.items()
     }
+    # Every name of every study. The key is the one given, else the one of the
+    # CID in the chemicals table; many lipid names have neither.
+    names = pd.concat(
+        [
+            pd.DataFrame(
+                [(m[4], m[1].strip('"'), m[2], m[3]) for m in found],
+                columns = ['study', 'name', 'cid', 'inchikey'],
+            ).assign(evidence = 'Workbench blood studies'),
+            pmc.rename(columns = {
+                'PMCID': 'study',
+                'Title': 'name',
+                'CID': 'cid',
+                'InChIKey': 'inchikey',
+            })[['study', 'name', 'cid', 'inchikey']].assign(
+                evidence = 'PMC metabolomics papers',
+            ),
+        ],
+        ignore_index = True,
+    )
+    given = names['inchikey'].str.extract(f'({FULL_KEY.pattern})')[0]
+    by_cid = names['cid'].map(
+        frame.drop_duplicates('CID').set_index('CID')['InChIKey'],
+    )
+    names['inchikey'] = given.where(given.notna(), by_cid)
+    BUILD.joinpath('bloodexposome').mkdir(parents = True, exist_ok = True)
+    names.drop(columns = 'cid').drop_duplicates().to_parquet(
+        BUILD / 'bloodexposome' / 'study_names.parquet',
+    )
     neither = ~pd.concat(detected.values(), axis = 1).any(axis = 1)
     stated = pd.concat([
         context(records['record'], sample_type = 'blood'),
@@ -780,6 +820,16 @@ def convert(dataset: str, spec: dict) -> None:
 
         raise ValueError(f'{dataset}: the join to structures added rows')
 
+    folder = BUILD / dataset
+    folder.mkdir(parents = True, exist_ok = True)
+
+    if by_name:
+
+        main_records = records.loc[records['main'], ['record', 's']]
+        stated.merge(main_records, on = 'record')[
+            ['s', 'field', 'term']
+        ].drop_duplicates().to_parquet(folder / 'context_name.parquet')
+
     keyed = records.loc[records['main'], ['record', 's']].merge(
         structures[['s', 'key']].dropna(),
         on = 's',
@@ -792,8 +842,6 @@ def convert(dataset: str, spec: dict) -> None:
         .astype(str)
     )
 
-    folder = BUILD / dataset
-    folder.mkdir(parents = True, exist_ok = True)
     drop = [c for c in STRUCTURE if c in records]
     records.drop(columns = drop).to_parquet(folder / 'records.parquet')
     structures.to_parquet(folder / 'structures.parquet')
@@ -821,6 +869,68 @@ def convert(dataset: str, spec: dict) -> None:
     )
 
 
+def gine2026(spec: dict) -> None:
+    """
+    ClassyFire classes of Giné et al. 2026, one row for each first block.
+
+    Some organic compounds carry an inorganic class, for example alkaloids as
+    "Homogeneous non-metal compounds". A structure with a carbon-carbon bond
+    in the kingdom "Inorganic compounds" is flagged `implausible`; the class
+    stays as published.
+    """
+
+    from rdkit import Chem, RDLogger
+
+    RDLogger.DisableLog('rdApp.*')
+    check_raw('gine2026', spec)
+    folder = RAW / 'gine2026'
+    ranks = ['kingdom', 'superclass', 'class', 'subclass', 'direct_parent']
+    # SMILES hold line breaks, so the files need a real CSV reader.
+    frames = [
+        pd.read_csv(
+            folder / f'{name}_database_classyfire.csv',
+            dtype = str,
+            usecols = [block, 'smiles', *ranks],
+        ).rename(columns = {block: 'block1'})
+        for name, block in (
+            ('structure', 'inchikey_14chr'),
+            ('spectra', 'InChIKey'),
+        )
+    ]
+    frame = pd.concat(frames, ignore_index = True)
+    frame = frame[
+        frame['block1'].fillna('').str.fullmatch(FIRST_BLOCK.pattern)
+        & frame['superclass'].notna()
+    ].drop_duplicates('block1')
+    bond = Chem.MolFromSmarts('[#6]~[#6]')
+
+    def has_carbon_bond(smiles: Any) -> bool:
+
+        if not isinstance(smiles, str):
+
+            return False
+
+        # Only the bonds matter, so odd valences need no check.
+        mol = Chem.MolFromSmiles(smiles, sanitize = False)
+
+        return mol is not None and mol.HasSubstructMatch(bond)
+
+    inorganic = frame['kingdom'] == 'Inorganic compounds'
+    frame['implausible'] = False
+    frame.loc[inorganic, 'implausible'] = [
+        has_carbon_bond(s) for s in frame.loc[inorganic, 'smiles']
+    ]
+    (BUILD / 'classes').mkdir(parents = True, exist_ok = True)
+    frame.drop(columns = 'smiles').to_parquet(
+        BUILD / 'classes' / 'gine2026.parquet',
+    )
+    log.info(
+        'gine2026: %d first blocks with a class, %d implausible',
+        len(frame),
+        frame['implausible'].sum(),
+    )
+
+
 def main() -> None:
 
     registry = yaml.safe_load(CONFIG.read_text())
@@ -839,6 +949,10 @@ def main() -> None:
         if args.command == 'fetch':
 
             fetch(name, registry[name])
+
+        elif name == 'gine2026':
+
+            gine2026(registry[name])
 
         elif registry[name]['set'] != 'lookup':
 

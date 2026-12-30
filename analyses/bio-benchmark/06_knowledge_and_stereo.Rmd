@@ -122,6 +122,15 @@ kinds_plot
 ggsave(file.path(settings$paths$figures, "knowledge_per_compound.png"), kinds_plot, width = 9, height = 4.5, dpi = 200)
 ```
 
+Step 09 uses the number of kinds per compound, so it is kept in `build/`.
+
+```{r export}
+invisible(DBI::dbExecute(con, sprintf("
+    COPY (SELECT dataset, s.block1, count(DISTINCT kind) AS kinds
+          FROM skeleton s LEFT JOIN (SELECT * FROM skeleton_kind WHERE scope = 'any stereoisomer') k USING (dataset, block1)
+          WHERE dataset <> 'op' GROUP BY ALL) TO '%s' (FORMAT parquet)", file.path(settings$paths$build, "knowledge.parquet"))))
+```
+
 ## Which kinds
 
 ```{r by-kind}

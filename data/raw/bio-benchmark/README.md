@@ -16,6 +16,7 @@ no licence or one that does not allow it. Versions, URLs and checksums are in
 | `gnpssynthesis/` | <https://external.gnps2.org/processed_gnps_library/> | not stated | `fetch` |
 | `motrpac/` | <https://github.com/MoTrPAC/MotrpacRatTraining6moData> | CC BY 4.0 | `fetch` |
 | `refmet/` | <https://www.metabolomicsworkbench.org/databases/refmet/> | not stated | `fetch`; the table grows, so a new download fails the checksum |
+| `gine2026/` | <https://zenodo.org/records/24780280> (ClassyFire classes, step 07) | CC BY 4.0 | `fetch` |
 | `massbankhuman/` | <https://github.com/Shin-MassBank/MassBank-Human>, commit `34f740e` | CC BY-NC-SA 4.0 | by hand: folder `mzTab-M`, one subfolder `HSA*` per dataset |
 | `workbench/` | <https://www.metabolomicsworkbench.org/rest/> | per study | by hand, see below |
 

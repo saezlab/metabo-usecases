@@ -3,10 +3,11 @@
 How each dataset is matched to OmniPath Metabo (OP) by structure and by
 biological context, and where the work goes in this repository.
 
-**Status (2026-12-30): steps 03 to 06 and 08 are built and run.** Step 07
-waits for the source of the classes. Numbers marked *pilot* come from a quick
-check that ranked the datasets; the results of the steps replace them.
-Decisions are in `decision_log.md`.
+**Status (2026-12-30): steps 03 to 09 are built and run.** The class source of
+step 07 is open to change (D9). Step 09, coverage by organism, sample type and
+study, was added after the first results (D11). Numbers marked *pilot* come
+from a quick check that ranked the datasets; the results of the steps replace
+them. Decisions are in `decision_log.md`.
 
 ## 1. Questions
 
@@ -188,7 +189,7 @@ lipids by notation is a possible extension, not part of this plan.
 
 - Three sets per dataset: OP only, shared, dataset only, by first block.
 - ClassyFire superclass and class for each set, all from **one** source, so
-  that the sets can be compared (open point O1). Compounds without a class are
+  that the sets can be compared (decision D9, open to change). Compounds without a class are
   shown as "unclassified", never dropped.
 - OP is about 1,000 times larger than MassBank Human, so the Venn diagram
   uses fixed circles with counts, next to a bar chart of class shares.
@@ -203,8 +204,8 @@ lipids by notation is a possible extension, not part of this plan.
 | MoTrPAC and Workbench tissue | Tissue terms (32, all from HMDB) | By UBERON id |
 | Blood Exposome | Blood | Fixed |
 
-The mapping is a hand-written table, `config/context_map.tsv`. The first run
-used it before its review (O3). HMDB's "All Tissues" is counted on its own.
+The mapping is a hand-written table, `config/context_map.tsv`. It was
+reviewed on 2026-12-30 (D10). HMDB's "All Tissues" is counted on its own.
 
 Each matched compound falls into one group: OP has the **same** term, OP has
 **another** term of that kind, or OP has **nothing** of that kind.
@@ -277,7 +278,7 @@ figures/dataset-coverage/             figure: build.R, caption.tex, README,
 
 ## 9. Source of the ClassyFire classes
 
-Open (O1). *Proposal:* the table of Giné et al. (Zenodo 24780280, CC BY 4.0)
+Decided for now, open to change (D9): the table of Giné et al. (Zenodo 24780280, CC BY 4.0)
 for all three sets, with the limits below. The earlier rule was "classes from
 OP only".
 
@@ -314,7 +315,7 @@ classified part, and the unclassified share is stated.
 
 ## 10. Order of work
 
-1. Settle the source of the classes (O1, needed for step 07 only).
+1. Settle the final source of the classes (D9; step 07 uses the table of Giné et al. for now).
 2. Steps 03 to 05 for MassBank Human alone, then review: small, known, and
    comparable with the earlier result.
 3. Steps 03 to 05 for the other five datasets of the first set.

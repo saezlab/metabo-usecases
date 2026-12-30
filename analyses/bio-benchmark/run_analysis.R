@@ -6,8 +6,9 @@
 #   Rscript analyses/bio-benchmark/run_analysis.R        # all steps
 #   Rscript analyses/bio-benchmark/run_analysis.R 02     # one step
 #
-# Steps 03 to 08 read the tables of prepare_datasets.py. Steps 06 and 08 also
-# read build/bio-benchmark/match.parquet, written by step 05.
+# Steps 03 to 09 read the tables of prepare_datasets.py. Steps 06 to 09 also
+# read build/bio-benchmark/match.parquet, written by step 05, and step 09
+# reads knowledge.parquet, written by step 06.
 
 steps <- c(
     "01" = "01_database_content.Rmd",
@@ -16,8 +17,9 @@ steps <- c(
     "04" = "04_inchikey_translation.Rmd",
     "05" = "05_structure_matching.Rmd",
     "06" = "06_knowledge_and_stereo.Rmd",
-    # 07 (chemical classes) waits for the source of the classes (docs/decision_log.md, O1)
-    "08" = "08_context_agreement.Rmd"
+    "07" = "07_chemical_classes.Rmd",
+    "08" = "08_context_agreement.Rmd",
+    "09" = "09_coverage_by_term.Rmd"
 )
 
 analysis_dir <- here::here("analyses", "bio-benchmark")

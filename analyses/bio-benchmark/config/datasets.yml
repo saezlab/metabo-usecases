@@ -138,3 +138,19 @@ refmet:
     - name: refmet.csv
       url: https://www.metabolomicsworkbench.org/databases/refmet/refmet_download.php
       sha256: d362722f748ac72ddd99986468f776fff81f6d4e569846294c7c442a923981b8
+
+# Not a dataset: ClassyFire classes for step 07 (open to change, see
+# docs/decision_log.md D9). `class_source` in config.yml names the source.
+gine2026:
+  title: ClassyFire classes of Giné et al. 2026
+  set: lookup
+  source: https://zenodo.org/records/24780280
+  version: Zenodo record 24780280
+  license: CC BY 4.0
+  files:
+    - name: structure_database_classyfire.csv
+      url: https://zenodo.org/records/24780280/files/structure_database_classyfire.csv?download=1
+      md5: 416df5b09e560c9c7f8cc7f753d5f909
+    - name: spectra_database_classyfire.csv
+      url: https://zenodo.org/records/24780280/files/spectra_database_classyfire.csv?download=1
+      md5: 3fb28c5ef7c4015d17e696ae4bd9a623

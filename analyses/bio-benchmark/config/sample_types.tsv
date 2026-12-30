@@ -1,0 +1,19 @@
+dataset	term	sample
+massbankhuman	Plasma	plasma
+massbankhuman	blood plasma	plasma
+massbankhuman	Blood (plasma)	plasma
+massbankhuman	Serum	serum
+massbankhuman	serum	serum
+massbankhuman	blood serum	serum
+massbankhuman	Blood (serum)	serum
+massbankhuman	Blood, Blood plasma, erythrocyte	blood
+massbankhuman	Feces	feces
+massbankhuman	Cell	cells
+massbankhuman	Cultured cells	cells
+massbankhuman	Medium	cell culture medium
+massbankhuman	Semen	semen
+massbankhuman	Seminal plasma	seminal plasma
+massbankhuman	Heart	heart
+massbankhuman	Placenta	placenta
+massbankhuman	Gingiva	gingiva
+massbankhuman	nasal mucosa	nasal mucosa

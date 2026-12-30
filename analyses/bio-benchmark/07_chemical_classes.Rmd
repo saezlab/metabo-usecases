@@ -1,0 +1,226 @@
+---
+title: "Bio-benchmark 07: chemical classes of what is shared and what is not"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+Which kinds of chemistry do OmniPath Metabo (OP) and each dataset share, and
+which are found on one side only?
+
+> **Open to change.** The classes come from the ClassyFire table of Giné et al.
+> 2026 (Zenodo 24780280, CC BY 4.0). It was chosen because it covers most
+> published compounds, but it has a class for only 15% of OP's skeletons. The
+> source is one setting, `class_source` in `config/config.yml`; see
+> `docs/decision_log.md`, D9.
+
+The unit is the first InChIKey block. Every dataset is compared with OP on its
+own.
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(ggplot2)
+library(omnipath.client)
+
+source(here::here("analyses", "bio-benchmark", "R", "release.R"))
+source(here::here("analyses", "bio-benchmark", "R", "datasets.R"))
+settings <- analysis_settings()
+registry <- dataset_registry(settings) |> filter(set != "names")
+con <- open_release(settings)
+class_file <- file.path(settings$paths$build, "classes", paste0(settings$class_source, ".parquet"))
+match_file <- file.path(settings$paths$build, "match.parquet")
+if (!all(file.exists(class_file, match_file))) stop("Run prepare_datasets.py and step 05 first")
+```
+
+The names sets are left out: their structures come from RefMet, which is in OP.
+
+## The classes
+
+A compound with a carbon-carbon bond in the kingdom "Inorganic compounds" is a
+mistake of the source (alkaloids and CoA esters are among them). It is treated
+as unclassified and counted here.
+
+```{r classes}
+invisible(DBI::dbExecute(con, sprintf("
+    CREATE TEMP TABLE class AS SELECT block1, superclass, class AS chemical_class, implausible FROM read_parquet('%s')
+", class_file)))
+op_sql(con, "SELECT count(*) AS first_blocks, count(*) FILTER (implausible) AS implausible FROM class")
+invisible(DBI::dbExecute(con, sprintf("
+    CREATE TEMP TABLE item AS
+    WITH op AS (SELECT DISTINCT group_connectivity AS block1 FROM entity
+                WHERE entity_type = 'chemical_entity' AND coalesce(group_connectivity, '') <> ''),
+    d AS (SELECT DISTINCT dataset, block1, outcome <> 'Not in OP' AS in_op FROM read_parquet('%s')
+          WHERE dataset IN ('%s')),
+    all_items AS (
+        SELECT dataset, block1, CASE WHEN in_op THEN 'shared' ELSE 'dataset only' END AS part FROM d
+        UNION ALL
+        SELECT x.dataset, op.block1, 'OP only'
+        FROM op CROSS JOIN (SELECT DISTINCT dataset FROM d) x
+        LEFT JOIN d ON d.dataset = x.dataset AND d.block1 = op.block1 WHERE d.block1 IS NULL
+    )
+    SELECT i.*, CASE WHEN c.implausible THEN NULL ELSE c.superclass END AS superclass,
+           CASE WHEN c.implausible THEN NULL ELSE c.chemical_class END AS chemical_class
+    FROM all_items i LEFT JOIN class c USING (block1)
+", match_file, paste(registry$dataset, collapse = "','"))))
+```
+
+## Sizes of the three sets
+
+```{r sizes}
+parts <- c("OP only", "shared", "dataset only")
+set_sizes <- op_sql(con, "
+    SELECT dataset, part, count(*) AS first_blocks, count(superclass) AS with_class FROM item GROUP BY ALL
+") |>
+    mutate(share_with_class = with_class / first_blocks) |>
+    arrange(match(dataset, registry$dataset), match(part, parts))
+set_sizes
+```
+
+OP is up to a thousand times larger than a dataset, so the circles have a fixed
+size and only the numbers count.
+
+```{r venn, fig.width = 9, fig.height = 5}
+circle <- function(x, side) {
+    angle <- seq(0, 2 * pi, length.out = 120)
+    tibble(x = x + cos(angle), y = sin(angle), side = side)
+}
+venn_labels <- set_sizes |>
+    mutate(x = c("OP only" = -1.05, "shared" = 0, "dataset only" = 1.05)[part],
+           title = factor(registry$title[match(dataset, registry$dataset)], registry$title))
+venn_plot <- ggplot(bind_rows(circle(-0.6, "OmniPath Metabo"), circle(0.6, "Dataset"))) +
+    geom_polygon(aes(x, y, fill = side, group = side), alpha = 0.45, colour = "grey30") +
+    geom_text(data = venn_labels, aes(x, 0, label = scales::label_comma()(first_blocks)), size = 2.9) +
+    facet_wrap(~title, ncol = 3) +
+    scale_fill_manual(values = c("OmniPath Metabo" = "#4a9ab5", "Dataset" = "#e0a458")) +
+    coord_equal() +
+    labs(fill = NULL, title = "Skeletons in OmniPath Metabo and in each dataset") +
+    theme_void() + theme(legend.position = "bottom", strip.text = element_text(size = 10), plot.title = element_text(margin = margin(b = 8)))
+venn_plot
+ggsave(file.path(settings$paths$figures, "set_sizes.png"), venn_plot, width = 9, height = 5, dpi = 200, bg = "white")
+```
+
+## Classes of each set
+
+```{r by-set}
+class_by_set <- op_sql(con, "
+    SELECT dataset, part, coalesce(superclass, 'unclassified') AS superclass, count(*) AS first_blocks
+    FROM item GROUP BY ALL
+") |>
+    mutate(share = first_blocks / sum(first_blocks), .by = c(dataset, part)) |>
+    arrange(match(dataset, registry$dataset), match(part, parts), desc(first_blocks))
+```
+
+```{r by-set-plot, fig.width = 10, fig.height = 6}
+main_classes <- class_by_set |>
+    filter(superclass != "unclassified", part != "OP only") |>
+    summarise(n = sum(share), .by = superclass) |> slice_max(n, n = 8) |> pull(superclass)
+class_levels <- c(main_classes, "other superclass", "unclassified")
+class_colours <- setNames(c("#006384", "#e0a458", "#5b8c5a", "#c8553d", "#8d6a9f", "#4a9ab5", "#b8b04a", "#d98fb0", "#8f8f8f", "#e3e3e3"),
+                          class_levels)
+class_plot <- class_by_set |>
+    mutate(superclass = factor(ifelse(superclass %in% class_levels, superclass, "other superclass"), rev(class_levels)),
+           part = factor(part, rev(parts)),
+           title = factor(registry$title[match(dataset, registry$dataset)], registry$title)) |>
+    summarise(share = sum(share), .by = c(title, part, superclass)) |>
+    ggplot(aes(share, part, fill = superclass)) +
+    geom_col(width = 0.75) + facet_wrap(~title, ncol = 2) +
+    scale_x_continuous(labels = scales::percent, expand = expansion(c(0, 0.03)), breaks = c(0, 0.25, 0.5, 0.75)) +
+    scale_fill_manual(values = class_colours, breaks = class_levels) +
+    labs(x = "Share of the skeletons", y = NULL, fill = "ClassyFire superclass",
+         title = "Chemical classes of the three sets", caption = "Classes: Giné et al. 2026 (provisional source).") +
+    theme_bw()
+class_plot
+ggsave(file.path(settings$paths$figures, "class_by_set.png"), class_plot, width = 10, height = 6, dpi = 200)
+```
+
+"OP only" is mostly unclassified, so its classes describe the metabolite
+databases in OP, not all of it. Its sources say more:
+
+```{r op-sources}
+op_only_sources <- op_sql(con, "
+    WITH r AS (
+        SELECT DISTINCT group_connectivity AS block1, unnest(resources) AS resource FROM entity
+        WHERE entity_type = 'chemical_entity' AND coalesce(group_connectivity, '') <> ''
+    ),
+    -- OP only, for one dataset at a time
+    o AS (SELECT dataset, block1, superclass FROM item WHERE part = 'OP only')
+    SELECT dataset, resource, count(*) AS first_blocks, count(superclass) / count(*) AS share_with_class
+    FROM o JOIN r USING (block1) GROUP BY ALL
+") |> arrange(match(dataset, registry$dataset), desc(first_blocks))
+filter(op_only_sources, dataset == "massbankhuman") |> head(12)
+```
+
+## Which classes of a dataset does OP hold?
+
+The share of each superclass that is in OP. Read it across a row: the classes
+that a dataset has and OP lacks.
+
+```{r coverage}
+class_coverage <- op_sql(con, "
+    SELECT dataset, coalesce(superclass, 'unclassified') AS superclass, coalesce(chemical_class, 'no class') AS chemical_class,
+           count(*) AS first_blocks, count(*) FILTER (part = 'shared') AS in_op
+    FROM item WHERE part <> 'OP only' GROUP BY ALL
+") |> mutate(share_in_op = in_op / first_blocks) |> arrange(match(dataset, registry$dataset), desc(first_blocks))
+superclass_coverage <- class_coverage |>
+    summarise(first_blocks = sum(first_blocks), in_op = sum(in_op), .by = c(dataset, superclass)) |>
+    mutate(share_in_op = in_op / first_blocks)
+```
+
+```{r coverage-plot, fig.width = 10, fig.height = 6}
+smallest <- 20
+coverage_plot <- superclass_coverage |>
+    filter(first_blocks >= smallest) |>
+    mutate(superclass = forcats::fct_relevel(forcats::fct_reorder(superclass, first_blocks, .fun = sum), "unclassified"),
+           title = factor(registry$title[match(dataset, registry$dataset)], registry$title)) |>
+    ggplot(aes(title, superclass, fill = share_in_op)) +
+    geom_tile(colour = "white") +
+    geom_text(aes(label = paste0(scales::percent(share_in_op, 1), "\n", scales::label_comma()(first_blocks)),
+                  colour = share_in_op > 0.5), size = 2.5, lineheight = 0.9, show.legend = FALSE) +
+    scale_fill_gradient(low = "#f3f8f9", high = "#006384", labels = scales::percent, limits = c(0, 1)) +
+    scale_colour_manual(values = c("black", "white")) + scale_x_discrete(position = "top") +
+    labs(x = NULL, y = NULL, fill = "Share\nin OP", title = "Coverage by chemical superclass",
+         caption = sprintf("Second line: skeletons in the dataset; at least %d. Classes: Giné et al. 2026 (provisional source).", smallest)) +
+    theme_bw() + theme(panel.grid = element_blank(), plot.title.position = "plot")
+coverage_plot
+ggsave(file.path(settings$paths$figures, "class_coverage.png"), coverage_plot, width = 10, height = 6.5, dpi = 200)
+```
+
+The largest classes that OP mostly lacks, and mostly holds, at the finer level:
+
+```{r extremes}
+class_coverage |>
+    filter(chemical_class != "no class", first_blocks >= 100, dataset != "gnpssynthesis") |>
+    mutate(end = case_when(share_in_op < 0.25 ~ "mostly missing", share_in_op > 0.75 ~ "mostly present")) |>
+    filter(!is.na(end)) |> slice_max(first_blocks, n = 8, by = c(dataset, end)) |> arrange(end, dataset)
+```
+
+## Checks
+
+```{r checks}
+coverage <- readr::read_tsv(file.path(settings$paths$derived, "match_coverage.tsv"), show_col_types = FALSE) |>
+    filter(unit == "first block")
+wide <- tidyr::pivot_wider(set_sizes, id_cols = dataset, names_from = part, values_from = first_blocks) |>
+    left_join(coverage, by = "dataset")
+op_total <- op_sql(con, "SELECT count(DISTINCT group_connectivity) AS n FROM entity
+                         WHERE entity_type = 'chemical_entity' AND coalesce(group_connectivity, '') <> ''")$n
+stopifnot(
+    wide$shared == wide$in_op, wide$shared + wide$`dataset only` == wide$total,
+    wide$shared + wide$`OP only` == op_total,
+    all(abs(summarise(class_by_set, s = sum(share), .by = c(dataset, part))$s - 1) < 1e-9),
+    sum(class_coverage$first_blocks) == sum(coverage$total[coverage$dataset %in% registry$dataset])
+)
+```
+
+## Results
+
+```{r write}
+list(set_sizes = set_sizes, class_by_set = class_by_set, class_coverage = class_coverage,
+     class_op_only_sources = op_only_sources) |>
+    purrr::iwalk(\(table, name) {
+        readr::write_tsv(mutate(table, class_source = settings$class_source),
+                         file.path(settings$paths$derived, paste0(name, ".tsv")))
+    })
+DBI::dbDisconnect(con)
+sessionInfo()
+```
