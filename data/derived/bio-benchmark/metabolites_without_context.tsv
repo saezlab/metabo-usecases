@@ -1,0 +1,6 @@
+hmdb_status	metabolites	without_context
+expected	96664	10141
+predicted	95353	94285
+not in HMDB	77237	40957
+detected	17927	0
+quantified	3291	0

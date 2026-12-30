@@ -1,0 +1,19 @@
+# Settings of the bio-benchmark analysis.
+#
+# The data root of the releases comes from the environment variable
+# OMNIPATH_DATA_ROOT (docs/DB_ACCESS.md).
+
+# Release read by every step, and the sha256 of its serving database as
+# recorded in serving/<release>.json. A step stops if the database differs.
+release: "2026.12.01"
+release_sha256: "35ded3f20f85492df85616c2b596dd819c8ea64db92c1b5a7db5a4dc5c15df45"
+
+# DuckDB settings. The spill directory is relative to the repository root.
+memory_limit: "24GB"
+spill_directory: "build/duckdb-spill-bio-benchmark"
+
+# Results of the analysis (relative to the repository root).
+derived_directory: "data/derived/bio-benchmark"
+
+# Compound-level tables (gitignored), written by prepare_datasets.py and step 05.
+build_directory: "build/bio-benchmark"

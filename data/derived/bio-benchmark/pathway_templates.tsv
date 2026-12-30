@@ -1,0 +1,4 @@
+stratum	pathways	pathways_without_templates	chemicals	chemicals_without_templates
+all chemicals	90415	41606	65577	16824
+metabolite subset	73933	25175	47782	9585
+detected or quantified in HMDB	30076	18365	6558	2124

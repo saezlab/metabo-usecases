@@ -1,0 +1,8 @@
+qualifier	values_used	relations	chemicals
+chembl:assay_cell_type	4674	765445	413115
+anatomical_context_qualifier (UBERON)	179	90284	66809
+chembl:assay_subcellular_fraction	55	53663	32455
+anatomical_context_qualifier (GO)	66	107105	6492
+macdb:cohort_id	1127	20291	5389
+omnipath:transport_from	40	55834	1781
+omnipath:transport_to	35	55834	1781

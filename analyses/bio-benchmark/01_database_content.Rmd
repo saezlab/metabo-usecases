@@ -1,0 +1,181 @@
+---
+title: "Bio-benchmark 01: what the release contains"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+This step counts the entities, relations and identifiers of one OmniPath
+Metabo release. It is the baseline of the benchmark: published datasets
+are matched to these entities. Step 02 counts the biological context that
+the entities carry.
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(ggplot2)
+library(omnipath.client)
+
+config <- yaml::read_yaml(here::here("analyses", "bio-benchmark", "config", "config.yml"))
+derived_dir <- here::here(config$derived_directory)
+figure_dir <- here::here("analyses", "bio-benchmark", "output", "figures")
+spill_dir <- here::here(config$spill_directory)
+purrr::walk(c(derived_dir, figure_dir, spill_dir), dir.create, recursive = TRUE, showWarnings = FALSE)
+```
+
+## Open the release
+
+`verify = TRUE` hashes the whole file, so a silently rebuilt release stops
+the analysis here.
+
+```{r connect}
+con <- op_connect(
+    database = Sys.getenv("OMNIPATH_DATA_ROOT"),
+    release = config$release,
+    temp_directory = spill_dir,
+    memory_limit = config$memory_limit
+)
+identity <- op_database_info(con, verify = TRUE)
+stopifnot(identical(identity$sha256, config$release_sha256))
+identity <- identity[c("release", "built_at", "database_format", "code_version", "sha256")]
+tibble::as_tibble(identity)
+```
+
+## Entities
+
+An entity is merged across resources. `taxon` is an empty string, not
+NULL, when it is unknown, so both are treated as missing.
+
+```{r entities}
+entity_types <- op_sql(con, "
+    SELECT entity_type,
+           count(*)                                        AS entities,
+           count(*) FILTER (len(resources) > 1)            AS in_several_resources,
+           count(*) FILTER (relation_count > 0)            AS with_relations,
+           count(*) FILTER (coalesce(taxon, '') <> '')     AS with_organism,
+           count(DISTINCT nullif(taxon, ''))               AS organisms
+    FROM entity
+    GROUP BY entity_type
+    ORDER BY entities DESC
+")
+entity_types
+```
+
+```{r entity-plot, fig.width = 7, fig.height = 4.5}
+entity_plot <- entity_types |>
+    filter(entities >= 1000) |>
+    ggplot(aes(x = entities, y = reorder(entity_type, entities))) +
+    geom_col(fill = "#006384") +
+    geom_text(aes(label = scales::label_comma()(entities)), hjust = -0.1, size = 2.8) +
+    scale_x_log10(labels = scales::label_comma(), expand = expansion(c(0, 0.15))) +
+    labs(x = "Entities (log scale)", y = NULL, title = "Entities by type (1,000 or more)") +
+    theme_bw() + theme(panel.grid = element_blank())
+entity_plot
+ggsave(file.path(figure_dir, "entity_types.png"), entity_plot, width = 7, height = 4.5, dpi = 200)
+```
+
+## Chemical entities
+
+One molecule can be several entities, because every stereoisomer has its
+own InChIKey. The skeleton (first InChIKey block, `group_connectivity`)
+counts them once. The release's subset `metabolite_class` separates
+metabolites from drug-like compounds: it holds HMDB compounds, compounds
+with a ChEBI metabolite role, and members of metabolic networks.
+
+```{r chemicals}
+chemical_summary <- op_sql(con, "
+    WITH chem AS (
+        SELECT e.*,
+               e.entity_key IN (SELECT entity_key FROM metabolite_class)  AS metabolite,
+               e.entity_n IN (SELECT entity_n FROM entity_annotation
+                              WHERE term = 'hmdb:status' AND value IN ('detected', 'quantified')) AS hmdb_detected,
+               e.entity_n IN (SELECT entity_n FROM entity_identifier WHERE ns = 'inchikey') AS has_inchikey
+        FROM entity e WHERE entity_type = 'chemical_entity'
+    ), stratum AS (
+        SELECT 'all chemicals' AS stratum, * FROM chem
+        UNION ALL SELECT 'metabolite subset', * FROM chem WHERE metabolite
+        UNION ALL SELECT 'detected or quantified in HMDB', * FROM chem WHERE hmdb_detected
+    )
+    SELECT stratum,
+           count(*)                                        AS entities,
+           count(*) FILTER (has_inchikey)                  AS with_inchikey,
+           count(DISTINCT nullif(group_connectivity, ''))  AS skeletons,
+           count(*) FILTER (relation_count > 0)            AS with_relations,
+           count(*) FILTER (len(resources) > 1)            AS in_several_resources
+    FROM stratum GROUP BY stratum ORDER BY entities DESC
+")
+chemical_summary
+```
+
+```{r chemical-resources}
+# A chemical in several resources counts once for each of them.
+chemical_resources <- op_sql(con, "
+    SELECT resource, count(*) AS chemicals, count(*) FILTER (n_resources = 1) AS only_here
+    FROM (SELECT unnest(resources) AS resource, len(resources) AS n_resources
+          FROM entity WHERE entity_type = 'chemical_entity')
+    GROUP BY resource ORDER BY chemicals DESC
+")
+chemical_resources
+```
+
+## Identifiers
+
+These are the keys through which a dataset can be matched.
+
+```{r identifiers}
+identifiers <- op_sql(con, "
+    SELECT e.entity_type, i.ns AS namespace,
+           count(DISTINCT i.entity_n) AS entities, count(DISTINCT i.id) AS identifiers
+    FROM entity_identifier i JOIN entity e USING (entity_n)
+    GROUP BY ALL HAVING count(DISTINCT i.entity_n) >= 100
+    ORDER BY entity_type, entities DESC
+")
+filter(identifiers, entity_type == "chemical_entity")
+```
+
+## Relations
+
+```{r relations}
+relation_matrix <- op_sql(con, "
+    SELECT category, predicate, subject_type, object_type, count(*) AS relations
+    FROM relation GROUP BY ALL ORDER BY relations DESC
+")
+count(relation_matrix, category, wt = relations, name = "relations", sort = TRUE)
+```
+
+The matrix ignores the direction: A to B and B to A fall into one cell.
+
+```{r relation-plot, fig.width = 8, fig.height = 6.5}
+relation_cells <- relation_matrix |>
+    mutate(type_a = pmin(subject_type, object_type), type_b = pmax(subject_type, object_type)) |>
+    count(type_a, type_b, wt = relations, name = "relations") |>
+    filter(relations >= 1000)
+relation_plot <- ggplot(relation_cells, aes(type_b, type_a, fill = relations)) +
+    geom_tile(colour = "white") +
+    geom_text(aes(label = scales::label_number(scale_cut = scales::cut_short_scale(), accuracy = 1)(relations),
+                  colour = relations > 1e5), size = 2.4, show.legend = FALSE) +
+    scale_fill_gradient(low = "#e5f0f3", high = "#006384", trans = "log10", labels = scales::label_comma()) +
+    scale_colour_manual(values = c("black", "white")) +
+    labs(x = NULL, y = NULL, fill = "Relations", title = "Relations between entity types (1,000 or more)") +
+    theme_bw() + theme(panel.grid = element_blank(), axis.text.x = element_text(angle = 45, hjust = 1))
+relation_plot
+ggsave(file.path(figure_dir, "relation_matrix.png"), relation_plot, width = 8, height = 6.5, dpi = 200)
+```
+
+## Checks and results
+
+```{r write}
+# The grouped counts must add up to the tables.
+stopifnot(
+    sum(entity_types$entities) == op_sql(con, "SELECT count(*) AS n FROM entity")$n,
+    sum(relation_matrix$relations) == op_sql(con, "SELECT count(*) AS n FROM relation")$n
+)
+
+jsonlite::write_json(identity, file.path(derived_dir, "release_identity.json"), auto_unbox = TRUE, pretty = TRUE)
+list(entity_types = entity_types, chemical_summary = chemical_summary,
+     chemical_resources = chemical_resources, identifiers = identifiers,
+     relation_matrix = relation_matrix) |>
+    purrr::iwalk(\(table, name) readr::write_tsv(table, file.path(derived_dir, paste0(name, ".tsv"))))
+DBI::dbDisconnect(con)
+sessionInfo()
+```

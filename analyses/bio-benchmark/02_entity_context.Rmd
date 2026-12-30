@@ -1,0 +1,345 @@
+---
+title: "Bio-benchmark 02: the context each entity carries"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+Which entities have a pathway, a tissue, a disease or an organism in the
+release? These are the properties that a published dataset can be matched
+on beyond the structure.
+
+The release keeps context in three places, counted separately here:
+
+1. **Links**: a relation from the entity to a term or another entity
+   (metabolite `located_in` blood). This is the main source.
+2. **The entity's own fields**: its organism and its annotations.
+3. **Qualifiers on relations**: the tissue or cell line of an assay, the
+   compartment of a reaction. They describe the relation, not the entity,
+   so they never count as the entity's own context.
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(ggplot2)
+library(omnipath.client)
+
+source(here::here("analyses", "bio-benchmark", "R", "release.R"))
+settings <- analysis_settings()
+derived_dir <- settings$paths$derived
+figure_dir <- settings$paths$figures
+con <- open_release(settings)
+```
+
+## The rules
+
+A link belongs to a context kind by the type and the namespace of the
+partner. `*` means any. Everything not listed is left out, for example
+ChEMBL targets that are a whole organism or tissue: they say what was
+assayed, not where the chemical occurs.
+
+```{r rules}
+create_partner_table(con, settings)   # R/release.R
+rules <- dplyr::collect(tbl(con, "context_rule"))
+rules |> summarise(namespaces = paste(unique(partner_namespace), collapse = ", "), .by = kind)
+```
+
+Three vocabularies hold more than one kind, so they are split first:
+
+- **GO** by its cellular component branch. UniProt states all branches with
+  the same predicate, so the predicate cannot separate them.
+- **UBERON** into biospecimens (blood, urine, ...; `biospecimens.tsv`) and
+  tissues.
+- **ChEBI roles**: the roles below "eukaryotic metabolite" and "prokaryotic
+  metabolite" name an organism (human metabolite). They are the main
+  organism statement about the chemical itself. The branches also hold roles
+  that name no organism (mycotoxin, drug metabolite); these stay plain roles.
+
+```{r partners}
+op_sql(con, "
+    SELECT rule_namespace, count(*) AS terms, string_agg(label, ', ' ORDER BY label) AS examples
+    FROM partner WHERE rule_namespace IN ('chebi_species_role', 'uberon_biospecimen')
+    GROUP BY rule_namespace
+")
+```
+
+## The links
+
+Every relation is read from both ends. Ontology relations are left out:
+a parent class is not context.
+
+```{r links}
+create_link_table(con)   # R/release.R
+```
+
+Two more kinds are not links to a partner: the entity's own organism, and
+literature (a publication on the entity or on one of its relations).
+
+```{r own-fields}
+invisible(DBI::dbExecute(con, "
+    CREATE TEMP TABLE own_kind AS
+    SELECT 'organism' AS kind, entity_type, entity_n FROM entity WHERE coalesce(taxon, '') <> ''
+    UNION
+    SELECT 'literature', e.entity_type, e.entity_n
+    FROM entity e JOIN entity_annotation a USING (entity_n) WHERE a.term = 'publications'
+    UNION
+    SELECT 'literature', e.entity_type, e.entity_n
+    FROM (SELECT DISTINCT relation_n FROM relation_annotation WHERE term = 'publications') a
+    JOIN (SELECT relation_n, unnest([subject_n, object_n]) AS entity_n FROM relation) r USING (relation_n)
+    JOIN entity e USING (entity_n)
+"))
+invisible(DBI::dbExecute(con, "
+    CREATE TEMP TABLE has_kind AS
+    SELECT DISTINCT kind, entity_type, entity_n FROM link
+    UNION
+    SELECT kind, entity_type, entity_n FROM own_kind
+"))
+```
+
+## Context by entity type
+
+```{r by-type}
+context_by_type <- op_sql(con, "
+    WITH total AS (SELECT entity_type, count(*) AS total FROM entity GROUP BY entity_type),
+    linked AS (SELECT kind, entity_type, count(DISTINCT (entity_n, partner_n)) AS links,
+                      count(DISTINCT partner_n) AS terms FROM link GROUP BY ALL)
+    SELECT h.entity_type, h.kind, count(*) AS entities, any_value(t.total) AS total,
+           count(*) / any_value(t.total) AS share, any_value(l.links) AS links, any_value(l.terms) AS terms
+    FROM has_kind h JOIN total t USING (entity_type) LEFT JOIN linked l USING (entity_type, kind)
+    WHERE h.entity_type IN (SELECT DISTINCT entity_type FROM link)
+    GROUP BY h.entity_type, h.kind
+    ORDER BY h.entity_type, entities DESC
+")
+context_by_type
+```
+
+```{r by-type-plot, fig.width = 9, fig.height = 6}
+# One heatmap for both views: colour is the share, the label the number.
+context_heatmap <- function(data, x, title) {
+    data |>
+        mutate(kind = reorder(gsub("_", " ", kind), share, max)) |>
+        ggplot(aes({{ x }}, kind, fill = share)) +
+        geom_tile(colour = "white") +
+        geom_text(aes(label = paste0(scales::label_comma()(entities), "\n", scales::percent(share, 0.1)),
+                      colour = share > 0.5), size = 2.3, lineheight = 0.9, show.legend = FALSE) +
+        scale_fill_gradient(low = "#f3f8f9", high = "#006384", labels = scales::percent, limits = c(0, 1)) +
+        scale_colour_manual(values = c("black", "white")) +
+        scale_x_discrete(position = "top") +
+        labs(x = NULL, y = NULL, fill = "Share", title = title) +
+        theme_bw() + theme(panel.grid = element_blank())
+}
+type_order <- distinct(context_by_type, entity_type, total) |> arrange(desc(total))
+type_plot <- context_by_type |>
+    mutate(type = factor(entity_type, type_order$entity_type,
+                         paste0(gsub("_", "\n", type_order$entity_type), "\n(", scales::label_comma()(type_order$total), ")"))) |>
+    context_heatmap(type, "Entities with at least one link of each context kind")
+type_plot
+ggsave(file.path(figure_dir, "context_by_type.png"), type_plot, width = 9, height = 6.5, dpi = 200)
+```
+
+## Context of the chemicals
+
+Most chemicals are bioactive compounds from ChEMBL and BindingDB or
+enumerated lipids from SwissLipids, which no resource places in biology.
+Shares over all chemicals therefore understate what a metabolomics dataset
+will find. The strata show the same counts for metabolites, and for the
+compounds that HMDB lists as detected or quantified.
+
+```{r strata}
+invisible(DBI::dbExecute(con, "
+    CREATE TEMP TABLE stratum AS
+    SELECT 'all chemicals' AS stratum, entity_n, group_connectivity FROM entity WHERE entity_type = 'chemical_entity'
+    UNION ALL
+    SELECT 'metabolite subset', entity_n, group_connectivity FROM entity
+    WHERE entity_type = 'chemical_entity' AND entity_key IN (SELECT entity_key FROM metabolite_class)
+    UNION ALL
+    SELECT 'detected or quantified in HMDB', entity_n, group_connectivity FROM entity
+    WHERE entity_type = 'chemical_entity' AND entity_n IN (
+        SELECT entity_n FROM entity_annotation WHERE term = 'hmdb:status' AND value IN ('detected', 'quantified'))
+"))
+# `skeleton_share` lets a chemical borrow the context of its stereoisomers:
+# an upper bound, for datasets that do not resolve stereochemistry.
+context_chemicals <- op_sql(con, "
+    WITH total AS (SELECT stratum, count(*) AS total FROM stratum GROUP BY stratum),
+    skeleton AS (
+        SELECT DISTINCT h.kind, e.group_connectivity FROM has_kind h JOIN entity e USING (entity_n)
+        WHERE h.entity_type = 'chemical_entity' AND coalesce(e.group_connectivity, '') <> ''
+    ),
+    exact AS (SELECT stratum, kind, count(*) AS entities FROM stratum JOIN has_kind USING (entity_n) GROUP BY ALL),
+    -- exact link, or a link of any entity with the same skeleton
+    borrowed AS (
+        SELECT stratum, kind, count(DISTINCT entity_n) AS entities_skeleton FROM (
+            SELECT stratum, kind, entity_n FROM stratum JOIN has_kind USING (entity_n)
+            UNION ALL
+            SELECT stratum, kind, entity_n FROM stratum JOIN skeleton USING (group_connectivity)
+        ) GROUP BY ALL
+    )
+    SELECT stratum, kind, coalesce(entities, 0) AS entities, total, coalesce(entities, 0) / total AS share,
+           entities_skeleton, entities_skeleton / total AS skeleton_share
+    FROM borrowed LEFT JOIN exact USING (stratum, kind) JOIN total USING (stratum)
+    ORDER BY total DESC, share DESC
+")
+context_chemicals
+```
+
+```{r strata-plot, fig.width = 7, fig.height = 6}
+stratum_order <- distinct(context_chemicals, stratum, total) |> arrange(desc(total))
+chemical_plot <- context_chemicals |>
+    mutate(group = factor(stratum, stratum_order$stratum,
+                          paste0(stringr::str_wrap(stratum_order$stratum, 18), "\n(", scales::label_comma()(stratum_order$total), ")"))) |>
+    context_heatmap(group, "Chemicals with at least one link of each context kind")
+chemical_plot
+ggsave(file.path(figure_dir, "context_chemicals.png"), chemical_plot, width = 7, height = 6.5, dpi = 200)
+```
+
+How many of the biological kinds does one metabolite have? Chemical class,
+role, partners in a mixture and literature are not counted here.
+
+```{r kinds-per-metabolite}
+kinds_per_chemical <- op_sql(con, "
+    WITH n AS (
+        SELECT s.stratum, s.entity_n, count(h.kind) AS kinds
+        FROM stratum s LEFT JOIN has_kind h ON h.entity_n = s.entity_n
+         AND h.kind IN ('pathway', 'reaction', 'gene_product', 'food', 'disease', 'biospecimen', 'tissue',
+                        'cell_type', 'subcellular', 'species_metabolite')
+        GROUP BY ALL
+    )
+    SELECT stratum, kinds, count(*) AS entities, count(*) / sum(count(*)) OVER (PARTITION BY stratum) AS share
+    FROM n GROUP BY stratum, kinds ORDER BY stratum, kinds
+")
+tidyr::pivot_wider(select(kinds_per_chemical, -entities), names_from = stratum, values_from = share)
+```
+
+Which metabolites have none of these kinds? HMDB's status answers most of it.
+
+```{r without-context}
+metabolites_without_context <- op_sql(con, "
+    SELECT coalesce(a.value, 'not in HMDB') AS hmdb_status, count(DISTINCT s.entity_n) AS metabolites,
+           count(DISTINCT s.entity_n) FILTER (h.entity_n IS NULL) AS without_context
+    FROM stratum s
+    LEFT JOIN (SELECT DISTINCT entity_n FROM has_kind
+               WHERE kind IN ('pathway', 'reaction', 'gene_product', 'food', 'disease', 'biospecimen', 'tissue',
+                              'cell_type', 'subcellular', 'species_metabolite')) h ON h.entity_n = s.entity_n
+    LEFT JOIN entity_annotation a ON a.entity_n = s.entity_n AND a.term = 'hmdb:status'
+    WHERE s.stratum = 'metabolite subset'
+    GROUP BY ALL ORDER BY metabolites DESC
+")
+metabolites_without_context
+```
+
+## Which resource gives which context
+
+```{r by-resource}
+context_by_resource <- op_sql(con, "
+    SELECT kind, resource, count(DISTINCT entity_n) AS chemicals, count(DISTINCT partner_n) AS terms
+    FROM (SELECT kind, entity_n, partner_n, unnest(resources) AS resource FROM link WHERE entity_type = 'chemical_entity')
+    GROUP BY ALL ORDER BY kind, chemicals DESC
+")
+context_by_resource |>
+    slice_max(chemicals, n = 4, by = kind) |>
+    summarise(resources = paste0(resource, " (", scales::label_comma()(chemicals), ")", collapse = ", "), .by = kind)
+```
+
+HMDB is the main source of biospecimen, tissue and subcellular links. Its
+status says how well each compound is supported.
+
+```{r hmdb-status}
+context_hmdb_status <- op_sql(con, "
+    SELECT kind, a.value AS hmdb_status, count(DISTINCT l.entity_n) AS chemicals
+    FROM link l JOIN entity_annotation a ON a.entity_n = l.entity_n AND a.term = 'hmdb:status'
+    WHERE l.entity_type = 'chemical_entity' AND list_contains(l.resources, 'hmdb')
+      AND kind IN ('biospecimen', 'tissue', 'cell_type', 'subcellular', 'disease')
+    GROUP BY ALL ORDER BY kind, chemicals DESC
+")
+tidyr::pivot_wider(context_hmdb_status, names_from = hmdb_status, values_from = chemicals, values_fill = 0)
+```
+
+## The terms themselves
+
+The vocabulary that another database has to be mapped to, with the number
+of chemicals per term. Pathways, reactions and partners are too many for a
+list and are only counted above.
+
+```{r terms}
+context_terms <- op_sql(con, "
+    SELECT kind, p.namespace, p.identifier, p.label, count(DISTINCT l.entity_n) AS chemicals
+    FROM link l JOIN partner p ON p.entity_n = l.partner_n
+    WHERE l.entity_type = 'chemical_entity'
+      AND kind IN ('disease', 'biospecimen', 'tissue', 'cell_type', 'subcellular', 'species_metabolite', 'food',
+                   'chemical_class')
+    GROUP BY ALL ORDER BY kind, chemicals DESC, namespace, identifier
+")
+slice_max(context_terms, chemicals, n = 8, by = kind, with_ties = FALSE)
+```
+
+Pathways of the chemicals by source and organism (empty: none stated).
+
+```{r pathways}
+pathway_sources <- op_sql(con, "
+    SELECT e.namespace, nullif(e.taxon, '') AS taxon, count(DISTINCT l.partner_n) AS pathways,
+           count(DISTINCT l.entity_n) AS chemicals
+    FROM link l JOIN entity e ON e.entity_n = l.partner_n
+    WHERE l.kind = 'pathway' AND l.entity_type = 'chemical_entity'
+    GROUP BY ALL ORDER BY chemicals DESC, namespace, taxon
+")
+pathway_sources
+```
+
+Many RaMP pathways are one template per lipid, such as "Cardiolipin
+Biosynthesis CL(i-14:0/...)". They inflate the number of pathways, and a
+lipid with only such a pathway has little pathway information. How much
+remains without them?
+
+```{r lipid-templates}
+pathway_templates <- op_sql(con, sprintf("
+    WITH p AS (
+        SELECT l.entity_n, l.partner_n, regexp_matches(e.label, '%s') AS template
+        FROM link l JOIN entity e ON e.entity_n = l.partner_n
+        WHERE l.kind = 'pathway' AND l.entity_type = 'chemical_entity'
+    )
+    SELECT s.stratum, count(DISTINCT partner_n) AS pathways,
+           count(DISTINCT partner_n) FILTER (NOT template) AS pathways_without_templates,
+           count(DISTINCT entity_n) AS chemicals,
+           count(DISTINCT entity_n) FILTER (NOT template) AS chemicals_without_templates
+    FROM p JOIN stratum s USING (entity_n) GROUP BY s.stratum ORDER BY chemicals DESC
+", pathway_template))
+pathway_templates
+```
+
+## Qualifiers on the relations of chemicals
+
+These describe the experiment or the reaction. A brain qualifier on a
+ChEMBL binding assay does not place the drug in the brain.
+
+```{r qualifiers}
+relation_qualifiers <- op_sql(con, "
+    WITH q AS (
+        SELECT DISTINCT relation_n, value,
+               CASE WHEN term = 'anatomical_context_qualifier' THEN term || ' (' || split_part(value, ':', 1) || ')'
+                    ELSE term END AS qualifier
+        FROM relation_annotation
+        WHERE term IN ('anatomical_context_qualifier', 'chembl:assay_cell_type', 'chembl:assay_subcellular_fraction',
+                       'omnipath:transport_from', 'omnipath:transport_to', 'macdb:cohort_id')
+    )
+    SELECT qualifier, count(DISTINCT value) AS values_used, count(DISTINCT relation_n) AS relations,
+           count(DISTINCT entity_n) AS chemicals
+    FROM q JOIN (SELECT relation_n, unnest([subject_n, object_n]) AS entity_n FROM relation) r USING (relation_n)
+    JOIN entity e USING (entity_n)
+    WHERE e.entity_type = 'chemical_entity'
+    GROUP BY qualifier ORDER BY chemicals DESC, qualifier
+")
+relation_qualifiers
+```
+
+## Results
+
+```{r write}
+list(context_by_type = context_by_type, context_chemicals = context_chemicals,
+     kinds_per_chemical = kinds_per_chemical, context_by_resource = context_by_resource,
+     context_hmdb_status = context_hmdb_status, context_terms = context_terms,
+     pathway_sources = pathway_sources, pathway_templates = pathway_templates,
+     metabolites_without_context = metabolites_without_context, relation_qualifiers = relation_qualifiers) |>
+    purrr::iwalk(\(table, name) readr::write_tsv(table, file.path(derived_dir, paste0(name, ".tsv"))))
+DBI::dbDisconnect(con)
+sessionInfo()
+```
