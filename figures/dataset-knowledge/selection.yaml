@@ -1,0 +1,8 @@
+# Choices of what the knowledge figure shows. The analysis covers everything.
+
+# Superclasses in the heatmap: the largest over the datasets.
+superclasses: 10
+# A share of fewer compounds is not shown.
+smallest: 20
+# Areas per kind in the plot of diseases, tissues and pathways.
+areas: 10

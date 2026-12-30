@@ -1,0 +1,15 @@
+% figures/dataset-coverage/caption-full.tex
+%
+% Caption source of the full version of the dataset coverage figure. Edit by hand; the figure
+% number comes from manuscript.yaml. Sub-letters (a)-(e) must match the five
+% panels of the full composite built by build.R.
+
+\textbf{Coverage of published compound collections by OmniPath Metabo.}\space
+Compounds are compared by the first block of the InChIKey, which describes the molecular skeleton without stereochemistry.
+\figpanel{a}{Share of the compounds of each dataset that OmniPath Metabo contains, by level of the match. Same stereochemistry: the stereochemistry agrees too. Skeleton only: the skeleton agrees, but the dataset or OmniPath Metabo gives no stereochemistry, or the two differ (this includes six compounds that differ in isotopes). GNPS Synthesis, a library of newly synthesised compounds, is a control that should be mostly absent.}
+\figpanel{b}{Coverage by the organisms that a dataset names. MassBank Human and the Blood Exposome cover human samples and human blood. A LOTUS compound counts in every group from which it is reported. MassSpecGym and MSnLib name no organism; none was looked up elsewhere.}
+\figpanel{c}{Coverage per study, for studies with at least 20 named compounds. Every column is one study: an experiment in Metabolomics Workbench, by organism (other: all other organisms, and studies of several), or a dataset deposited in MassBank Human. Name only: names without a structure, such as lipids given by their sum composition, which cannot be matched. Workbench names get their structure through RefMet, which is part of OmniPath Metabo; without RefMet the median over all Workbench studies stays at 82\%. MassBank Human records always have a structure.}
+\figpanel{d}{Coverage per species for natural products in LOTUS. All animals includes human. Points: species with at least 20 compounds; boxes: median and quartiles over the species. Diamonds: all compounds of the group, each counted once. A diamond far below its box means that the missing compounds are mostly reported from few species. Brown algae and protists are not shown.}
+\figpanel{e}{Compounds shared by the datasets. Every compound counts once, in the column of all datasets that contain it (dots); in brackets: compounds of the dataset. The control is left out. The 16 largest of the combinations are shown.}
+
+Release 2026.12.01 of OmniPath Metabo.

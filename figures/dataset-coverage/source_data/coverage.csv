@@ -1,0 +1,29 @@
+dataset,match,compounds,total,share,share_in_omnipath
+MassBank Human,Same stereochemistry,1437,2571,0.558926487747958,0.8206923376118243
+MassBank Human,Skeleton only: dataset gives no stereochemistry,654,2571,0.2543757292882147,0.8206923376118243
+MassBank Human,Skeleton only: OmniPath Metabo has no stereochemistry,18,2571,0.007001166861143524,0.8206923376118243
+MassBank Human,Skeleton only: stereochemistry differs,1,2571,3.8895371450797355e-4,0.8206923376118243
+MassBank Human,Not in OmniPath Metabo,461,2571,0.1793076623881758,0.8206923376118243
+Blood Exposome,Same stereochemistry,32270,52842,0.6106884675069074,0.6635441504863555
+Blood Exposome,Skeleton only: dataset gives no stereochemistry,325,52842,0.006150410658188562,0.6635441504863555
+Blood Exposome,Skeleton only: OmniPath Metabo has no stereochemistry,1309,52842,0.024771961697134855,0.6635441504863555
+Blood Exposome,Skeleton only: stereochemistry differs,1159,52842,0.02193331062412475,0.6635441504863555
+Blood Exposome,Not in OmniPath Metabo,17779,52842,0.33645584951364443,0.6635441504863555
+MassSpecGym,Same stereochemistry,14752,28923,0.5100439096912491,0.5800228192096255
+MassSpecGym,Skeleton only: dataset gives no stereochemistry,1295,28923,0.044774055250146945,0.5800228192096255
+MassSpecGym,Skeleton only: OmniPath Metabo has no stereochemistry,157,28923,0.005428205926079591,0.5800228192096255
+MassSpecGym,Skeleton only: stereochemistry differs,572,28923,0.019776648342149847,0.5800228192096255
+MassSpecGym,Not in OmniPath Metabo,12147,28923,0.41997718079037444,0.5800228192096255
+LOTUS,Same stereochemistry,53581,151885,0.3527734799354775,0.40771636435461045
+LOTUS,Skeleton only: dataset gives no stereochemistry,2550,151885,0.016789018007044805,0.40771636435461045
+LOTUS,Skeleton only: OmniPath Metabo has no stereochemistry,1958,151885,0.012891332257958323,0.40771636435461045
+LOTUS,Skeleton only: stereochemistry differs,3837,151885,0.025262534154129768,0.40771636435461045
+LOTUS,Not in OmniPath Metabo,89959,151885,0.5922836356453896,0.40771636435461045
+MSnLib,Same stereochemistry,10611,46907,0.22621357153516533,0.2420534248619609
+MSnLib,Skeleton only: dataset gives no stereochemistry,164,46907,0.003496279872940073,0.2420534248619609
+MSnLib,Skeleton only: OmniPath Metabo has no stereochemistry,172,46907,0.0036668301106444665,0.2420534248619609
+MSnLib,Skeleton only: stereochemistry differs,407,46907,0.008676743343211035,0.2420534248619609
+MSnLib,Not in OmniPath Metabo,35553,46907,0.7579465751380391,0.2420534248619609
+GNPS Synthesis (control),Same stereochemistry,1006,82999,0.012120627959373005,0.0259400715671273
+GNPS Synthesis (control),Skeleton only: dataset gives no stereochemistry,1147,82999,0.013819443607754311,0.0259400715671273
+GNPS Synthesis (control),Not in OmniPath Metabo,80846,82999,0.9740599284328727,0.0259400715671273

@@ -1,0 +1,14 @@
+% figures/dataset-knowledge/caption.tex
+%
+% Caption source of the dataset knowledge figure. Edit by hand; the figure
+% number comes from manuscript.yaml. Sub-letters (a)-(d) must match the four
+% panels of the composite built by build.R.
+
+\textbf{Chemical classes and prior knowledge of the compounds of published datasets in OmniPath Metabo.}\space
+Compounds are counted by the first block of the InChIKey.
+\figpanel{a}{Coverage by ClassyFire superclass, in per cent, for the ten largest superclasses. Below the names: compounds of the dataset. Empty cell: fewer than 20 compounds. Classes from Gin\'e \emph{et al.}\ 2026.}
+\figpanel{b}{Number of resources in OmniPath Metabo that contain a compound; right: mean. RaMP, which collects other resources, counts as one of them.}
+\figpanel{c}{Kinds of knowledge that OmniPath Metabo has on the compounds it shares with each dataset; the knowledge on all stereoisomers of a compound is taken together. Columns and numbers: share of the compounds that are linked to the kind, in per cent; shares below 1\% have no number. A compound can have several kinds, so the columns of a dataset do not add up to 100\%. Grey: compounds with none of the ten kinds. Biospecimens: blood, urine and other samples. Organisms: the compound is described as a metabolite of an organism. Pathways include those that RaMP assigns to whole lipid classes; without them the share for MassBank Human is 32\% instead of 35\%. All of OmniPath Metabo, mostly bioactive compounds and computed lipids, is shown for reference.}
+\figpanel{d}{What the links to proteins and genes say. Enzyme regulators: inhibitors, activators and cofactors (BRENDA); substrates and products are the reactions in c. Transporters: labelled as transport in any resource. Networks and other links: resources that mix several kinds, such as STITCH and Pathway Commons. A compound can have several types.}
+
+Release 2026.12.01 of OmniPath Metabo.

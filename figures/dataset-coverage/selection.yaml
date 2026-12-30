@@ -1,0 +1,23 @@
+# Choices of what the coverage figure names. The analysis covers everything;
+# change these lists to show something else.
+
+# Labelled in the plot "species": familiar organisms and clear gaps.
+species:
+  - Homo sapiens
+  - Caenorhabditis elegans
+  - Sinularia flexibilis        # soft coral
+  - Aplysia dactylomela         # sea hare
+  - Escherichia coli
+  - Streptomyces coelicolor
+  - Saccharomyces cerevisiae
+  - Aspergillus fumigatus
+  - Arabidopsis thaliana
+  - Panax ginseng
+  - Tripterygium wilfordii      # thunder god vine
+  - Taxus wallichiana           # Himalayan yew
+
+# A share of fewer compounds is not shown.
+smallest: 20
+# Columns of the UpSet plot, and rows per block of the lollipop plot.
+combinations: 16
+lollipops: 26

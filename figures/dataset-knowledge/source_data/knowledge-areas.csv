@@ -1,0 +1,151 @@
+kind,area,dataset,compounds,share
+Disease,Cancer,MassBank Human,964,0.9816700610997964
+Disease,Cancer,Blood Exposome,2943,0.9225705329153604
+Disease,Cancer,MassSpecGym,1719,0.9523545706371191
+Disease,Cancer,LOTUS,2134,0.899283607248209
+Disease,Cancer,MSnLib,836,0.982373678025852
+Disease,Digestive tract and liver,MassBank Human,230,0.23421588594704684
+Disease,Digestive tract and liver,Blood Exposome,542,0.16990595611285267
+Disease,Digestive tract and liver,MassSpecGym,328,0.1817174515235457
+Disease,Digestive tract and liver,LOTUS,532,0.22418879056047197
+Disease,Digestive tract and liver,MSnLib,191,0.2244418331374853
+Disease,Inborn errors of metabolism,MassBank Human,172,0.17515274949083504
+Disease,Inborn errors of metabolism,Blood Exposome,353,0.11065830721003136
+Disease,Inborn errors of metabolism,MassSpecGym,236,0.13074792243767314
+Disease,Inborn errors of metabolism,LOTUS,315,0.13274336283185842
+Disease,Inborn errors of metabolism,MSnLib,136,0.1598119858989424
+Disease,Brain and mind,MassBank Human,149,0.15173116089613034
+Disease,Brain and mind,Blood Exposome,328,0.10282131661442008
+Disease,Brain and mind,MassSpecGym,214,0.1185595567867036
+Disease,Brain and mind,LOTUS,316,0.13316477033291194
+Disease,Brain and mind,MSnLib,115,0.13513513513513514
+Disease,"Obesity, diabetes, heart",MassBank Human,88,0.08961303462321792
+Disease,"Obesity, diabetes, heart",Blood Exposome,180,0.05642633228840126
+Disease,"Obesity, diabetes, heart",MassSpecGym,173,0.0958448753462604
+Disease,"Obesity, diabetes, heart",LOTUS,116,0.04888327012220817
+Disease,"Obesity, diabetes, heart",MSnLib,55,0.06462984723854288
+Disease,Kidney,MassBank Human,77,0.07841140529531568
+Disease,Kidney,Blood Exposome,168,0.05266457680250783
+Disease,Kidney,MassSpecGym,113,0.06260387811634349
+Disease,Kidney,LOTUS,151,0.06363253265908134
+Disease,Kidney,MSnLib,76,0.08930669800235018
+Disease,Infection and immunity,MassBank Human,65,0.06619144602851323
+Disease,Infection and immunity,Blood Exposome,145,0.04545454545454545
+Disease,Infection and immunity,MassSpecGym,81,0.04487534626038781
+Disease,Infection and immunity,LOTUS,134,0.05646860514117151
+Disease,Infection and immunity,MSnLib,60,0.07050528789659224
+Disease,Mouth and teeth,MassBank Human,71,0.07230142566191446
+Disease,Mouth and teeth,Blood Exposome,98,0.03072100313479623
+Disease,Mouth and teeth,MassSpecGym,83,0.04598337950138504
+Disease,Mouth and teeth,LOTUS,96,0.0404551201011378
+Disease,Mouth and teeth,MSnLib,55,0.06462984723854288
+Disease,Pregnancy and birth,MassBank Human,68,0.06924643584521385
+Disease,Pregnancy and birth,Blood Exposome,121,0.03793103448275862
+Disease,Pregnancy and birth,MassSpecGym,141,0.0781163434903047
+Disease,Pregnancy and birth,LOTUS,74,0.03118415507796038
+Disease,Pregnancy and birth,MSnLib,32,0.03760282021151586
+Disease,Nutrition,MassBank Human,19,0.01934826883910386
+Disease,Nutrition,Blood Exposome,29,0.00909090909090909
+Disease,Nutrition,MassSpecGym,23,0.01274238227146814
+Disease,Nutrition,LOTUS,22,0.00927096502317741
+Disease,Nutrition,MSnLib,16,0.01880141010575793
+Tissue,placenta,MassBank Human,300,0.631578947368421
+Tissue,placenta,Blood Exposome,556,0.36080467229072033
+Tissue,placenta,MassSpecGym,422,0.4867358708189158
+Tissue,placenta,LOTUS,451,0.5073115860517435
+Tissue,placenta,MSnLib,216,0.542713567839196
+Tissue,liver,MassBank Human,188,0.3957894736842105
+Tissue,liver,Blood Exposome,875,0.5678131083711876
+Tissue,liver,MassSpecGym,364,0.419838523644752
+Tissue,liver,LOTUS,371,0.41732283464566927
+Tissue,liver,MSnLib,166,0.4170854271356784
+Tissue,kidney,MassBank Human,167,0.35157894736842105
+Tissue,kidney,Blood Exposome,840,0.54510058403634
+Tissue,kidney,MassSpecGym,341,0.3933102652825836
+Tissue,kidney,LOTUS,341,0.38357705286839144
+Tissue,kidney,MSnLib,158,0.3969849246231156
+Tissue,prostate gland,MassBank Human,132,0.27789473684210525
+Tissue,prostate gland,Blood Exposome,250,0.16223231667748214
+Tissue,prostate gland,MassSpecGym,197,0.22722029988465975
+Tissue,prostate gland,LOTUS,242,0.2722159730033746
+Tissue,prostate gland,MSnLib,127,0.31909547738693467
+Tissue,skin epidermis,MassBank Human,101,0.2126315789473684
+Tissue,skin epidermis,Blood Exposome,246,0.15963659961064244
+Tissue,skin epidermis,MassSpecGym,170,0.19607843137254904
+Tissue,skin epidermis,LOTUS,222,0.24971878515185603
+Tissue,skin epidermis,MSnLib,88,0.22110552763819097
+Tissue,brain,MassBank Human,97,0.20421052631578948
+Tissue,brain,Blood Exposome,214,0.13887086307592472
+Tissue,brain,MassSpecGym,212,0.24452133794694347
+Tissue,brain,LOTUS,157,0.1766029246344207
+Tissue,brain,MSnLib,70,0.17587939698492464
+Tissue,intestine,MassBank Human,89,0.18736842105263157
+Tissue,intestine,Blood Exposome,187,0.12134977287475664
+Tissue,intestine,MassSpecGym,145,0.16724336793540945
+Tissue,intestine,LOTUS,171,0.1923509561304837
+Tissue,intestine,MSnLib,85,0.2135678391959799
+Tissue,skeletal muscle tissue,MassBank Human,74,0.15578947368421053
+Tissue,skeletal muscle tissue,Blood Exposome,182,0.118105126541207
+Tissue,skeletal muscle tissue,MassSpecGym,128,0.14763552479815456
+Tissue,skeletal muscle tissue,LOTUS,166,0.1867266591676041
+Tissue,skeletal muscle tissue,MSnLib,64,0.16080402010050251
+Tissue,testis,MassBank Human,60,0.1263157894736842
+Tissue,testis,Blood Exposome,159,0.10317975340687864
+Tissue,testis,MassSpecGym,105,0.12110726643598616
+Tissue,testis,LOTUS,143,0.1608548931383577
+Tissue,testis,MSnLib,53,0.13316582914572864
+Tissue,spleen,MassBank Human,53,0.11157894736842106
+Tissue,spleen,Blood Exposome,140,0.09085009733939
+Tissue,spleen,MassSpecGym,95,0.10957324106113034
+Tissue,spleen,LOTUS,114,0.12823397075365578
+Tissue,spleen,MSnLib,44,0.11055276381909548
+Pathway,Amino acid metabolism,MassBank Human,145,0.3897849462365591
+Pathway,Amino acid metabolism,Blood Exposome,416,0.2175732217573222
+Pathway,Amino acid metabolism,MassSpecGym,232,0.2707117852975496
+Pathway,Amino acid metabolism,LOTUS,448,0.25225225225225223
+Pathway,Amino acid metabolism,MSnLib,136,0.27091633466135456
+Pathway,Lipid metabolism,MassBank Human,82,0.22043010752688172
+Pathway,Lipid metabolism,Blood Exposome,389,0.20345188284518828
+Pathway,Lipid metabolism,MassSpecGym,160,0.1866977829638273
+Pathway,Lipid metabolism,LOTUS,387,0.2179054054054054
+Pathway,Lipid metabolism,MSnLib,56,0.11155378486055775
+Pathway,Digestive system,MassBank Human,74,0.1989247311827957
+Pathway,Digestive system,Blood Exposome,199,0.1040794979079498
+Pathway,Digestive system,MassSpecGym,140,0.1633605600933489
+Pathway,Digestive system,LOTUS,194,0.10923423423423424
+Pathway,Digestive system,MSnLib,97,0.19322709163346613
+Pathway,Metabolism of cofactors and vitamins,MassBank Human,65,0.17473118279569894
+Pathway,Metabolism of cofactors and vitamins,Blood Exposome,246,0.12866108786610878
+Pathway,Metabolism of cofactors and vitamins,MassSpecGym,113,0.13185530921820304
+Pathway,Metabolism of cofactors and vitamins,LOTUS,288,0.16216216216216217
+Pathway,Metabolism of cofactors and vitamins,MSnLib,73,0.1454183266932271
+Pathway,Carbohydrate metabolism,MassBank Human,48,0.12903225806451613
+Pathway,Carbohydrate metabolism,Blood Exposome,248,0.1297071129707113
+Pathway,Carbohydrate metabolism,MassSpecGym,96,0.1120186697782964
+Pathway,Carbohydrate metabolism,LOTUS,260,0.1463963963963964
+Pathway,Carbohydrate metabolism,MSnLib,57,0.11354581673306773
+Pathway,Biosynthesis of other secondary metabolites,MassBank Human,41,0.11021505376344086
+Pathway,Biosynthesis of other secondary metabolites,Blood Exposome,180,0.09414225941422594
+Pathway,Biosynthesis of other secondary metabolites,MassSpecGym,113,0.13185530921820304
+Pathway,Biosynthesis of other secondary metabolites,LOTUS,202,0.11373873873873874
+Pathway,Biosynthesis of other secondary metabolites,MSnLib,69,0.13745019920318724
+Pathway,Metabolism of other amino acids,MassBank Human,51,0.13709677419354838
+Pathway,Metabolism of other amino acids,Blood Exposome,139,0.07269874476987448
+Pathway,Metabolism of other amino acids,MassSpecGym,69,0.08051341890315053
+Pathway,Metabolism of other amino acids,LOTUS,148,0.08333333333333333
+Pathway,Metabolism of other amino acids,MSnLib,47,0.09362549800796811
+Pathway,Nucleotide metabolism,MassBank Human,44,0.11827956989247312
+Pathway,Nucleotide metabolism,Blood Exposome,137,0.07165271966527197
+Pathway,Nucleotide metabolism,MassSpecGym,82,0.09568261376896148
+Pathway,Nucleotide metabolism,LOTUS,141,0.07939189189189189
+Pathway,Nucleotide metabolism,MSnLib,39,0.07768924302788845
+Pathway,Cancer: overview,MassBank Human,44,0.11827956989247312
+Pathway,Cancer: overview,Blood Exposome,162,0.08472803347280335
+Pathway,Cancer: overview,MassSpecGym,75,0.08751458576429405
+Pathway,Cancer: overview,LOTUS,103,0.05799549549549549
+Pathway,Cancer: overview,MSnLib,40,0.0796812749003984
+Pathway,Membrane transport,MassBank Human,51,0.13709677419354838
+Pathway,Membrane transport,Blood Exposome,89,0.04654811715481171
+Pathway,Membrane transport,MassSpecGym,66,0.07701283547257877
+Pathway,Membrane transport,LOTUS,93,0.05236486486486486
+Pathway,Membrane transport,MSnLib,56,0.11155378486055775

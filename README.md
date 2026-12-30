@@ -56,6 +56,7 @@ figures/<name>/out/, tables/<name>/out/   PDF/SVG/CSV + provenance (gitignored)
 
 | Folder | Content |
 |---|---|
+| `analyses/bio-benchmark/` | Coverage of published metabolite datasets by OmniPath Metabo: structure, chemical classes, prior knowledge and biological context |
 | `analyses/cancer-cell-lines/` | Shorthouse 2022 cancer cell line metabolomics: pre-processing, mutation status, contrasts, differential analysis, MetSigDB enrichment |
 | `analyses/ramp-ambiguity/` | Exploration of ambiguous RaMP ID mappings (not runnable at the moment) |
 
@@ -67,6 +68,8 @@ figures/<name>/out/, tables/<name>/out/   PDF/SVG/CSV + provenance (gitignored)
 | `figures/database-content/` | Database content overview |
 | `figures/metalinks-versions/` | MetaLinksDB 2.0 vs 1.0 |
 | `figures/cosmos-pkn/` | COSMOS+ prior-knowledge network vs the old COSMOS PKN |
+| `figures/dataset-coverage/` | Published datasets matched to OmniPath Metabo by structure (draft, no figure number yet) |
+| `figures/dataset-knowledge/` | Chemical classes and prior knowledge of the matched compounds (draft, no figure number yet) |
 | `figures/cancer-cell-lines/` | Cancer cell lines use case (not built yet) |
 | `tables/id-resolving/` | Identifiers per resource and type |
 | `tables/ramp-comparison/` | RaMP InChIKey conflicts |

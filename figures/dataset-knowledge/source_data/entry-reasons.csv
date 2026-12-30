@@ -1,0 +1,19 @@
+dataset,reason,compounds,share
+MassBank Human,Other stereoisomers or isotopes,608,0.5100671140939598
+MassBank Human,Other charge states,192,0.1610738255033557
+MassBank Human,Both,392,0.3288590604026846
+Blood Exposome,Other stereoisomers or isotopes,10978,0.7698997124623045
+Blood Exposome,Other charge states,1246,0.08738340697103583
+Blood Exposome,Both,2035,0.14271688056665963
+MassSpecGym,Other stereoisomers or isotopes,5437,0.7750534568781183
+MassSpecGym,Other charge states,561,0.07997148966500356
+MassSpecGym,Both,1017,0.1449750534568781
+LOTUS,Other stereoisomers or isotopes,12830,0.8268350841013082
+LOTUS,Other charge states,1073,0.06914996455500419
+LOTUS,Both,1614,0.10401495134368756
+MSnLib,Other stereoisomers or isotopes,3832,0.792882267742603
+MSnLib,Other charge states,353,0.07303951996689427
+MSnLib,Both,648,0.1340782122905028
+All of OmniPath Metabo,Other stereoisomers or isotopes,448773,0.9570802178725436
+All of OmniPath Metabo,Other charge states,9582,0.02043514794262291
+All of OmniPath Metabo,Both,10543,0.02248463418483337

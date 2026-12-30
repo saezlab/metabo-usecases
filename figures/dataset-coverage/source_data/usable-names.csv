@@ -1,0 +1,60 @@
+panel,term,names,in_omnipath,share
+MoTrPAC: tissue,Colon,234,165,0.7051282051282052
+MoTrPAC: tissue,Spleen,225,156,0.6933333333333334
+MoTrPAC: tissue,Hypothalamus,215,149,0.6930232558139535
+MoTrPAC: tissue,Testes,216,149,0.6898148148148148
+MoTrPAC: tissue,Ovary,226,155,0.6858407079646017
+MoTrPAC: tissue,Cortex,207,140,0.6763285024154589
+MoTrPAC: tissue,Vena cava,211,142,0.6729857819905213
+MoTrPAC: tissue,Small intestine,223,150,0.672645739910314
+MoTrPAC: tissue,Adrenal gland,217,145,0.6682027649769585
+MoTrPAC: tissue,Vastus lateralis muscle,196,130,0.6632653061224489
+MoTrPAC: tissue,White adipose tissue,1078,357,0.33116883116883117
+MoTrPAC: tissue,Liver,1258,416,0.33068362480127184
+MoTrPAC: tissue,Heart,1184,382,0.32263513513513514
+MoTrPAC: tissue,Gastrocnemius muscle,1036,328,0.3166023166023166
+MoTrPAC: tissue,Kidney,1259,381,0.30262112787926926
+MoTrPAC: tissue,Plasma,1064,315,0.29605263157894735
+MoTrPAC: tissue,Lung,1253,365,0.29130087789305664
+MoTrPAC: tissue,Hippocampus,1073,286,0.26654240447343897
+MoTrPAC: tissue,Brown adipose tissue,1120,291,0.2598214285714286
+Workbench: organism,Lactobacillus fermentum,2469,2397,0.970838396111786
+Workbench: organism,Rumex patientia L.× Rumex tianschanicus A. LOS,3333,3221,0.9663966396639664
+Workbench: organism,Cervus nippon,1755,1674,0.953846153846154
+Workbench: organism,Triticum aestivum,1996,1868,0.935871743486974
+Workbench: organism,Sus scrofa,5306,4730,0.8914436486995854
+Workbench: organism,Staphylococcus aureus,2188,1943,0.8880255941499086
+Workbench: organism,Ovis aries,4096,3484,0.8505859375
+Workbench: organism,Escherichia coli,6110,4192,0.6860883797054009
+Workbench: organism,Bos taurus,3468,2259,0.6513840830449827
+Workbench: organism,Plasmodium falciparum,2869,1780,0.6204252352736145
+Workbench: organism,Rattus norvegicus,11383,6401,0.5623297900377756
+Workbench: organism,Drosophila melanogaster,1702,821,0.482373678025852
+Workbench: organism,Canis lupus familiaris,1467,528,0.35991820040899797
+Workbench: organism,Homo sapiens,40021,14304,0.3574123585117813
+Workbench: organism,Caenorhabditis elegans,3271,1161,0.3549373280342403
+Workbench: organism,Bombyx mori,1778,602,0.33858267716535434
+Workbench: organism,Danio rerio,4003,1349,0.33699725206095427
+Workbench: organism,Mus musculus,43027,13429,0.31210635182559787
+Workbench: organism,Xenopus laevis,5931,500,0.08430281571404485
+Workbench: organism,Larimichthys crocea,2161,64,0.02961591855622397
+Workbench: sample,Cecum,3732,3189,0.8545016077170418
+Workbench: sample,Urine,4223,3496,0.8278475017759886
+Workbench: sample,Culture media,3784,3129,0.8269027484143763
+Workbench: sample,Feces,11806,9501,0.8047602913772658
+Workbench: sample,Bacterial cells,9651,6815,0.7061444409905709
+Workbench: sample,Blood,21081,10752,0.5100327308951188
+Workbench: sample,Kidney,3931,1922,0.4889341134571356
+Workbench: sample,Lung,5013,2038,0.4065429882306004
+Workbench: sample,Muscle,7972,3025,0.379453085800301
+Workbench: sample,Macrophages,5013,1884,0.3758228605625374
+Workbench: sample,Muscular macrophages,3621,1296,0.35791217895608946
+Workbench: sample,Brain,5931,2121,0.35761254425897826
+Workbench: sample,Liver,22011,6742,0.3063013947571669
+Workbench: sample,Cultured cells,20324,5926,0.29157646132651055
+Workbench: sample,Pancreas,4733,1249,0.2638918233678428
+Workbench: sample,Adipose tissue,5420,1347,0.2485239852398524
+Workbench: sample,T-cells,4257,1056,0.24806201550387597
+Workbench: sample,Heart,7215,1631,0.2260568260568261
+Workbench: sample,Eye tissue,15555,2933,0.18855673416907748
+Workbench: sample,Optic nerve,4170,391,0.09376498800959232
