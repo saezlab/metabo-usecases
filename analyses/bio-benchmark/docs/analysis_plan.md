@@ -3,11 +3,14 @@
 How each dataset is matched to OmniPath Metabo (OP) by structure and by
 biological context, and where the work goes in this repository.
 
-**Status (2026-12-30): steps 03 to 09 are built and run.** The class source of
+**Status (2026-12-30): steps 03 to 10 are built and run.** The class source of
 step 07 is open to change (D9). Step 09, coverage by organism, sample type and
 study, was added after the first results (D11). Numbers marked *pilot* come
 from a quick check that ranked the datasets; the results of the steps replace
 them. Decisions are in `decision_log.md`.
+First drafts of the figures are in `figures/dataset-coverage/` and
+`figures/dataset-knowledge/`; each has a main version with
+few panels and a full version (D12).
 
 ## 1. Questions
 
@@ -214,6 +217,13 @@ A common metabolite may be linked to most tissues, so agreement can arise by
 chance. Each share is therefore shown next to a baseline: how often OP gives
 the same term to the dataset's compounds that were *not* reported there.
 
+**Step 09, coverage by term and study** (added, D11, D13, D14). The share of
+step 05 split by organism, sample type and study, as the dataset states them.
+
+**Step 10, resources and links** (added, D17 to D19). For the matched compounds:
+the number of resources that contain them, the types of their links to
+proteins, and the areas of disease, tissue and pathway.
+
 ## 7. Where it goes in the repository
 
 ```
@@ -221,7 +231,7 @@ data/raw/bio-benchmark/<dataset>/     files as downloaded + README (source,
                                       version, checksum, licence); large
                                       files gitignored
 analyses/bio-benchmark/
-  run_analysis.R                      runs steps 01-08 (extended)
+  run_analysis.R                      runs steps 01-10 (extended)
   prepare_datasets.py                 readers and RDKit conversion
   config/datasets.yml                 url, checksum, version, licence, columns
   config/context_map.tsv              dataset term -> OP term
@@ -231,11 +241,14 @@ analyses/bio-benchmark/
   06_knowledge_and_stereo.Rmd
   07_chemical_classes.Rmd
   08_context_agreement.Rmd
+  09_coverage_by_term.Rmd
+  10_resources_and_links.Rmd
 build/bio-benchmark/                  compound-level tables (gitignored)
 data/derived/bio-benchmark/           summary tables, one row per dataset
                                       and group + manifest per step
 figures/dataset-coverage/             figure: build.R, caption.tex, README,
                                       source_data/
+figures/dataset-knowledge/            the same, for what OP knows about the matches
 ```
 
 - **Analysis and figure stay apart.** Notebooks count and decide; `build.R`
@@ -246,8 +259,8 @@ figures/dataset-coverage/             figure: build.R, caption.tex, README,
 - **Compound-level tables stay out of git** because of their size and the
   licences in section 3. Every one can be rebuilt with the entry script.
 - **The figure gets no number yet.** It is added to `manuscript.yaml` when
-  its place in the manuscript is decided. How `rebuild.sh` orders a figure
-  without a number is checked when the folder is made.
+  its place in the manuscript is decided. Until then
+  `rebuild.sh` builds it after the numbered figures and tables.
 - `prepare_datasets.py` can take over the readers of the earlier benchmark
   (`saezlab/feature_focused_processing`, commit `f0339eb`) for MassBank
   Human, Blood Exposome and the synthetic library. LOTUS, MSnLib, Workbench

@@ -695,7 +695,7 @@ def workbench(folder: Path) -> Tables:
 
     rows = []
 
-    for path in sorted((folder / 'studies').glob('*_metabolites.json')):
+    for path in sorted((folder / 'studies').glob('ST*_metabolites.json')):
 
         found = json.loads(path.read_text())
 
@@ -721,6 +721,17 @@ def workbench(folder: Path) -> Tables:
         'database_id': frame['refmet_id'],
     })
     study = frame['study_id']
+    # Every name of every study, for the coverage per study.
+    BUILD.joinpath('workbench').mkdir(parents = True, exist_ok = True)
+    pd.DataFrame({
+        'study': study,
+        'organism': study.map(single['organism']),
+        'name': frame['refmet_name'],
+        'written_name': frame['metabolite_name'],
+    }).drop_duplicates().to_parquet(
+        BUILD / 'workbench' / 'study_names.parquet',
+        index = False,
+    )
 
     return (
         records,

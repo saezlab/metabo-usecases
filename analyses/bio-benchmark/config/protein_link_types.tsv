@@ -1,0 +1,19 @@
+resource	link_type	note
+brenda	Enzyme regulators	inhibitors, activators and cofactors of enzymes
+cellchat	Receptors and signalling	ligand-receptor pairs
+cellinker	Receptors and signalling	ligand-receptor pairs
+cellphonedb	Receptors and signalling	ligand-receptor pairs
+hpmr	Receptors and signalling	ligand-receptor pairs
+mebocost	Receptors and signalling	metabolite-sensor pairs
+metachatdb	Receptors and signalling	metabolite-sensor pairs
+mrclinksdb	Receptors and signalling	metabolite-receptor pairs
+neuronchat	Receptors and signalling	ligand-receptor pairs
+scconnect	Receptors and signalling	ligand-receptor pairs
+signor	Receptors and signalling	causal signalling
+spike	Receptors and signalling	causal signalling
+bindingdb	Drug targets and binding assays	measured binding
+cancerdrugsdb	Drug targets and binding assays	drug targets
+chembl	Drug targets and binding assays	measured bioactivity
+dgidb	Drug targets and binding assays	drug-gene interactions
+drugcentral	Drug targets and binding assays	drug targets
+guidetopharma	Drug targets and binding assays	curated pharmacology

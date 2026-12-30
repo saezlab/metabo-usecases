@@ -1,0 +1,224 @@
+---
+title: "Bio-benchmark 10: resources behind the compounds, and what the links say"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+Step 06 counts whether a matched compound has a kind of knowledge. This step
+looks behind that yes or no, for the same compounds (matched first blocks, all
+stereoisomers taken together):
+
+1. How many resources of OmniPath Metabo (OP) have the compound?
+2. What is a link to a protein: transport, enzyme regulation, signalling, or a
+   drug assay?
+3. How many links does a compound have?
+4. Which diseases, tissues and pathways are they?
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(omnipath.client)
+
+source(here::here("analyses", "bio-benchmark", "R", "release.R"))
+source(here::here("analyses", "bio-benchmark", "R", "datasets.R"))
+settings <- analysis_settings()
+registry <- dataset_registry(settings)
+con <- open_release(settings)
+match_file <- file.path(settings$paths$build, "match.parquet")
+if (!file.exists(match_file)) stop("Run step 05 first")
+invisible(DBI::dbExecute(con, sprintf("
+    CREATE TEMP TABLE matched AS SELECT DISTINCT dataset, block1 FROM read_parquet('%s') WHERE outcome <> 'Not in OP'
+", match_file)))
+invisible(DBI::dbExecute(con, "
+    CREATE TEMP TABLE member AS
+    SELECT entity_n, group_connectivity AS block1, resources FROM entity
+    WHERE entity_type = 'chemical_entity' AND group_connectivity IN (SELECT block1 FROM matched)
+"))
+totals <- op_sql(con, "SELECT dataset, count(*) AS total FROM matched GROUP BY 1")
+in_order <- function(data) arrange(data, match(dataset, registry$dataset))
+```
+
+## Resources per compound
+
+A resource counts if it has any stereoisomer or charge state of the compound.
+RaMP collects HMDB, KEGG, LIPID MAPS, ChEBI and others, so it is not
+independent of them; the numbers are also given without it.
+
+```{r resources}
+invisible(DBI::dbExecute(con, "CREATE TEMP TABLE has_resource AS SELECT DISTINCT block1, unnest(resources) AS resource FROM member"))
+resources_per_compound <- op_sql(con, "
+    WITH n AS (SELECT block1, count(*) AS resources FROM has_resource GROUP BY 1)
+    SELECT dataset, resources, count(*) AS compounds FROM matched JOIN n USING (block1) GROUP BY ALL ORDER BY resources
+") |> mutate(share = compounds / sum(compounds), .by = dataset) |> in_order()
+resources_summary <- op_sql(con, "
+    WITH n AS (SELECT block1, count(*) AS n, count(*) FILTER (resource <> 'ramp') AS without_ramp FROM has_resource GROUP BY 1)
+    SELECT dataset, count(*) AS compounds, avg(n) AS mean_resources, median(n) AS median_resources,
+           avg((n = 1)::int) AS share_single, avg((n >= 5)::int) AS share_five_or_more,
+           avg(without_ramp) AS mean_without_ramp, avg((without_ramp <= 1)::int) AS share_single_without_ramp
+    FROM matched JOIN n USING (block1) GROUP BY 1
+") |> in_order()
+resources_summary
+# Which resources they are, and how many compounds only one of them has.
+resource_coverage <- op_sql(con, "
+    WITH n AS (SELECT block1, count(*) AS n FROM has_resource GROUP BY 1)
+    SELECT dataset, resource, count(*) AS compounds, count(*) FILTER (n = 1) AS only_here
+    FROM matched JOIN has_resource USING (block1) JOIN n USING (block1) GROUP BY ALL ORDER BY compounds DESC, resource
+") |> left_join(totals, by = "dataset") |> mutate(share = compounds / total) |> in_order()
+slice_max(resource_coverage, compounds, n = 4, by = dataset)
+```
+
+## What a link to a protein says
+
+OP labels transport itself (`object_aspect_qualifier`); this comes first, for
+every resource. The other links are sorted by the kind of resource in
+`config/protein_link_types.tsv`. What is not in that table (STITCH, Pathway
+Commons, WikiPathways, IntAct, ...) mixes several kinds and is called networks.
+
+BRENDA does not list substrates here: its links are inhibitors, activators and
+cofactors. The substrates and products of enzymes are the reactions of step 06.
+
+```{r protein-links}
+DBI::dbWriteTable(con, "link_type", readr::read_tsv(file.path(settings$paths$analysis, "config", "protein_link_types.tsv"),
+                                                   show_col_types = FALSE), temporary = TRUE)
+invisible(DBI::dbExecute(con, "
+    CREATE TEMP TABLE protein_link AS
+    WITH ends AS (
+        SELECT subject_n AS entity_n, object_n AS partner_n, object_type AS partner_type, object_aspect_qualifier AS aspect, resources
+        FROM relation WHERE category <> 'ontology'
+        UNION ALL
+        SELECT object_n, subject_n, subject_type, object_aspect_qualifier, resources FROM relation WHERE category <> 'ontology'
+    ),
+    one AS (
+        SELECT m.block1, partner_n, coalesce(list_contains(aspect, 'transport'), false) AS transport, unnest(ends.resources) AS resource
+        FROM member m JOIN ends USING (entity_n)
+        WHERE partner_type IN ('protein', 'gene', 'macromolecular_complex', 'microrna')
+    )
+    SELECT DISTINCT block1, partner_n, resource,
+           CASE WHEN transport THEN 'Transporters' ELSE coalesce(t.link_type, 'Networks and other links') END AS link_type
+    FROM one LEFT JOIN link_type t USING (resource)
+"))
+protein_link_types <- op_sql(con, "
+    WITH typed AS (SELECT DISTINCT block1, link_type FROM protein_link)
+    SELECT dataset, link_type, count(*) AS compounds FROM matched JOIN typed USING (block1) GROUP BY ALL
+    UNION ALL
+    SELECT dataset, 'Any protein', count(DISTINCT block1) FROM matched JOIN protein_link USING (block1) GROUP BY ALL
+    UNION ALL
+    -- compounds whose only links to proteins are of one type
+    SELECT dataset, 'Only drug targets and binding assays', count(*) FROM matched
+    JOIN (SELECT block1 FROM typed GROUP BY 1 HAVING count(*) = 1 AND min(link_type) = 'Drug targets and binding assays') USING (block1)
+    GROUP BY ALL
+") |> left_join(totals, by = "dataset") |> mutate(share = compounds / total) |> arrange(match(dataset, registry$dataset), desc(compounds))
+tidyr::pivot_wider(select(protein_link_types, dataset, link_type, share), names_from = dataset, values_from = share)
+```
+
+## Number of links per compound
+
+`knowledge_partners.tsv` of step 06 has the quartiles of the number of partners
+per compound and kind. Nothing is added here.
+
+## Which diseases, tissues and pathways
+
+- **Tissue:** as OP names it, without the term "All Tissues".
+- **Pathway:** the categories of KEGG, such as *Lipid metabolism*. The KEGG
+  pathways of single organisms are assigned to them by name, and so are the
+  pathways of RaMP, Reactome and WikiPathways that have the same name. Overview
+  maps and drug development maps are left out, and so are pathways without a
+  KEGG name, which have no common grouping. KEGG has more of the matched
+  compounds than Reactome (393 against 232 in MassBank Human).
+- **Disease:** grouped by the patterns in `config/disease_groups.tsv`, the first
+  one that fits. All MACdb traits are cancer studies. One HMDB term is left
+  out: *3-methylglutaconic aciduria type II, X-linked* is linked to about 20,000
+  cardiolipins and similar lipids that HMDB predicts, and would hide the rest.
+
+```{r areas}
+create_partner_table(con, settings)
+create_link_table(con)
+invisible(DBI::dbExecute(con, "
+    CREATE TEMP TABLE pathway_area AS
+    WITH category AS (
+        SELECT entity_n, label AS area FROM entity
+        WHERE entity_type = 'pathway' AND namespace = 'kegg_pathway_category'
+          AND identifier LIKE 'KEGG_PATHWAY_CATEGORY:%.%'
+          AND NOT regexp_matches(identifier, 'drug_development|global_and_overview|chemical_structure_transformation')
+    ),
+    named AS (
+        SELECT DISTINCT c.area, lower(regexp_replace(e.label, ' - [^-]*\\([^)]*\\)$', '')) AS name
+        FROM category c JOIN relation r ON r.object_n = c.entity_n AND r.subject_type = 'pathway'
+        JOIN entity e ON e.entity_n = r.subject_n
+    )
+    SELECT DISTINCT e.entity_n, n.area FROM entity e
+    JOIN named n ON n.name = lower(regexp_replace(e.label, ' - [^-]*\\([^)]*\\)$', ''))
+    WHERE e.entity_type = 'pathway'
+"))
+groups <- readr::read_tsv(file.path(settings$paths$analysis, "config", "disease_groups.tsv"), show_col_types = FALSE)
+diseases <- op_sql(con, "SELECT DISTINCT p.entity_n, p.namespace, p.label FROM link l JOIN partner p ON p.entity_n = l.partner_n
+                         WHERE l.kind = 'disease' AND l.entity_type = 'chemical_entity'")
+first_group <- vapply(tolower(diseases$label), \(x) {
+    hit <- which(vapply(groups$pattern, grepl, NA, x = x, perl = TRUE))
+    if (length(hit)) groups$disease_group[hit[1]] else "Other diseases"
+}, "")
+diseases$area <- ifelse(diseases$namespace == "macdb_trait", "Cancer", unname(first_group))
+DBI::dbWriteTable(con, "disease_area", select(diseases, entity_n, area), temporary = TRUE)
+count(diseases, area, sort = TRUE)
+```
+
+```{r area-counts}
+knowledge_areas <- op_sql(con, "
+    WITH area AS (
+        SELECT 'disease' AS kind, entity_n AS partner_n, area FROM disease_area WHERE area <> 'Left out'
+        UNION ALL SELECT 'pathway', entity_n, area FROM pathway_area
+        UNION ALL SELECT 'tissue', entity_n, label FROM partner WHERE rule_namespace IN ('uberon_tissue', 'hmdb_tissue') AND label <> 'All Tissues'
+    ),
+    has_area AS (
+        SELECT DISTINCT m.block1, l.kind, a.area FROM member m JOIN link l ON l.entity_n = m.entity_n AND l.entity_type = 'chemical_entity'
+        JOIN area a ON a.kind = l.kind AND a.partner_n = l.partner_n
+    )
+    , n AS (SELECT dataset, kind, count(DISTINCT block1) AS with_area FROM matched JOIN has_area USING (block1) GROUP BY ALL)
+    SELECT dataset, kind, area, count(*) AS compounds, any_value(with_area) AS with_area
+    FROM matched JOIN has_area USING (block1) JOIN n USING (dataset, kind) GROUP BY ALL
+") |> left_join(totals, by = "dataset") |>
+    # share of all matched compounds, and of those with any area of the kind
+    mutate(share = compounds / total, share_of_linked = compounds / with_area) |>
+    arrange(match(dataset, registry$dataset), kind, desc(compounds), area)
+knowledge_areas |> filter(dataset == "massbankhuman") |> slice_max(compounds, n = 12, by = kind)
+# How many of the compounds with a pathway have one in these categories?
+pathway_grouped <- op_sql(con, "
+    SELECT dataset, count(DISTINCT block1) AS with_pathway,
+           count(DISTINCT block1) FILTER (a.area IS NOT NULL) AS with_category
+    FROM matched JOIN member USING (block1) JOIN link l ON l.entity_n = member.entity_n AND l.kind = 'pathway'
+    LEFT JOIN pathway_area a ON a.entity_n = l.partner_n GROUP BY 1
+") |> mutate(share = with_category / with_pathway) |> in_order()
+pathway_grouped
+left_out <- op_sql(con, "
+    SELECT dataset, count(DISTINCT block1) AS compounds FROM matched JOIN member USING (block1)
+    JOIN link l ON l.entity_n = member.entity_n AND l.kind = 'disease'
+    JOIN disease_area a ON a.entity_n = l.partner_n AND a.area = 'Left out' GROUP BY 1
+") |> in_order()
+left_out
+```
+
+## Checks
+
+```{r checks}
+by_kind <- readr::read_tsv(file.path(settings$paths$derived, "knowledge_by_kind.tsv"), show_col_types = FALSE) |>
+    filter(scope == "any stereoisomer", kind == "gene_product")
+any_protein <- filter(protein_link_types, link_type == "Any protein")
+stopifnot(
+    all.equal(summarise(resources_per_compound, n = sum(compounds), .by = dataset)$n, totals$total[match(unique(resources_per_compound$dataset), totals$dataset)]),
+    # the same compounds as in step 06
+    any_protein$compounds == by_kind$compounds[match(any_protein$dataset, by_kind$dataset)],
+    all(protein_link_types$share <= 1), all(knowledge_areas$share_of_linked <= 1), all(knowledge_areas$share <= knowledge_areas$share_of_linked),
+    !anyDuplicated(knowledge_areas[c("dataset", "kind", "area")])
+)
+```
+
+## Results
+
+```{r write}
+list(resources_per_compound = resources_per_compound, resources_summary = resources_summary, resource_coverage = resource_coverage,
+     protein_link_types = protein_link_types, knowledge_areas = knowledge_areas, pathway_grouped = pathway_grouped) |>
+    purrr::iwalk(\(table, name) readr::write_tsv(table, file.path(settings$paths$derived, paste0(name, ".tsv"))))
+DBI::dbDisconnect(con)
+sessionInfo()
+```

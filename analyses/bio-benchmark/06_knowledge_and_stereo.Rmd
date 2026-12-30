@@ -239,11 +239,54 @@ stereo_plot
 ggsave(file.path(settings$paths$figures, "stereo_forms.png"), stereo_plot, width = 9, height = 4.5, dpi = 200)
 ```
 
+## Entries per compound, and why there are several
+
+One skeleton can have several entries in OP: other stereoisomers (or isotopes),
+which differ in the second block of the InChIKey, and other charge states, which
+differ in its last letter.
+
+```{r entries}
+entries <- op_sql(con, "
+    WITH e AS (
+        SELECT DISTINCT e.group_connectivity AS block1, i.id FROM entity e
+        JOIN entity_identifier i ON i.entity_n = e.entity_n AND i.ns = 'inchikey'
+        WHERE e.entity_type = 'chemical_entity' AND coalesce(e.group_connectivity, '') <> ''
+    ),
+    k AS (SELECT block1, count(DISTINCT left(id, 25)) AS forms, count(DISTINCT right(id, 1)) AS charges FROM e GROUP BY 1),
+    n AS (SELECT group_connectivity AS block1, count(*) AS entries FROM entity
+          WHERE entity_type = 'chemical_entity' AND coalesce(group_connectivity, '') <> '' GROUP BY 1)
+    SELECT s.dataset, least(n.entries, 5) AS entries, k.forms > 1 AS several_forms, k.charges > 1 AS several_charges,
+           count(*) AS compounds
+    FROM skeleton s JOIN n USING (block1) JOIN k USING (block1) GROUP BY ALL
+")
+entries_per_compound <- entries |>
+    summarise(compounds = sum(compounds), .by = c(dataset, entries)) |>
+    mutate(share = compounds / sum(compounds), .by = dataset) |>
+    mutate(entries = ifelse(entries == 5, "5 or more", as.character(entries))) |>
+    arrange(match(dataset, row_order), entries)
+entries_reasons <- entries |>
+    filter(entries > 1) |>
+    mutate(reason = case_when(several_forms & several_charges ~ "both", several_forms ~ "stereoisomers or isotopes",
+                              several_charges ~ "charge states", TRUE ~ "other")) |>
+    summarise(compounds = sum(compounds), .by = c(dataset, reason)) |>
+    mutate(share_of_several = compounds / sum(compounds), .by = dataset) |>
+    arrange(match(dataset, row_order), desc(compounds))
+entries_reasons
+# A compound with every case, used as the example in the figure: lactic acid.
+entries_example <- op_sql(con, "
+    SELECT group_connectivity AS block1, identifier AS inchikey, label, relation_count FROM entity
+    WHERE entity_type = 'chemical_entity' AND group_connectivity = 'JVTAAEKCZFNVCJ' ORDER BY relation_count DESC
+")
+entries_example
+```
+
 ## Checks
 
 ```{r checks}
 matched <- op_sql(con, "SELECT dataset, count(DISTINCT block1) AS n FROM match WHERE outcome <> 'Not in OP' GROUP BY dataset")
+entry_totals <- summarise(entries_per_compound, n = sum(compounds), .by = dataset)
 stopifnot(
+    entry_totals$n == entities_summary$matched_compounds[match(entry_totals$dataset, entities_summary$dataset)],
     all(abs(summarise(knowledge_per_compound, s = sum(share), .by = c(scope, dataset))$s - 1) < 1e-9),
     all.equal(matched$n, entities_summary$matched_compounds[match(matched$dataset, entities_summary$dataset)]),
     all(knowledge_by_kind$compounds <= knowledge_by_kind$total)
@@ -259,6 +302,8 @@ stopifnot(all(wide[["matched entity"]] <= wide[["any stereoisomer"]]))
 ```{r write}
 list(knowledge_per_compound = knowledge_per_compound, knowledge_summary = knowledge_summary,
      knowledge_by_kind = knowledge_by_kind, knowledge_partners = knowledge_partners,
+     entries_per_compound = entries_per_compound,
+     entries_reasons = entries_reasons, entries_example = entries_example,
      entities_per_skeleton = entities_per_skeleton, entities_summary = entities_summary) |>
     purrr::iwalk(\(table, name) readr::write_tsv(table, file.path(settings$paths$derived, paste0(name, ".tsv"))))
 knowledge_summary

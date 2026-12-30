@@ -100,6 +100,21 @@ venn_plot
 ggsave(file.path(settings$paths$figures, "set_sizes.png"), venn_plot, width = 9, height = 5, dpi = 200, bg = "white")
 ```
 
+The datasets also share compounds with each other. Every combination of datasets,
+split into the compounds that OP has and those it lacks (the control is left
+out):
+
+```{r overlap}
+dataset_overlap <- op_sql(con, "
+    WITH m AS (
+        SELECT block1, string_agg(dataset, '+' ORDER BY dataset) AS datasets, bool_or(part = 'shared') AS in_op
+        FROM item WHERE part <> 'OP only' AND dataset <> 'gnpssynthesis' GROUP BY block1
+    )
+    SELECT datasets, count(*) AS compounds, count(*) FILTER (in_op) AS in_op FROM m GROUP BY ALL ORDER BY compounds DESC, datasets
+") |> mutate(share_in_op = in_op / compounds)
+head(dataset_overlap, 12)
+```
+
 ## Classes of each set
 
 ```{r by-set}
@@ -161,7 +176,8 @@ class_coverage <- op_sql(con, "
     SELECT dataset, coalesce(superclass, 'unclassified') AS superclass, coalesce(chemical_class, 'no class') AS chemical_class,
            count(*) AS first_blocks, count(*) FILTER (part = 'shared') AS in_op
     FROM item WHERE part <> 'OP only' GROUP BY ALL
-") |> mutate(share_in_op = in_op / first_blocks) |> arrange(match(dataset, registry$dataset), desc(first_blocks))
+") |> mutate(share_in_op = in_op / first_blocks) |>
+    arrange(match(dataset, registry$dataset), desc(first_blocks), superclass, chemical_class)
 superclass_coverage <- class_coverage |>
     summarise(first_blocks = sum(first_blocks), in_op = sum(in_op), .by = c(dataset, superclass)) |>
     mutate(share_in_op = in_op / first_blocks)
@@ -204,7 +220,10 @@ wide <- tidyr::pivot_wider(set_sizes, id_cols = dataset, names_from = part, valu
     left_join(coverage, by = "dataset")
 op_total <- op_sql(con, "SELECT count(DISTINCT group_connectivity) AS n FROM entity
                          WHERE entity_type = 'chemical_entity' AND coalesce(group_connectivity, '') <> ''")$n
+per_dataset <- sapply(setdiff(registry$dataset, "gnpssynthesis"), \(d)
+    sum(dataset_overlap$compounds[sapply(strsplit(dataset_overlap$datasets, "+", fixed = TRUE), \(x) d %in% x)]))
 stopifnot(
+    per_dataset == coverage$total[match(names(per_dataset), coverage$dataset)],
     wide$shared == wide$in_op, wide$shared + wide$`dataset only` == wide$total,
     wide$shared + wide$`OP only` == op_total,
     all(abs(summarise(class_by_set, s = sum(share), .by = c(dataset, part))$s - 1) < 1e-9),
@@ -215,6 +234,7 @@ stopifnot(
 ## Results
 
 ```{r write}
+readr::write_tsv(dataset_overlap, file.path(settings$paths$derived, "dataset_overlap.tsv"))
 list(set_sizes = set_sizes, class_by_set = class_by_set, class_coverage = class_coverage,
      class_op_only_sources = op_only_sources) |>
     purrr::iwalk(\(table, name) {

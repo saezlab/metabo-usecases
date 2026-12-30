@@ -15,91 +15,91 @@ massbankhuman	Organoheterocyclic compounds	Pyridines and derivatives	25	24	0.96	
 massbankhuman	Benzenoids	Phenols	18	18	1	gine2026
 massbankhuman	Lipids and lipid-like molecules	Glycerolipids	18	18	1	gine2026
 massbankhuman	Organic acids and derivatives	Organic sulfuric acids and derivatives	17	16	0.9411764705882353	gine2026
-massbankhuman	Nucleosides, nucleotides, and analogues	Purine nucleosides	16	16	1	gine2026
 massbankhuman	Lipids and lipid-like molecules	Sphingolipids	16	16	1	gine2026
+massbankhuman	Nucleosides, nucleotides, and analogues	Purine nucleosides	16	16	1	gine2026
 massbankhuman	Organoheterocyclic compounds	Azoles	16	13	0.8125	gine2026
-massbankhuman	Organoheterocyclic compounds	Diazines	15	12	0.8	gine2026
 massbankhuman	Organic acids and derivatives	Organic phosphoric acids and derivatives	15	12	0.8	gine2026
+massbankhuman	Organoheterocyclic compounds	Diazines	15	12	0.8	gine2026
 massbankhuman	Organic acids and derivatives	Carboximidic acids and derivatives	13	13	1	gine2026
 massbankhuman	Organic acids and derivatives	Hydroxy acids and derivatives	13	13	1	gine2026
 massbankhuman	Phenylpropanoids and polyketides	Flavonoids	13	13	1	gine2026
 massbankhuman	Nucleosides, nucleotides, and analogues	Pyrimidine nucleosides	11	9	0.8181818181818182	gine2026
 massbankhuman	Organoheterocyclic compounds	Benzodioxoles	10	6	0.6	gine2026
-massbankhuman	Phenylpropanoids and polyketides	Phenylpropanoic acids	10	10	1	gine2026
 massbankhuman	Phenylpropanoids and polyketides	Cinnamic acids and derivatives	10	10	1	gine2026
+massbankhuman	Phenylpropanoids and polyketides	Phenylpropanoic acids	10	10	1	gine2026
 massbankhuman	Benzenoids	Phenol ethers	9	9	1	gine2026
 massbankhuman	Organoheterocyclic compounds	Lactams	9	8	0.8888888888888888	gine2026
 massbankhuman	Organoheterocyclic compounds	Benzothiazoles	8	5	0.625	gine2026
-massbankhuman	Organoheterocyclic compounds	Quinolines and derivatives	8	8	1	gine2026
 massbankhuman	Organoheterocyclic compounds	Piperidines	8	7	0.875	gine2026
-massbankhuman	Nucleosides, nucleotides, and analogues	Pyrimidine nucleotides	7	7	1	gine2026
+massbankhuman	Organoheterocyclic compounds	Quinolines and derivatives	8	8	1	gine2026
 massbankhuman	Alkaloids and derivatives	Harmala alkaloids	7	5	0.7142857142857143	gine2026
+massbankhuman	Nucleosides, nucleotides, and analogues	Pyrimidine nucleotides	7	7	1	gine2026
 massbankhuman	Phenylpropanoids and polyketides	Coumarins and derivatives	7	7	1	gine2026
-massbankhuman	Organic acids and derivatives	Organic sulfonic acids and derivatives	6	6	1	gine2026
-massbankhuman	Organic acids and derivatives	Organic carbonic acids and derivatives	6	5	0.8333333333333334	gine2026
 massbankhuman	Benzenoids	Dibenzocycloheptenes	6	6	1	gine2026
-massbankhuman	Organoheterocyclic compounds	Benzimidazoles	6	4	0.6666666666666666	gine2026
 massbankhuman	Nucleosides, nucleotides, and analogues	Purine nucleotides	6	6	1	gine2026
+massbankhuman	Organic acids and derivatives	Organic carbonic acids and derivatives	6	5	0.8333333333333334	gine2026
+massbankhuman	Organic acids and derivatives	Organic sulfonic acids and derivatives	6	6	1	gine2026
+massbankhuman	Organoheterocyclic compounds	Benzimidazoles	6	4	0.6666666666666666	gine2026
 massbankhuman	Alkaloids and derivatives	Morphinans	5	4	0.8	gine2026
-massbankhuman	Organoheterocyclic compounds	Benzopyrans	5	5	1	gine2026
 massbankhuman	Organic acids and derivatives	Peptidomimetics	5	5	1	gine2026
-massbankhuman	Benzenoids	Naphthalenes	4	3	0.75	gine2026
-massbankhuman	Organoheterocyclic compounds	Pteridines and derivatives	4	4	1	gine2026
-massbankhuman	Organoheterocyclic compounds	Oxazinanes	4	3	0.75	gine2026
-massbankhuman	Nucleosides, nucleotides, and analogues	5'-deoxyribonucleosides	4	4	1	gine2026
-massbankhuman	Organoheterocyclic compounds	Diazinanes	4	4	1	gine2026
-massbankhuman	Phenylpropanoids and polyketides	Isoflavonoids	4	4	1	gine2026
-massbankhuman	Organoheterocyclic compounds	Benzothiazines	4	4	1	gine2026
-massbankhuman	Organic acids and derivatives	Keto acids and derivatives	4	4	1	gine2026
+massbankhuman	Organoheterocyclic compounds	Benzopyrans	5	5	1	gine2026
 massbankhuman	Alkaloids and derivatives	no class	4	3	0.75	gine2026
+massbankhuman	Benzenoids	Naphthalenes	4	3	0.75	gine2026
+massbankhuman	Nucleosides, nucleotides, and analogues	5'-deoxyribonucleosides	4	4	1	gine2026
+massbankhuman	Organic acids and derivatives	Keto acids and derivatives	4	4	1	gine2026
+massbankhuman	Organoheterocyclic compounds	Benzothiazines	4	4	1	gine2026
+massbankhuman	Organoheterocyclic compounds	Diazinanes	4	4	1	gine2026
+massbankhuman	Organoheterocyclic compounds	Oxazinanes	4	3	0.75	gine2026
+massbankhuman	Organoheterocyclic compounds	Pteridines and derivatives	4	4	1	gine2026
 massbankhuman	Organoheterocyclic compounds	Pyrrolidines	4	3	0.75	gine2026
 massbankhuman	Organoheterocyclic compounds	Tetrapyrroles and derivatives	4	3	0.75	gine2026
-massbankhuman	Organoheterocyclic compounds	Benzazepines	3	3	1	gine2026
-massbankhuman	Organoheterocyclic compounds	Triazines	3	3	1	gine2026
-massbankhuman	Phenylpropanoids and polyketides	Macrolactams	3	2	0.6666666666666666	gine2026
-massbankhuman	Organoheterocyclic compounds	Lactones	3	3	1	gine2026
-massbankhuman	Phenylpropanoids and polyketides	Linear 1,3-diarylpropanoids	3	3	1	gine2026
-massbankhuman	Organoheterocyclic compounds	Furans	3	3	1	gine2026
+massbankhuman	Phenylpropanoids and polyketides	Isoflavonoids	4	4	1	gine2026
 massbankhuman	Nucleosides, nucleotides, and analogues	Ribonucleoside 3'-phosphates	3	3	1	gine2026
+massbankhuman	Organoheterocyclic compounds	Benzazepines	3	3	1	gine2026
+massbankhuman	Organoheterocyclic compounds	Furans	3	3	1	gine2026
+massbankhuman	Organoheterocyclic compounds	Lactones	3	3	1	gine2026
+massbankhuman	Organoheterocyclic compounds	Triazines	3	3	1	gine2026
+massbankhuman	Phenylpropanoids and polyketides	Linear 1,3-diarylpropanoids	3	3	1	gine2026
+massbankhuman	Phenylpropanoids and polyketides	Macrolactams	3	2	0.6666666666666666	gine2026
+massbankhuman	Alkaloids and derivatives	Yohimbine alkaloids	2	1	0.5	gine2026
 massbankhuman	Benzenoids	Anthracenes	2	2	1	gine2026
-massbankhuman	Phenylpropanoids and polyketides	Stilbenes	2	2	1	gine2026
-massbankhuman	Organosulfur compounds	Thiocarbonyl compounds	2	2	1	gine2026
+massbankhuman	Nucleosides, nucleotides, and analogues	Imidazole ribonucleosides and ribonucleotides	2	2	1	gine2026
 massbankhuman	Nucleosides, nucleotides, and analogues	Nucleoside and nucleotide analogues	2	2	1	gine2026
 massbankhuman	Organoheterocyclic compounds	Tetrahydroisoquinolines	2	2	1	gine2026
 massbankhuman	Organosulfur compounds	Sulfoxides	2	1	0.5	gine2026
-massbankhuman	Nucleosides, nucleotides, and analogues	Imidazole ribonucleosides and ribonucleotides	2	2	1	gine2026
-massbankhuman	Alkaloids and derivatives	Yohimbine alkaloids	2	1	0.5	gine2026
+massbankhuman	Organosulfur compounds	Thiocarbonyl compounds	2	2	1	gine2026
 massbankhuman	Phenylpropanoids and polyketides	Diarylheptanoids	2	2	1	gine2026
-massbankhuman	Hydrocarbons	Unsaturated hydrocarbons	1	0	0	gine2026
-massbankhuman	Benzenoids	Phenanthrenes and derivatives	1	1	1	gine2026
-massbankhuman	Organoheterocyclic compounds	Diazanaphthalenes	1	0	0	gine2026
-massbankhuman	Organic acids and derivatives	Vinylogous acids	1	1	1	gine2026
-massbankhuman	Nucleosides, nucleotides, and analogues	Flavin nucleotides	1	1	1	gine2026
-massbankhuman	Benzenoids	Indanes	1	1	1	gine2026
+massbankhuman	Phenylpropanoids and polyketides	Stilbenes	2	2	1	gine2026
 massbankhuman	Alkaloids and derivatives	Lupin alkaloids	1	1	1	gine2026
-massbankhuman	Organoheterocyclic compounds	Heteroaromatic compounds	1	1	1	gine2026
-massbankhuman	Organoheterocyclic compounds	Biotin and derivatives	1	1	1	gine2026
-massbankhuman	Nucleosides, nucleotides, and analogues	Pyridine nucleotides	1	1	1	gine2026
-massbankhuman	Lignans, neolignans and related compounds	Dibenzylbutane lignans	1	1	1	gine2026
-massbankhuman	Organoheterocyclic compounds	Azaspirodecane derivatives	1	1	1	gine2026
-massbankhuman	Alkaloids and derivatives	Protoberberine alkaloids and derivatives	1	1	1	gine2026
-massbankhuman	Organoheterocyclic compounds	Oxepanes	1	1	1	gine2026
-massbankhuman	Organoheterocyclic compounds	Imidazothiazoles	1	1	1	gine2026
 massbankhuman	Alkaloids and derivatives	Phthalide isoquinolines	1	1	1	gine2026
-massbankhuman	Organoheterocyclic compounds	Benzofurans	1	1	1	gine2026
-massbankhuman	Organic acids and derivatives	Organic phosphonic acids and derivatives	1	1	1	gine2026
-massbankhuman	Phenylpropanoids and polyketides	Tannins	1	1	1	gine2026
-massbankhuman	Organic acids and derivatives	Sulfamic acid derivatives	1	1	1	gine2026
+massbankhuman	Alkaloids and derivatives	Protoberberine alkaloids and derivatives	1	1	1	gine2026
+massbankhuman	Benzenoids	Indanes	1	1	1	gine2026
+massbankhuman	Benzenoids	Phenanthrenes and derivatives	1	1	1	gine2026
+massbankhuman	Benzenoids	Phenol esters	1	1	1	gine2026
 massbankhuman	Hydrocarbons	Saturated hydrocarbons	1	1	1	gine2026
+massbankhuman	Hydrocarbons	Unsaturated hydrocarbons	1	0	0	gine2026
+massbankhuman	Lignans, neolignans and related compounds	Dibenzylbutane lignans	1	1	1	gine2026
+massbankhuman	Lignans, neolignans and related compounds	Furanoid lignans	1	1	1	gine2026
+massbankhuman	Nucleosides, nucleotides, and analogues	Flavin nucleotides	1	1	1	gine2026
+massbankhuman	Nucleosides, nucleotides, and analogues	Pyridine nucleotides	1	1	1	gine2026
+massbankhuman	Organic acids and derivatives	Organic phosphonic acids and derivatives	1	1	1	gine2026
+massbankhuman	Organic acids and derivatives	Sulfamic acid derivatives	1	1	1	gine2026
+massbankhuman	Organic acids and derivatives	Vinylogous acids	1	1	1	gine2026
+massbankhuman	Organoheterocyclic compounds	Azaspirodecane derivatives	1	1	1	gine2026
+massbankhuman	Organoheterocyclic compounds	Benzofurans	1	1	1	gine2026
 massbankhuman	Organoheterocyclic compounds	Benzotriazoles	1	1	1	gine2026
-massbankhuman	Phenylpropanoids and polyketides	Macrolides and analogues	1	1	1	gine2026
+massbankhuman	Organoheterocyclic compounds	Biotin and derivatives	1	1	1	gine2026
+massbankhuman	Organoheterocyclic compounds	Coumarans	1	1	1	gine2026
+massbankhuman	Organoheterocyclic compounds	Diazanaphthalenes	1	0	0	gine2026
 massbankhuman	Organoheterocyclic compounds	Dihydrofurans	1	1	1	gine2026
+massbankhuman	Organoheterocyclic compounds	Heteroaromatic compounds	1	1	1	gine2026
+massbankhuman	Organoheterocyclic compounds	Imidazothiazoles	1	1	1	gine2026
+massbankhuman	Organoheterocyclic compounds	Oxepanes	1	1	1	gine2026
+massbankhuman	Organoheterocyclic compounds	Pyrroles	1	1	1	gine2026
 massbankhuman	Organoheterocyclic compounds	Triazinanes	1	1	1	gine2026
 massbankhuman	Organosulfur compounds	no class	1	1	1	gine2026
-massbankhuman	Organoheterocyclic compounds	Coumarans	1	1	1	gine2026
-massbankhuman	Organoheterocyclic compounds	Pyrroles	1	1	1	gine2026
-massbankhuman	Lignans, neolignans and related compounds	Furanoid lignans	1	1	1	gine2026
-massbankhuman	Benzenoids	Phenol esters	1	1	1	gine2026
+massbankhuman	Phenylpropanoids and polyketides	Macrolides and analogues	1	1	1	gine2026
+massbankhuman	Phenylpropanoids and polyketides	Tannins	1	1	1	gine2026
 lotus	Lipids and lipid-like molecules	Prenol lipids	38565	9562	0.2479450278750162	gine2026
 lotus	Organic oxygen compounds	Organooxygen compounds	10602	4495	0.4239766081871345	gine2026
 lotus	Lipids and lipid-like molecules	Steroids and steroid derivatives	8684	2246	0.2586365730078305	gine2026
@@ -171,8 +171,8 @@ lotus	Phenylpropanoids and polyketides	Neoflavonoids	199	89	0.4472361809045226	g
 lotus	Organoheterocyclic compounds	Pyrroles	195	88	0.4512820512820513	gine2026
 lotus	Alkaloids and derivatives	Strychnos alkaloids	194	59	0.30412371134020616	gine2026
 lotus	Organoheterocyclic compounds	Benzoxepines	193	93	0.48186528497409326	gine2026
-lotus	Phenylpropanoids and polyketides	Homoisoflavonoids	184	35	0.19021739130434784	gine2026
 lotus	Phenylpropanoids and polyketides	Anthracyclines	184	135	0.7336956521739131	gine2026
+lotus	Phenylpropanoids and polyketides	Homoisoflavonoids	184	35	0.19021739130434784	gine2026
 lotus	Lignans, neolignans and related compounds	Aryltetralin lignans	181	40	0.22099447513812154	gine2026
 lotus	Alkaloids and derivatives	Protoberberine alkaloids and derivatives	167	64	0.38323353293413176	gine2026
 lotus	Alkaloids and derivatives	Amaryllidaceae alkaloids	165	44	0.26666666666666666	gine2026
@@ -220,287 +220,287 @@ lotus	Phenylpropanoids and polyketides	Phenylpropanoic acids	78	44	0.56410256410
 lotus	Organic acids and derivatives	Carboximidic acids and derivatives	76	52	0.6842105263157895	gine2026
 lotus	Organoheterocyclic compounds	Benzoxazines	76	59	0.7763157894736842	gine2026
 lotus	Organoheterocyclic compounds	Isobenzofurans	75	23	0.30666666666666664	gine2026
-lotus	Organoheterocyclic compounds	Pyrroloazepines	74	18	0.24324324324324326	gine2026
 lotus	Organoheterocyclic compounds	Dioxepanes	74	25	0.33783783783783783	gine2026
+lotus	Organoheterocyclic compounds	Pyrroloazepines	74	18	0.24324324324324326	gine2026
 lotus	Organic acids and derivatives	Organic sulfuric acids and derivatives	73	33	0.4520547945205479	gine2026
 lotus	Nucleosides, nucleotides, and analogues	Purine nucleotides	72	69	0.9583333333333334	gine2026
 lotus	Organoheterocyclic compounds	Pyrrolizines	69	33	0.4782608695652174	gine2026
 lotus	Phenylpropanoids and polyketides	Cinnamyl alcohols	68	37	0.5441176470588235	gine2026
 lotus	Organoheterocyclic compounds	Benzodiazepines	65	50	0.7692307692307693	gine2026
 lotus	Organoheterocyclic compounds	Lactams	64	47	0.734375	gine2026
-lotus	Organoheterocyclic compounds	Furans	63	36	0.5714285714285714	gine2026
 lotus	Organohalogen compounds	Alkyl halides	63	21	0.3333333333333333	gine2026
 lotus	Organoheterocyclic compounds	Bi- and oligothiophenes	63	35	0.5555555555555556	gine2026
+lotus	Organoheterocyclic compounds	Furans	63	36	0.5714285714285714	gine2026
 lotus	Alkaloids and derivatives	Ergoline and derivatives	60	46	0.7666666666666667	gine2026
 lotus	Alkaloids and derivatives	Yohimbine alkaloids	59	12	0.2033898305084746	gine2026
-lotus	Organoheterocyclic compounds	Quinolidines	56	8	0.14285714285714285	gine2026
 lotus	Organoheterocyclic compounds	Diazinanes	56	33	0.5892857142857143	gine2026
+lotus	Organoheterocyclic compounds	Quinolidines	56	8	0.14285714285714285	gine2026
 lotus	Organoheterocyclic compounds	Quinolizines	55	10	0.18181818181818182	gine2026
 lotus	Organosulfur compounds	Organic disulfides	55	24	0.43636363636363634	gine2026
+lotus	Organoheterocyclic compounds	Azolidines	54	28	0.5185185185185185	gine2026
 lotus	Organoheterocyclic compounds	Phenanthrolines	54	18	0.3333333333333333	gine2026
 lotus	Phenylpropanoids and polyketides	Aurone flavonoids	54	40	0.7407407407407407	gine2026
-lotus	Organoheterocyclic compounds	Azolidines	54	28	0.5185185185185185	gine2026
 lotus	Organoheterocyclic compounds	Thiophenes	53	14	0.2641509433962264	gine2026
 lotus	Nucleosides, nucleotides, and analogues	Pyrimidine nucleosides	51	41	0.803921568627451	gine2026
 lotus	Organoheterocyclic compounds	Cycloheptafurans	50	14	0.28	gine2026
+lotus	Alkaloids and derivatives	Aristolactams	48	13	0.2708333333333333	gine2026
 lotus	Alkaloids and derivatives	Cephalotaxus alkaloids	48	6	0.125	gine2026
 lotus	Benzenoids	Perylenequinones	48	30	0.625	gine2026
-lotus	Alkaloids and derivatives	Aristolactams	48	13	0.2708333333333333	gine2026
 lotus	Nucleosides, nucleotides, and analogues	Pyrimidine nucleotides	48	47	0.9791666666666666	gine2026
-lotus	Organoheterocyclic compounds	Benzazepines	47	12	0.2553191489361702	gine2026
 lotus	Organoheterocyclic compounds	Azepines	47	17	0.3617021276595745	gine2026
+lotus	Organoheterocyclic compounds	Benzazepines	47	12	0.2553191489361702	gine2026
 lotus	Alkaloids and derivatives	Gelsemium alkaloids	46	5	0.10869565217391304	gine2026
 lotus	Alkaloids and derivatives	Morphinans	45	16	0.35555555555555557	gine2026
-lotus	Organohalogen compounds	Halohydrins	44	16	0.36363636363636365	gine2026
 lotus	Alkaloids and derivatives	Stemona alkaloids	44	7	0.1590909090909091	gine2026
+lotus	Organohalogen compounds	Halohydrins	44	16	0.36363636363636365	gine2026
 lotus	Phenylpropanoids and polyketides	Kavalactones	44	23	0.5227272727272727	gine2026
 lotus	Organic oxygen compounds	Organic oxides	41	9	0.21951219512195122	gine2026
-lotus	Organohalogen compounds	Vinyl halides	40	9	0.225	gine2026
 lotus	Alkaloids and derivatives	Plumeran-type alkaloids	40	14	0.35	gine2026
+lotus	Organohalogen compounds	Vinyl halides	40	9	0.225	gine2026
 lotus	Phenylpropanoids and polyketides	Cinnamaldehydes	40	17	0.425	gine2026
-lotus	Organic acids and derivatives	Organic phosphoric acids and derivatives	39	37	0.9487179487179487	gine2026
 lotus	Alkaloids and derivatives	Hasubanan alkaloids	39	5	0.1282051282051282	gine2026
+lotus	Organic acids and derivatives	Organic phosphoric acids and derivatives	39	37	0.9487179487179487	gine2026
 lotus	Alkaloids and derivatives	Ajmaline-sarpagine alkaloids	38	11	0.2894736842105263	gine2026
 lotus	Organic acids and derivatives	Vinylogous acids	38	16	0.42105263157894735	gine2026
-lotus	Organic acids and derivatives	Organic carbonic acids and derivatives	37	22	0.5945945945945946	gine2026
 lotus	Alkaloids and derivatives	Vobasan alkaloids	37	10	0.2702702702702703	gine2026
-lotus	Organosulfur compounds	Sulfoxides	37	23	0.6216216216216216	gine2026
 lotus	Lignans, neolignans and related compounds	Coumarinolignans	37	5	0.13513513513513514	gine2026
-lotus	Organoheterocyclic compounds	Pyridopyrimidines	36	23	0.6388888888888888	gine2026
-lotus	Phenylpropanoids and polyketides	Tetracyclines	36	26	0.7222222222222222	gine2026
+lotus	Organic acids and derivatives	Organic carbonic acids and derivatives	37	22	0.5945945945945946	gine2026
+lotus	Organosulfur compounds	Sulfoxides	37	23	0.6216216216216216	gine2026
 lotus	Organoheterocyclic compounds	Azolines	36	16	0.4444444444444444	gine2026
+lotus	Organoheterocyclic compounds	Pyridopyrimidines	36	23	0.6388888888888888	gine2026
 lotus	Organosulfur compounds	Thioethers	36	22	0.6111111111111112	gine2026
+lotus	Phenylpropanoids and polyketides	Tetracyclines	36	26	0.7222222222222222	gine2026
 lotus	Benzenoids	Dibenzocycloheptenes	34	10	0.29411764705882354	gine2026
 lotus	Organoheterocyclic compounds	Pyrimidodiazepines	32	27	0.84375	gine2026
 lotus	Alkaloids and derivatives	Protopine alkaloids	31	10	0.3225806451612903	gine2026
-lotus	Organosulfur compounds	Isothiocyanates	30	22	0.7333333333333333	gine2026
 lotus	Organohalogen compounds	Organochlorides	30	5	0.16666666666666666	gine2026
+lotus	Organosulfur compounds	Isothiocyanates	30	22	0.7333333333333333	gine2026
 lotus	Alkaloids and derivatives	Pleiocarpaman alkaloids	29	11	0.3793103448275862	gine2026
 lotus	Benzenoids	Pyrenes	29	14	0.4827586206896552	gine2026
 lotus	Alkaloids and derivatives	6,6a-secoaporphines	28	4	0.14285714285714285	gine2026
 lotus	Phenylpropanoids and polyketides	Saxitoxins, gonyautoxins, and derivatives	28	22	0.7857142857142857	gine2026
-lotus	Hydrocarbons	Polycyclic hydrocarbons	27	5	0.18518518518518517	gine2026
-lotus	Alkaloids and derivatives	Pavine alkaloids	27	11	0.4074074074074074	gine2026
 lotus	Alkaloids and derivatives	Eburnan-type alkaloids	27	7	0.25925925925925924	gine2026
-lotus	Phenylpropanoids and polyketides	Sterigmatocystins	26	19	0.7307692307692307	gine2026
-lotus	Organoheterocyclic compounds	Pyranopyridines	26	14	0.5384615384615384	gine2026
+lotus	Alkaloids and derivatives	Pavine alkaloids	27	11	0.4074074074074074	gine2026
+lotus	Hydrocarbons	Polycyclic hydrocarbons	27	5	0.18518518518518517	gine2026
 lotus	Organoheterocyclic compounds	Azepanes	26	3	0.11538461538461539	gine2026
 lotus	Organoheterocyclic compounds	Pyranodioxins	26	7	0.2692307692307692	gine2026
+lotus	Organoheterocyclic compounds	Pyranopyridines	26	14	0.5384615384615384	gine2026
+lotus	Phenylpropanoids and polyketides	Sterigmatocystins	26	19	0.7307692307692307	gine2026
 lotus	Alkaloids and derivatives	Proaporphines	24	3	0.125	gine2026
 lotus	Organoheterocyclic compounds	Benzodioxins	24	8	0.3333333333333333	gine2026
-lotus	Organometallic compounds	Organometalloid compounds	23	12	0.5217391304347826	gine2026
 lotus	Benzenoids	Phenalenes	23	12	0.5217391304347826	gine2026
+lotus	Organometallic compounds	Organometalloid compounds	23	12	0.5217391304347826	gine2026
 lotus	Organoheterocyclic compounds	Dioxolanes	22	9	0.4090909090909091	gine2026
 lotus	Organosulfur compounds	Organic trisulfides	22	14	0.6363636363636364	gine2026
-lotus	Phenylpropanoids and polyketides	3,4-dihydrocoumarins	21	5	0.23809523809523808	gine2026
-lotus	Organosulfur compounds	Thiols	21	17	0.8095238095238095	gine2026
+lotus	Nucleosides, nucleotides, and analogues	5'-deoxyribonucleosides	21	15	0.7142857142857143	gine2026
 lotus	Organic acids and derivatives	Vinylogous esters	21	5	0.23809523809523808	gine2026
 lotus	Organoheterocyclic compounds	Oxazinanes	21	7	0.3333333333333333	gine2026
-lotus	Nucleosides, nucleotides, and analogues	5'-deoxyribonucleosides	21	15	0.7142857142857143	gine2026
-lotus	Organoheterocyclic compounds	Benzothiazines	20	11	0.55	gine2026
+lotus	Organosulfur compounds	Thiols	21	17	0.8095238095238095	gine2026
+lotus	Phenylpropanoids and polyketides	3,4-dihydrocoumarins	21	5	0.23809523809523808	gine2026
 lotus	Alkaloids and derivatives	Cularin alkaloids and derivatives	20	8	0.4	gine2026
 lotus	Lignans, neolignans and related compounds	Flavonolignans	20	9	0.45	gine2026
-lotus	Organoheterocyclic compounds	Dihydroisoquinolines	20	6	0.3	gine2026
 lotus	Lipids and lipid-like molecules	Endocannabinoids	20	8	0.4	gine2026
-lotus	Organosulfur compounds	Allyl sulfur compounds	20	15	0.75	gine2026
+lotus	Organoheterocyclic compounds	Benzothiazines	20	11	0.55	gine2026
 lotus	Organoheterocyclic compounds	Cycloheptapyrans	20	7	0.35	gine2026
-lotus	Organosulfur compounds	Sulfonyls	19	5	0.2631578947368421	gine2026
+lotus	Organoheterocyclic compounds	Dihydroisoquinolines	20	6	0.3	gine2026
+lotus	Organosulfur compounds	Allyl sulfur compounds	20	15	0.75	gine2026
 lotus	Organic 1,3-dipolar compounds	Allyl-type 1,3-dipolar organic compounds	19	16	0.8421052631578947	gine2026
 lotus	Organoheterocyclic compounds	Benzoxazoles	19	12	0.631578947368421	gine2026
+lotus	Organosulfur compounds	Sulfonyls	19	5	0.2631578947368421	gine2026
+lotus	Alkaloids and derivatives	Camptothecins	18	7	0.3888888888888889	gine2026
 lotus	Benzenoids	Indenes and isoindenes	18	12	0.6666666666666666	gine2026
 lotus	Organic acids and derivatives	Organic phosphonic acids and derivatives	18	17	0.9444444444444444	gine2026
-lotus	Alkaloids and derivatives	Camptothecins	18	7	0.3888888888888889	gine2026
 lotus	Nucleosides, nucleotides, and analogues	Nucleoside and nucleotide analogues	17	16	0.9411764705882353	gine2026
-lotus	Lignans, neolignans and related compounds	Cyclobutane lignans	16	4	0.25	gine2026
-lotus	Organoheterocyclic compounds	Pyrrolopyrimidines	16	7	0.4375	gine2026
 lotus	Alkaloids and derivatives	Daphniphylline-type alkaloids	16	1	0.0625	gine2026
 lotus	Benzenoids	no class	16	6	0.375	gine2026
+lotus	Lignans, neolignans and related compounds	Cyclobutane lignans	16	4	0.25	gine2026
 lotus	Organoheterocyclic compounds	Oxazepines	16	11	0.6875	gine2026
-lotus	Organic acids and derivatives	Organic sulfonic acids and derivatives	15	12	0.8	gine2026
+lotus	Organoheterocyclic compounds	Pyrrolopyrimidines	16	7	0.4375	gine2026
 lotus	Alkaloids and derivatives	Vinca alkaloids	15	3	0.2	gine2026
+lotus	Homogeneous non-metal compounds	Other non-metal organides	15	15	1	gine2026
+lotus	Organic acids and derivatives	Organic sulfonic acids and derivatives	15	12	0.8	gine2026
+lotus	Organic acids and derivatives	Thiosulfinic acid esters	15	12	0.8	gine2026
 lotus	Organoheterocyclic compounds	Dithiins	15	4	0.26666666666666666	gine2026
 lotus	Organoheterocyclic compounds	Furopyridines	15	1	0.06666666666666667	gine2026
-lotus	Homogeneous non-metal compounds	Other non-metal organides	15	15	1	gine2026
-lotus	Organic acids and derivatives	Thiosulfinic acid esters	15	12	0.8	gine2026
-lotus	Alkaloids and derivatives	Phthalide isoquinolines	14	6	0.42857142857142855	gine2026
 lotus	Alkaloids and derivatives	Emetine alkaloids	14	6	0.42857142857142855	gine2026
-lotus	Organosulfur compounds	no class	14	1	0.07142857142857142	gine2026
+lotus	Alkaloids and derivatives	Phthalide isoquinolines	14	6	0.42857142857142855	gine2026
 lotus	Homogeneous non-metal compounds	Non-metal oxoanionic compounds	14	14	1	gine2026
-lotus	Alkaloids and derivatives	Rhoeadine alkaloids	13	6	0.46153846153846156	gine2026
-lotus	Phenylpropanoids and polyketides	Ciguatera toxins	13	8	0.6153846153846154	gine2026
+lotus	Organosulfur compounds	no class	14	1	0.07142857142857142	gine2026
 lotus	Alkaloids and derivatives	Quebrachamine alkaloids	13	0	0	gine2026
+lotus	Alkaloids and derivatives	Rhoeadine alkaloids	13	6	0.46153846153846156	gine2026
 lotus	Organoheterocyclic compounds	Dithiolanes	13	6	0.46153846153846156	gine2026
 lotus	Organoheterocyclic compounds	Imidazopyridines	13	3	0.23076923076923078	gine2026
+lotus	Phenylpropanoids and polyketides	Ciguatera toxins	13	8	0.6153846153846154	gine2026
+lotus	Homogeneous metal compounds	Homogeneous transition metal compounds	12	12	1	gine2026
 lotus	Organic oxygen compounds	Organic oxoanionic compounds	12	6	0.5	gine2026
 lotus	Organoheterocyclic compounds	Benzimidazoles	12	7	0.5833333333333334	gine2026
-lotus	Homogeneous metal compounds	Homogeneous transition metal compounds	12	12	1	gine2026
-lotus	Organosulfur compounds	Sulfenyl compounds	12	5	0.4166666666666667	gine2026
 lotus	Organoheterocyclic compounds	Benzopyrazoles	12	4	0.3333333333333333	gine2026
 lotus	Organoheterocyclic compounds	Pyrrolopyrazines	12	12	1	gine2026
 lotus	Organoheterocyclic compounds	Pyrrolopyridines	12	8	0.6666666666666666	gine2026
-lotus	Organoheterocyclic compounds	Furopyrroles	11	7	0.6363636363636364	gine2026
+lotus	Organosulfur compounds	Sulfenyl compounds	12	5	0.4166666666666667	gine2026
 lotus	Alkaloids and derivatives	Isoaporphines	11	3	0.2727272727272727	gine2026
 lotus	Organohalogen compounds	Organobromides	11	5	0.45454545454545453	gine2026
+lotus	Organoheterocyclic compounds	Furopyrroles	11	7	0.6363636363636364	gine2026
 lotus	Alkaloids and derivatives	Homoaporphines	10	2	0.2	gine2026
-lotus	Organoheterocyclic compounds	Benzothiazoles	10	10	1	gine2026
+lotus	Alkaloids and derivatives	Rhazinilam alkaloids	10	1	0.1	gine2026
 lotus	Nucleosides, nucleotides, and analogues	Imidazole ribonucleosides and ribonucleotides	10	8	0.8	gine2026
 lotus	Organohalogen compounds	Aryl halides	10	1	0.1	gine2026
+lotus	Organoheterocyclic compounds	Benzothiazoles	10	10	1	gine2026
 lotus	Organoheterocyclic compounds	Thianes	10	7	0.7	gine2026
-lotus	Alkaloids and derivatives	Rhazinilam alkaloids	10	1	0.1	gine2026
-lotus	Organoheterocyclic compounds	Oxacyclic compounds	9	1	0.1111111111111111	gine2026
+lotus	Alkaloids and derivatives	Akuammilan and related alkaloids	9	1	0.1111111111111111	gine2026
+lotus	Alkaloids and derivatives	Loline alkaloids and derivatives	9	8	0.8888888888888888	gine2026
 lotus	Homogeneous non-metal compounds	Homogeneous other non-metal compounds	9	9	1	gine2026
 lotus	Organic oxygen compounds	Organic hydroperoxides	9	2	0.2222222222222222	gine2026
-lotus	Alkaloids and derivatives	Loline alkaloids and derivatives	9	8	0.8888888888888888	gine2026
-lotus	Alkaloids and derivatives	Akuammilan and related alkaloids	9	1	0.1111111111111111	gine2026
+lotus	Organoheterocyclic compounds	Oxacyclic compounds	9	1	0.1111111111111111	gine2026
+lotus	Alkaloids and derivatives	9b-azaphenalenes	8	0	0	gine2026
+lotus	Alkaloids and derivatives	Histrionicotoxins	8	1	0.125	gine2026
+lotus	Alkaloids and derivatives	Melodinus alkaloids	8	0	0	gine2026
+lotus	Alkaloids and derivatives	Vallesaman alkaloids	8	3	0.375	gine2026
+lotus	Alkaloids and derivatives	Yuzurimine-type alkaloids	8	0	0	gine2026
+lotus	Benzenoids	Phenalanes	8	6	0.75	gine2026
+lotus	Lignans, neolignans and related compounds	Stilbenolignans	8	1	0.125	gine2026
 lotus	Nucleosides, nucleotides, and analogues	(5'->5')-dinucleotides	8	8	1	gine2026
 lotus	Organic acids and derivatives	Vinylogous thioesters	8	1	0.125	gine2026
-lotus	Alkaloids and derivatives	Histrionicotoxins	8	1	0.125	gine2026
 lotus	Organosulfur compounds	Thioacetals	8	1	0.125	gine2026
 lotus	Phenylpropanoids and polyketides	Brevetoxins and derivatives	8	6	0.75	gine2026
-lotus	Lignans, neolignans and related compounds	Stilbenolignans	8	1	0.125	gine2026
-lotus	Alkaloids and derivatives	Melodinus alkaloids	8	0	0	gine2026
-lotus	Alkaloids and derivatives	9b-azaphenalenes	8	0	0	gine2026
-lotus	Alkaloids and derivatives	Yuzurimine-type alkaloids	8	0	0	gine2026
-lotus	Alkaloids and derivatives	Vallesaman alkaloids	8	3	0.375	gine2026
-lotus	Benzenoids	Phenalanes	8	6	0.75	gine2026
-lotus	Nucleosides, nucleotides, and analogues	Pyrrolopyrimidine nucleosides and nucleotides	7	7	1	gine2026
-lotus	Organoheterocyclic compounds	Piperazinopiperidines	7	6	0.8571428571428571	gine2026
-lotus	Organosulfur compounds	Thioureas	7	0	0	gine2026
-lotus	Alkaloids and derivatives	Tacaman alkaloids	7	0	0	gine2026
-lotus	Organoheterocyclic compounds	Trithiolanes	7	4	0.5714285714285714	gine2026
 lotus	Alkaloids and derivatives	Betalains	7	6	0.8571428571428571	gine2026
 lotus	Alkaloids and derivatives	Cinchona alkaloids	7	7	1	gine2026
-lotus	Organoheterocyclic compounds	Thiazinanes	6	3	0.5	gine2026
-lotus	Homogeneous metal compounds	Homogeneous alkaline earth metal compounds	6	6	1	gine2026
-lotus	Alkaloids and derivatives	Anatoxins	6	4	0.6666666666666666	gine2026
-lotus	Organosulfur compounds	Thiocyanates	6	2	0.3333333333333333	gine2026
-lotus	Alkaloids and derivatives	Schizozygine alkaloids	6	0	0	gine2026
-lotus	Mixed metal/non-metal compounds	Miscellaneous mixed metal/non-metals	6	6	1	gine2026
-lotus	Organoheterocyclic compounds	Triazines	6	5	0.8333333333333334	gine2026
+lotus	Alkaloids and derivatives	Tacaman alkaloids	7	0	0	gine2026
+lotus	Nucleosides, nucleotides, and analogues	Pyrrolopyrimidine nucleosides and nucleotides	7	7	1	gine2026
+lotus	Organoheterocyclic compounds	Piperazinopiperidines	7	6	0.8571428571428571	gine2026
+lotus	Organoheterocyclic compounds	Trithiolanes	7	4	0.5714285714285714	gine2026
+lotus	Organosulfur compounds	Thioureas	7	0	0	gine2026
 lotus	Acetylides	no class	6	1	0.16666666666666666	gine2026
+lotus	Alkaloids and derivatives	Anatoxins	6	4	0.6666666666666666	gine2026
+lotus	Alkaloids and derivatives	Schizozygine alkaloids	6	0	0	gine2026
+lotus	Homogeneous metal compounds	Homogeneous alkaline earth metal compounds	6	6	1	gine2026
+lotus	Mixed metal/non-metal compounds	Miscellaneous mixed metal/non-metals	6	6	1	gine2026
 lotus	Organic acids and derivatives	Thiocarboxylic acids and derivatives	6	3	0.5	gine2026
-lotus	Organoheterocyclic compounds	Dibenzazecins	5	0	0	gine2026
-lotus	Organoheterocyclic compounds	Benzoxazepines	5	5	1	gine2026
-lotus	Organoheterocyclic compounds	Isothiochromanes	5	0	0	gine2026
-lotus	Organohalogen compounds	Organoiodides	5	4	0.8	gine2026
-lotus	Alkaloids and derivatives	Lumicolchicine alkaloids	5	1	0.2	gine2026
-lotus	Organoheterocyclic compounds	Trithianes	5	2	0.4	gine2026
-lotus	Organoheterocyclic compounds	Azacyclic compounds	5	1	0.2	gine2026
-lotus	Lignans, neolignans and related compounds	Dibenzocyclooctadiene lignans	5	0	0	gine2026
+lotus	Organoheterocyclic compounds	Thiazinanes	6	3	0.5	gine2026
+lotus	Organoheterocyclic compounds	Triazines	6	5	0.8333333333333334	gine2026
+lotus	Organosulfur compounds	Thiocyanates	6	2	0.3333333333333333	gine2026
 lotus	Alkaloids and derivatives	1-azaoxoaporphines	5	2	0.4	gine2026
-lotus	Nucleosides, nucleotides, and analogues	Flavin nucleotides	5	5	1	gine2026
-lotus	Organoheterocyclic compounds	Tetrathianes	5	1	0.2	gine2026
+lotus	Alkaloids and derivatives	Lumicolchicine alkaloids	5	1	0.2	gine2026
 lotus	Alkaloids and derivatives	Phenethylisoquinoline alkaloids	5	1	0.2	gine2026
+lotus	Lignans, neolignans and related compounds	Dibenzocyclooctadiene lignans	5	0	0	gine2026
+lotus	Nucleosides, nucleotides, and analogues	Flavin nucleotides	5	5	1	gine2026
 lotus	Organic 1,3-dipolar compounds	Propargyl-type 1,3-dipolar organic compounds	5	3	0.6	gine2026
-lotus	Organoheterocyclic compounds	Diazaspirononane derivatives	4	1	0.25	gine2026
-lotus	Organoheterocyclic compounds	Thiolanes	4	4	1	gine2026
-lotus	Homogeneous metal compounds	Homogeneous alkali metal compounds	4	4	1	gine2026
-lotus	Organosulfur compounds	Isothioureas	4	0	0	gine2026
+lotus	Organohalogen compounds	Organoiodides	5	4	0.8	gine2026
+lotus	Organoheterocyclic compounds	Azacyclic compounds	5	1	0.2	gine2026
+lotus	Organoheterocyclic compounds	Benzoxazepines	5	5	1	gine2026
+lotus	Organoheterocyclic compounds	Dibenzazecins	5	0	0	gine2026
+lotus	Organoheterocyclic compounds	Isothiochromanes	5	0	0	gine2026
+lotus	Organoheterocyclic compounds	Tetrathianes	5	1	0.2	gine2026
+lotus	Organoheterocyclic compounds	Trithianes	5	2	0.4	gine2026
+lotus	Alkaloids and derivatives	10,11-secoergolines	4	1	0.25	gine2026
+lotus	Alkaloids and derivatives	Acutumine and related alkaloids	4	1	0.25	gine2026
 lotus	Alkaloids and derivatives	Akageran and related alkaloids	4	1	0.25	gine2026
-lotus	Organosulfur compounds	Imidothioesters	4	4	1	gine2026
-lotus	Organic Polymers	Polysaccharides	4	4	1	gine2026
-lotus	Nucleosides, nucleotides, and analogues	Ribonucleoside 3'-phosphates	4	4	1	gine2026
 lotus	Alkaloids and derivatives	Ervatamia alkaloids	4	2	0.5	gine2026
-lotus	Organoheterocyclic compounds	Oxetanes	4	1	0.25	gine2026
+lotus	Allenes	Acyclic allenes	4	4	1	gine2026
+lotus	Homogeneous metal compounds	Homogeneous alkali metal compounds	4	4	1	gine2026
+lotus	Homogeneous metal compounds	Homogeneous metalloid compounds	4	4	1	gine2026
+lotus	Homogeneous non-metal compounds	Homogeneous halogens	4	4	1	gine2026
+lotus	Nucleosides, nucleotides, and analogues	Ribonucleoside 3'-phosphates	4	4	1	gine2026
+lotus	Organic Polymers	Polysaccharides	4	4	1	gine2026
+lotus	Organoheterocyclic compounds	Benzodithiins	4	3	0.75	gine2026
+lotus	Organoheterocyclic compounds	Diazaspirononane derivatives	4	1	0.25	gine2026
 lotus	Organoheterocyclic compounds	Epoxypiperidines	4	3	0.75	gine2026
 lotus	Organoheterocyclic compounds	Imidazodiazepines	4	4	1	gine2026
-lotus	Phenylpropanoids and polyketides	Alpha-methyldeoxybenzoin flavonoids	4	4	1	gine2026
-lotus	Alkaloids and derivatives	Acutumine and related alkaloids	4	1	0.25	gine2026
-lotus	Allenes	Acyclic allenes	4	4	1	gine2026
+lotus	Organoheterocyclic compounds	Oxetanes	4	1	0.25	gine2026
 lotus	Organoheterocyclic compounds	Thiiranes	4	4	1	gine2026
-lotus	Homogeneous non-metal compounds	Homogeneous halogens	4	4	1	gine2026
-lotus	Alkaloids and derivatives	10,11-secoergolines	4	1	0.25	gine2026
-lotus	Organoheterocyclic compounds	Benzodithiins	4	3	0.75	gine2026
-lotus	Homogeneous metal compounds	Homogeneous metalloid compounds	4	4	1	gine2026
+lotus	Organoheterocyclic compounds	Thiolanes	4	4	1	gine2026
+lotus	Organosulfur compounds	Imidothioesters	4	4	1	gine2026
+lotus	Organosulfur compounds	Isothioureas	4	0	0	gine2026
 lotus	Organosulfur compounds	Thiocarbonyl compounds	4	1	0.25	gine2026
-lotus	Phenylpropanoids and polyketides	Ochratoxins and related substances	3	3	1	gine2026
-lotus	Organic acids and derivatives	Thiohydroximic acids and derivatives	3	1	0.3333333333333333	gine2026
-lotus	Mixed metal/non-metal compounds	Other mixed metal/non-metal oxoanionic compounds	3	2	0.6666666666666666	gine2026
-lotus	Organoheterocyclic compounds	Thiopyrans	3	2	0.6666666666666666	gine2026
+lotus	Phenylpropanoids and polyketides	Alpha-methyldeoxybenzoin flavonoids	4	4	1	gine2026
+lotus	Alkaloids and derivatives	1-azafluoranthenes	3	0	0	gine2026
 lotus	Alkaloids and derivatives	Allocolchicine alkaloids	3	2	0.6666666666666666	gine2026
-lotus	Organic acids and derivatives	Organic thiosulfuric acids and derivatives	3	1	0.3333333333333333	gine2026
+lotus	Benzenoids	Triphenyl compounds	3	2	0.6666666666666666	gine2026
 lotus	Mixed metal/non-metal compounds	Metalloid organides	3	3	1	gine2026
+lotus	Mixed metal/non-metal compounds	Other mixed metal/non-metal oxoanionic compounds	3	2	0.6666666666666666	gine2026
+lotus	Organic acids and derivatives	Organic thiosulfuric acids and derivatives	3	1	0.3333333333333333	gine2026
+lotus	Organic acids and derivatives	Sulfinic acids and derivatives	3	3	1	gine2026
+lotus	Organic acids and derivatives	Thiohydroximic acids and derivatives	3	1	0.3333333333333333	gine2026
+lotus	Organoheterocyclic compounds	Biotin and derivatives	3	3	1	gine2026
+lotus	Organoheterocyclic compounds	Dioxolopyrans	3	1	0.3333333333333333	gine2026
 lotus	Organoheterocyclic compounds	Imidolactams	3	3	1	gine2026
 lotus	Organoheterocyclic compounds	Naphthothiazoles	3	1	0.3333333333333333	gine2026
-lotus	Organic acids and derivatives	Sulfinic acids and derivatives	3	3	1	gine2026
-lotus	Organoheterocyclic compounds	Dioxolopyrans	3	1	0.3333333333333333	gine2026
-lotus	Organoheterocyclic compounds	Biotin and derivatives	3	3	1	gine2026
-lotus	Alkaloids and derivatives	1-azafluoranthenes	3	0	0	gine2026
-lotus	Benzenoids	Triphenyl compounds	3	2	0.6666666666666666	gine2026
+lotus	Organoheterocyclic compounds	Thiopyrans	3	2	0.6666666666666666	gine2026
+lotus	Phenylpropanoids and polyketides	Ochratoxins and related substances	3	3	1	gine2026
+lotus	Alkaloids and derivatives	Androcymbine alkaloids	2	2	1	gine2026
+lotus	Alkaloids and derivatives	Pumiliotoxins, homopumiliotoxins, and allopumiliotoxins	2	1	0.5	gine2026
+lotus	Alkaloids and derivatives	Vincosan alkaloids	2	2	1	gine2026
+lotus	Benzenoids	1-hydroxylamino, 4-unsubstituted benzenoids	2	2	1	gine2026
 lotus	Benzenoids	Acenaphthylenes	2	1	0.5	gine2026
+lotus	Benzenoids	Thiophenols	2	1	0.5	gine2026
 lotus	Homogeneous metal compounds	Homogeneous actinide compounds	2	2	1	gine2026
-lotus	Organoheterocyclic compounds	Dithianes	2	2	1	gine2026
-lotus	Organic acids and derivatives	Carbothioic S-acids	2	0	0	gine2026
-lotus	Organoheterocyclic compounds	Pyridopyrazines	2	0	0	gine2026
-lotus	Nucleosides, nucleotides, and analogues	Triazole ribonucleosides and ribonucleotides	2	1	0.5	gine2026
-lotus	Organoheterocyclic compounds	Diazepanes	2	1	0.5	gine2026
+lotus	Homogeneous metal compounds	Homogeneous post-transition metal compounds	2	2	1	gine2026
+lotus	Homogeneous non-metal compounds	Halogen organides	2	2	1	gine2026
 lotus	Lipids and lipid-like molecules	Glycerophosphonolipids	2	0	0	gine2026
 lotus	Nucleosides, nucleotides, and analogues	Benzimidazole ribonucleosides and ribonucleotides	2	2	1	gine2026
-lotus	Organoheterocyclic compounds	Imidazopyrazines	2	2	1	gine2026
-lotus	Alkaloids and derivatives	Androcymbine alkaloids	2	2	1	gine2026
-lotus	Organoheterocyclic compounds	Diazepines	2	1	0.5	gine2026
-lotus	Organosulfur compounds	Thioamides	2	0	0	gine2026
-lotus	Organoheterocyclic compounds	Trioxanes	2	0	0	gine2026
-lotus	Alkaloids and derivatives	Pumiliotoxins, homopumiliotoxins, and allopumiliotoxins	2	1	0.5	gine2026
-lotus	Organoheterocyclic compounds	Pyrrolopyrazoles	2	0	0	gine2026
+lotus	Nucleosides, nucleotides, and analogues	Glycinamide ribonucleotides	2	2	1	gine2026
+lotus	Nucleosides, nucleotides, and analogues	Pyridine nucleotides	2	2	1	gine2026
+lotus	Nucleosides, nucleotides, and analogues	Triazole ribonucleosides and ribonucleotides	2	1	0.5	gine2026
+lotus	Organic acids and derivatives	Carbothioic S-acids	2	0	0	gine2026
+lotus	Organic acids and derivatives	Organic thiophosphoric acids and derivatives	2	1	0.5	gine2026
 lotus	Organoheterocyclic compounds	Azetidines	2	2	1	gine2026
 lotus	Organoheterocyclic compounds	Benzocycloheptapyridines	2	2	1	gine2026
-lotus	Organic acids and derivatives	Organic thiophosphoric acids and derivatives	2	1	0.5	gine2026
 lotus	Organoheterocyclic compounds	Benzothiadiazoles	2	2	1	gine2026
-lotus	Alkaloids and derivatives	Vincosan alkaloids	2	2	1	gine2026
-lotus	Nucleosides, nucleotides, and analogues	Glycinamide ribonucleotides	2	2	1	gine2026
-lotus	Organoheterocyclic compounds	Dioxoles	2	0	0	gine2026
-lotus	Nucleosides, nucleotides, and analogues	Pyridine nucleotides	2	2	1	gine2026
-lotus	Homogeneous non-metal compounds	Halogen organides	2	2	1	gine2026
-lotus	Organoheterocyclic compounds	Pyrazolopyrimidines	2	1	0.5	gine2026
-lotus	Homogeneous metal compounds	Homogeneous post-transition metal compounds	2	2	1	gine2026
-lotus	Benzenoids	Thiophenols	2	1	0.5	gine2026
-lotus	Benzenoids	1-hydroxylamino, 4-unsubstituted benzenoids	2	2	1	gine2026
+lotus	Organoheterocyclic compounds	Diazepanes	2	1	0.5	gine2026
+lotus	Organoheterocyclic compounds	Diazepines	2	1	0.5	gine2026
 lotus	Organoheterocyclic compounds	Dihydrothiophenes	2	2	1	gine2026
+lotus	Organoheterocyclic compounds	Dioxoles	2	0	0	gine2026
+lotus	Organoheterocyclic compounds	Dithianes	2	2	1	gine2026
+lotus	Organoheterocyclic compounds	Imidazopyrazines	2	2	1	gine2026
 lotus	Organoheterocyclic compounds	Piperazinoazepines	2	0	0	gine2026
-lotus	Organohalogen compounds	Organofluorides	1	1	1	gine2026
-lotus	Organoheterocyclic compounds	Thiolactams	1	1	1	gine2026
+lotus	Organoheterocyclic compounds	Pyrazolopyrimidines	2	1	0.5	gine2026
+lotus	Organoheterocyclic compounds	Pyridopyrazines	2	0	0	gine2026
+lotus	Organoheterocyclic compounds	Pyrrolopyrazoles	2	0	0	gine2026
+lotus	Organoheterocyclic compounds	Trioxanes	2	0	0	gine2026
+lotus	Organosulfur compounds	Thioamides	2	0	0	gine2026
+lotus	Alkaloids and derivatives	Azahomoaporphines	1	0	0	gine2026
+lotus	Alkaloids and derivatives	Epibatidine analogues	1	1	1	gine2026
+lotus	Alkaloids and derivatives	Oxaergolines	1	1	1	gine2026
+lotus	Benzenoids	N-phenylhydroxylamines	1	1	1	gine2026
+lotus	Homogeneous metal compounds	Homogeneous lanthanide compounds	1	1	1	gine2026
 lotus	Hydrocarbon derivatives	no class	1	1	1	gine2026
 lotus	Miscellaneous inorganic compounds	Inorganic arsenic compounds	1	1	1	gine2026
-lotus	Organophosphorus compounds	Organic phosphines and derivatives	1	1	1	gine2026
-lotus	Organoheterocyclic compounds	Pyrazolotriazines	1	0	0	gine2026
-lotus	Organohalogen compounds	Acyl halides	1	0	0	gine2026
-lotus	Organoheterocyclic compounds	Azobenzenes	1	0	0	gine2026
-lotus	Organophosphorus compounds	Alkylhalophosphines	1	0	0	gine2026
-lotus	Organoheterocyclic compounds	Benzo-1,2,3-triazines	1	1	1	gine2026
-lotus	Organoheterocyclic compounds	Thiepanes	1	1	1	gine2026
-lotus	Organoheterocyclic compounds	Oxazines	1	1	1	gine2026
-lotus	Organoheterocyclic compounds	Thienopyridines	1	0	0	gine2026
-lotus	Organoheterocyclic compounds	Benzothiophenes	1	1	1	gine2026
-lotus	Organoheterocyclic compounds	no class	1	1	1	gine2026
-lotus	Organoheterocyclic compounds	Thiazines	1	0	0	gine2026
-lotus	Organic acids and derivatives	Organosulfenic acids and derivatives	1	1	1	gine2026
-lotus	Organic acids and derivatives	Dithiocarbamic acids and derivatives	1	0	0	gine2026
-lotus	Organohalogen compounds	Sulfonyl halides	1	1	1	gine2026
-lotus	Organoheterocyclic compounds	Thienoimidazolidines	1	1	1	gine2026
-lotus	Benzenoids	N-phenylhydroxylamines	1	1	1	gine2026
 lotus	Mixed metal/non-metal compounds	Transition metal organides	1	1	1	gine2026
-lotus	Organoheterocyclic compounds	Benzoxazolines	1	0	0	gine2026
-lotus	Alkaloids and derivatives	Epibatidine analogues	1	1	1	gine2026
-lotus	Organoheterocyclic compounds	Oxazaphosphinanes	1	1	1	gine2026
+lotus	Organic acids and derivatives	Dithiocarbamic acids and derivatives	1	0	0	gine2026
 lotus	Organic acids and derivatives	Organic dithiophosphoric acids and derivatives	1	1	1	gine2026
-lotus	Homogeneous metal compounds	Homogeneous lanthanide compounds	1	1	1	gine2026
+lotus	Organic acids and derivatives	Organosulfenic acids and derivatives	1	1	1	gine2026
 lotus	Organic acids and derivatives	Vinylogous amides	1	1	1	gine2026
-lotus	Organoheterocyclic compounds	Dioxins	1	1	1	gine2026
-lotus	Organoheterocyclic compounds	Aziridines	1	0	0	gine2026
 lotus	Organic salts	Organic metal salts	1	1	1	gine2026
-lotus	Organoheterocyclic compounds	Pyridodiazepines	1	1	1	gine2026
-lotus	Organosulfur compounds	Sulfines	1	1	1	gine2026
-lotus	Alkaloids and derivatives	Oxaergolines	1	1	1	gine2026
+lotus	Organohalogen compounds	Acyl halides	1	0	0	gine2026
+lotus	Organohalogen compounds	Organofluorides	1	1	1	gine2026
+lotus	Organohalogen compounds	Sulfonyl halides	1	1	1	gine2026
+lotus	Organoheterocyclic compounds	Aziridines	1	0	0	gine2026
+lotus	Organoheterocyclic compounds	Azobenzenes	1	0	0	gine2026
+lotus	Organoheterocyclic compounds	Benzo-1,2,3-triazines	1	1	1	gine2026
+lotus	Organoheterocyclic compounds	Benzothiophenes	1	1	1	gine2026
+lotus	Organoheterocyclic compounds	Benzoxazolines	1	0	0	gine2026
+lotus	Organoheterocyclic compounds	Dioxins	1	1	1	gine2026
+lotus	Organoheterocyclic compounds	Dithioles	1	0	0	gine2026
+lotus	Organoheterocyclic compounds	Imidazotetrazines	1	1	1	gine2026
+lotus	Organoheterocyclic compounds	Imidazothiazoles	1	1	1	gine2026
 lotus	Organoheterocyclic compounds	Metalloheterocyclic compounds	1	0	0	gine2026
-lotus	Organosulfur compounds	Thioselenides	1	1	1	gine2026
+lotus	Organoheterocyclic compounds	Oxathiolanes	1	1	1	gine2026
+lotus	Organoheterocyclic compounds	Oxazaphosphinanes	1	1	1	gine2026
+lotus	Organoheterocyclic compounds	Oxazines	1	1	1	gine2026
 lotus	Organoheterocyclic compounds	Oxetenes	1	1	1	gine2026
 lotus	Organoheterocyclic compounds	Phosphacyclic compounds	1	0	0	gine2026
-lotus	Alkaloids and derivatives	Azahomoaporphines	1	0	0	gine2026
-lotus	Organoheterocyclic compounds	Oxathiolanes	1	1	1	gine2026
-lotus	Organoheterocyclic compounds	Imidazotetrazines	1	1	1	gine2026
-lotus	Organoheterocyclic compounds	Dithioles	1	0	0	gine2026
-lotus	Organoheterocyclic compounds	Imidazothiazoles	1	1	1	gine2026
+lotus	Organoheterocyclic compounds	Pyrazolotriazines	1	0	0	gine2026
+lotus	Organoheterocyclic compounds	Pyridodiazepines	1	1	1	gine2026
+lotus	Organoheterocyclic compounds	Thiazines	1	0	0	gine2026
+lotus	Organoheterocyclic compounds	Thienoimidazolidines	1	1	1	gine2026
+lotus	Organoheterocyclic compounds	Thienopyridines	1	0	0	gine2026
+lotus	Organoheterocyclic compounds	Thiepanes	1	1	1	gine2026
+lotus	Organoheterocyclic compounds	Thiolactams	1	1	1	gine2026
+lotus	Organoheterocyclic compounds	no class	1	1	1	gine2026
+lotus	Organophosphorus compounds	Alkylhalophosphines	1	0	0	gine2026
+lotus	Organophosphorus compounds	Organic phosphines and derivatives	1	1	1	gine2026
+lotus	Organosulfur compounds	Sulfines	1	1	1	gine2026
+lotus	Organosulfur compounds	Thioselenides	1	1	1	gine2026
 bloodexposome	unclassified	no class	16309	5819	0.3567968606291005	gine2026
 bloodexposome	Benzenoids	Benzene and substituted derivatives	5351	4091	0.7645299943935713	gine2026
 bloodexposome	Organic acids and derivatives	Carboxylic acids and derivatives	4872	4070	0.8353858784893268	gine2026
@@ -531,8 +531,8 @@ bloodexposome	Organic Polymers	Polypeptides	237	191	0.8059071729957806	gine2026
 bloodexposome	Phenylpropanoids and polyketides	Cinnamic acids and derivatives	200	169	0.845	gine2026
 bloodexposome	Organoheterocyclic compounds	Benzimidazoles	197	151	0.766497461928934	gine2026
 bloodexposome	Phenylpropanoids and polyketides	Isoflavonoids	196	172	0.8775510204081632	gine2026
-bloodexposome	Nucleosides, nucleotides, and analogues	Pyrimidine nucleosides	189	112	0.5925925925925926	gine2026
 bloodexposome	Lipids and lipid-like molecules	Glycerolipids	189	168	0.8888888888888888	gine2026
+bloodexposome	Nucleosides, nucleotides, and analogues	Pyrimidine nucleosides	189	112	0.5925925925925926	gine2026
 bloodexposome	Organoheterocyclic compounds	Benzodiazepines	173	152	0.8786127167630058	gine2026
 bloodexposome	Nucleosides, nucleotides, and analogues	Purine nucleosides	165	146	0.8848484848484849	gine2026
 bloodexposome	Benzenoids	Anthracenes	157	129	0.821656050955414	gine2026
@@ -558,27 +558,27 @@ bloodexposome	Phenylpropanoids and polyketides	Tannins	99	72	0.7272727272727273	
 bloodexposome	Organic acids and derivatives	Organic phosphonic acids and derivatives	97	73	0.7525773195876289	gine2026
 bloodexposome	Phenylpropanoids and polyketides	Macrolides and analogues	97	84	0.865979381443299	gine2026
 bloodexposome	Organoheterocyclic compounds	Benzodioxoles	89	63	0.7078651685393258	gine2026
-bloodexposome	Organoheterocyclic compounds	Benzothiazoles	88	67	0.7613636363636364	gine2026
 bloodexposome	Nucleosides, nucleotides, and analogues	Nucleoside and nucleotide analogues	88	58	0.6590909090909091	gine2026
+bloodexposome	Organoheterocyclic compounds	Benzothiazoles	88	67	0.7613636363636364	gine2026
 bloodexposome	Organic acids and derivatives	Keto acids and derivatives	87	80	0.9195402298850575	gine2026
 bloodexposome	Organoheterocyclic compounds	Pyrroles	85	75	0.8823529411764706	gine2026
 bloodexposome	Benzenoids	Tetralins	82	66	0.8048780487804879	gine2026
 bloodexposome	Nucleosides, nucleotides, and analogues	Pyrimidine nucleotides	82	76	0.926829268292683	gine2026
 bloodexposome	Phenylpropanoids and polyketides	Phenylpropanoic acids	81	71	0.8765432098765432	gine2026
-bloodexposome	Organoheterocyclic compounds	Isoindoles and derivatives	80	60	0.75	gine2026
 bloodexposome	Organic 1,3-dipolar compounds	Allyl-type 1,3-dipolar organic compounds	80	49	0.6125	gine2026
+bloodexposome	Organoheterocyclic compounds	Isoindoles and derivatives	80	60	0.75	gine2026
 bloodexposome	Organoheterocyclic compounds	Tetrapyrroles and derivatives	80	63	0.7875	gine2026
 bloodexposome	Hydrocarbons	Unsaturated hydrocarbons	79	57	0.7215189873417721	gine2026
-bloodexposome	Organic acids and derivatives	Hydroxy acids and derivatives	78	69	0.8846153846153846	gine2026
 bloodexposome	Hydrocarbons	Saturated hydrocarbons	78	65	0.8333333333333334	gine2026
+bloodexposome	Organic acids and derivatives	Hydroxy acids and derivatives	78	69	0.8846153846153846	gine2026
+bloodexposome	Benzenoids	Indanes	77	61	0.7922077922077922	gine2026
 bloodexposome	Organohalogen compounds	Organofluorides	77	42	0.5454545454545454	gine2026
 bloodexposome	Organoheterocyclic compounds	Pteridines and derivatives	77	75	0.974025974025974	gine2026
-bloodexposome	Benzenoids	Indanes	77	61	0.7922077922077922	gine2026
 bloodexposome	Organoheterocyclic compounds	Lactones	72	57	0.7916666666666666	gine2026
 bloodexposome	Phenylpropanoids and polyketides	Diarylheptanoids	71	58	0.8169014084507042	gine2026
 bloodexposome	Phenylpropanoids and polyketides	2-arylbenzofuran flavonoids	65	48	0.7384615384615385	gine2026
-bloodexposome	Organoheterocyclic compounds	Tetrahydroisoquinolines	64	61	0.953125	gine2026
 bloodexposome	Organoheterocyclic compounds	Oxazinanes	64	51	0.796875	gine2026
+bloodexposome	Organoheterocyclic compounds	Tetrahydroisoquinolines	64	61	0.953125	gine2026
 bloodexposome	Benzenoids	Pyrenes	63	47	0.746031746031746	gine2026
 bloodexposome	Benzenoids	Fluorenes	61	44	0.7213114754098361	gine2026
 bloodexposome	Phenylpropanoids and polyketides	Anthracyclines	61	49	0.8032786885245902	gine2026
@@ -590,337 +590,337 @@ bloodexposome	Phenylpropanoids and polyketides	Depsides and depsidones	56	47	0.8
 bloodexposome	Phenylpropanoids and polyketides	Macrolactams	54	46	0.8518518518518519	gine2026
 bloodexposome	Alkaloids and derivatives	Ergoline and derivatives	51	38	0.7450980392156863	gine2026
 bloodexposome	Organic acids and derivatives	Organic sulfuric acids and derivatives	51	47	0.9215686274509803	gine2026
-bloodexposome	Organohalogen compounds	Vinyl halides	50	35	0.7	gine2026
 bloodexposome	Alkaloids and derivatives	Morphinans	50	43	0.86	gine2026
 bloodexposome	Homogeneous non-metal compounds	Other non-metal organides	50	48	0.96	gine2026
+bloodexposome	Organohalogen compounds	Vinyl halides	50	35	0.7	gine2026
 bloodexposome	Organoheterocyclic compounds	Azobenzenes	49	41	0.8367346938775511	gine2026
 bloodexposome	Benzenoids	Phenol esters	48	34	0.7083333333333334	gine2026
 bloodexposome	Organoheterocyclic compounds	Heteroaromatic compounds	47	32	0.6808510638297872	gine2026
 bloodexposome	Organic acids and derivatives	Carboximidic acids and derivatives	46	42	0.9130434782608695	gine2026
-bloodexposome	Organoheterocyclic compounds	Thiophenes	46	31	0.6739130434782609	gine2026
 bloodexposome	Organohalogen compounds	Organochlorides	46	33	0.717391304347826	gine2026
+bloodexposome	Organoheterocyclic compounds	Thiophenes	46	31	0.6739130434782609	gine2026
 bloodexposome	Mixed metal/non-metal compounds	Miscellaneous mixed metal/non-metals	45	30	0.6666666666666666	gine2026
-bloodexposome	Organic oxygen compounds	Organic oxoanionic compounds	44	31	0.7045454545454546	gine2026
 bloodexposome	Organic acids and derivatives	Organic thiophosphoric acids and derivatives	44	35	0.7954545454545454	gine2026
+bloodexposome	Organic oxygen compounds	Organic oxoanionic compounds	44	31	0.7045454545454546	gine2026
 bloodexposome	Organoheterocyclic compounds	Naphthopyrans	43	33	0.7674418604651163	gine2026
-bloodexposome	Organoheterocyclic compounds	Pyrans	42	35	0.8333333333333334	gine2026
 bloodexposome	Lignans, neolignans and related compounds	Furanoid lignans	42	36	0.8571428571428571	gine2026
+bloodexposome	Organoheterocyclic compounds	Pyrans	42	35	0.8333333333333334	gine2026
 bloodexposome	Mixed metal/non-metal compounds	Transition metal organides	40	25	0.625	gine2026
 bloodexposome	Organosulfur compounds	Thiols	40	33	0.825	gine2026
 bloodexposome	Phenylpropanoids and polyketides	Tetracyclines	39	27	0.6923076923076923	gine2026
 bloodexposome	Organoheterocyclic compounds	Dihydrofurans	37	30	0.8108108108108109	gine2026
 bloodexposome	Alkaloids and derivatives	Tropane alkaloids	36	33	0.9166666666666666	gine2026
 bloodexposome	Organoheterocyclic compounds	Furans	36	31	0.8611111111111112	gine2026
-bloodexposome	Organoheterocyclic compounds	Pyrrolopyrimidines	35	33	0.9428571428571428	gine2026
-bloodexposome	Benzenoids	Dibenzocycloheptenes	35	30	0.8571428571428571	gine2026
-bloodexposome	Mixed metal/non-metal compounds	Transition metal salts	35	21	0.6	gine2026
-bloodexposome	Homogeneous non-metal compounds	Non-metal oxoanionic compounds	35	32	0.9142857142857143	gine2026
-bloodexposome	Organoheterocyclic compounds	Pyridopyrimidines	35	31	0.8857142857142857	gine2026
 bloodexposome	Alkaloids and derivatives	Harmala alkaloids	35	32	0.9142857142857143	gine2026
+bloodexposome	Benzenoids	Dibenzocycloheptenes	35	30	0.8571428571428571	gine2026
+bloodexposome	Homogeneous non-metal compounds	Non-metal oxoanionic compounds	35	32	0.9142857142857143	gine2026
+bloodexposome	Mixed metal/non-metal compounds	Transition metal salts	35	21	0.6	gine2026
+bloodexposome	Organoheterocyclic compounds	Pyridopyrimidines	35	31	0.8857142857142857	gine2026
+bloodexposome	Organoheterocyclic compounds	Pyrrolopyrimidines	35	33	0.9428571428571428	gine2026
 bloodexposome	Alkaloids and derivatives	no class	34	31	0.9117647058823529	gine2026
 bloodexposome	Organoheterocyclic compounds	Pyrrolines	34	23	0.6764705882352942	gine2026
-bloodexposome	Organoheterocyclic compounds	Benzoxazepines	33	26	0.7878787878787878	gine2026
 bloodexposome	Alkaloids and derivatives	Aporphines	33	32	0.9696969696969697	gine2026
 bloodexposome	Lipids and lipid-like molecules	Saccharolipids	33	23	0.696969696969697	gine2026
 bloodexposome	Organoheterocyclic compounds	Azolines	33	22	0.6666666666666666	gine2026
+bloodexposome	Organoheterocyclic compounds	Benzoxazepines	33	26	0.7878787878787878	gine2026
 bloodexposome	Homogeneous metal compounds	Homogeneous transition metal compounds	31	30	0.967741935483871	gine2026
 bloodexposome	Organoheterocyclic compounds	Epoxides	31	25	0.8064516129032258	gine2026
 bloodexposome	Alkaloids and derivatives	Camptothecins	30	26	0.8666666666666667	gine2026
 bloodexposome	Organohalogen compounds	Halohydrins	29	22	0.7586206896551724	gine2026
-bloodexposome	Organoheterocyclic compounds	Pyrazolopyrimidines	28	20	0.7142857142857143	gine2026
 bloodexposome	Organoheterocyclic compounds	Benzothiophenes	28	25	0.8928571428571429	gine2026
-bloodexposome	Organoheterocyclic compounds	Triazolopyrimidines	27	21	0.7777777777777778	gine2026
+bloodexposome	Organoheterocyclic compounds	Pyrazolopyrimidines	28	20	0.7142857142857143	gine2026
 bloodexposome	Organoheterocyclic compounds	Pyrrolopyridines	27	21	0.7777777777777778	gine2026
-bloodexposome	Organoheterocyclic compounds	Benzothiazepines	25	22	0.88	gine2026
-bloodexposome	Organoheterocyclic compounds	Benzodioxins	25	18	0.72	gine2026
-bloodexposome	Organoheterocyclic compounds	Biotin and derivatives	25	16	0.64	gine2026
-bloodexposome	Organoheterocyclic compounds	Oxolanes	25	18	0.72	gine2026
+bloodexposome	Organoheterocyclic compounds	Triazolopyrimidines	27	21	0.7777777777777778	gine2026
 bloodexposome	Lignans, neolignans and related compounds	no class	25	21	0.84	gine2026
 bloodexposome	Nucleosides, nucleotides, and analogues	(3'->5')-dinucleotides and analogues	25	16	0.64	gine2026
+bloodexposome	Organoheterocyclic compounds	Benzodioxins	25	18	0.72	gine2026
+bloodexposome	Organoheterocyclic compounds	Benzothiazepines	25	22	0.88	gine2026
+bloodexposome	Organoheterocyclic compounds	Biotin and derivatives	25	16	0.64	gine2026
+bloodexposome	Organoheterocyclic compounds	Oxolanes	25	18	0.72	gine2026
 bloodexposome	Organosulfur compounds	Sulfonyls	25	13	0.52	gine2026
-bloodexposome	Organometallic compounds	Organo-post-transition metal compounds	24	10	0.4166666666666667	gine2026
 bloodexposome	Nucleosides, nucleotides, and analogues	5'-deoxyribonucleosides	24	24	1	gine2026
 bloodexposome	Organoheterocyclic compounds	Benzothiepins	24	19	0.7916666666666666	gine2026
-bloodexposome	Organoheterocyclic compounds	Pyranopyridines	23	4	0.17391304347826086	gine2026
+bloodexposome	Organometallic compounds	Organo-post-transition metal compounds	24	10	0.4166666666666667	gine2026
 bloodexposome	Lignans, neolignans and related compounds	Lignan lactones	23	19	0.8260869565217391	gine2026
-bloodexposome	Organoheterocyclic compounds	Dioxanes	23	11	0.4782608695652174	gine2026
 bloodexposome	Organoheterocyclic compounds	Benzoxepines	23	15	0.6521739130434783	gine2026
-bloodexposome	Organoheterocyclic compounds	Naphthofurans	22	16	0.7272727272727273	gine2026
+bloodexposome	Organoheterocyclic compounds	Dioxanes	23	11	0.4782608695652174	gine2026
+bloodexposome	Organoheterocyclic compounds	Pyranopyridines	23	4	0.17391304347826086	gine2026
+bloodexposome	Benzenoids	Naphthacenes	22	18	0.8181818181818182	gine2026
+bloodexposome	Benzenoids	Thiophenols	22	10	0.45454545454545453	gine2026
+bloodexposome	Homogeneous non-metal compounds	Homogeneous other non-metal compounds	22	21	0.9545454545454546	gine2026
 bloodexposome	Organoheterocyclic compounds	Benzoxadiazoles	22	17	0.7727272727272727	gine2026
 bloodexposome	Organoheterocyclic compounds	Benzoxazoles	22	20	0.9090909090909091	gine2026
+bloodexposome	Organoheterocyclic compounds	Naphthofurans	22	16	0.7272727272727273	gine2026
 bloodexposome	Organoheterocyclic compounds	Oxanes	22	12	0.5454545454545454	gine2026
-bloodexposome	Benzenoids	Naphthacenes	22	18	0.8181818181818182	gine2026
-bloodexposome	Homogeneous non-metal compounds	Homogeneous other non-metal compounds	22	21	0.9545454545454546	gine2026
-bloodexposome	Benzenoids	Thiophenols	22	10	0.45454545454545453	gine2026
 bloodexposome	Organohalogen compounds	Acyl halides	21	11	0.5238095238095238	gine2026
 bloodexposome	Organophosphorus compounds	Organothiophosphorus compounds	21	14	0.6666666666666666	gine2026
-bloodexposome	Organoheterocyclic compounds	Benzodioxanes	20	17	0.85	gine2026
-bloodexposome	Organoheterocyclic compounds	Thienopyrimidines	20	15	0.75	gine2026
 bloodexposome	Hydrocarbon derivatives	Tropones	20	17	0.85	gine2026
-bloodexposome	Organoheterocyclic compounds	Thienodiazepines	20	17	0.85	gine2026
-bloodexposome	Organosulfur compounds	no class	20	16	0.8	gine2026
+bloodexposome	Organoheterocyclic compounds	Benzodioxanes	20	17	0.85	gine2026
 bloodexposome	Organoheterocyclic compounds	Coumarans	20	18	0.9	gine2026
 bloodexposome	Organoheterocyclic compounds	Isobenzofurans	20	10	0.5	gine2026
-bloodexposome	Lignans, neolignans and related compounds	Arylnaphthalene lignans	19	11	0.5789473684210527	gine2026
-bloodexposome	Organoheterocyclic compounds	Azaspirodecane derivatives	19	14	0.7368421052631579	gine2026
-bloodexposome	Nucleosides, nucleotides, and analogues	(5'->5')-dinucleotides	19	17	0.8947368421052632	gine2026
-bloodexposome	Organoheterocyclic compounds	Oxepanes	19	16	0.8421052631578947	gine2026
-bloodexposome	Mixed metal/non-metal compounds	Metalloid salts	19	5	0.2631578947368421	gine2026
+bloodexposome	Organoheterocyclic compounds	Thienodiazepines	20	17	0.85	gine2026
+bloodexposome	Organoheterocyclic compounds	Thienopyrimidines	20	15	0.75	gine2026
+bloodexposome	Organosulfur compounds	no class	20	16	0.8	gine2026
 bloodexposome	Alkaloids and derivatives	Lupin alkaloids	19	17	0.8947368421052632	gine2026
-bloodexposome	Organoheterocyclic compounds	Benzisoxazoles	19	14	0.7368421052631579	gine2026
 bloodexposome	Alkaloids and derivatives	Protoberberine alkaloids and derivatives	19	15	0.7894736842105263	gine2026
-bloodexposome	Homogeneous non-metal compounds	Halogen organides	18	13	0.7222222222222222	gine2026
-bloodexposome	Organosulfur compounds	Sulfoxides	18	10	0.5555555555555556	gine2026
-bloodexposome	Mixed metal/non-metal compounds	Metalloid organides	18	11	0.6111111111111112	gine2026
+bloodexposome	Lignans, neolignans and related compounds	Arylnaphthalene lignans	19	11	0.5789473684210527	gine2026
+bloodexposome	Mixed metal/non-metal compounds	Metalloid salts	19	5	0.2631578947368421	gine2026
+bloodexposome	Nucleosides, nucleotides, and analogues	(5'->5')-dinucleotides	19	17	0.8947368421052632	gine2026
+bloodexposome	Organoheterocyclic compounds	Azaspirodecane derivatives	19	14	0.7368421052631579	gine2026
+bloodexposome	Organoheterocyclic compounds	Benzisoxazoles	19	14	0.7368421052631579	gine2026
+bloodexposome	Organoheterocyclic compounds	Oxepanes	19	16	0.8421052631578947	gine2026
 bloodexposome	Benzenoids	Triphenyl compounds	18	15	0.8333333333333334	gine2026
+bloodexposome	Homogeneous non-metal compounds	Halogen organides	18	13	0.7222222222222222	gine2026
+bloodexposome	Mixed metal/non-metal compounds	Metalloid organides	18	11	0.6111111111111112	gine2026
 bloodexposome	Organohalogen compounds	Organobromides	18	12	0.6666666666666666	gine2026
-bloodexposome	Organoheterocyclic compounds	Isocoumarans	17	14	0.8235294117647058	gine2026
-bloodexposome	Organoheterocyclic compounds	Pyrazolopyridines	17	14	0.8235294117647058	gine2026
+bloodexposome	Organosulfur compounds	Sulfoxides	18	10	0.5555555555555556	gine2026
 bloodexposome	Benzenoids	no class	17	10	0.5882352941176471	gine2026
 bloodexposome	Lignans, neolignans and related compounds	Lignan glycosides	17	12	0.7058823529411765	gine2026
-bloodexposome	Phenylpropanoids and polyketides	Macrolide lactams	16	15	0.9375	gine2026
+bloodexposome	Organoheterocyclic compounds	Isocoumarans	17	14	0.8235294117647058	gine2026
+bloodexposome	Organoheterocyclic compounds	Pyrazolopyridines	17	14	0.8235294117647058	gine2026
+bloodexposome	Lignans, neolignans and related compounds	Aryltetralin lignans	16	11	0.6875	gine2026
+bloodexposome	Organic acids and derivatives	Organic dithiophosphoric acids and derivatives	16	14	0.875	gine2026
 bloodexposome	Organohalogen compounds	Aryl halides	16	6	0.375	gine2026
 bloodexposome	Organosulfur compounds	Thioureas	16	12	0.75	gine2026
-bloodexposome	Organic acids and derivatives	Organic dithiophosphoric acids and derivatives	16	14	0.875	gine2026
-bloodexposome	Lignans, neolignans and related compounds	Aryltetralin lignans	16	11	0.6875	gine2026
-bloodexposome	Hydrocarbon derivatives	no class	15	4	0.26666666666666666	gine2026
-bloodexposome	Organosulfur compounds	Thiocarbonyl compounds	15	14	0.9333333333333333	gine2026
+bloodexposome	Phenylpropanoids and polyketides	Macrolide lactams	16	15	0.9375	gine2026
 bloodexposome	Homogeneous metal compounds	Homogeneous lanthanide compounds	15	15	1	gine2026
 bloodexposome	Homogeneous non-metal compounds	Other non-metal halides	15	10	0.6666666666666666	gine2026
+bloodexposome	Hydrocarbon derivatives	no class	15	4	0.26666666666666666	gine2026
 bloodexposome	Organoheterocyclic compounds	Thienopyridines	15	12	0.8	gine2026
+bloodexposome	Organosulfur compounds	Thiocarbonyl compounds	15	14	0.9333333333333333	gine2026
 bloodexposome	Organic salts	Organic metal salts	14	3	0.21428571428571427	gine2026
 bloodexposome	Organoheterocyclic compounds	Benzothiopyrans	14	14	1	gine2026
-bloodexposome	Organohalogen compounds	Organoiodides	13	9	0.6923076923076923	gine2026
-bloodexposome	Mixed metal/non-metal compounds	Post-transition metal salts	13	8	0.6153846153846154	gine2026
-bloodexposome	Phenylpropanoids and polyketides	Aurone flavonoids	13	12	0.9230769230769231	gine2026
 bloodexposome	Homogeneous non-metal compounds	Homogeneous halogens	13	11	0.8461538461538461	gine2026
+bloodexposome	Mixed metal/non-metal compounds	Post-transition metal salts	13	8	0.6153846153846154	gine2026
+bloodexposome	Organohalogen compounds	Organoiodides	13	9	0.6923076923076923	gine2026
 bloodexposome	Organoheterocyclic compounds	Phenanthrolines	13	11	0.8461538461538461	gine2026
+bloodexposome	Phenylpropanoids and polyketides	Aurone flavonoids	13	12	0.9230769230769231	gine2026
 bloodexposome	Benzenoids	Indenes and isoindenes	12	8	0.6666666666666666	gine2026
-bloodexposome	Organoheterocyclic compounds	Benzotriazoles	12	10	0.8333333333333334	gine2026
-bloodexposome	Phenylpropanoids and polyketides	Neoflavonoids	12	10	0.8333333333333334	gine2026
-bloodexposome	Organoheterocyclic compounds	Furofurans	12	9	0.75	gine2026
 bloodexposome	Mixed metal/non-metal compounds	Post-transition metal organides	12	3	0.25	gine2026
+bloodexposome	Organoheterocyclic compounds	Benzotriazoles	12	10	0.8333333333333334	gine2026
+bloodexposome	Organoheterocyclic compounds	Furofurans	12	9	0.75	gine2026
 bloodexposome	Phenylpropanoids and polyketides	Homoisoflavonoids	12	9	0.75	gine2026
-bloodexposome	Organoheterocyclic compounds	Benzocycloheptapyridines	11	10	0.9090909090909091	gine2026
-bloodexposome	Organoheterocyclic compounds	Azepanes	11	7	0.6363636363636364	gine2026
-bloodexposome	Organophosphorus compounds	Organic phosphines and derivatives	11	9	0.8181818181818182	gine2026
-bloodexposome	Mixed metal/non-metal compounds	Lanthanide salts	11	4	0.36363636363636365	gine2026
-bloodexposome	Lignans, neolignans and related compounds	Dibenzylbutane lignans	11	10	0.9090909090909091	gine2026
-bloodexposome	Phenylpropanoids and polyketides	Isocoumarins and derivatives	11	11	1	gine2026
-bloodexposome	Hydrocarbons	Polycyclic hydrocarbons	11	9	0.8181818181818182	gine2026
-bloodexposome	Organoheterocyclic compounds	Triazinanes	11	8	0.7272727272727273	gine2026
-bloodexposome	Organosulfur compounds	Isothioureas	11	9	0.8181818181818182	gine2026
-bloodexposome	Organic oxygen compounds	Organic oxides	11	5	0.45454545454545453	gine2026
+bloodexposome	Phenylpropanoids and polyketides	Neoflavonoids	12	10	0.8333333333333334	gine2026
 bloodexposome	Acetylides	no class	11	10	0.9090909090909091	gine2026
-bloodexposome	Organosulfur compounds	Sulfenyl compounds	10	8	0.8	gine2026
-bloodexposome	Alkaloids and derivatives	Yohimbine alkaloids	10	9	0.9	gine2026
-bloodexposome	Organosulfur compounds	Allyl sulfur compounds	10	9	0.9	gine2026
-bloodexposome	Homogeneous metal compounds	Homogeneous metalloid compounds	10	9	0.9	gine2026
+bloodexposome	Hydrocarbons	Polycyclic hydrocarbons	11	9	0.8181818181818182	gine2026
+bloodexposome	Lignans, neolignans and related compounds	Dibenzylbutane lignans	11	10	0.9090909090909091	gine2026
+bloodexposome	Mixed metal/non-metal compounds	Lanthanide salts	11	4	0.36363636363636365	gine2026
+bloodexposome	Organic oxygen compounds	Organic oxides	11	5	0.45454545454545453	gine2026
+bloodexposome	Organoheterocyclic compounds	Azepanes	11	7	0.6363636363636364	gine2026
+bloodexposome	Organoheterocyclic compounds	Benzocycloheptapyridines	11	10	0.9090909090909091	gine2026
+bloodexposome	Organoheterocyclic compounds	Triazinanes	11	8	0.7272727272727273	gine2026
+bloodexposome	Organophosphorus compounds	Organic phosphines and derivatives	11	9	0.8181818181818182	gine2026
+bloodexposome	Organosulfur compounds	Isothioureas	11	9	0.8181818181818182	gine2026
+bloodexposome	Phenylpropanoids and polyketides	Isocoumarins and derivatives	11	11	1	gine2026
 bloodexposome	Alkaloids and derivatives	Cinchona alkaloids	10	8	0.8	gine2026
-bloodexposome	Organosulfur compounds	Organic disulfides	10	9	0.9	gine2026
-bloodexposome	Organoheterocyclic compounds	Pyrrolopyrazines	10	9	0.9	gine2026
-bloodexposome	Organoheterocyclic compounds	Indolizidines	10	8	0.8	gine2026
-bloodexposome	Organoheterocyclic compounds	Quinuclidines	10	9	0.9	gine2026
+bloodexposome	Alkaloids and derivatives	Yohimbine alkaloids	10	9	0.9	gine2026
 bloodexposome	Homogeneous metal compounds	Homogeneous actinide compounds	10	10	1	gine2026
+bloodexposome	Homogeneous metal compounds	Homogeneous metalloid compounds	10	9	0.9	gine2026
 bloodexposome	Organoheterocyclic compounds	Dithiolanes	10	7	0.7	gine2026
-bloodexposome	Organoheterocyclic compounds	Azetidines	9	7	0.7777777777777778	gine2026
-bloodexposome	Organoheterocyclic compounds	Azepines	9	7	0.7777777777777778	gine2026
-bloodexposome	Phenylpropanoids and polyketides	Cinnamaldehydes	9	9	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Indolizidines	10	8	0.8	gine2026
+bloodexposome	Organoheterocyclic compounds	Pyrrolopyrazines	10	9	0.9	gine2026
+bloodexposome	Organoheterocyclic compounds	Quinuclidines	10	9	0.9	gine2026
+bloodexposome	Organosulfur compounds	Allyl sulfur compounds	10	9	0.9	gine2026
+bloodexposome	Organosulfur compounds	Organic disulfides	10	9	0.9	gine2026
+bloodexposome	Organosulfur compounds	Sulfenyl compounds	10	8	0.8	gine2026
+bloodexposome	Alkaloids and derivatives	6,7-benzomorphans	9	7	0.7777777777777778	gine2026
 bloodexposome	Alkaloids and derivatives	Indolonaphthyridine alkaloids	9	7	0.7777777777777778	gine2026
 bloodexposome	Nucleosides, nucleotides, and analogues	Pyrrolopyrimidine nucleosides and nucleotides	9	9	1	gine2026
-bloodexposome	Organosulfur compounds	Isothiocyanates	9	7	0.7777777777777778	gine2026
-bloodexposome	Phenylpropanoids and polyketides	Kavalactones	9	8	0.8888888888888888	gine2026
+bloodexposome	Organoheterocyclic compounds	Azepines	9	7	0.7777777777777778	gine2026
+bloodexposome	Organoheterocyclic compounds	Azetidines	9	7	0.7777777777777778	gine2026
 bloodexposome	Organoheterocyclic compounds	Thiochromenes	9	5	0.5555555555555556	gine2026
-bloodexposome	Alkaloids and derivatives	6,7-benzomorphans	9	7	0.7777777777777778	gine2026
-bloodexposome	Homogeneous metal compounds	Homogeneous post-transition metal compounds	8	8	1	gine2026
-bloodexposome	Phenylpropanoids and polyketides	Saxitoxins, gonyautoxins, and derivatives	8	8	1	gine2026
-bloodexposome	Benzenoids	Perylenequinones	8	7	0.875	gine2026
-bloodexposome	Organoheterocyclic compounds	Thiolanes	8	7	0.875	gine2026
-bloodexposome	Organoheterocyclic compounds	Diazepanes	8	5	0.625	gine2026
-bloodexposome	Organoheterocyclic compounds	Imidazopyrazines	8	7	0.875	gine2026
-bloodexposome	Organoheterocyclic compounds	Dioxolanes	8	4	0.5	gine2026
+bloodexposome	Organosulfur compounds	Isothiocyanates	9	7	0.7777777777777778	gine2026
+bloodexposome	Phenylpropanoids and polyketides	Cinnamaldehydes	9	9	1	gine2026
+bloodexposome	Phenylpropanoids and polyketides	Kavalactones	9	8	0.8888888888888888	gine2026
 bloodexposome	Alkaloids and derivatives	Amaryllidaceae alkaloids	8	6	0.75	gine2026
+bloodexposome	Benzenoids	Perylenequinones	8	7	0.875	gine2026
+bloodexposome	Homogeneous metal compounds	Homogeneous post-transition metal compounds	8	8	1	gine2026
 bloodexposome	Organic oxygen compounds	Organic hydroperoxides	8	7	0.875	gine2026
+bloodexposome	Organoheterocyclic compounds	Diazepanes	8	5	0.625	gine2026
+bloodexposome	Organoheterocyclic compounds	Dioxolanes	8	4	0.5	gine2026
+bloodexposome	Organoheterocyclic compounds	Imidazopyrazines	8	7	0.875	gine2026
 bloodexposome	Organoheterocyclic compounds	Pyrrolizines	8	5	0.625	gine2026
-bloodexposome	Alkaloids and derivatives	Ibogan-type alkaloids	7	6	0.8571428571428571	gine2026
+bloodexposome	Organoheterocyclic compounds	Thiolanes	8	7	0.875	gine2026
+bloodexposome	Phenylpropanoids and polyketides	Saxitoxins, gonyautoxins, and derivatives	8	8	1	gine2026
+bloodexposome	Alkaloids and derivatives	Benzophenanthridine alkaloids	7	5	0.7142857142857143	gine2026
 bloodexposome	Alkaloids and derivatives	Corynanthean-type alkaloids	7	7	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Benzothiadiazoles	7	4	0.5714285714285714	gine2026
-bloodexposome	Organoheterocyclic compounds	Furopyrans	7	6	0.8571428571428571	gine2026
+bloodexposome	Alkaloids and derivatives	Ibogan-type alkaloids	7	6	0.8571428571428571	gine2026
+bloodexposome	Alkaloids and derivatives	Phthalide isoquinolines	7	7	1	gine2026
+bloodexposome	Alkaloids and derivatives	Vinca alkaloids	7	7	1	gine2026
 bloodexposome	Nucleosides, nucleotides, and analogues	Triazole ribonucleosides and ribonucleotides	7	5	0.7142857142857143	gine2026
 bloodexposome	Organic 1,3-dipolar compounds	Propargyl-type 1,3-dipolar organic compounds	7	4	0.5714285714285714	gine2026
-bloodexposome	Alkaloids and derivatives	Vinca alkaloids	7	7	1	gine2026
-bloodexposome	Alkaloids and derivatives	Benzophenanthridine alkaloids	7	5	0.7142857142857143	gine2026
-bloodexposome	Alkaloids and derivatives	Phthalide isoquinolines	7	7	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Benzothiadiazoles	7	4	0.5714285714285714	gine2026
+bloodexposome	Organoheterocyclic compounds	Furopyrans	7	6	0.8571428571428571	gine2026
+bloodexposome	Alkaloids and derivatives	Strychnos alkaloids	6	5	0.8333333333333334	gine2026
+bloodexposome	Homogeneous metal compounds	Homogeneous alkali metal compounds	6	5	0.8333333333333334	gine2026
+bloodexposome	Homogeneous metal compounds	Homogeneous alkaline earth metal compounds	6	6	1	gine2026
+bloodexposome	Homogeneous non-metal compounds	Homogeneous noble gases	6	6	1	gine2026
+bloodexposome	Lignans, neolignans and related compounds	Flavonolignans	6	4	0.6666666666666666	gine2026
+bloodexposome	Nucleosides, nucleotides, and analogues	2',5'-dideoxyribonucleosides	6	6	1	gine2026
+bloodexposome	Nucleosides, nucleotides, and analogues	Imidazole ribonucleosides and ribonucleotides	6	6	1	gine2026
+bloodexposome	Organic acids and derivatives	Sulfinic acids and derivatives	6	5	0.8333333333333334	gine2026
 bloodexposome	Organoheterocyclic compounds	Aziridines	6	4	0.6666666666666666	gine2026
-bloodexposome	Phenylpropanoids and polyketides	Cinnamyl alcohols	6	6	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Pyranodioxins	6	5	0.8333333333333334	gine2026
+bloodexposome	Organoheterocyclic compounds	Benzo-1,2,3-triazines	6	4	0.6666666666666666	gine2026
 bloodexposome	Organoheterocyclic compounds	Dioxolopyrans	6	5	0.8333333333333334	gine2026
 bloodexposome	Organoheterocyclic compounds	Oxazolopyridines	6	5	0.8333333333333334	gine2026
-bloodexposome	Nucleosides, nucleotides, and analogues	Imidazole ribonucleosides and ribonucleotides	6	6	1	gine2026
-bloodexposome	Nucleosides, nucleotides, and analogues	2',5'-dideoxyribonucleosides	6	6	1	gine2026
-bloodexposome	Homogeneous non-metal compounds	Homogeneous noble gases	6	6	1	gine2026
-bloodexposome	Alkaloids and derivatives	Strychnos alkaloids	6	5	0.8333333333333334	gine2026
-bloodexposome	Organic acids and derivatives	Sulfinic acids and derivatives	6	5	0.8333333333333334	gine2026
-bloodexposome	Organoheterocyclic compounds	Benzo-1,2,3-triazines	6	4	0.6666666666666666	gine2026
-bloodexposome	Homogeneous metal compounds	Homogeneous alkaline earth metal compounds	6	6	1	gine2026
-bloodexposome	Homogeneous metal compounds	Homogeneous alkali metal compounds	6	5	0.8333333333333334	gine2026
-bloodexposome	Lignans, neolignans and related compounds	Flavonolignans	6	4	0.6666666666666666	gine2026
-bloodexposome	Organic acids and derivatives	Vinylogous acids	5	5	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Dihydroisoquinolines	5	3	0.6	gine2026
-bloodexposome	Organic acids and derivatives	Dithiocarbamic acids and derivatives	5	5	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Pyrrolizidines	5	3	0.6	gine2026
-bloodexposome	Organoheterocyclic compounds	Oxazaphosphinanes	5	4	0.8	gine2026
-bloodexposome	Nucleosides, nucleotides, and analogues	Ribonucleoside 3'-phosphates	5	5	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Quinolizidines	5	4	0.8	gine2026
-bloodexposome	Organoheterocyclic compounds	Thiiranes	5	5	1	gine2026
-bloodexposome	Organohalogen compounds	Sulfonyl halides	5	3	0.6	gine2026
+bloodexposome	Organoheterocyclic compounds	Pyranodioxins	6	5	0.8333333333333334	gine2026
+bloodexposome	Phenylpropanoids and polyketides	Cinnamyl alcohols	6	6	1	gine2026
 bloodexposome	Alkaloids and derivatives	6,6a-secoaporphines	5	2	0.4	gine2026
-bloodexposome	Organoheterocyclic compounds	Thiazinanes	5	3	0.6	gine2026
-bloodexposome	Phenylpropanoids and polyketides	Ochratoxins and related substances	5	4	0.8	gine2026
-bloodexposome	Phenylpropanoids and polyketides	Ciguatera toxins	5	5	1	gine2026
+bloodexposome	Nucleosides, nucleotides, and analogues	Ribonucleoside 3'-phosphates	5	5	1	gine2026
+bloodexposome	Organic acids and derivatives	Dithiocarbamic acids and derivatives	5	5	1	gine2026
+bloodexposome	Organic acids and derivatives	Vinylogous acids	5	5	1	gine2026
+bloodexposome	Organohalogen compounds	Sulfonyl halides	5	3	0.6	gine2026
+bloodexposome	Organoheterocyclic compounds	Dihydroisoquinolines	5	3	0.6	gine2026
+bloodexposome	Organoheterocyclic compounds	Oxazaphosphinanes	5	4	0.8	gine2026
+bloodexposome	Organoheterocyclic compounds	Pyrrolizidines	5	3	0.6	gine2026
+bloodexposome	Organoheterocyclic compounds	Quinolizidines	5	4	0.8	gine2026
 bloodexposome	Organoheterocyclic compounds	Thiadiazinanes	5	4	0.8	gine2026
-bloodexposome	Alkaloids and derivatives	Eburnan-type alkaloids	4	4	1	gine2026
-bloodexposome	Alkaloids and derivatives	Cytochalasans	4	4	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Cycloheptathiophenes	4	3	0.75	gine2026
-bloodexposome	Phenylpropanoids and polyketides	Alpha-methyldeoxybenzoin flavonoids	4	4	1	gine2026
-bloodexposome	Organosulfur compounds	Organic trisulfides	4	4	1	gine2026
-bloodexposome	Organophosphorus compounds	no class	4	3	0.75	gine2026
-bloodexposome	Phenylpropanoids and polyketides	Brevetoxins and derivatives	4	4	1	gine2026
-bloodexposome	Organic acids and derivatives	Orthocarboxylic acid derivatives	4	3	0.75	gine2026
-bloodexposome	Organoheterocyclic compounds	Metalloheterocyclic compounds	4	1	0.25	gine2026
-bloodexposome	Organoheterocyclic compounds	Pyridodiazepines	4	3	0.75	gine2026
-bloodexposome	Alkaloids and derivatives	Loline alkaloids and derivatives	4	4	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Oxazepines	4	4	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Pyrazolopyrazoles	4	4	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Piperazinoazepines	4	4	1	gine2026
-bloodexposome	Alkaloids and derivatives	Stemona alkaloids	4	3	0.75	gine2026
+bloodexposome	Organoheterocyclic compounds	Thiazinanes	5	3	0.6	gine2026
+bloodexposome	Organoheterocyclic compounds	Thiiranes	5	5	1	gine2026
+bloodexposome	Phenylpropanoids and polyketides	Ciguatera toxins	5	5	1	gine2026
+bloodexposome	Phenylpropanoids and polyketides	Ochratoxins and related substances	5	4	0.8	gine2026
 bloodexposome	Alkaloids and derivatives	Cephalotaxus alkaloids	4	3	0.75	gine2026
-bloodexposome	Phenylpropanoids and polyketides	Angucyclines	4	4	1	gine2026
-bloodexposome	Organosulfur compounds	Thioacetals	4	3	0.75	gine2026
-bloodexposome	Phenylpropanoids and polyketides	Sterigmatocystins	4	4	1	gine2026
+bloodexposome	Alkaloids and derivatives	Cytochalasans	4	4	1	gine2026
+bloodexposome	Alkaloids and derivatives	Eburnan-type alkaloids	4	4	1	gine2026
+bloodexposome	Alkaloids and derivatives	Loline alkaloids and derivatives	4	4	1	gine2026
+bloodexposome	Alkaloids and derivatives	Stemona alkaloids	4	3	0.75	gine2026
 bloodexposome	Mixed metal/non-metal compounds	Alkaline earth metal organides	4	2	0.5	gine2026
-bloodexposome	Organoheterocyclic compounds	Quinolizines	4	4	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Oxacyclic compounds	4	3	0.75	gine2026
-bloodexposome	Organoheterocyclic compounds	Bi- and oligothiophenes	4	4	1	gine2026
 bloodexposome	Nucleosides, nucleotides, and analogues	Flavin nucleotides	4	4	1	gine2026
+bloodexposome	Organic acids and derivatives	Orthocarboxylic acid derivatives	4	3	0.75	gine2026
+bloodexposome	Organoheterocyclic compounds	Bi- and oligothiophenes	4	4	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Cycloheptathiophenes	4	3	0.75	gine2026
+bloodexposome	Organoheterocyclic compounds	Metalloheterocyclic compounds	4	1	0.25	gine2026
+bloodexposome	Organoheterocyclic compounds	Oxacyclic compounds	4	3	0.75	gine2026
+bloodexposome	Organoheterocyclic compounds	Oxazepines	4	4	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Piperazinoazepines	4	4	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Pyrazolopyrazoles	4	4	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Pyridodiazepines	4	3	0.75	gine2026
+bloodexposome	Organoheterocyclic compounds	Quinolizines	4	4	1	gine2026
 bloodexposome	Organoheterocyclic compounds	Triazolopyridines	4	3	0.75	gine2026
-bloodexposome	Organoheterocyclic compounds	Dioxepanes	3	2	0.6666666666666666	gine2026
-bloodexposome	Organoheterocyclic compounds	Quinolidines	3	1	0.3333333333333333	gine2026
-bloodexposome	Nucleosides, nucleotides, and analogues	Benzimidazole ribonucleosides and ribonucleotides	3	3	1	gine2026
-bloodexposome	Organic acids and derivatives	Boronic acid derivatives	3	2	0.6666666666666666	gine2026
-bloodexposome	Organoheterocyclic compounds	Tetrazines	3	3	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Furopyridines	3	2	0.6666666666666666	gine2026
-bloodexposome	Phenylpropanoids and polyketides	Isochromanequinones	3	3	1	gine2026
-bloodexposome	Organohalogen compounds	Haloacetylenes and derivatives	3	2	0.6666666666666666	gine2026
+bloodexposome	Organophosphorus compounds	no class	4	3	0.75	gine2026
+bloodexposome	Organosulfur compounds	Organic trisulfides	4	4	1	gine2026
+bloodexposome	Organosulfur compounds	Thioacetals	4	3	0.75	gine2026
+bloodexposome	Phenylpropanoids and polyketides	Alpha-methyldeoxybenzoin flavonoids	4	4	1	gine2026
+bloodexposome	Phenylpropanoids and polyketides	Angucyclines	4	4	1	gine2026
+bloodexposome	Phenylpropanoids and polyketides	Brevetoxins and derivatives	4	4	1	gine2026
+bloodexposome	Phenylpropanoids and polyketides	Sterigmatocystins	4	4	1	gine2026
 bloodexposome	Allenes	Acyclic allenes	3	3	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Benzodithiins	3	3	1	gine2026
-bloodexposome	Organic acids and derivatives	Carbothioic S-acids	3	3	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Dihydrothiophenes	3	3	1	gine2026
-bloodexposome	Organic acids and derivatives	Thiosulfinic acid esters	3	3	1	gine2026
+bloodexposome	Hydrocarbon derivatives	Quinodimethanes	3	2	0.6666666666666666	gine2026
+bloodexposome	Inorganic salts	Inorganic antimony salts	3	1	0.3333333333333333	gine2026
 bloodexposome	Lipids and lipid-like molecules	Endocannabinoids	3	3	1	gine2026
+bloodexposome	Mixed metal/non-metal compounds	Post-transition metal oxoanionic compounds	3	3	1	gine2026
+bloodexposome	Nucleosides, nucleotides, and analogues	Benzimidazole ribonucleosides and ribonucleotides	3	3	1	gine2026
+bloodexposome	Nucleosides, nucleotides, and analogues	Pyridine nucleotides	3	3	1	gine2026
+bloodexposome	Organic acids and derivatives	Boronic acid derivatives	3	2	0.6666666666666666	gine2026
+bloodexposome	Organic acids and derivatives	Carbothioic S-acids	3	3	1	gine2026
+bloodexposome	Organic acids and derivatives	Thiosulfinic acid esters	3	3	1	gine2026
+bloodexposome	Organohalogen compounds	Haloacetylenes and derivatives	3	2	0.6666666666666666	gine2026
+bloodexposome	Organoheterocyclic compounds	Benzodithiins	3	3	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Dihydrothiophenes	3	3	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Dioxepanes	3	2	0.6666666666666666	gine2026
 bloodexposome	Organoheterocyclic compounds	Dithianes	3	3	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Dithiins	3	2	0.6666666666666666	gine2026
+bloodexposome	Organoheterocyclic compounds	Furopyridines	3	2	0.6666666666666666	gine2026
+bloodexposome	Organoheterocyclic compounds	Imidolactams	3	2	0.6666666666666666	gine2026
+bloodexposome	Organoheterocyclic compounds	Quinolidines	3	1	0.3333333333333333	gine2026
+bloodexposome	Organoheterocyclic compounds	Tetrazines	3	3	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Thiazines	3	3	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Thiochromanes	3	2	0.6666666666666666	gine2026
+bloodexposome	Organoheterocyclic compounds	Trioxanes	3	3	1	gine2026
 bloodexposome	Organometallic compounds	Metal alkyl halides	3	1	0.3333333333333333	gine2026
 bloodexposome	Organophosphorus compounds	Trialkylphosphites	3	1	0.3333333333333333	gine2026
-bloodexposome	Nucleosides, nucleotides, and analogues	Pyridine nucleotides	3	3	1	gine2026
-bloodexposome	Organosulfur compounds	Thiocyanates	3	1	0.3333333333333333	gine2026
-bloodexposome	Organoheterocyclic compounds	Thiochromanes	3	2	0.6666666666666666	gine2026
-bloodexposome	Mixed metal/non-metal compounds	Post-transition metal oxoanionic compounds	3	3	1	gine2026
-bloodexposome	Inorganic salts	Inorganic antimony salts	3	1	0.3333333333333333	gine2026
-bloodexposome	Hydrocarbon derivatives	Quinodimethanes	3	2	0.6666666666666666	gine2026
-bloodexposome	Organoheterocyclic compounds	Thiazines	3	3	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Trioxanes	3	3	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Imidolactams	3	2	0.6666666666666666	gine2026
-bloodexposome	Organoheterocyclic compounds	Dithiins	3	2	0.6666666666666666	gine2026
 bloodexposome	Organosulfur compounds	Imidothioesters	3	3	1	gine2026
-bloodexposome	Lipids and lipid-like molecules	Glycerophosphonolipids	2	0	0	gine2026
-bloodexposome	Alkaloids and derivatives	Vallesaman alkaloids	2	2	1	gine2026
-bloodexposome	Lignans, neolignans and related compounds	Coumarinolignans	2	2	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Azacyclic compounds	2	1	0.5	gine2026
-bloodexposome	Organoheterocyclic compounds	Benzoxathiins	2	2	1	gine2026
-bloodexposome	Nucleosides, nucleotides, and analogues	Imidazole[4,5-c]pyridine ribonucleosides and ribonucleotides	2	1	0.5	gine2026
-bloodexposome	Organoheterocyclic compounds	Oxocins	2	2	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Naphthothiazoles	2	2	1	gine2026
-bloodexposome	Organometallic compounds	Metal alkyls	2	2	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Thienopyrroles	2	2	1	gine2026
-bloodexposome	Alkaloids and derivatives	Epibatidine analogues	2	2	1	gine2026
-bloodexposome	Alkaloids and derivatives	Gelsemium alkaloids	2	2	1	gine2026
-bloodexposome	Benzenoids	N-phenylhydroxylamines	2	2	1	gine2026
-bloodexposome	Alkaloids and derivatives	Isoaporphines	2	0	0	gine2026
-bloodexposome	Mixed metal/non-metal compounds	Actinide salts	2	1	0.5	gine2026
-bloodexposome	Organoheterocyclic compounds	Cycloheptapyrans	2	2	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Thianes	2	1	0.5	gine2026
-bloodexposome	Organoheterocyclic compounds	Imidazotetrazines	2	2	1	gine2026
-bloodexposome	Mixed metal/non-metal compounds	Actinide organides	2	1	0.5	gine2026
-bloodexposome	Alkaloids and derivatives	Aristolactams	2	2	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Azaphilones	2	2	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Dithioles	2	2	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Imidazothiazoles	2	2	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Thienopyrans	2	2	1	gine2026
-bloodexposome	Organosulfur compounds	Thioamides	2	2	1	gine2026
-bloodexposome	Organic acids and derivatives	Thiocarboxylic acids and derivatives	2	1	0.5	gine2026
-bloodexposome	Organoheterocyclic compounds	Pyrimidodiazepines	2	2	1	gine2026
-bloodexposome	Alkaloids and derivatives	Protopine alkaloids	2	2	1	gine2026
-bloodexposome	Alkaloids and derivatives	Emetine alkaloids	2	2	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Trioxolanes	2	2	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Pyrazolotriazines	2	2	1	gine2026
-bloodexposome	Alkaloids and derivatives	Pumiliotoxins, homopumiliotoxins, and allopumiliotoxins	2	1	0.5	gine2026
-bloodexposome	Organoheterocyclic compounds	Oxazines	2	2	1	gine2026
-bloodexposome	Mixed metal/non-metal compounds	Other mixed metal/non-metal oxoanionic compounds	2	2	1	gine2026
-bloodexposome	Organoheterocyclic compounds	no class	2	1	0.5	gine2026
-bloodexposome	Alkaloids and derivatives	Proaporphines	2	2	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Oxetanes	2	1	0.5	gine2026
-bloodexposome	Benzenoids	1-hydroxylamino, 4-unsubstituted benzenoids	2	2	1	gine2026
-bloodexposome	Nucleosides, nucleotides, and analogues	Glycinamide ribonucleotides	2	2	1	gine2026
-bloodexposome	Phenylpropanoids and polyketides	3,4-dihydrocoumarins	2	1	0.5	gine2026
-bloodexposome	Nucleosides, nucleotides, and analogues	Pyrazolo[3,4-d]pyrimidine glycosides	2	2	1	gine2026
-bloodexposome	Lignans, neolignans and related compounds	Cyclobutane lignans	2	2	1	gine2026
+bloodexposome	Organosulfur compounds	Thiocyanates	3	1	0.3333333333333333	gine2026
+bloodexposome	Phenylpropanoids and polyketides	Isochromanequinones	3	3	1	gine2026
 bloodexposome	Alkaloids and derivatives	Ajmaline-sarpagine alkaloids	2	2	1	gine2026
+bloodexposome	Alkaloids and derivatives	Aristolactams	2	2	1	gine2026
+bloodexposome	Alkaloids and derivatives	Emetine alkaloids	2	2	1	gine2026
+bloodexposome	Alkaloids and derivatives	Epibatidine analogues	2	2	1	gine2026
 bloodexposome	Alkaloids and derivatives	Erythrina alkaloids	2	2	1	gine2026
-bloodexposome	Alkaloids and derivatives	Daphniphylline-type alkaloids	1	1	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Pyrrolotriazines	1	1	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Benzoxazolines	1	1	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Trithianes	1	1	1	gine2026
-bloodexposome	Alkaloids and derivatives	Betalains	1	1	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Imidazo[1,2-a]pyrimidines	1	1	1	gine2026
-bloodexposome	Organosulfur compounds	Sulfines	1	1	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Selenophenes	1	1	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Dioxaphospholanes	1	0	0	gine2026
-bloodexposome	Organoheterocyclic compounds	Imidazodiazepines	1	1	1	gine2026
-bloodexposome	Organic 1,3-dipolar compounds	Carbene-type 1,3-dipolar compounds	1	0	0	gine2026
-bloodexposome	Organoheterocyclic compounds	Dioxins	1	1	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Thienoimidazoles	1	1	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Dioxoles	1	1	1	gine2026
-bloodexposome	Benzenoids	Acenaphthylenes	1	1	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Thietanes	1	1	1	gine2026
-bloodexposome	Benzenoids	Thiophenol esters	1	1	1	gine2026
-bloodexposome	Benzenoids	Pentacenes	1	1	1	gine2026
-bloodexposome	Alkaloids and derivatives	Macroline alkaloids	1	0	0	gine2026
-bloodexposome	Organoheterocyclic compounds	Oxathiolanes	1	1	1	gine2026
-bloodexposome	Organic salts	Organic azides	1	0	0	gine2026
-bloodexposome	Nucleosides, nucleotides, and analogues	Benzotriazole ribonucleosides and ribonucleotides	1	1	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Oxirenes	1	1	1	gine2026
+bloodexposome	Alkaloids and derivatives	Gelsemium alkaloids	2	2	1	gine2026
+bloodexposome	Alkaloids and derivatives	Isoaporphines	2	0	0	gine2026
+bloodexposome	Alkaloids and derivatives	Proaporphines	2	2	1	gine2026
+bloodexposome	Alkaloids and derivatives	Protopine alkaloids	2	2	1	gine2026
+bloodexposome	Alkaloids and derivatives	Pumiliotoxins, homopumiliotoxins, and allopumiliotoxins	2	1	0.5	gine2026
+bloodexposome	Alkaloids and derivatives	Vallesaman alkaloids	2	2	1	gine2026
+bloodexposome	Benzenoids	1-hydroxylamino, 4-unsubstituted benzenoids	2	2	1	gine2026
+bloodexposome	Benzenoids	N-phenylhydroxylamines	2	2	1	gine2026
+bloodexposome	Lignans, neolignans and related compounds	Coumarinolignans	2	2	1	gine2026
+bloodexposome	Lignans, neolignans and related compounds	Cyclobutane lignans	2	2	1	gine2026
+bloodexposome	Lipids and lipid-like molecules	Glycerophosphonolipids	2	0	0	gine2026
+bloodexposome	Mixed metal/non-metal compounds	Actinide organides	2	1	0.5	gine2026
+bloodexposome	Mixed metal/non-metal compounds	Actinide salts	2	1	0.5	gine2026
+bloodexposome	Mixed metal/non-metal compounds	Other mixed metal/non-metal oxoanionic compounds	2	2	1	gine2026
+bloodexposome	Nucleosides, nucleotides, and analogues	Glycinamide ribonucleotides	2	2	1	gine2026
+bloodexposome	Nucleosides, nucleotides, and analogues	Imidazole[4,5-c]pyridine ribonucleosides and ribonucleotides	2	1	0.5	gine2026
+bloodexposome	Nucleosides, nucleotides, and analogues	Pyrazolo[3,4-d]pyrimidine glycosides	2	2	1	gine2026
+bloodexposome	Organic acids and derivatives	Thiocarboxylic acids and derivatives	2	1	0.5	gine2026
+bloodexposome	Organoheterocyclic compounds	Azacyclic compounds	2	1	0.5	gine2026
+bloodexposome	Organoheterocyclic compounds	Azaphilones	2	2	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Benzoxathiins	2	2	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Cycloheptapyrans	2	2	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Dithioles	2	2	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Imidazotetrazines	2	2	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Imidazothiazoles	2	2	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Naphthothiazoles	2	2	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Oxazines	2	2	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Oxetanes	2	1	0.5	gine2026
+bloodexposome	Organoheterocyclic compounds	Oxocins	2	2	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Pyrazolotriazines	2	2	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Pyrimidodiazepines	2	2	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Thianes	2	1	0.5	gine2026
+bloodexposome	Organoheterocyclic compounds	Thienopyrans	2	2	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Thienopyrroles	2	2	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Trioxolanes	2	2	1	gine2026
+bloodexposome	Organoheterocyclic compounds	no class	2	1	0.5	gine2026
+bloodexposome	Organometallic compounds	Metal alkyls	2	2	1	gine2026
+bloodexposome	Organosulfur compounds	Thioamides	2	2	1	gine2026
+bloodexposome	Phenylpropanoids and polyketides	3,4-dihydrocoumarins	2	1	0.5	gine2026
 bloodexposome	Alkaloids and derivatives	Acutumine and related alkaloids	1	1	1	gine2026
-bloodexposome	Organometallic compounds	Organoalkaline-earth metal compounds	1	0	0	gine2026
-bloodexposome	Miscellaneous inorganic compounds	Inorganic arsenic compounds	1	1	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Diazaspirononane derivatives	1	1	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Thiolactams	1	1	1	gine2026
 bloodexposome	Alkaloids and derivatives	Allocolchicine alkaloids	1	1	1	gine2026
 bloodexposome	Alkaloids and derivatives	Anatoxins	1	1	1	gine2026
-bloodexposome	Organic acids and derivatives	Seleninic acids and derivatives	1	1	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Pyridopyrazines	1	0	0	gine2026
-bloodexposome	Organic acids and derivatives	Organoarsinous acids	1	1	1	gine2026
-bloodexposome	Organic acids and derivatives	Sulfamic acid derivatives	1	1	1	gine2026
 bloodexposome	Alkaloids and derivatives	Aspidospermatan-type alkaloids	1	1	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Dioxetanes	1	1	1	gine2026
-bloodexposome	Miscellaneous inorganic compounds	Inorganic oxides	1	1	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Pyranopyrimidines	1	1	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Pyrroloazepines	1	1	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Organoboroxines	1	0	0	gine2026
-bloodexposome	Mixed metal/non-metal compounds	Lanthanide organides	1	1	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Thienothiazines	1	1	1	gine2026
-bloodexposome	Organoheterocyclic compounds	Pyrrolopyrazoles	1	1	1	gine2026
+bloodexposome	Alkaloids and derivatives	Betalains	1	1	1	gine2026
+bloodexposome	Alkaloids and derivatives	Daphniphylline-type alkaloids	1	1	1	gine2026
 bloodexposome	Alkaloids and derivatives	Lumicolchicine alkaloids	1	1	1	gine2026
+bloodexposome	Alkaloids and derivatives	Macroline alkaloids	1	0	0	gine2026
+bloodexposome	Benzenoids	Acenaphthylenes	1	1	1	gine2026
+bloodexposome	Benzenoids	Pentacenes	1	1	1	gine2026
+bloodexposome	Benzenoids	Thiophenol esters	1	1	1	gine2026
+bloodexposome	Miscellaneous inorganic compounds	Inorganic arsenic compounds	1	1	1	gine2026
+bloodexposome	Miscellaneous inorganic compounds	Inorganic oxides	1	1	1	gine2026
+bloodexposome	Mixed metal/non-metal compounds	Lanthanide organides	1	1	1	gine2026
+bloodexposome	Nucleosides, nucleotides, and analogues	Benzotriazole ribonucleosides and ribonucleotides	1	1	1	gine2026
+bloodexposome	Organic 1,3-dipolar compounds	Carbene-type 1,3-dipolar compounds	1	0	0	gine2026
+bloodexposome	Organic acids and derivatives	Organoarsinous acids	1	1	1	gine2026
+bloodexposome	Organic acids and derivatives	Seleninic acids and derivatives	1	1	1	gine2026
+bloodexposome	Organic acids and derivatives	Sulfamic acid derivatives	1	1	1	gine2026
+bloodexposome	Organic salts	Organic azides	1	0	0	gine2026
+bloodexposome	Organoheterocyclic compounds	Benzoxazolines	1	1	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Diazaspirononane derivatives	1	1	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Dioxaphospholanes	1	0	0	gine2026
+bloodexposome	Organoheterocyclic compounds	Dioxetanes	1	1	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Dioxins	1	1	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Dioxoles	1	1	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Imidazo[1,2-a]pyrimidines	1	1	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Imidazodiazepines	1	1	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Organoboroxines	1	0	0	gine2026
+bloodexposome	Organoheterocyclic compounds	Oxathiolanes	1	1	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Oxirenes	1	1	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Pyranopyrimidines	1	1	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Pyridopyrazines	1	0	0	gine2026
+bloodexposome	Organoheterocyclic compounds	Pyrroloazepines	1	1	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Pyrrolopyrazoles	1	1	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Pyrrolotriazines	1	1	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Selenophenes	1	1	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Thienoimidazoles	1	1	1	gine2026
 bloodexposome	Organoheterocyclic compounds	Thienoimidazolidines	1	1	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Thienothiazines	1	1	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Thietanes	1	1	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Thiolactams	1	1	1	gine2026
+bloodexposome	Organoheterocyclic compounds	Trithianes	1	1	1	gine2026
+bloodexposome	Organometallic compounds	Organoalkaline-earth metal compounds	1	0	0	gine2026
+bloodexposome	Organosulfur compounds	Sulfines	1	1	1	gine2026
 msnlib	Benzenoids	Benzene and substituted derivatives	9613	1880	0.19556850098824508	gine2026
 msnlib	Organic acids and derivatives	Carboxylic acids and derivatives	4600	925	0.20108695652173914	gine2026
 msnlib	Organoheterocyclic compounds	Azoles	3033	373	0.12298054731289153	gine2026
@@ -964,8 +964,8 @@ msnlib	Organic acids and derivatives	Peptidomimetics	165	61	0.3696969696969697	g
 msnlib	Organoheterocyclic compounds	Furans	160	20	0.125	gine2026
 msnlib	Phenylpropanoids and polyketides	Isoflavonoids	160	108	0.675	gine2026
 msnlib	Benzenoids	Indanes	136	26	0.19117647058823528	gine2026
-msnlib	Organoheterocyclic compounds	Triazolopyrimidines	128	14	0.109375	gine2026
 msnlib	Organoheterocyclic compounds	Benzopyrazoles	128	28	0.21875	gine2026
+msnlib	Organoheterocyclic compounds	Triazolopyrimidines	128	14	0.109375	gine2026
 msnlib	Benzenoids	Phenols	125	84	0.672	gine2026
 msnlib	Phenylpropanoids and polyketides	Stilbenes	123	75	0.6097560975609756	gine2026
 msnlib	Organoheterocyclic compounds	Azaspirodecane derivatives	119	13	0.1092436974789916	gine2026
@@ -991,231 +991,231 @@ msnlib	Organoheterocyclic compounds	Coumarans	63	4	0.06349206349206349	gine2026
 msnlib	Phenylpropanoids and polyketides	Tannins	63	42	0.6666666666666666	gine2026
 msnlib	Organoheterocyclic compounds	Pyrazolopyridines	59	9	0.15254237288135594	gine2026
 msnlib	Phenylpropanoids and polyketides	Diarylheptanoids	58	44	0.7586206896551724	gine2026
-msnlib	Nucleosides, nucleotides, and analogues	Pyrimidine nucleosides	56	52	0.9285714285714286	gine2026
 msnlib	Lipids and lipid-like molecules	Saccharolipids	56	19	0.3392857142857143	gine2026
-msnlib	Organoheterocyclic compounds	Diazepanes	53	0	0	gine2026
+msnlib	Nucleosides, nucleotides, and analogues	Pyrimidine nucleosides	56	52	0.9285714285714286	gine2026
 msnlib	Organoheterocyclic compounds	Benzoxazoles	53	11	0.20754716981132076	gine2026
+msnlib	Organoheterocyclic compounds	Diazepanes	53	0	0	gine2026
 msnlib	Organoheterocyclic compounds	Lactams	50	46	0.92	gine2026
 msnlib	Benzenoids	Fluorenes	46	9	0.1956521739130435	gine2026
 msnlib	Organoheterocyclic compounds	Pteridines and derivatives	45	23	0.5111111111111111	gine2026
 msnlib	Phenylpropanoids and polyketides	2-arylbenzofuran flavonoids	43	26	0.6046511627906976	gine2026
 msnlib	Organoheterocyclic compounds	Benzotriazoles	40	10	0.25	gine2026
 msnlib	Phenylpropanoids and polyketides	Macrolides and analogues	40	35	0.875	gine2026
-msnlib	Phenylpropanoids and polyketides	Depsides and depsidones	39	17	0.4358974358974359	gine2026
-msnlib	Organoheterocyclic compounds	Naphthofurans	39	17	0.4358974358974359	gine2026
 msnlib	Organoheterocyclic compounds	Azepanes	39	0	0	gine2026
+msnlib	Organoheterocyclic compounds	Naphthofurans	39	17	0.4358974358974359	gine2026
+msnlib	Phenylpropanoids and polyketides	Depsides and depsidones	39	17	0.4358974358974359	gine2026
 msnlib	Phenylpropanoids and polyketides	Phenylpropanoic acids	38	23	0.6052631578947368	gine2026
 msnlib	Organoheterocyclic compounds	Benzisoxazoles	37	7	0.1891891891891892	gine2026
-msnlib	Organoheterocyclic compounds	Naphthopyrans	36	20	0.5555555555555556	gine2026
 msnlib	Lignans, neolignans and related compounds	Lignan glycosides	36	20	0.5555555555555556	gine2026
-msnlib	Organoheterocyclic compounds	Azetidines	35	1	0.02857142857142857	gine2026
+msnlib	Organoheterocyclic compounds	Naphthopyrans	36	20	0.5555555555555556	gine2026
 msnlib	Organic Polymers	Polypeptides	35	18	0.5142857142857142	gine2026
+msnlib	Organoheterocyclic compounds	Azetidines	35	1	0.02857142857142857	gine2026
 msnlib	Organoheterocyclic compounds	Pyrans	35	21	0.6	gine2026
 msnlib	Organoheterocyclic compounds	Imidazo[1,2-a]pyridines	32	1	0.03125	gine2026
 msnlib	Organoheterocyclic compounds	Benzoxazepines	31	6	0.1935483870967742	gine2026
 msnlib	Benzenoids	Phenol esters	28	9	0.32142857142857145	gine2026
-msnlib	Organoheterocyclic compounds	Benzothiepins	27	5	0.18518518518518517	gine2026
 msnlib	Organic acids and derivatives	Hydroxy acids and derivatives	27	21	0.7777777777777778	gine2026
+msnlib	Organoheterocyclic compounds	Benzothiepins	27	5	0.18518518518518517	gine2026
 msnlib	Organoheterocyclic compounds	Benzothiazepines	26	6	0.23076923076923078	gine2026
 msnlib	Organic acids and derivatives	Organic sulfonic acids and derivatives	25	12	0.48	gine2026
-msnlib	Phenylpropanoids and polyketides	Neoflavonoids	25	13	0.52	gine2026
 msnlib	Organoheterocyclic compounds	Thiadiazines	25	9	0.36	gine2026
+msnlib	Phenylpropanoids and polyketides	Neoflavonoids	25	13	0.52	gine2026
 msnlib	Alkaloids and derivatives	Protoberberine alkaloids and derivatives	24	19	0.7916666666666666	gine2026
-msnlib	Organoheterocyclic compounds	Pyrrolines	24	5	0.20833333333333334	gine2026
-msnlib	Organoheterocyclic compounds	Benzothiadiazoles	24	2	0.08333333333333333	gine2026
 msnlib	Organoheterocyclic compounds	Azaphilones	24	12	0.5	gine2026
-msnlib	Phenylpropanoids and polyketides	Macrolactams	23	22	0.9565217391304348	gine2026
+msnlib	Organoheterocyclic compounds	Benzothiadiazoles	24	2	0.08333333333333333	gine2026
+msnlib	Organoheterocyclic compounds	Pyrrolines	24	5	0.20833333333333334	gine2026
 msnlib	Organoheterocyclic compounds	Heteroaromatic compounds	23	4	0.17391304347826086	gine2026
 msnlib	Phenylpropanoids and polyketides	Isocoumarins and derivatives	23	13	0.5652173913043478	gine2026
+msnlib	Phenylpropanoids and polyketides	Macrolactams	23	22	0.9565217391304348	gine2026
 msnlib	Alkaloids and derivatives	Harmala alkaloids	22	14	0.6363636363636364	gine2026
 msnlib	Organoheterocyclic compounds	Triazolopyrazines	22	0	0	gine2026
 msnlib	Lignans, neolignans and related compounds	no class	21	12	0.5714285714285714	gine2026
 msnlib	Alkaloids and derivatives	Aporphines	20	16	0.8	gine2026
-msnlib	Organoheterocyclic compounds	Azolines	19	4	0.21052631578947367	gine2026
 msnlib	Benzenoids	Phenanthrenes and derivatives	19	13	0.6842105263157895	gine2026
-msnlib	Lignans, neolignans and related compounds	Furanoid lignans	18	17	0.9444444444444444	gine2026
+msnlib	Organoheterocyclic compounds	Azolines	19	4	0.21052631578947367	gine2026
 msnlib	Alkaloids and derivatives	no class	18	11	0.6111111111111112	gine2026
+msnlib	Lignans, neolignans and related compounds	Furanoid lignans	18	17	0.9444444444444444	gine2026
 msnlib	Organoheterocyclic compounds	Lactones	18	11	0.6111111111111112	gine2026
-msnlib	Alkaloids and derivatives	Lupin alkaloids	17	13	0.7647058823529411	gine2026
 msnlib	Alkaloids and derivatives	Camptothecins	17	16	0.9411764705882353	gine2026
+msnlib	Alkaloids and derivatives	Lupin alkaloids	17	13	0.7647058823529411	gine2026
 msnlib	Organohalogen compounds	Alkyl halides	17	0	0	gine2026
-msnlib	Organoheterocyclic compounds	Thienodiazepines	16	8	0.5	gine2026
-msnlib	Nucleosides, nucleotides, and analogues	Purine nucleotides	16	16	1	gine2026
 msnlib	Lignans, neolignans and related compounds	Aryltetralin lignans	16	6	0.375	gine2026
+msnlib	Nucleosides, nucleotides, and analogues	Purine nucleotides	16	16	1	gine2026
 msnlib	Organoheterocyclic compounds	Benzo-1,2,3-triazines	16	0	0	gine2026
 msnlib	Organoheterocyclic compounds	Benzoxepines	16	4	0.25	gine2026
 msnlib	Organoheterocyclic compounds	Pyranopyridines	16	3	0.1875	gine2026
-msnlib	Organoheterocyclic compounds	Thiazinanes	15	1	0.06666666666666667	gine2026
+msnlib	Organoheterocyclic compounds	Thienodiazepines	16	8	0.5	gine2026
 msnlib	Organoheterocyclic compounds	Dihydrofurans	15	13	0.8666666666666667	gine2026
-msnlib	Organoheterocyclic compounds	Isocoumarans	14	7	0.5	gine2026
+msnlib	Organoheterocyclic compounds	Thiazinanes	15	1	0.06666666666666667	gine2026
 msnlib	Benzenoids	Dibenzocycloheptenes	14	10	0.7142857142857143	gine2026
+msnlib	Organoheterocyclic compounds	Isocoumarans	14	7	0.5	gine2026
 msnlib	Organoheterocyclic compounds	Oxazepines	14	0	0	gine2026
-msnlib	Organoheterocyclic compounds	Thienopyrans	13	3	0.23076923076923078	gine2026
-msnlib	Phenylpropanoids and polyketides	Kavalactones	13	11	0.8461538461538461	gine2026
 msnlib	Organoheterocyclic compounds	Pyridopyrazines	13	1	0.07692307692307693	gine2026
+msnlib	Organoheterocyclic compounds	Thienopyrans	13	3	0.23076923076923078	gine2026
 msnlib	Organoheterocyclic compounds	Triazolothiazoles	13	0	0	gine2026
+msnlib	Phenylpropanoids and polyketides	Kavalactones	13	11	0.8461538461538461	gine2026
 msnlib	Phenylpropanoids and polyketides	Tetracyclines	13	12	0.9230769230769231	gine2026
+msnlib	Organoheterocyclic compounds	Bi- and oligothiophenes	12	5	0.4166666666666667	gine2026
 msnlib	Organoheterocyclic compounds	Isoxazolopyridines	12	1	0.08333333333333333	gine2026
 msnlib	Organoheterocyclic compounds	Triazolopyridazines	12	1	0.08333333333333333	gine2026
-msnlib	Organoheterocyclic compounds	Bi- and oligothiophenes	12	5	0.4166666666666667	gine2026
-msnlib	Organoheterocyclic compounds	Pyrrolopyrazoles	11	2	0.18181818181818182	gine2026
+msnlib	Alkaloids and derivatives	Cytochalasans	11	10	0.9090909090909091	gine2026
 msnlib	Lignans, neolignans and related compounds	Lignan lactones	11	11	1	gine2026
 msnlib	Nucleosides, nucleotides, and analogues	5'-deoxyribonucleosides	11	11	1	gine2026
 msnlib	Organoheterocyclic compounds	Oxepanes	11	5	0.45454545454545453	gine2026
-msnlib	Alkaloids and derivatives	Cytochalasans	11	10	0.9090909090909091	gine2026
-msnlib	Organoheterocyclic compounds	Quinuclidines	10	4	0.4	gine2026
-msnlib	Organic acids and derivatives	Organic phosphoric acids and derivatives	10	9	0.9	gine2026
-msnlib	Organoheterocyclic compounds	Cycloheptathiophenes	10	3	0.3	gine2026
-msnlib	Organoheterocyclic compounds	Thienopyrroles	10	4	0.4	gine2026
+msnlib	Organoheterocyclic compounds	Pyrrolopyrazoles	11	2	0.18181818181818182	gine2026
 msnlib	Nucleosides, nucleotides, and analogues	Nucleoside and nucleotide analogues	10	8	0.8	gine2026
+msnlib	Organic acids and derivatives	Organic phosphoric acids and derivatives	10	9	0.9	gine2026
 msnlib	Organohalogen compounds	Aryl halides	10	2	0.2	gine2026
+msnlib	Organoheterocyclic compounds	Cycloheptathiophenes	10	3	0.3	gine2026
 msnlib	Organoheterocyclic compounds	Imidazothiazoles	10	2	0.2	gine2026
+msnlib	Organoheterocyclic compounds	Quinuclidines	10	4	0.4	gine2026
+msnlib	Organoheterocyclic compounds	Thienopyrroles	10	4	0.4	gine2026
 msnlib	Benzenoids	no class	9	1	0.1111111111111111	gine2026
-msnlib	Organoheterocyclic compounds	Thiochromanes	9	1	0.1111111111111111	gine2026
-msnlib	Organoheterocyclic compounds	Azobenzenes	9	9	1	gine2026
-msnlib	Phenylpropanoids and polyketides	Macrolide lactams	9	9	1	gine2026
 msnlib	Lipids and lipid-like molecules	Glycerolipids	9	4	0.4444444444444444	gine2026
 msnlib	Organic acids and derivatives	Keto acids and derivatives	9	7	0.7777777777777778	gine2026
+msnlib	Organoheterocyclic compounds	Azobenzenes	9	9	1	gine2026
 msnlib	Organoheterocyclic compounds	Biotin and derivatives	9	4	0.4444444444444444	gine2026
-msnlib	Organoheterocyclic compounds	Diazaspirononane derivatives	8	1	0.125	gine2026
+msnlib	Organoheterocyclic compounds	Thiochromanes	9	1	0.1111111111111111	gine2026
+msnlib	Phenylpropanoids and polyketides	Macrolide lactams	9	9	1	gine2026
 msnlib	Alkaloids and derivatives	Amaryllidaceae alkaloids	8	3	0.375	gine2026
-msnlib	Organoheterocyclic compounds	Imidazopyrazines	8	3	0.375	gine2026
 msnlib	Lipids and lipid-like molecules	Glycerophospholipids	8	8	1	gine2026
-msnlib	Organoheterocyclic compounds	Dioxanes	8	2	0.25	gine2026
 msnlib	Nucleosides, nucleotides, and analogues	Pyrrolopyrimidine nucleosides and nucleotides	8	6	0.75	gine2026
-msnlib	Organic acids and derivatives	Organic sulfuric acids and derivatives	8	5	0.625	gine2026
-msnlib	Organoheterocyclic compounds	Furopyridines	8	2	0.25	gine2026
 msnlib	Organic 1,3-dipolar compounds	Allyl-type 1,3-dipolar organic compounds	8	5	0.625	gine2026
+msnlib	Organic acids and derivatives	Organic sulfuric acids and derivatives	8	5	0.625	gine2026
+msnlib	Organoheterocyclic compounds	Diazaspirononane derivatives	8	1	0.125	gine2026
+msnlib	Organoheterocyclic compounds	Dioxanes	8	2	0.25	gine2026
+msnlib	Organoheterocyclic compounds	Furopyridines	8	2	0.25	gine2026
+msnlib	Organoheterocyclic compounds	Imidazopyrazines	8	3	0.375	gine2026
 msnlib	Organoheterocyclic compounds	Pyridodiazepines	8	0	0	gine2026
 msnlib	Phenylpropanoids and polyketides	Anthracyclines	8	6	0.75	gine2026
-msnlib	Organic acids and derivatives	Organic phosphonic acids and derivatives	7	6	0.8571428571428571	gine2026
-msnlib	Hydrocarbon derivatives	Tropones	7	6	0.8571428571428571	gine2026
-msnlib	Organoheterocyclic compounds	Imidolactams	7	0	0	gine2026
-msnlib	Lignans, neolignans and related compounds	Dibenzylbutane lignans	7	6	0.8571428571428571	gine2026
-msnlib	Organoheterocyclic compounds	Azepines	7	1	0.14285714285714285	gine2026
-msnlib	Nucleosides, nucleotides, and analogues	Pyrimidine nucleotides	7	7	1	gine2026
 msnlib	Alkaloids and derivatives	Ergoline and derivatives	7	7	1	gine2026
-msnlib	Phenylpropanoids and polyketides	Aurone flavonoids	6	6	1	gine2026
-msnlib	Organoheterocyclic compounds	Oxolanes	6	2	0.3333333333333333	gine2026
-msnlib	Benzenoids	Triphenyl compounds	6	4	0.6666666666666666	gine2026
-msnlib	Organoheterocyclic compounds	Phenanthrolines	6	4	0.6666666666666666	gine2026
-msnlib	Organoheterocyclic compounds	Benzocycloheptapyridines	6	5	0.8333333333333334	gine2026
-msnlib	Organoheterocyclic compounds	Naphthothiazoles	6	3	0.5	gine2026
-msnlib	Organoheterocyclic compounds	Benzoxadiazoles	6	6	1	gine2026
-msnlib	Organoheterocyclic compounds	Benzothiopyrans	6	6	1	gine2026
+msnlib	Hydrocarbon derivatives	Tropones	7	6	0.8571428571428571	gine2026
+msnlib	Lignans, neolignans and related compounds	Dibenzylbutane lignans	7	6	0.8571428571428571	gine2026
+msnlib	Nucleosides, nucleotides, and analogues	Pyrimidine nucleotides	7	7	1	gine2026
+msnlib	Organic acids and derivatives	Organic phosphonic acids and derivatives	7	6	0.8571428571428571	gine2026
+msnlib	Organoheterocyclic compounds	Azepines	7	1	0.14285714285714285	gine2026
+msnlib	Organoheterocyclic compounds	Imidolactams	7	0	0	gine2026
 msnlib	Alkaloids and derivatives	Yohimbine alkaloids	6	6	1	gine2026
-msnlib	Organoheterocyclic compounds	Tetrapyrroles and derivatives	5	5	1	gine2026
+msnlib	Benzenoids	Triphenyl compounds	6	4	0.6666666666666666	gine2026
+msnlib	Organoheterocyclic compounds	Benzocycloheptapyridines	6	5	0.8333333333333334	gine2026
+msnlib	Organoheterocyclic compounds	Benzothiopyrans	6	6	1	gine2026
+msnlib	Organoheterocyclic compounds	Benzoxadiazoles	6	6	1	gine2026
+msnlib	Organoheterocyclic compounds	Naphthothiazoles	6	3	0.5	gine2026
+msnlib	Organoheterocyclic compounds	Oxolanes	6	2	0.3333333333333333	gine2026
+msnlib	Organoheterocyclic compounds	Phenanthrolines	6	4	0.6666666666666666	gine2026
+msnlib	Phenylpropanoids and polyketides	Aurone flavonoids	6	6	1	gine2026
 msnlib	Alkaloids and derivatives	Emetine alkaloids	5	4	0.8	gine2026
-msnlib	Organoheterocyclic compounds	Pyrrolizines	5	3	0.6	gine2026
 msnlib	Organic acids and derivatives	Organic carbonic acids and derivatives	5	3	0.6	gine2026
 msnlib	Organoheterocyclic compounds	Furopyrans	5	3	0.6	gine2026
-msnlib	Alkaloids and derivatives	Phthalide isoquinolines	4	4	1	gine2026
-msnlib	Organoheterocyclic compounds	Pyrimidodiazepines	4	4	1	gine2026
-msnlib	Organoheterocyclic compounds	Indolizidines	4	2	0.5	gine2026
+msnlib	Organoheterocyclic compounds	Pyrrolizines	5	3	0.6	gine2026
+msnlib	Organoheterocyclic compounds	Tetrapyrroles and derivatives	5	5	1	gine2026
 msnlib	Alkaloids and derivatives	Benzophenanthridine alkaloids	4	4	1	gine2026
-msnlib	Benzenoids	Pyrenes	4	4	1	gine2026
-msnlib	Organoheterocyclic compounds	Thiochromenes	4	2	0.5	gine2026
-msnlib	Organoheterocyclic compounds	Pyrrolotriazines	4	2	0.5	gine2026
+msnlib	Alkaloids and derivatives	Corynanthean-type alkaloids	4	4	1	gine2026
 msnlib	Alkaloids and derivatives	Indolonaphthyridine alkaloids	4	4	1	gine2026
+msnlib	Alkaloids and derivatives	Phthalide isoquinolines	4	4	1	gine2026
+msnlib	Benzenoids	Pyrenes	4	4	1	gine2026
 msnlib	Organoheterocyclic compounds	Dioxolopyrans	4	2	0.5	gine2026
+msnlib	Organoheterocyclic compounds	Indolizidines	4	2	0.5	gine2026
 msnlib	Organoheterocyclic compounds	Oxazolopyridines	4	1	0.25	gine2026
+msnlib	Organoheterocyclic compounds	Pyrimidodiazepines	4	4	1	gine2026
+msnlib	Organoheterocyclic compounds	Pyrrolotriazines	4	2	0.5	gine2026
+msnlib	Organoheterocyclic compounds	Thiochromenes	4	2	0.5	gine2026
 msnlib	Phenylpropanoids and polyketides	Angucyclines	4	3	0.75	gine2026
 msnlib	Phenylpropanoids and polyketides	Homoisoflavonoids	4	4	1	gine2026
-msnlib	Alkaloids and derivatives	Corynanthean-type alkaloids	4	4	1	gine2026
-msnlib	Organic acids and derivatives	Carboximidic acids and derivatives	3	3	1	gine2026
-msnlib	Organoheterocyclic compounds	Pyrazolotriazines	3	1	0.3333333333333333	gine2026
-msnlib	Organoheterocyclic compounds	Piperazinopiperidines	3	0	0	gine2026
-msnlib	Organoheterocyclic compounds	Thiolanes	3	1	0.3333333333333333	gine2026
-msnlib	Lignans, neolignans and related compounds	Flavonolignans	3	3	1	gine2026
-msnlib	Organosulfur compounds	Sulfonyls	3	0	0	gine2026
-msnlib	Organoheterocyclic compounds	Thienothiazoles	3	1	0.3333333333333333	gine2026
-msnlib	Alkaloids and derivatives	Protopine alkaloids	3	3	1	gine2026
-msnlib	Alkaloids and derivatives	Cephalotaxus alkaloids	3	3	1	gine2026
-msnlib	Phenylpropanoids and polyketides	Cinnamyl alcohols	3	3	1	gine2026
-msnlib	Organoheterocyclic compounds	Imidazo[1,2-a]pyrimidines	3	0	0	gine2026
 msnlib	Alkaloids and derivatives	Aristolactams	3	3	1	gine2026
-msnlib	Organosulfur compounds	Sulfoxides	3	3	1	gine2026
-msnlib	Organoheterocyclic compounds	Dihydroisoquinolines	3	0	0	gine2026
-msnlib	Benzenoids	Perylenequinones	3	3	1	gine2026
-msnlib	Organoheterocyclic compounds	Isothiochromenes	3	1	0.3333333333333333	gine2026
-msnlib	Organoheterocyclic compounds	Pyrazolo[1,5-d][1,2,4]triazines	3	0	0	gine2026
-msnlib	Organoheterocyclic compounds	Pyranodioxins	3	1	0.3333333333333333	gine2026
+msnlib	Alkaloids and derivatives	Cephalotaxus alkaloids	3	3	1	gine2026
 msnlib	Alkaloids and derivatives	Cinchona alkaloids	3	3	1	gine2026
-msnlib	Benzenoids	Indenes and isoindenes	3	2	0.6666666666666666	gine2026
 msnlib	Alkaloids and derivatives	Eburnan-type alkaloids	3	3	1	gine2026
+msnlib	Alkaloids and derivatives	Protopine alkaloids	3	3	1	gine2026
+msnlib	Benzenoids	Indenes and isoindenes	3	2	0.6666666666666666	gine2026
+msnlib	Benzenoids	Perylenequinones	3	3	1	gine2026
 msnlib	Lignans, neolignans and related compounds	Arylnaphthalene lignans	3	3	1	gine2026
+msnlib	Lignans, neolignans and related compounds	Flavonolignans	3	3	1	gine2026
+msnlib	Organic acids and derivatives	Carboximidic acids and derivatives	3	3	1	gine2026
+msnlib	Organoheterocyclic compounds	Dihydroisoquinolines	3	0	0	gine2026
+msnlib	Organoheterocyclic compounds	Imidazo[1,2-a]pyrimidines	3	0	0	gine2026
+msnlib	Organoheterocyclic compounds	Isothiochromenes	3	1	0.3333333333333333	gine2026
+msnlib	Organoheterocyclic compounds	Piperazinopiperidines	3	0	0	gine2026
+msnlib	Organoheterocyclic compounds	Pyranodioxins	3	1	0.3333333333333333	gine2026
+msnlib	Organoheterocyclic compounds	Pyrazolo[1,5-d][1,2,4]triazines	3	0	0	gine2026
+msnlib	Organoheterocyclic compounds	Pyrazolotriazines	3	1	0.3333333333333333	gine2026
 msnlib	Organoheterocyclic compounds	Thianes	3	0	0	gine2026
-msnlib	Organoheterocyclic compounds	Furofurans	2	2	1	gine2026
+msnlib	Organoheterocyclic compounds	Thienothiazoles	3	1	0.3333333333333333	gine2026
+msnlib	Organoheterocyclic compounds	Thiolanes	3	1	0.3333333333333333	gine2026
+msnlib	Organosulfur compounds	Sulfonyls	3	0	0	gine2026
+msnlib	Organosulfur compounds	Sulfoxides	3	3	1	gine2026
+msnlib	Phenylpropanoids and polyketides	Cinnamyl alcohols	3	3	1	gine2026
 msnlib	Alkaloids and derivatives	Ajmaline-sarpagine alkaloids	2	1	0.5	gine2026
-msnlib	Organoheterocyclic compounds	Thiepanes	2	0	0	gine2026
-msnlib	Organoheterocyclic compounds	Pyranopyrimidines	2	0	0	gine2026
-msnlib	Benzenoids	Phenalenes	2	1	0.5	gine2026
-msnlib	Phenylpropanoids and polyketides	Alpha-methyldeoxybenzoin flavonoids	2	2	1	gine2026
-msnlib	Organoheterocyclic compounds	Furo[2,3-d]pyrimidines	2	0	0	gine2026
-msnlib	Nucleosides, nucleotides, and analogues	(5'->5')-dinucleotides	2	2	1	gine2026
-msnlib	Organoheterocyclic compounds	Furopyrroles	2	0	0	gine2026
 msnlib	Alkaloids and derivatives	Stemona alkaloids	2	1	0.5	gine2026
-msnlib	Organoheterocyclic compounds	Benzoxazolines	2	0	0	gine2026
-msnlib	Organometallic compounds	Organometalloid compounds	2	0	0	gine2026
-msnlib	Organoheterocyclic compounds	Thienoimidazoles	2	0	0	gine2026
+msnlib	Benzenoids	Phenalenes	2	1	0.5	gine2026
+msnlib	Lignans, neolignans and related compounds	Coumarinolignans	2	1	0.5	gine2026
+msnlib	Lipids and lipid-like molecules	Sphingolipids	2	2	1	gine2026
+msnlib	Nucleosides, nucleotides, and analogues	(5'->5')-dinucleotides	2	2	1	gine2026
 msnlib	Nucleosides, nucleotides, and analogues	Flavin nucleotides	2	2	1	gine2026
 msnlib	Organic acids and derivatives	Organic thiophosphoric acids and derivatives	2	2	1	gine2026
-msnlib	Lignans, neolignans and related compounds	Coumarinolignans	2	1	0.5	gine2026
+msnlib	Organoheterocyclic compounds	Benzoxazolines	2	0	0	gine2026
+msnlib	Organoheterocyclic compounds	Furo[2,3-d]pyrimidines	2	0	0	gine2026
+msnlib	Organoheterocyclic compounds	Furofurans	2	2	1	gine2026
+msnlib	Organoheterocyclic compounds	Furopyrroles	2	0	0	gine2026
+msnlib	Organoheterocyclic compounds	Pyranopyrimidines	2	0	0	gine2026
 msnlib	Organoheterocyclic compounds	Tetrahydrofurans	2	0	0	gine2026
-msnlib	Lipids and lipid-like molecules	Sphingolipids	2	2	1	gine2026
-msnlib	Organoheterocyclic compounds	Trioxolanes	1	1	1	gine2026
-msnlib	Organic acids and derivatives	Vinylogous acids	1	1	1	gine2026
-msnlib	Organoheterocyclic compounds	Isothiochromanes	1	0	0	gine2026
-msnlib	Phenylpropanoids and polyketides	Cinnamaldehydes	1	0	0	gine2026
-msnlib	Organosulfur compounds	Isothioureas	1	1	1	gine2026
-msnlib	Nucleosides, nucleotides, and analogues	Ribonucleoside 3'-phosphates	1	1	1	gine2026
-msnlib	Lignans, neolignans and related compounds	Cyclobutane lignans	1	1	1	gine2026
-msnlib	Organoheterocyclic compounds	Triazinanes	1	0	0	gine2026
-msnlib	Organoheterocyclic compounds	Quinolizines	1	0	0	gine2026
-msnlib	Nucleosides, nucleotides, and analogues	Benzimidazole ribonucleosides and ribonucleotides	1	1	1	gine2026
-msnlib	Nucleosides, nucleotides, and analogues	Imidazole[4,5-c]pyridine ribonucleosides and ribonucleotides	1	1	1	gine2026
-msnlib	Organoheterocyclic compounds	Thiopyrans	1	0	0	gine2026
-msnlib	Benzenoids	Phenalanes	1	0	0	gine2026
-msnlib	Organoheterocyclic compounds	Thienothiazines	1	1	1	gine2026
-msnlib	Nucleosides, nucleotides, and analogues	Triazole ribonucleosides and ribonucleotides	1	1	1	gine2026
-msnlib	Organoheterocyclic compounds	Pyrazolo[3,4-b]pyrazines	1	1	1	gine2026
-msnlib	Organoheterocyclic compounds	Diazepines	1	0	0	gine2026
-msnlib	Organoheterocyclic compounds	Epoxides	1	1	1	gine2026
+msnlib	Organoheterocyclic compounds	Thienoimidazoles	2	0	0	gine2026
+msnlib	Organoheterocyclic compounds	Thiepanes	2	0	0	gine2026
+msnlib	Organometallic compounds	Organometalloid compounds	2	0	0	gine2026
+msnlib	Phenylpropanoids and polyketides	Alpha-methyldeoxybenzoin flavonoids	2	2	1	gine2026
 msnlib	Alkaloids and derivatives	6,6a-secoaporphines	1	1	1	gine2026
-msnlib	Benzenoids	Naphthacenes	1	1	1	gine2026
-msnlib	Nucleosides, nucleotides, and analogues	Imidazole ribonucleosides and ribonucleotides	1	1	1	gine2026
-msnlib	Organoheterocyclic compounds	Oxazaphosphinanes	1	1	1	gine2026
-msnlib	Organophosphorus compounds	Organothiophosphorus compounds	1	1	1	gine2026
-msnlib	Organoheterocyclic compounds	Imidazodiazepines	1	1	1	gine2026
-msnlib	Organoheterocyclic compounds	Pyrrolizidines	1	1	1	gine2026
-msnlib	Organoheterocyclic compounds	Cycloheptafurans	1	0	0	gine2026
-msnlib	Organoheterocyclic compounds	Dioxepanes	1	0	0	gine2026
-msnlib	Nucleosides, nucleotides, and analogues	2',5'-dideoxyribonucleosides	1	1	1	gine2026
-msnlib	Organoheterocyclic compounds	Thiazepines	1	0	0	gine2026
-msnlib	Organoheterocyclic compounds	Thienothiophenes	1	0	0	gine2026
-msnlib	Organoheterocyclic compounds	1,3-thiazolo[5,4-d]pyrimidines	1	0	0	gine2026
-msnlib	Alkaloids and derivatives	Gelsemium alkaloids	1	1	1	gine2026
 msnlib	Alkaloids and derivatives	Akuammilan and related alkaloids	1	1	1	gine2026
-msnlib	Organoheterocyclic compounds	Quinolizidines	1	0	0	gine2026
-msnlib	Alkaloids and derivatives	Vobasan alkaloids	1	0	0	gine2026
-msnlib	Organoheterocyclic compounds	Oxocins	1	1	1	gine2026
-msnlib	Nucleosides, nucleotides, and analogues	Pyridine nucleotides	1	1	1	gine2026
-msnlib	Organic acids and derivatives	Sulfamic acid derivatives	1	1	1	gine2026
-msnlib	Alkaloids and derivatives	Macroline alkaloids	1	0	0	gine2026
-msnlib	Organophosphorus compounds	no class	1	1	1	gine2026
-msnlib	Nucleosides, nucleotides, and analogues	Pyrazolo[3,4-d]pyrimidine glycosides	1	1	1	gine2026
-msnlib	Organic acids and derivatives	Organic dithiophosphoric acids and derivatives	1	1	1	gine2026
-msnlib	Organoheterocyclic compounds	Metalloheterocyclic compounds	1	1	1	gine2026
-msnlib	Organoheterocyclic compounds	Imidazopiperidines	1	0	0	gine2026
+msnlib	Alkaloids and derivatives	Gelsemium alkaloids	1	1	1	gine2026
 msnlib	Alkaloids and derivatives	Ibogan-type alkaloids	1	1	1	gine2026
-msnlib	Organoheterocyclic compounds	Pyrazolopyrazoles	1	1	1	gine2026
-msnlib	Organoheterocyclic compounds	Pyrrolopyrazines	1	1	1	gine2026
-msnlib	Phenylpropanoids and polyketides	Ochratoxins and related substances	1	1	1	gine2026
-msnlib	Organoheterocyclic compounds	Piperazinoazepines	1	1	1	gine2026
+msnlib	Alkaloids and derivatives	Macroline alkaloids	1	0	0	gine2026
 msnlib	Alkaloids and derivatives	Morphinans	1	1	1	gine2026
+msnlib	Alkaloids and derivatives	Vobasan alkaloids	1	0	0	gine2026
+msnlib	Benzenoids	Naphthacenes	1	1	1	gine2026
+msnlib	Benzenoids	Phenalanes	1	0	0	gine2026
+msnlib	Lignans, neolignans and related compounds	Cyclobutane lignans	1	1	1	gine2026
+msnlib	Nucleosides, nucleotides, and analogues	2',5'-dideoxyribonucleosides	1	1	1	gine2026
+msnlib	Nucleosides, nucleotides, and analogues	Benzimidazole ribonucleosides and ribonucleotides	1	1	1	gine2026
+msnlib	Nucleosides, nucleotides, and analogues	Imidazole ribonucleosides and ribonucleotides	1	1	1	gine2026
+msnlib	Nucleosides, nucleotides, and analogues	Imidazole[4,5-c]pyridine ribonucleosides and ribonucleotides	1	1	1	gine2026
+msnlib	Nucleosides, nucleotides, and analogues	Pyrazolo[3,4-d]pyrimidine glycosides	1	1	1	gine2026
+msnlib	Nucleosides, nucleotides, and analogues	Pyridine nucleotides	1	1	1	gine2026
+msnlib	Nucleosides, nucleotides, and analogues	Ribonucleoside 3'-phosphates	1	1	1	gine2026
+msnlib	Nucleosides, nucleotides, and analogues	Triazole ribonucleosides and ribonucleotides	1	1	1	gine2026
+msnlib	Organic acids and derivatives	Organic dithiophosphoric acids and derivatives	1	1	1	gine2026
+msnlib	Organic acids and derivatives	Sulfamic acid derivatives	1	1	1	gine2026
+msnlib	Organic acids and derivatives	Vinylogous acids	1	1	1	gine2026
+msnlib	Organoheterocyclic compounds	1,3-thiazolo[5,4-d]pyrimidines	1	0	0	gine2026
 msnlib	Organoheterocyclic compounds	Benzodithiins	1	1	1	gine2026
-msnlib	Organoheterocyclic compounds	Imidazotetrazines	1	1	1	gine2026
+msnlib	Organoheterocyclic compounds	Cycloheptafurans	1	0	0	gine2026
+msnlib	Organoheterocyclic compounds	Diazepines	1	0	0	gine2026
+msnlib	Organoheterocyclic compounds	Dioxepanes	1	0	0	gine2026
+msnlib	Organoheterocyclic compounds	Epoxides	1	1	1	gine2026
 msnlib	Organoheterocyclic compounds	Imidazo[1,5-a]pyrazines	1	0	0	gine2026
+msnlib	Organoheterocyclic compounds	Imidazodiazepines	1	1	1	gine2026
+msnlib	Organoheterocyclic compounds	Imidazopiperidines	1	0	0	gine2026
+msnlib	Organoheterocyclic compounds	Imidazotetrazines	1	1	1	gine2026
+msnlib	Organoheterocyclic compounds	Isothiochromanes	1	0	0	gine2026
+msnlib	Organoheterocyclic compounds	Metalloheterocyclic compounds	1	1	1	gine2026
+msnlib	Organoheterocyclic compounds	Oxazaphosphinanes	1	1	1	gine2026
+msnlib	Organoheterocyclic compounds	Oxocins	1	1	1	gine2026
+msnlib	Organoheterocyclic compounds	Piperazinoazepines	1	1	1	gine2026
+msnlib	Organoheterocyclic compounds	Pyrazolo[3,4-b]pyrazines	1	1	1	gine2026
+msnlib	Organoheterocyclic compounds	Pyrazolopyrazoles	1	1	1	gine2026
+msnlib	Organoheterocyclic compounds	Pyrrolizidines	1	1	1	gine2026
+msnlib	Organoheterocyclic compounds	Pyrrolopyrazines	1	1	1	gine2026
+msnlib	Organoheterocyclic compounds	Quinolizidines	1	0	0	gine2026
+msnlib	Organoheterocyclic compounds	Quinolizines	1	0	0	gine2026
+msnlib	Organoheterocyclic compounds	Thiazepines	1	0	0	gine2026
+msnlib	Organoheterocyclic compounds	Thienothiazines	1	1	1	gine2026
+msnlib	Organoheterocyclic compounds	Thienothiophenes	1	0	0	gine2026
+msnlib	Organoheterocyclic compounds	Thiopyrans	1	0	0	gine2026
+msnlib	Organoheterocyclic compounds	Triazinanes	1	0	0	gine2026
+msnlib	Organoheterocyclic compounds	Trioxolanes	1	1	1	gine2026
+msnlib	Organophosphorus compounds	Organothiophosphorus compounds	1	1	1	gine2026
+msnlib	Organophosphorus compounds	no class	1	1	1	gine2026
+msnlib	Organosulfur compounds	Isothioureas	1	1	1	gine2026
+msnlib	Phenylpropanoids and polyketides	Cinnamaldehydes	1	0	0	gine2026
+msnlib	Phenylpropanoids and polyketides	Ochratoxins and related substances	1	1	1	gine2026
 massspecgym	Benzenoids	Benzene and substituted derivatives	3784	2131	0.5631606765327696	gine2026
 massspecgym	Organic acids and derivatives	Carboxylic acids and derivatives	3377	1847	0.5469351495410127	gine2026
 massspecgym	unclassified	no class	1870	1217	0.6508021390374331	gine2026
@@ -1256,30 +1256,30 @@ massspecgym	Organoheterocyclic compounds	Tetrahydroisoquinolines	110	36	0.327272
 massspecgym	Organoheterocyclic compounds	Benzothiazoles	106	45	0.42452830188679247	gine2026
 massspecgym	Nucleosides, nucleotides, and analogues	Purine nucleosides	100	89	0.89	gine2026
 massspecgym	Alkaloids and derivatives	Harmala alkaloids	98	38	0.3877551020408163	gine2026
-massspecgym	Organoheterocyclic compounds	Pyrrolidines	97	36	0.3711340206185567	gine2026
 massspecgym	Benzenoids	Anthracenes	97	75	0.7731958762886598	gine2026
+massspecgym	Organoheterocyclic compounds	Pyrrolidines	97	36	0.3711340206185567	gine2026
 massspecgym	Lipids and lipid-like molecules	Sphingolipids	94	93	0.9893617021276596	gine2026
 massspecgym	Phenylpropanoids and polyketides	Macrolactams	91	33	0.3626373626373626	gine2026
 massspecgym	Organoheterocyclic compounds	Thienopyrimidines	90	22	0.24444444444444444	gine2026
-massspecgym	Organoheterocyclic compounds	Triazines	89	61	0.6853932584269663	gine2026
 massspecgym	Organoheterocyclic compounds	Isoindoles and derivatives	89	57	0.6404494382022472	gine2026
+massspecgym	Organoheterocyclic compounds	Triazines	89	61	0.6853932584269663	gine2026
 massspecgym	Organoheterocyclic compounds	Benzofurans	84	45	0.5357142857142857	gine2026
 massspecgym	Organoheterocyclic compounds	Pyrazolopyrimidines	81	26	0.32098765432098764	gine2026
 massspecgym	Phenylpropanoids and polyketides	Neoflavonoids	81	28	0.345679012345679	gine2026
-massspecgym	Phenylpropanoids and polyketides	Depsides and depsidones	80	49	0.6125	gine2026
 massspecgym	Organoheterocyclic compounds	Pyridopyrimidines	80	34	0.425	gine2026
-massspecgym	Phenylpropanoids and polyketides	Diarylheptanoids	76	44	0.5789473684210527	gine2026
+massspecgym	Phenylpropanoids and polyketides	Depsides and depsidones	80	49	0.6125	gine2026
 massspecgym	Organoheterocyclic compounds	Thiophenes	76	26	0.34210526315789475	gine2026
+massspecgym	Phenylpropanoids and polyketides	Diarylheptanoids	76	44	0.5789473684210527	gine2026
 massspecgym	Organoheterocyclic compounds	Benzazepines	74	49	0.6621621621621622	gine2026
 massspecgym	Organoheterocyclic compounds	Oxazinanes	72	44	0.6111111111111112	gine2026
 massspecgym	Organoheterocyclic compounds	Pyrans	70	46	0.6571428571428571	gine2026
-massspecgym	Phenylpropanoids and polyketides	Macrolides and analogues	64	58	0.90625	gine2026
-massspecgym	Organoheterocyclic compounds	Pyrroles	64	46	0.71875	gine2026
 massspecgym	Nucleosides, nucleotides, and analogues	Pyrimidine nucleosides	64	58	0.90625	gine2026
-massspecgym	Phenylpropanoids and polyketides	Aurone flavonoids	62	18	0.2903225806451613	gine2026
+massspecgym	Organoheterocyclic compounds	Pyrroles	64	46	0.71875	gine2026
+massspecgym	Phenylpropanoids and polyketides	Macrolides and analogues	64	58	0.90625	gine2026
 massspecgym	Organic acids and derivatives	Organic phosphoric acids and derivatives	62	48	0.7741935483870968	gine2026
-massspecgym	Organoheterocyclic compounds	Lactones	54	42	0.7777777777777778	gine2026
+massspecgym	Phenylpropanoids and polyketides	Aurone flavonoids	62	18	0.2903225806451613	gine2026
 massspecgym	Benzenoids	Tetralins	54	37	0.6851851851851852	gine2026
+massspecgym	Organoheterocyclic compounds	Lactones	54	42	0.7777777777777778	gine2026
 massspecgym	Phenylpropanoids and polyketides	Tannins	53	37	0.6981132075471698	gine2026
 massspecgym	Organoheterocyclic compounds	Benzothiazines	51	39	0.7647058823529411	gine2026
 massspecgym	Benzenoids	Phenanthrenes and derivatives	50	32	0.64	gine2026
@@ -1290,13 +1290,13 @@ massspecgym	Organoheterocyclic compounds	Lactams	46	43	0.9347826086956522	gine20
 massspecgym	Lignans, neolignans and related compounds	no class	45	22	0.4888888888888889	gine2026
 massspecgym	Organoheterocyclic compounds	Naphthopyrans	44	33	0.75	gine2026
 massspecgym	Organoheterocyclic compounds	Naphthofurans	43	28	0.6511627906976745	gine2026
-massspecgym	Organoheterocyclic compounds	Pteridines and derivatives	42	25	0.5952380952380952	gine2026
 massspecgym	Benzenoids	Indanes	42	29	0.6904761904761905	gine2026
+massspecgym	Organoheterocyclic compounds	Pteridines and derivatives	42	25	0.5952380952380952	gine2026
 massspecgym	Alkaloids and derivatives	no class	41	30	0.7317073170731707	gine2026
 massspecgym	Organoheterocyclic compounds	Benzodioxanes	39	13	0.3333333333333333	gine2026
 massspecgym	Organoheterocyclic compounds	Azaspirodecane derivatives	38	17	0.4473684210526316	gine2026
-massspecgym	Phenylpropanoids and polyketides	2-arylbenzofuran flavonoids	38	24	0.631578947368421	gine2026
 massspecgym	Organoheterocyclic compounds	Triazolopyrimidines	38	13	0.34210526315789475	gine2026
+massspecgym	Phenylpropanoids and polyketides	2-arylbenzofuran flavonoids	38	24	0.631578947368421	gine2026
 massspecgym	Organoheterocyclic compounds	Benzopyrazoles	37	30	0.8108108108108109	gine2026
 massspecgym	Phenylpropanoids and polyketides	Phenylpropanoic acids	37	32	0.8648648648648649	gine2026
 massspecgym	Organoheterocyclic compounds	Imidazopyridines	36	19	0.5277777777777778	gine2026
@@ -1314,230 +1314,230 @@ massspecgym	Organoheterocyclic compounds	Pyrrolopyrimidines	27	15	0.555555555555
 massspecgym	Phenylpropanoids and polyketides	Isocoumarins and derivatives	27	19	0.7037037037037037	gine2026
 massspecgym	Organoheterocyclic compounds	Azaphilones	26	15	0.5769230769230769	gine2026
 massspecgym	Organoheterocyclic compounds	Azobenzenes	25	20	0.8	gine2026
-massspecgym	Organoheterocyclic compounds	Pyrrolopyridines	24	18	0.75	gine2026
 massspecgym	Organoheterocyclic compounds	Benzotriazoles	24	10	0.4166666666666667	gine2026
+massspecgym	Organoheterocyclic compounds	Pyrrolopyridines	24	18	0.75	gine2026
 massspecgym	Organoheterocyclic compounds	Thienopyridines	24	12	0.5	gine2026
 massspecgym	Hydrocarbon derivatives	Tropones	23	11	0.4782608695652174	gine2026
 massspecgym	Organic acids and derivatives	Organic carbonic acids and derivatives	22	19	0.8636363636363636	gine2026
-massspecgym	Organic Polymers	Polypeptides	21	6	0.2857142857142857	gine2026
 massspecgym	Alkaloids and derivatives	Strychnos alkaloids	21	18	0.8571428571428571	gine2026
+massspecgym	Organic Polymers	Polypeptides	21	6	0.2857142857142857	gine2026
 massspecgym	Organoheterocyclic compounds	Tetrapyrroles and derivatives	21	15	0.7142857142857143	gine2026
-massspecgym	Benzenoids	Fluorenes	20	10	0.5	gine2026
 massspecgym	Alkaloids and derivatives	Ergoline and derivatives	20	19	0.95	gine2026
+massspecgym	Benzenoids	Fluorenes	20	10	0.5	gine2026
 massspecgym	Alkaloids and derivatives	Tropane alkaloids	19	11	0.5789473684210527	gine2026
-massspecgym	Organoheterocyclic compounds	Benzoxazoles	18	12	0.6666666666666666	gine2026
-massspecgym	Benzenoids	Phenol esters	18	9	0.5	gine2026
 massspecgym	Alkaloids and derivatives	Corynanthean-type alkaloids	18	13	0.7222222222222222	gine2026
+massspecgym	Benzenoids	Phenol esters	18	9	0.5	gine2026
+massspecgym	Organoheterocyclic compounds	Benzoxazoles	18	12	0.6666666666666666	gine2026
 massspecgym	Alkaloids and derivatives	Camptothecins	17	15	0.8823529411764706	gine2026
-massspecgym	Organoheterocyclic compounds	Pyrrolines	17	8	0.47058823529411764	gine2026
 massspecgym	Organoheterocyclic compounds	Coumarans	17	11	0.6470588235294118	gine2026
+massspecgym	Organoheterocyclic compounds	Pyrrolines	17	8	0.47058823529411764	gine2026
+massspecgym	Nucleosides, nucleotides, and analogues	Pyrimidine nucleotides	16	16	1	gine2026
 massspecgym	Organoheterocyclic compounds	Oxepanes	16	9	0.5625	gine2026
 massspecgym	Organoheterocyclic compounds	Thiadiazines	16	10	0.625	gine2026
-massspecgym	Nucleosides, nucleotides, and analogues	Pyrimidine nucleotides	16	16	1	gine2026
-massspecgym	Organoheterocyclic compounds	Isocoumarans	15	12	0.8	gine2026
-massspecgym	Nucleosides, nucleotides, and analogues	Nucleoside and nucleotide analogues	15	11	0.7333333333333333	gine2026
-massspecgym	Organoheterocyclic compounds	Thienodiazepines	15	9	0.6	gine2026
-massspecgym	Organoheterocyclic compounds	Pyrazolopyridines	15	11	0.7333333333333333	gine2026
-massspecgym	Organic acids and derivatives	Carboximidic acids and derivatives	15	15	1	gine2026
 massspecgym	Alkaloids and derivatives	Cytochalasans	15	14	0.9333333333333333	gine2026
+massspecgym	Nucleosides, nucleotides, and analogues	Nucleoside and nucleotide analogues	15	11	0.7333333333333333	gine2026
+massspecgym	Organic acids and derivatives	Carboximidic acids and derivatives	15	15	1	gine2026
+massspecgym	Organoheterocyclic compounds	Isocoumarans	15	12	0.8	gine2026
+massspecgym	Organoheterocyclic compounds	Pyrazolopyridines	15	11	0.7333333333333333	gine2026
+massspecgym	Organoheterocyclic compounds	Thienodiazepines	15	9	0.6	gine2026
 massspecgym	Benzenoids	Dibenzocycloheptenes	14	11	0.7857142857142857	gine2026
 massspecgym	Organoheterocyclic compounds	Triazolopyridines	14	2	0.14285714285714285	gine2026
-massspecgym	Phenylpropanoids and polyketides	Tetracyclines	13	12	0.9230769230769231	gine2026
 massspecgym	Alkaloids and derivatives	Amaryllidaceae alkaloids	13	9	0.6923076923076923	gine2026
-massspecgym	Nucleosides, nucleotides, and analogues	5'-deoxyribonucleosides	13	13	1	gine2026
-massspecgym	Phenylpropanoids and polyketides	Homoisoflavonoids	13	8	0.6153846153846154	gine2026
 massspecgym	Alkaloids and derivatives	Indolonaphthyridine alkaloids	13	8	0.6153846153846154	gine2026
+massspecgym	Nucleosides, nucleotides, and analogues	5'-deoxyribonucleosides	13	13	1	gine2026
 massspecgym	Organoheterocyclic compounds	Benzoxazepines	13	9	0.6923076923076923	gine2026
-massspecgym	Phenylpropanoids and polyketides	Kavalactones	12	11	0.9166666666666666	gine2026
+massspecgym	Phenylpropanoids and polyketides	Homoisoflavonoids	13	8	0.6153846153846154	gine2026
+massspecgym	Phenylpropanoids and polyketides	Tetracyclines	13	12	0.9230769230769231	gine2026
 massspecgym	Organic acids and derivatives	Organic phosphonic acids and derivatives	12	12	1	gine2026
-massspecgym	Organic acids and derivatives	Organic dithiophosphoric acids and derivatives	11	11	1	gine2026
+massspecgym	Phenylpropanoids and polyketides	Kavalactones	12	11	0.9166666666666666	gine2026
 massspecgym	Alkaloids and derivatives	6,6a-secoaporphines	11	3	0.2727272727272727	gine2026
+massspecgym	Lignans, neolignans and related compounds	Dibenzylbutane lignans	11	8	0.7272727272727273	gine2026
+massspecgym	Organic acids and derivatives	Organic dithiophosphoric acids and derivatives	11	11	1	gine2026
 massspecgym	Organoheterocyclic compounds	Benzisoxazoles	11	6	0.5454545454545454	gine2026
 massspecgym	Organoheterocyclic compounds	Benzothiepins	11	2	0.18181818181818182	gine2026
-massspecgym	Lignans, neolignans and related compounds	Dibenzylbutane lignans	11	8	0.7272727272727273	gine2026
-massspecgym	Organoheterocyclic compounds	Benzothiazepines	10	7	0.7	gine2026
-massspecgym	Lignans, neolignans and related compounds	Aryltetralin lignans	10	4	0.4	gine2026
-massspecgym	Organoheterocyclic compounds	Pyranopyridines	10	5	0.5	gine2026
-massspecgym	Organic acids and derivatives	Keto acids and derivatives	10	6	0.6	gine2026
-massspecgym	Organoheterocyclic compounds	Benzothiadiazoles	10	2	0.2	gine2026
-massspecgym	Organoheterocyclic compounds	Azolines	10	7	0.7	gine2026
-massspecgym	Organosulfur compounds	Sulfoxides	10	10	1	gine2026
-massspecgym	Organoheterocyclic compounds	Benzoxepines	10	5	0.5	gine2026
-massspecgym	Alkaloids and derivatives	Yohimbine alkaloids	10	9	0.9	gine2026
 massspecgym	Alkaloids and derivatives	Morphinans	10	10	1	gine2026
-massspecgym	Organoheterocyclic compounds	Biotin and derivatives	9	4	0.4444444444444444	gine2026
-massspecgym	Organoheterocyclic compounds	Azepanes	9	3	0.3333333333333333	gine2026
-massspecgym	Phenylpropanoids and polyketides	Angucyclines	9	8	0.8888888888888888	gine2026
+massspecgym	Alkaloids and derivatives	Yohimbine alkaloids	10	9	0.9	gine2026
+massspecgym	Lignans, neolignans and related compounds	Aryltetralin lignans	10	4	0.4	gine2026
+massspecgym	Organic acids and derivatives	Keto acids and derivatives	10	6	0.6	gine2026
+massspecgym	Organoheterocyclic compounds	Azolines	10	7	0.7	gine2026
+massspecgym	Organoheterocyclic compounds	Benzothiadiazoles	10	2	0.2	gine2026
+massspecgym	Organoheterocyclic compounds	Benzothiazepines	10	7	0.7	gine2026
+massspecgym	Organoheterocyclic compounds	Benzoxepines	10	5	0.5	gine2026
+massspecgym	Organoheterocyclic compounds	Pyranopyridines	10	5	0.5	gine2026
+massspecgym	Organosulfur compounds	Sulfoxides	10	10	1	gine2026
 massspecgym	Benzenoids	Triphenyl compounds	9	6	0.6666666666666666	gine2026
 massspecgym	Organic acids and derivatives	Organic sulfonic acids and derivatives	9	9	1	gine2026
+massspecgym	Organoheterocyclic compounds	Azepanes	9	3	0.3333333333333333	gine2026
+massspecgym	Organoheterocyclic compounds	Biotin and derivatives	9	4	0.4444444444444444	gine2026
+massspecgym	Phenylpropanoids and polyketides	Angucyclines	9	8	0.8888888888888888	gine2026
 massspecgym	Phenylpropanoids and polyketides	Macrolide lactams	9	9	1	gine2026
-massspecgym	Organoheterocyclic compounds	Furopyrans	8	4	0.5	gine2026
 massspecgym	Alkaloids and derivatives	Macroline alkaloids	8	6	0.75	gine2026
-massspecgym	Phenylpropanoids and polyketides	Isochromanequinones	8	2	0.25	gine2026
 massspecgym	Lignans, neolignans and related compounds	Lignan lactones	8	8	1	gine2026
 massspecgym	Nucleosides, nucleotides, and analogues	Pyrrolopyrimidine nucleosides and nucleotides	8	6	0.75	gine2026
 massspecgym	Organoheterocyclic compounds	Diazepanes	8	0	0	gine2026
-massspecgym	Organoheterocyclic compounds	Benzothiopyrans	7	7	1	gine2026
+massspecgym	Organoheterocyclic compounds	Furopyrans	8	4	0.5	gine2026
+massspecgym	Phenylpropanoids and polyketides	Isochromanequinones	8	2	0.25	gine2026
 massspecgym	Alkaloids and derivatives	Aspidofractine alkaloids	7	5	0.7142857142857143	gine2026
-massspecgym	Lignans, neolignans and related compounds	Flavonolignans	7	5	0.7142857142857143	gine2026
 massspecgym	Alkaloids and derivatives	Vobasan alkaloids	7	4	0.5714285714285714	gine2026
-massspecgym	Organoheterocyclic compounds	Triazolopyridazines	7	1	0.14285714285714285	gine2026
-massspecgym	Organoheterocyclic compounds	Phenanthrolines	7	5	0.7142857142857143	gine2026
-massspecgym	Organoheterocyclic compounds	Dioxanes	7	4	0.5714285714285714	gine2026
-massspecgym	Organoheterocyclic compounds	Thiochromenes	7	3	0.42857142857142855	gine2026
+massspecgym	Lignans, neolignans and related compounds	Flavonolignans	7	5	0.7142857142857143	gine2026
 massspecgym	Organic acids and derivatives	Organic sulfuric acids and derivatives	7	5	0.7142857142857143	gine2026
+massspecgym	Organoheterocyclic compounds	Benzothiopyrans	7	7	1	gine2026
+massspecgym	Organoheterocyclic compounds	Dioxanes	7	4	0.5714285714285714	gine2026
+massspecgym	Organoheterocyclic compounds	Phenanthrolines	7	5	0.7142857142857143	gine2026
 massspecgym	Organoheterocyclic compounds	Pyrrolizines	7	5	0.7142857142857143	gine2026
-massspecgym	Organoheterocyclic compounds	Heteroaromatic compounds	6	5	0.8333333333333334	gine2026
+massspecgym	Organoheterocyclic compounds	Thiochromenes	7	3	0.42857142857142855	gine2026
+massspecgym	Organoheterocyclic compounds	Triazolopyridazines	7	1	0.14285714285714285	gine2026
+massspecgym	Alkaloids and derivatives	Ibogan-type alkaloids	6	3	0.5	gine2026
 massspecgym	Alkaloids and derivatives	Proaporphines	6	2	0.3333333333333333	gine2026
-massspecgym	Organoheterocyclic compounds	Oxanes	6	3	0.5	gine2026
-massspecgym	Organosulfur compounds	Thioureas	6	6	1	gine2026
-massspecgym	Phenylpropanoids and polyketides	Anthracyclines	6	5	0.8333333333333334	gine2026
+massspecgym	Alkaloids and derivatives	Stemona alkaloids	6	4	0.6666666666666666	gine2026
+massspecgym	Benzenoids	Pyrenes	6	2	0.3333333333333333	gine2026
+massspecgym	Lignans, neolignans and related compounds	Arylnaphthalene lignans	6	4	0.6666666666666666	gine2026
+massspecgym	Organoheterocyclic compounds	Benzo-1,2,3-triazines	6	2	0.3333333333333333	gine2026
 massspecgym	Organoheterocyclic compounds	Cycloheptathiophenes	6	5	0.8333333333333334	gine2026
 massspecgym	Organoheterocyclic compounds	Dihydroisoquinolines	6	3	0.5	gine2026
-massspecgym	Phenylpropanoids and polyketides	Cinnamaldehydes	6	5	0.8333333333333334	gine2026
-massspecgym	Alkaloids and derivatives	Stemona alkaloids	6	4	0.6666666666666666	gine2026
-massspecgym	Lignans, neolignans and related compounds	Arylnaphthalene lignans	6	4	0.6666666666666666	gine2026
-massspecgym	Organoheterocyclic compounds	Pyrimidodiazepines	6	6	1	gine2026
-massspecgym	Alkaloids and derivatives	Ibogan-type alkaloids	6	3	0.5	gine2026
-massspecgym	Benzenoids	Pyrenes	6	2	0.3333333333333333	gine2026
 massspecgym	Organoheterocyclic compounds	Furofurans	6	6	1	gine2026
-massspecgym	Organoheterocyclic compounds	Thienopyrans	6	2	0.3333333333333333	gine2026
-massspecgym	Organoheterocyclic compounds	Benzo-1,2,3-triazines	6	2	0.3333333333333333	gine2026
+massspecgym	Organoheterocyclic compounds	Heteroaromatic compounds	6	5	0.8333333333333334	gine2026
+massspecgym	Organoheterocyclic compounds	Oxanes	6	3	0.5	gine2026
+massspecgym	Organoheterocyclic compounds	Pyrimidodiazepines	6	6	1	gine2026
 massspecgym	Organoheterocyclic compounds	Quinuclidines	6	4	0.6666666666666666	gine2026
+massspecgym	Organoheterocyclic compounds	Thienopyrans	6	2	0.3333333333333333	gine2026
+massspecgym	Organosulfur compounds	Thioureas	6	6	1	gine2026
+massspecgym	Phenylpropanoids and polyketides	Anthracyclines	6	5	0.8333333333333334	gine2026
+massspecgym	Phenylpropanoids and polyketides	Cinnamaldehydes	6	5	0.8333333333333334	gine2026
+massspecgym	Alkaloids and derivatives	Aspidospermatan-type alkaloids	5	4	0.8	gine2026
 massspecgym	Alkaloids and derivatives	Benzophenanthridine alkaloids	5	4	0.8	gine2026
 massspecgym	Alkaloids and derivatives	Cularin alkaloids and derivatives	5	3	0.6	gine2026
-massspecgym	Organophosphorus compounds	Organothiophosphorus compounds	5	5	1	gine2026
 massspecgym	Alkaloids and derivatives	Emetine alkaloids	5	4	0.8	gine2026
-massspecgym	Phenylpropanoids and polyketides	Sterigmatocystins	5	5	1	gine2026
 massspecgym	Organoheterocyclic compounds	Benzocycloheptapyridines	5	4	0.8	gine2026
-massspecgym	Alkaloids and derivatives	Aspidospermatan-type alkaloids	5	4	0.8	gine2026
+massspecgym	Organoheterocyclic compounds	Bi- and oligothiophenes	5	3	0.6	gine2026
 massspecgym	Organoheterocyclic compounds	Naphthothiazoles	5	3	0.6	gine2026
 massspecgym	Organoheterocyclic compounds	Oxocins	5	5	1	gine2026
-massspecgym	Organoheterocyclic compounds	Bi- and oligothiophenes	5	3	0.6	gine2026
+massspecgym	Organoheterocyclic compounds	Pyridopyrazines	5	1	0.2	gine2026
 massspecgym	Organoheterocyclic compounds	Pyrrolopyrazoles	5	2	0.4	gine2026
 massspecgym	Organoheterocyclic compounds	Quinolizines	5	0	0	gine2026
-massspecgym	Organoheterocyclic compounds	Pyridopyrazines	5	1	0.2	gine2026
-massspecgym	Organometallic compounds	Organometalloid compounds	4	3	0.75	gine2026
-massspecgym	Organosulfur compounds	Sulfonyls	4	4	1	gine2026
-massspecgym	Organoheterocyclic compounds	Pyranodioxins	4	0	0	gine2026
+massspecgym	Organophosphorus compounds	Organothiophosphorus compounds	5	5	1	gine2026
+massspecgym	Phenylpropanoids and polyketides	Sterigmatocystins	5	5	1	gine2026
 massspecgym	Alkaloids and derivatives	Ajmaline-sarpagine alkaloids	4	3	0.75	gine2026
-massspecgym	Organoheterocyclic compounds	Imidazothiazoles	4	2	0.5	gine2026
-massspecgym	Benzenoids	Perylenequinones	4	4	1	gine2026
-massspecgym	Organophosphorus compounds	Organic phosphines and derivatives	4	2	0.5	gine2026
-massspecgym	Benzenoids	Indenes and isoindenes	4	3	0.75	gine2026
-massspecgym	Organoheterocyclic compounds	Pyrrolizidines	4	3	0.75	gine2026
 massspecgym	Alkaloids and derivatives	Protopine alkaloids	4	4	1	gine2026
+massspecgym	Benzenoids	Indenes and isoindenes	4	3	0.75	gine2026
+massspecgym	Benzenoids	Perylenequinones	4	4	1	gine2026
 massspecgym	Organic 1,3-dipolar compounds	Allyl-type 1,3-dipolar organic compounds	4	3	0.75	gine2026
-massspecgym	Organoheterocyclic compounds	Triazolothiazoles	4	0	0	gine2026
 massspecgym	Organic acids and derivatives	Vinylogous acids	4	4	1	gine2026
+massspecgym	Organoheterocyclic compounds	Imidazothiazoles	4	2	0.5	gine2026
 massspecgym	Organoheterocyclic compounds	Indolizidines	4	3	0.75	gine2026
-massspecgym	Alkaloids and derivatives	Rhoeadine alkaloids	3	2	0.6666666666666666	gine2026
-massspecgym	Organoheterocyclic compounds	Azepines	3	2	0.6666666666666666	gine2026
-massspecgym	Alkaloids and derivatives	Pleiocarpaman alkaloids	3	3	1	gine2026
-massspecgym	Alkaloids and derivatives	Phthalide isoquinolines	3	3	1	gine2026
-massspecgym	Organoheterocyclic compounds	Oxazepines	3	1	0.3333333333333333	gine2026
-massspecgym	Alkaloids and derivatives	Cephalotaxus alkaloids	3	3	1	gine2026
-massspecgym	Organoheterocyclic compounds	Triazolopyrazines	3	0	0	gine2026
-massspecgym	Phenylpropanoids and polyketides	Ochratoxins and related substances	3	2	0.6666666666666666	gine2026
-massspecgym	Organoheterocyclic compounds	Furopyridines	3	2	0.6666666666666666	gine2026
-massspecgym	Organoheterocyclic compounds	Quinolizidines	3	3	1	gine2026
-massspecgym	Alkaloids and derivatives	Pavine alkaloids	3	3	1	gine2026
-massspecgym	Organoheterocyclic compounds	Isobenzofurans	3	2	0.6666666666666666	gine2026
-massspecgym	Organoheterocyclic compounds	Imidazopyrazines	3	2	0.6666666666666666	gine2026
-massspecgym	Alkaloids and derivatives	Gelsemium alkaloids	3	3	1	gine2026
+massspecgym	Organoheterocyclic compounds	Pyranodioxins	4	0	0	gine2026
+massspecgym	Organoheterocyclic compounds	Pyrrolizidines	4	3	0.75	gine2026
+massspecgym	Organoheterocyclic compounds	Triazolothiazoles	4	0	0	gine2026
+massspecgym	Organometallic compounds	Organometalloid compounds	4	3	0.75	gine2026
+massspecgym	Organophosphorus compounds	Organic phosphines and derivatives	4	2	0.5	gine2026
+massspecgym	Organosulfur compounds	Sulfonyls	4	4	1	gine2026
 massspecgym	Alkaloids and derivatives	Aristolactams	3	3	1	gine2026
-massspecgym	Organosulfur compounds	Thiocarbonyl compounds	3	3	1	gine2026
-massspecgym	Organoheterocyclic compounds	Thiazinanes	3	1	0.3333333333333333	gine2026
-massspecgym	Phenylpropanoids and polyketides	Cinnamyl alcohols	3	3	1	gine2026
-massspecgym	Nucleosides, nucleotides, and analogues	(5'->5')-dinucleotides	3	3	1	gine2026
-massspecgym	Alkaloids and derivatives	Eburnan-type alkaloids	3	3	1	gine2026
+massspecgym	Alkaloids and derivatives	Cephalotaxus alkaloids	3	3	1	gine2026
 massspecgym	Alkaloids and derivatives	Cinchona alkaloids	3	3	1	gine2026
+massspecgym	Alkaloids and derivatives	Eburnan-type alkaloids	3	3	1	gine2026
+massspecgym	Alkaloids and derivatives	Gelsemium alkaloids	3	3	1	gine2026
+massspecgym	Alkaloids and derivatives	Pavine alkaloids	3	3	1	gine2026
+massspecgym	Alkaloids and derivatives	Phthalide isoquinolines	3	3	1	gine2026
+massspecgym	Alkaloids and derivatives	Pleiocarpaman alkaloids	3	3	1	gine2026
+massspecgym	Alkaloids and derivatives	Rhoeadine alkaloids	3	2	0.6666666666666666	gine2026
 massspecgym	Benzenoids	Naphthacenes	3	2	0.6666666666666666	gine2026
+massspecgym	Nucleosides, nucleotides, and analogues	(5'->5')-dinucleotides	3	3	1	gine2026
+massspecgym	Organoheterocyclic compounds	Azepines	3	2	0.6666666666666666	gine2026
+massspecgym	Organoheterocyclic compounds	Furopyridines	3	2	0.6666666666666666	gine2026
+massspecgym	Organoheterocyclic compounds	Imidazopyrazines	3	2	0.6666666666666666	gine2026
+massspecgym	Organoheterocyclic compounds	Isobenzofurans	3	2	0.6666666666666666	gine2026
+massspecgym	Organoheterocyclic compounds	Oxazepines	3	1	0.3333333333333333	gine2026
 massspecgym	Organoheterocyclic compounds	Oxolanes	3	2	0.6666666666666666	gine2026
-massspecgym	Organophosphorus compounds	no class	2	1	0.5	gine2026
-massspecgym	Organoheterocyclic compounds	Oxazolopyridines	2	1	0.5	gine2026
-massspecgym	Nucleosides, nucleotides, and analogues	Pyridine nucleotides	2	2	1	gine2026
-massspecgym	Organoheterocyclic compounds	Dioxolopyrans	2	1	0.5	gine2026
-massspecgym	Organoheterocyclic compounds	Pyrrolopyrazines	2	2	1	gine2026
-massspecgym	Organoheterocyclic compounds	Piperazinoazepines	2	2	1	gine2026
-massspecgym	Phenylpropanoids and polyketides	3,4-dihydrocoumarins	2	1	0.5	gine2026
-massspecgym	Organoheterocyclic compounds	Oxazaphosphinanes	2	2	1	gine2026
-massspecgym	Organoheterocyclic compounds	Pyrrolotriazines	2	2	1	gine2026
-massspecgym	Organoheterocyclic compounds	Thienopyrroles	2	1	0.5	gine2026
-massspecgym	Nucleosides, nucleotides, and analogues	Flavin nucleotides	2	2	1	gine2026
-massspecgym	Organoheterocyclic compounds	Isothiochromenes	2	1	0.5	gine2026
-massspecgym	Alkaloids and derivatives	Plumeran-type alkaloids	2	0	0	gine2026
-massspecgym	Organohalogen compounds	Aryl halides	2	2	1	gine2026
-massspecgym	Organoheterocyclic compounds	Imidazo[1,2-a]pyridines	2	1	0.5	gine2026
-massspecgym	Nucleosides, nucleotides, and analogues	Benzimidazole ribonucleosides and ribonucleotides	2	2	1	gine2026
-massspecgym	Nucleosides, nucleotides, and analogues	Ribonucleoside 3'-phosphates	2	2	1	gine2026
-massspecgym	Organoheterocyclic compounds	Epoxides	2	2	1	gine2026
+massspecgym	Organoheterocyclic compounds	Quinolizidines	3	3	1	gine2026
+massspecgym	Organoheterocyclic compounds	Thiazinanes	3	1	0.3333333333333333	gine2026
+massspecgym	Organoheterocyclic compounds	Triazolopyrazines	3	0	0	gine2026
+massspecgym	Organosulfur compounds	Thiocarbonyl compounds	3	3	1	gine2026
+massspecgym	Phenylpropanoids and polyketides	Cinnamyl alcohols	3	3	1	gine2026
+massspecgym	Phenylpropanoids and polyketides	Ochratoxins and related substances	3	2	0.6666666666666666	gine2026
 massspecgym	Alkaloids and derivatives	Acutumine and related alkaloids	2	0	0	gine2026
+massspecgym	Alkaloids and derivatives	Plumeran-type alkaloids	2	0	0	gine2026
 massspecgym	Benzenoids	no class	2	1	0.5	gine2026
 massspecgym	Hydrocarbons	Saturated hydrocarbons	2	2	1	gine2026
-massspecgym	Organoheterocyclic compounds	Dithiolanes	2	2	1	gine2026
+massspecgym	Nucleosides, nucleotides, and analogues	Benzimidazole ribonucleosides and ribonucleotides	2	2	1	gine2026
+massspecgym	Nucleosides, nucleotides, and analogues	Flavin nucleotides	2	2	1	gine2026
 massspecgym	Nucleosides, nucleotides, and analogues	Imidazole ribonucleosides and ribonucleotides	2	2	1	gine2026
-massspecgym	Organoheterocyclic compounds	Triazinanes	2	2	1	gine2026
+massspecgym	Nucleosides, nucleotides, and analogues	Pyridine nucleotides	2	2	1	gine2026
+massspecgym	Nucleosides, nucleotides, and analogues	Ribonucleoside 3'-phosphates	2	2	1	gine2026
+massspecgym	Organohalogen compounds	Aryl halides	2	2	1	gine2026
+massspecgym	Organoheterocyclic compounds	Dioxolopyrans	2	1	0.5	gine2026
+massspecgym	Organoheterocyclic compounds	Dithiolanes	2	2	1	gine2026
+massspecgym	Organoheterocyclic compounds	Epoxides	2	2	1	gine2026
+massspecgym	Organoheterocyclic compounds	Imidazo[1,2-a]pyridines	2	1	0.5	gine2026
+massspecgym	Organoheterocyclic compounds	Isothiochromenes	2	1	0.5	gine2026
+massspecgym	Organoheterocyclic compounds	Oxazaphosphinanes	2	2	1	gine2026
+massspecgym	Organoheterocyclic compounds	Oxazolopyridines	2	1	0.5	gine2026
+massspecgym	Organoheterocyclic compounds	Piperazinoazepines	2	2	1	gine2026
 massspecgym	Organoheterocyclic compounds	Pyranopyrimidines	2	0	0	gine2026
+massspecgym	Organoheterocyclic compounds	Pyrrolopyrazines	2	2	1	gine2026
+massspecgym	Organoheterocyclic compounds	Pyrrolotriazines	2	2	1	gine2026
+massspecgym	Organoheterocyclic compounds	Thienopyrroles	2	1	0.5	gine2026
 massspecgym	Organoheterocyclic compounds	Thienothiazoles	2	1	0.5	gine2026
+massspecgym	Organoheterocyclic compounds	Triazinanes	2	2	1	gine2026
+massspecgym	Organophosphorus compounds	no class	2	1	0.5	gine2026
 massspecgym	Organosulfur compounds	Sulfenyl compounds	2	2	1	gine2026
+massspecgym	Phenylpropanoids and polyketides	3,4-dihydrocoumarins	2	1	0.5	gine2026
 massspecgym	Phenylpropanoids and polyketides	Alpha-methyldeoxybenzoin flavonoids	2	2	1	gine2026
-massspecgym	Alkaloids and derivatives	Homoaporphines	1	1	1	gine2026
-massspecgym	Organoheterocyclic compounds	Benzoxadiazoles	1	1	1	gine2026
-massspecgym	Organoheterocyclic compounds	Benzodioxins	1	0	0	gine2026
-massspecgym	Nucleosides, nucleotides, and analogues	2',5'-dideoxyribonucleosides	1	1	1	gine2026
-massspecgym	Organoheterocyclic compounds	Pyrazolopyrazoles	1	1	1	gine2026
-massspecgym	Alkaloids and derivatives	Lumicolchicine alkaloids	1	1	1	gine2026
-massspecgym	Organosulfur compounds	Isothioureas	1	1	1	gine2026
-massspecgym	Alkaloids and derivatives	6,7-benzomorphans	1	1	1	gine2026
-massspecgym	Organoheterocyclic compounds	Benzodithiins	1	1	1	gine2026
-massspecgym	Organoheterocyclic compounds	Imidazotetrazines	1	1	1	gine2026
-massspecgym	Organohalogen compounds	Alkyl halides	1	0	0	gine2026
-massspecgym	Alkaloids and derivatives	Ervatamia alkaloids	1	1	1	gine2026
-massspecgym	Alkaloids and derivatives	Anatoxins	1	1	1	gine2026
-massspecgym	Nucleosides, nucleotides, and analogues	(3'->5')-dinucleotides and analogues	1	1	1	gine2026
-massspecgym	Organoheterocyclic compounds	Imidazodiazepines	1	1	1	gine2026
-massspecgym	Organoheterocyclic compounds	Cycloheptafurans	1	0	0	gine2026
-massspecgym	Organoheterocyclic compounds	Quinolidines	1	0	0	gine2026
-massspecgym	Organoheterocyclic compounds	Dioxepanes	1	0	0	gine2026
-massspecgym	Organoheterocyclic compounds	Trithianes	1	1	1	gine2026
-massspecgym	Organoheterocyclic compounds	Azetidines	1	1	1	gine2026
-massspecgym	Nucleosides, nucleotides, and analogues	Indole ribonucleosides and ribonucleotides	1	1	1	gine2026
-massspecgym	Organic acids and derivatives	Sulfinic acids and derivatives	1	1	1	gine2026
-massspecgym	Organic acids and derivatives	Sulfamic acid derivatives	1	1	1	gine2026
-massspecgym	Organohalogen compounds	Sulfonyl halides	1	0	0	gine2026
-massspecgym	Nucleosides, nucleotides, and analogues	Pyrazolo[3,4-d]pyrimidine glycosides	1	1	1	gine2026
-massspecgym	Organic oxygen compounds	Organic oxoanionic compounds	1	1	1	gine2026
-massspecgym	Organoheterocyclic compounds	Thienoimidazoles	1	0	0	gine2026
-massspecgym	Organic acids and derivatives	Vinylogous esters	1	0	0	gine2026
-massspecgym	Nucleosides, nucleotides, and analogues	Imidazole[4,5-c]pyridine ribonucleosides and ribonucleotides	1	1	1	gine2026
-massspecgym	Organoheterocyclic compounds	Thiadiazinanes	1	1	1	gine2026
-massspecgym	Alkaloids and derivatives	Loline alkaloids and derivatives	1	1	1	gine2026
-massspecgym	Organoheterocyclic compounds	Thienothiazines	1	1	1	gine2026
-massspecgym	Organoheterocyclic compounds	Pyrazolo[3,4-b]pyrazines	1	1	1	gine2026
-massspecgym	Alkaloids and derivatives	Epibatidine analogues	1	1	1	gine2026
-massspecgym	Alkaloids and derivatives	Akuammilan and related alkaloids	1	1	1	gine2026
-massspecgym	Organosulfur compounds	Isothiocyanates	1	1	1	gine2026
-massspecgym	Organoheterocyclic compounds	Pyrroloazepines	1	0	0	gine2026
-massspecgym	Benzenoids	Phenalenes	1	0	0	gine2026
-massspecgym	Organosulfur compounds	Thiols	1	1	1	gine2026
-massspecgym	Organoheterocyclic compounds	Furo[2,3-d]pyrimidines	1	0	0	gine2026
-massspecgym	Lignans, neolignans and related compounds	Coumarinolignans	1	0	0	gine2026
-massspecgym	Organoheterocyclic compounds	Imidolactams	1	0	0	gine2026
-massspecgym	Organoheterocyclic compounds	Trioxolanes	1	1	1	gine2026
-massspecgym	Alkaloids and derivatives	Vallesaman alkaloids	1	1	1	gine2026
-massspecgym	Organic acids and derivatives	Dithiocarbamic acids and derivatives	1	1	1	gine2026
-massspecgym	Organoheterocyclic compounds	Pyrazolotriazines	1	1	1	gine2026
-massspecgym	Organoheterocyclic compounds	Piperazinopiperidines	1	0	0	gine2026
 massspecgym	Alkaloids and derivatives	10,11-secoergolines	1	0	0	gine2026
-massspecgym	Phenylpropanoids and polyketides	Brevetoxins and derivatives	1	1	1	gine2026
-massspecgym	Organoheterocyclic compounds	Diazaspirononane derivatives	1	1	1	gine2026
-massspecgym	Homogeneous non-metal compounds	Non-metal oxoanionic compounds	1	1	1	gine2026
+massspecgym	Alkaloids and derivatives	6,7-benzomorphans	1	1	1	gine2026
+massspecgym	Alkaloids and derivatives	Akuammilan and related alkaloids	1	1	1	gine2026
+massspecgym	Alkaloids and derivatives	Anatoxins	1	1	1	gine2026
 massspecgym	Alkaloids and derivatives	Azahomoaporphines	1	0	0	gine2026
 massspecgym	Alkaloids and derivatives	Daphniphylline-type alkaloids	1	0	0	gine2026
-massspecgym	Organoheterocyclic compounds	Thiochromanes	1	0	0	gine2026
+massspecgym	Alkaloids and derivatives	Epibatidine analogues	1	1	1	gine2026
+massspecgym	Alkaloids and derivatives	Ervatamia alkaloids	1	1	1	gine2026
+massspecgym	Alkaloids and derivatives	Homoaporphines	1	1	1	gine2026
+massspecgym	Alkaloids and derivatives	Loline alkaloids and derivatives	1	1	1	gine2026
+massspecgym	Alkaloids and derivatives	Lumicolchicine alkaloids	1	1	1	gine2026
+massspecgym	Alkaloids and derivatives	Vallesaman alkaloids	1	1	1	gine2026
+massspecgym	Benzenoids	Phenalenes	1	0	0	gine2026
+massspecgym	Homogeneous non-metal compounds	Non-metal oxoanionic compounds	1	1	1	gine2026
+massspecgym	Lignans, neolignans and related compounds	Coumarinolignans	1	0	0	gine2026
+massspecgym	Nucleosides, nucleotides, and analogues	(3'->5')-dinucleotides and analogues	1	1	1	gine2026
+massspecgym	Nucleosides, nucleotides, and analogues	2',5'-dideoxyribonucleosides	1	1	1	gine2026
+massspecgym	Nucleosides, nucleotides, and analogues	Imidazole[4,5-c]pyridine ribonucleosides and ribonucleotides	1	1	1	gine2026
+massspecgym	Nucleosides, nucleotides, and analogues	Indole ribonucleosides and ribonucleotides	1	1	1	gine2026
+massspecgym	Nucleosides, nucleotides, and analogues	Pyrazolo[3,4-d]pyrimidine glycosides	1	1	1	gine2026
 massspecgym	Nucleosides, nucleotides, and analogues	Triazole ribonucleosides and ribonucleotides	1	1	1	gine2026
+massspecgym	Organic acids and derivatives	Dithiocarbamic acids and derivatives	1	1	1	gine2026
+massspecgym	Organic acids and derivatives	Sulfamic acid derivatives	1	1	1	gine2026
+massspecgym	Organic acids and derivatives	Sulfinic acids and derivatives	1	1	1	gine2026
+massspecgym	Organic acids and derivatives	Vinylogous esters	1	0	0	gine2026
+massspecgym	Organic oxygen compounds	Organic oxoanionic compounds	1	1	1	gine2026
+massspecgym	Organohalogen compounds	Alkyl halides	1	0	0	gine2026
+massspecgym	Organohalogen compounds	Sulfonyl halides	1	0	0	gine2026
+massspecgym	Organoheterocyclic compounds	Azetidines	1	1	1	gine2026
+massspecgym	Organoheterocyclic compounds	Benzodioxins	1	0	0	gine2026
+massspecgym	Organoheterocyclic compounds	Benzodithiins	1	1	1	gine2026
+massspecgym	Organoheterocyclic compounds	Benzoxadiazoles	1	1	1	gine2026
+massspecgym	Organoheterocyclic compounds	Cycloheptafurans	1	0	0	gine2026
+massspecgym	Organoheterocyclic compounds	Diazaspirononane derivatives	1	1	1	gine2026
+massspecgym	Organoheterocyclic compounds	Dioxepanes	1	0	0	gine2026
+massspecgym	Organoheterocyclic compounds	Furo[2,3-d]pyrimidines	1	0	0	gine2026
+massspecgym	Organoheterocyclic compounds	Imidazodiazepines	1	1	1	gine2026
+massspecgym	Organoheterocyclic compounds	Imidazotetrazines	1	1	1	gine2026
+massspecgym	Organoheterocyclic compounds	Imidolactams	1	0	0	gine2026
 massspecgym	Organoheterocyclic compounds	Isoxazolopyridines	1	1	1	gine2026
+massspecgym	Organoheterocyclic compounds	Piperazinopiperidines	1	0	0	gine2026
+massspecgym	Organoheterocyclic compounds	Pyrazolo[3,4-b]pyrazines	1	1	1	gine2026
+massspecgym	Organoheterocyclic compounds	Pyrazolopyrazoles	1	1	1	gine2026
+massspecgym	Organoheterocyclic compounds	Pyrazolotriazines	1	1	1	gine2026
+massspecgym	Organoheterocyclic compounds	Pyrroloazepines	1	0	0	gine2026
+massspecgym	Organoheterocyclic compounds	Quinolidines	1	0	0	gine2026
+massspecgym	Organoheterocyclic compounds	Thiadiazinanes	1	1	1	gine2026
+massspecgym	Organoheterocyclic compounds	Thienoimidazoles	1	0	0	gine2026
+massspecgym	Organoheterocyclic compounds	Thienothiazines	1	1	1	gine2026
+massspecgym	Organoheterocyclic compounds	Thiochromanes	1	0	0	gine2026
+massspecgym	Organoheterocyclic compounds	Trioxolanes	1	1	1	gine2026
+massspecgym	Organoheterocyclic compounds	Trithianes	1	1	1	gine2026
+massspecgym	Organosulfur compounds	Isothiocyanates	1	1	1	gine2026
+massspecgym	Organosulfur compounds	Isothioureas	1	1	1	gine2026
+massspecgym	Organosulfur compounds	Thiols	1	1	1	gine2026
+massspecgym	Phenylpropanoids and polyketides	Brevetoxins and derivatives	1	1	1	gine2026
 gnpssynthesis	unclassified	no class	74938	152	0.0020283434305692705	gine2026
 gnpssynthesis	Benzenoids	Benzene and substituted derivatives	2430	179	0.07366255144032922	gine2026
 gnpssynthesis	Organic acids and derivatives	Carboxylic acids and derivatives	2250	906	0.4026666666666667	gine2026
@@ -1560,46 +1560,46 @@ gnpssynthesis	Phenylpropanoids and polyketides	Flavonoids	55	12	0.21818181818181
 gnpssynthesis	Benzenoids	Naphthalenes	50	12	0.24	gine2026
 gnpssynthesis	Benzenoids	Tetralins	39	5	0.1282051282051282	gine2026
 gnpssynthesis	Organoheterocyclic compounds	Diazines	39	4	0.10256410256410256	gine2026
-gnpssynthesis	Organoheterocyclic compounds	Azoles	36	3	0.08333333333333333	gine2026
 gnpssynthesis	Benzenoids	Indanes	36	0	0	gine2026
+gnpssynthesis	Organoheterocyclic compounds	Azoles	36	3	0.08333333333333333	gine2026
 gnpssynthesis	Benzenoids	Phenol ethers	35	6	0.17142857142857143	gine2026
-gnpssynthesis	Organoheterocyclic compounds	Furans	34	1	0.029411764705882353	gine2026
 gnpssynthesis	Organoheterocyclic compounds	Biotin and derivatives	34	3	0.08823529411764706	gine2026
+gnpssynthesis	Organoheterocyclic compounds	Furans	34	1	0.029411764705882353	gine2026
 gnpssynthesis	Organoheterocyclic compounds	Benzothiophenes	33	2	0.06060606060606061	gine2026
-gnpssynthesis	Organoheterocyclic compounds	Oxazinanes	30	2	0.06666666666666667	gine2026
 gnpssynthesis	Alkaloids and derivatives	Cinchona alkaloids	30	8	0.26666666666666666	gine2026
 gnpssynthesis	Organoheterocyclic compounds	Benzodioxoles	30	7	0.23333333333333334	gine2026
 gnpssynthesis	Organoheterocyclic compounds	Diazanaphthalenes	30	5	0.16666666666666666	gine2026
+gnpssynthesis	Organoheterocyclic compounds	Oxazinanes	30	2	0.06666666666666667	gine2026
 gnpssynthesis	Phenylpropanoids and polyketides	Coumarins and derivatives	18	4	0.2222222222222222	gine2026
 gnpssynthesis	Organic acids and derivatives	Peptidomimetics	17	5	0.29411764705882354	gine2026
 gnpssynthesis	Phenylpropanoids and polyketides	Phenylpropanoic acids	11	7	0.6363636363636364	gine2026
-gnpssynthesis	Phenylpropanoids and polyketides	Stilbenes	10	2	0.2	gine2026
 gnpssynthesis	Organoheterocyclic compounds	Imidazopyrimidines	10	3	0.3	gine2026
+gnpssynthesis	Phenylpropanoids and polyketides	Stilbenes	10	2	0.2	gine2026
 gnpssynthesis	Organic acids and derivatives	Hydroxy acids and derivatives	9	3	0.3333333333333333	gine2026
 gnpssynthesis	Alkaloids and derivatives	Amaryllidaceae alkaloids	8	0	0	gine2026
 gnpssynthesis	Lipids and lipid-like molecules	Saccharolipids	8	1	0.125	gine2026
 gnpssynthesis	Organoheterocyclic compounds	Diazinanes	8	0	0	gine2026
 gnpssynthesis	Phenylpropanoids and polyketides	Isoflavonoids	8	2	0.25	gine2026
-gnpssynthesis	Organic acids and derivatives	Carboximidic acids and derivatives	6	1	0.16666666666666666	gine2026
 gnpssynthesis	Nucleosides, nucleotides, and analogues	Purine nucleosides	6	2	0.3333333333333333	gine2026
+gnpssynthesis	Organic acids and derivatives	Carboximidic acids and derivatives	6	1	0.16666666666666666	gine2026
 gnpssynthesis	Organic acids and derivatives	Organic carbonic acids and derivatives	5	0	0	gine2026
 gnpssynthesis	Organic acids and derivatives	Keto acids and derivatives	4	0	0	gine2026
 gnpssynthesis	Phenylpropanoids and polyketides	Diarylheptanoids	4	1	0.25	gine2026
-gnpssynthesis	Organoheterocyclic compounds	Pyrrolidines	3	0	0	gine2026
 gnpssynthesis	Organoheterocyclic compounds	Azobenzenes	3	1	0.3333333333333333	gine2026
+gnpssynthesis	Organoheterocyclic compounds	Pyrrolidines	3	0	0	gine2026
+gnpssynthesis	Nucleosides, nucleotides, and analogues	Purine nucleotides	2	1	0.5	gine2026
+gnpssynthesis	Nucleosides, nucleotides, and analogues	Pyrimidine nucleosides	2	2	1	gine2026
 gnpssynthesis	Organic acids and derivatives	Organic sulfonic acids and derivatives	2	1	0.5	gine2026
 gnpssynthesis	Organoheterocyclic compounds	Lactams	2	2	1	gine2026
-gnpssynthesis	Organoheterocyclic compounds	Pyrans	2	0	0	gine2026
-gnpssynthesis	Nucleosides, nucleotides, and analogues	Pyrimidine nucleosides	2	2	1	gine2026
 gnpssynthesis	Organoheterocyclic compounds	Pteridines and derivatives	2	1	0.5	gine2026
-gnpssynthesis	Nucleosides, nucleotides, and analogues	Purine nucleotides	2	1	0.5	gine2026
+gnpssynthesis	Organoheterocyclic compounds	Pyrans	2	0	0	gine2026
+gnpssynthesis	Hydrocarbons	Unsaturated hydrocarbons	1	1	1	gine2026
+gnpssynthesis	Lipids and lipid-like molecules	Glycerolipids	1	0	0	gine2026
+gnpssynthesis	Organoheterocyclic compounds	Benzopyrans	1	1	1	gine2026
+gnpssynthesis	Organoheterocyclic compounds	Benzoxazines	1	1	1	gine2026
+gnpssynthesis	Organoheterocyclic compounds	Isoindoles and derivatives	1	0	0	gine2026
+gnpssynthesis	Organoheterocyclic compounds	Pyrazolopyrimidines	1	0	0	gine2026
 gnpssynthesis	Organoheterocyclic compounds	Pyrroles	1	1	1	gine2026
 gnpssynthesis	Organoheterocyclic compounds	Thienopyridines	1	0	0	gine2026
-gnpssynthesis	Organoheterocyclic compounds	Benzopyrans	1	1	1	gine2026
-gnpssynthesis	Lipids and lipid-like molecules	Glycerolipids	1	0	0	gine2026
 gnpssynthesis	Phenylpropanoids and polyketides	Tannins	1	0	0	gine2026
-gnpssynthesis	Organoheterocyclic compounds	Pyrazolopyrimidines	1	0	0	gine2026
-gnpssynthesis	Organoheterocyclic compounds	Benzoxazines	1	1	1	gine2026
-gnpssynthesis	Hydrocarbons	Unsaturated hydrocarbons	1	1	1	gine2026
 gnpssynthesis	Phenylpropanoids and polyketides	Tetracyclines	1	1	1	gine2026
-gnpssynthesis	Organoheterocyclic compounds	Isoindoles and derivatives	1	0	0	gine2026

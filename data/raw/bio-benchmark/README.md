@@ -24,6 +24,6 @@ no licence or one that does not allow it. Versions, URLs and checksums are in
 
 **Workbench.** `lists/species.json` and `lists/source.json` are
 `study/study_id/ST/species` and `.../source`. `studies/<id>_metabolites.json`
-is `study/study_id/<id>/metabolites`, for the 3,612 studies that name
-metabolites. Fetched 2026-11-14 to 2026-11-17 by
+is `study/study_id/<id>/metabolites`, for the 3,611 studies that name
+metabolites (`number_of_metabolites.json` there is an overview and is not read). Fetched 2026-11-14 to 2026-11-17 by
 `saezlab/feature_focused_processing`.

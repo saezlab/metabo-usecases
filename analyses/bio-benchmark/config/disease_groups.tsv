@@ -1,0 +1,12 @@
+disease_group	pattern
+Left out	^3-methylglutaconic aciduria type ii, x-linked$
+Nutrition	^(iron|vitamin b12|zinc|folate|thiamine?) deficiency$|pellagra|cachexia
+Inborn errors of metabolism	deficiency|aciduria|acidemia|aminoacid|phenylketonuria|tyrosinemia|homocystinuria|galactosemia|maple syrup|gaucher|fabry|niemann|zellweger|peroxisom|storage|uria$|uria |emia, |glycinemia|prolinemia|lysinemia|mitochondrial|canavan|refsum|xanthomatosis|smith-lemli|congenital|porphyri|cystinosis|lesch|leukodystrophy|wilson|hartnup|hyperoxal|hyperammon|citrullin|argininosuccin|type i+[ab]?|syndrome, |inborn|dysplasia|menkes|mucopolysacc|histidinemia|sitosterol|adrenal hyper|adrenal insuff|adrenoleuko|lactic acidosis|hypermethioninemia|argininemia|sarcosinemia|fructose intolerance|lathosterolosis|betalipoproteinemia
+Cancer	cancer|carcinoma|tumou?r|leuk[a]?emia|lymphoma|melanoma|glioma|glioblastoma|sarcoma|neoplas|myeloma|adenoma|blastoma|pheochromocytoma|paraganglioma|insulinoma
+Pregnancy and birth	pregnan|preeclampsia|gestational|preterm|birth|fetal|foetal|neonat|spina bifida|abortion|stillbirth|infertil
+Digestive tract and liver	colitis|crohn|celiac|bowel|esophag|cirrhosis|hepat|liver|biliary|cholesta|gastr|diverticul|pancreatitis|diarrh|constipation|intestin|colorectal|cholang|reye
+Mouth and teeth	periodont|tooth|teeth|plaque|gingiv|attachment loss|dental|caries
+Brain and mind	alzheimer|parkinson|dementia|schizophren|autis|pervasive developmental|epilep|multiple sclerosis|huntington|amyotrophic|depress|bipolar|migraine|seizure|stroke|ischemi|anorexia nervosa|lewy|attention deficit|encephal|mening|brain|neuro|anxiety|psycho|narcolep|tic disorder|cerebral|ataxia|cereb|paraly
+Obesity, diabetes, heart	obes|diabet|metabolic syndrome|hyperlipid|hypercholesterol|heart|cardi|coronary|atheroscl|hypertens|myocard|insulin|vascul|thrombo|hyperglyc
+Kidney	kidney|\brenal\b|uremi|hemodialysis|nephro|nephri|glomerul|dialysis
+Infection and immunity	infect|hiv|malaria|tubercul|sepsis|septic|bacteri|virus|viral|pneumon|aids|arthritis|lupus|asthma|psoria|allerg|cystic fibrosis|dermatitis|influenza|shock|helicobacter|cholera

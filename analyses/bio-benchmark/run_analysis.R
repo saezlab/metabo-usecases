@@ -6,9 +6,10 @@
 #   Rscript analyses/bio-benchmark/run_analysis.R        # all steps
 #   Rscript analyses/bio-benchmark/run_analysis.R 02     # one step
 #
-# Steps 03 to 09 read the tables of prepare_datasets.py. Steps 06 to 09 also
+# Steps 03 to 10 read the tables of prepare_datasets.py. Steps 06 to 10 also
 # read build/bio-benchmark/match.parquet, written by step 05, and step 09
-# reads knowledge.parquet, written by step 06.
+# reads knowledge.parquet, written by step 06. Step 10 checks its counts
+# against the results of step 06.
 
 steps <- c(
     "01" = "01_database_content.Rmd",
@@ -19,7 +20,8 @@ steps <- c(
     "06" = "06_knowledge_and_stereo.Rmd",
     "07" = "07_chemical_classes.Rmd",
     "08" = "08_context_agreement.Rmd",
-    "09" = "09_coverage_by_term.Rmd"
+    "09" = "09_coverage_by_term.Rmd",
+    "10" = "10_resources_and_links.Rmd"
 )
 
 analysis_dir <- here::here("analyses", "bio-benchmark")

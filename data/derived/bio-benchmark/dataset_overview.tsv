@@ -5,5 +5,5 @@ bloodexposome	Blood Exposome	structure	version 2 (2023-07-12)	CC BY 4.0	67291	67
 msnlib	MSnLib	structure	v4 (2026-10-20), MS2 spectra derived from MSnLib v8	CC BY 4.0	560017	560017	0	0	560017	0	560017	48594
 massspecgym	MassSpecGym	structure	MassSpecGym.tsv, fetched 2026-11-14	MIT	231104	231104	0	0	231104	0	231104	31612
 gnpssynthesis	GNPS Synthesis	control	filtered partitions 1-4, modified 2026-07-12 to 2026-07-25	not stated	270723	270723	270723	0	270723	270723	270723	83041
-workbench	Metabolomics Workbench	names	3,612 studies with named metabolites, fetched 2026-11-14 to 2026-11-17	per study	1318830	1318830	1058894	1013196	0	0	0	70460
+workbench	Metabolomics Workbench	names	3,611 studies with named metabolites, fetched 2026-11-14 to 2026-11-17	per study	1313007	1313007	1058894	1013196	0	0	0	70460
 motrpac	MoTrPAC	names	METAB_FEATURE_ID_MAP.rda, commit 0cf44b0	CC BY 4.0	14420	14192	14420	0	0	0	0	2489

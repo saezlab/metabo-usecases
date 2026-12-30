@@ -162,11 +162,61 @@ spread_plot
 ggsave(file.path(settings$paths$figures, "coverage_species_spread.png"), spread_plot, width = 8, height = 3.5, dpi = 200)
 ```
 
+## Origin of the compounds
+
+One table for all structure sets: which organisms does a dataset name, and how
+many of those compounds are in OP? Only what the dataset itself states counts;
+no origin is looked up elsewhere. MassBank Human and the Blood Exposome are
+human by design. MassSpecGym, MSnLib and GNPS Synthesis name no organism. In LOTUS a
+compound found in several groups counts in each.
+
+```{r origin}
+coverage_by_origin <- op_sql(con, sprintf("
+    WITH block AS (SELECT dataset, block1, bool_or(in_op) AS in_op FROM compound GROUP BY ALL),
+    animal AS (SELECT DISTINCT species FROM read_parquet('%s/lotus/lineage.parquet')
+               WHERE kingdom = 'Metazoa' AND species <> 'Homo sapiens'),
+    lotus AS (
+        SELECT p.block1, bool_or(c.field = 'species' AND c.term = 'Homo sapiens') AS human,
+               bool_or(c.field = 'kingdom' AND c.term = 'Metazoa') AS metazoa, bool_or(a.species IS NOT NULL) AS other_animal,
+               bool_or(c.field = 'kingdom' AND c.term = 'Archaeplastida') AS plant,
+               bool_or(c.field = 'kingdom' AND c.term = 'Fungi') AS fungus,
+               bool_or(c.field = 'domain' AND c.term = 'Bacteria') AS bacterium
+        FROM compound p LEFT JOIN stated_context c ON c.dataset = p.dataset AND c.inchikey = p.key
+        LEFT JOIN animal a ON c.field = 'species' AND a.species = c.term
+        WHERE p.dataset = 'lotus' GROUP BY 1
+    ),
+    origin AS (
+        SELECT 'lotus' AS dataset, block1, unnest(list_filter([
+            CASE WHEN human THEN 'Human' END,
+            CASE WHEN metazoa AND (other_animal OR NOT human) THEN 'Other animals' END,
+            CASE WHEN plant THEN 'Plants and algae' END, CASE WHEN fungus THEN 'Fungi' END,
+            CASE WHEN bacterium THEN 'Bacteria' END,
+            CASE WHEN NOT (coalesce(human, false) OR coalesce(metazoa, false) OR coalesce(plant, false) OR
+                           coalesce(fungus, false) OR coalesce(bacterium, false)) THEN 'Other or unspecified' END
+        ], x -> x IS NOT NULL)) AS origin FROM lotus
+        UNION ALL
+        SELECT dataset, block1, CASE WHEN dataset IN ('massbankhuman', 'bloodexposome') THEN 'Human' ELSE 'Not given' END
+        FROM block WHERE dataset IN ('massbankhuman', 'bloodexposome', 'massspecgym', 'msnlib', 'gnpssynthesis')
+    )
+    SELECT dataset, origin, count(*) AS compounds, count(*) FILTER (in_op) AS in_op
+    FROM origin JOIN block USING (dataset, block1) GROUP BY ALL
+", build)) |>
+    mutate(share_in_op = in_op / compounds) |> arrange(match(dataset, registry$dataset), desc(compounds))
+coverage_by_origin
+```
+
 ## Studies
 
-One coverage per study for the two datasets made of studies: MassBank Human
-(one mzTab-M file each) and the Blood Exposome, whose detected compounds come
-from Workbench studies and from metabolomics papers.
+One coverage per study for the datasets made of studies: all studies of
+Metabolomics Workbench with named metabolites, MassBank Human (one mzTab-M file
+each), and the Blood Exposome, whose detected compounds come from its own
+selection of Workbench blood studies and from metabolomics papers.
+
+Workbench names get their structure through RefMet, which is in OP. A Workbench
+name *with* a structure is therefore nearly always found, by construction. Two
+things are still informative: how many names of a study have a structure at
+all, and how many would be found if OP did not contain RefMet
+(`names_in_op_without_refmet`: another resource has the compound too).
 
 The Blood Exposome matches almost all *structures* of these studies. RefMet,
 which is in OP, does not explain this: without it 99% or more would still match.
@@ -179,7 +229,15 @@ compositions, and those cannot be matched at all. Both shares are shown:
 
 ```{r studies}
 study_coverage <- op_sql(con, sprintf("
-    WITH op AS (SELECT DISTINCT group_connectivity AS block1 FROM entity WHERE entity_type = 'chemical_entity'),
+    WITH op AS (SELECT group_connectivity AS block1, bool_or(len(list_filter(resources, r -> r <> 'refmet')) > 0) AS other_resource
+                FROM entity WHERE entity_type = 'chemical_entity' AND coalesce(group_connectivity, '') <> '' GROUP BY 1),
+    workbench AS (
+        SELECT n.study, n.organism, coalesce(nullif(n.name, ''), n.written_name) AS name, left(t.key, 14) AS block1,
+               op.block1 IS NOT NULL AS in_op, coalesce(op.other_resource, false) AS other_resource
+        FROM read_parquet('%s/workbench/study_names.parquet') n
+        LEFT JOIN structure t ON t.dataset = 'workbench' AND t.name = n.name
+        LEFT JOIN op ON op.block1 = left(t.key, 14)
+    ),
     blood AS (
         SELECT evidence AS source, study, name, left(inchikey, 14) AS block1, op.block1 IS NOT NULL AS in_op
         FROM read_parquet('%s/bloodexposome/study_names.parquet') n LEFT JOIN op ON op.block1 = left(n.inchikey, 14)
@@ -190,11 +248,18 @@ study_coverage <- op_sql(con, sprintf("
            count(DISTINCT block1) AS compounds, count(DISTINCT block1) FILTER (in_op) AS in_op
     FROM blood GROUP BY ALL
     UNION ALL BY NAME
+    SELECT 'workbench' AS dataset, 'Metabolomics Workbench' AS source, study, any_value(organism) AS organism,
+           count(DISTINCT name) AS names, count(DISTINCT name) FILTER (block1 IS NOT NULL) AS names_with_structure,
+           count(DISTINCT name) FILTER (in_op) AS names_in_op,
+           count(DISTINCT name) FILTER (other_resource) AS names_in_op_without_refmet,
+           count(DISTINCT block1) AS compounds, count(DISTINCT block1) FILTER (in_op) AS in_op
+    FROM workbench GROUP BY study
+    UNION ALL BY NAME
     SELECT 'massbankhuman' AS dataset, 'MassBank Human' AS source, c.term AS study, count(DISTINCT p.block1) AS compounds,
            count(DISTINCT p.block1) FILTER (p.in_op) AS in_op
     FROM stated_context c JOIN compound p ON p.dataset = c.dataset AND p.key = c.inchikey
     WHERE c.dataset = 'massbankhuman' AND c.field = 'study' GROUP BY ALL
-", build)) |>
+", build, build)) |>
     mutate(share_of_structures = ifelse(compounds > 0, in_op / compounds, NA), share_of_names = names_in_op / names) |>
     arrange(dataset, source, study)
 study_summary <- study_coverage |>
@@ -202,8 +267,16 @@ study_summary <- study_coverage |>
               median_of_structures = median(share_of_structures[compounds >= smallest]),
               lowest_of_structures = min(share_of_structures[compounds >= smallest]),
               median_of_names = median(share_of_names[names >= smallest]),
+              median_without_refmet = median((names_in_op_without_refmet / names)[names >= smallest]),
               studies_below_half_of_names = mean(share_of_names[names >= smallest] < 0.5), .by = c(dataset, source))
 study_summary
+# Workbench by organism: names found, with and without the help of RefMet.
+study_coverage |>
+    filter(dataset == "workbench", names >= smallest) |>
+    mutate(organism = coalesce(organism, "several or not stated")) |>
+    summarise(studies = n(), median_of_names = median(share_of_names),
+              median_without_refmet = median(names_in_op_without_refmet / names), .by = organism) |>
+    slice_max(studies, n = 12)
 ```
 
 ```{r study-plot, fig.width = 9, fig.height = 4}
@@ -250,6 +323,16 @@ usable_names |> slice_max(names, n = 12, by = c(dataset, field))
 ## Checks
 
 ```{r checks}
+totals <- op_sql(con, "SELECT dataset, count(DISTINCT block1) AS n FROM compound GROUP BY 1")
+single <- filter(coverage_by_origin, dataset != "lotus")
+from_lotus <- filter(coverage_by_origin, dataset == "lotus")
+stopifnot(
+    single$compounds == totals$n[match(single$dataset, totals$dataset)],
+    from_lotus$compounds[from_lotus$origin == "Human"] ==
+        all_terms$compounds[all_terms$dataset == "lotus" & all_terms$term == "Homo sapiens" & all_terms$field == "species"],
+    from_lotus$compounds[from_lotus$origin == "Fungi"] ==
+        all_terms$compounds[all_terms$dataset == "lotus" & all_terms$term == "Fungi" & all_terms$field == "kingdom"]
+)
 by_group <- readr::read_tsv(file.path(settings$paths$derived, "match_groups.tsv"), show_col_types = FALSE)
 same <- inner_join(by_group, all_terms, by = c("dataset", "field", "term"), suffix = c("_step05", ""))
 stopifnot(
@@ -260,6 +343,8 @@ stopifnot(
         same$in_op[same$field %in% c("evidence", "domain", "kingdom")],
     all_terms$same_stereochemistry <= all_terms$in_op, usable_names$in_op <= usable_names$with_structure,
     na.omit(study_coverage$names_in_op <= study_coverage$names_with_structure),
+    na.omit(study_coverage$names_in_op_without_refmet <= study_coverage$names_in_op),
+    !anyDuplicated(study_coverage[c("source", "study")]),
     !anyNA(species_spread$group), !anyDuplicated(coverage_by_term[c("dataset", "field", "term")])
 )
 ```
@@ -269,7 +354,7 @@ stopifnot(
 ```{r write}
 coverage_by_term <- coverage_by_term |>
     left_join(transmute(lineage, dataset = "lotus", field = rank, term, group), by = c("dataset", "field", "term"))
-list(coverage_by_term = coverage_by_term, coverage_by_study = study_coverage, coverage_study_summary = study_summary,
+list(coverage_by_term = coverage_by_term, coverage_by_origin = coverage_by_origin, coverage_by_study = study_coverage, coverage_study_summary = study_summary,
      coverage_usable_names = usable_names) |>
     purrr::iwalk(\(table, name) readr::write_tsv(table, file.path(settings$paths$derived, paste0(name, ".tsv"))))
 DBI::dbDisconnect(con)

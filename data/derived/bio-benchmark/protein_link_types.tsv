@@ -1,0 +1,57 @@
+dataset	link_type	compounds	total	share
+massbankhuman	Any protein	1152	2110	0.5459715639810426
+massbankhuman	Enzyme regulators	854	2110	0.404739336492891
+massbankhuman	Networks and other links	788	2110	0.37345971563981045
+massbankhuman	Drug targets and binding assays	588	2110	0.2786729857819905
+massbankhuman	Transporters	394	2110	0.18672985781990523
+massbankhuman	Receptors and signalling	191	2110	0.09052132701421801
+massbankhuman	Only drug targets and binding assays	60	2110	0.02843601895734597
+lotus	Any protein	11154	61926	0.18011820560023253
+lotus	Drug targets and binding assays	6347	61926	0.10249329845299228
+lotus	Enzyme regulators	5815	61926	0.09390239963827794
+lotus	Networks and other links	4704	61926	0.07596163162484255
+lotus	Only drug targets and binding assays	3277	61926	0.05291799890191519
+lotus	Transporters	1011	61926	0.01632593740916578
+lotus	Receptors and signalling	600	61926	0.009688983625617672
+bloodexposome	Any protein	21016	35063	0.5993782619855689
+bloodexposome	Drug targets and binding assays	14561	35063	0.41528106551065225
+bloodexposome	Networks and other links	11485	35063	0.3275532612725665
+bloodexposome	Enzyme regulators	9242	35063	0.2635826940079286
+bloodexposome	Only drug targets and binding assays	5437	35063	0.1550637424065254
+bloodexposome	Transporters	1297	35063	0.03699055984941391
+bloodexposome	Receptors and signalling	1243	35063	0.03545047485953855
+msnlib	Any protein	8576	11354	0.755328518583759
+msnlib	Drug targets and binding assays	7526	11354	0.662850096882156
+msnlib	Networks and other links	4129	11354	0.36366038400563677
+msnlib	Only drug targets and binding assays	3328	11354	0.293112559450414
+msnlib	Enzyme regulators	3250	11354	0.28624273383829485
+msnlib	Receptors and signalling	795	11354	0.07001937643121367
+msnlib	Transporters	530	11354	0.04667958428747578
+massspecgym	Any protein	10461	16776	0.6235693848354793
+massspecgym	Drug targets and binding assays	8536	16776	0.508822126847878
+massspecgym	Networks and other links	5410	16776	0.322484501669051
+massspecgym	Enzyme regulators	4426	16776	0.26382927992370053
+massspecgym	Only drug targets and binding assays	3494	16776	0.20827372436814498
+massspecgym	Receptors and signalling	923	16776	0.05501907486886028
+massspecgym	Transporters	794	16776	0.04732951835956128
+gnpssynthesis	Any protein	750	2153	0.34835113794705064
+gnpssynthesis	Drug targets and binding assays	446	2153	0.20715281003251276
+gnpssynthesis	Enzyme regulators	429	2153	0.19925685090571296
+gnpssynthesis	Networks and other links	242	2153	0.112401300510915
+gnpssynthesis	Only drug targets and binding assays	233	2153	0.10822108685555039
+gnpssynthesis	Transporters	188	2153	0.08732001857872736
+gnpssynthesis	Receptors and signalling	68	2153	0.03158383650719926
+workbench	Any protein	7779	19491	0.39910728028320763
+workbench	Networks and other links	5541	19491	0.28428505464060333
+workbench	Enzyme regulators	4681	19491	0.24016212610948642
+workbench	Drug targets and binding assays	4193	19491	0.21512492945462008
+workbench	Transporters	1318	19491	0.06762095326047919
+workbench	Receptors and signalling	785	19491	0.04027499871735673
+workbench	Only drug targets and binding assays	611	19491	0.03134780154943307
+motrpac	Any protein	430	480	0.8958333333333334
+motrpac	Networks and other links	372	480	0.775
+motrpac	Enzyme regulators	358	480	0.7458333333333333
+motrpac	Transporters	277	480	0.5770833333333333
+motrpac	Drug targets and binding assays	233	480	0.48541666666666666
+motrpac	Receptors and signalling	192	480	0.4
+motrpac	Only drug targets and binding assays	3	480	0.00625

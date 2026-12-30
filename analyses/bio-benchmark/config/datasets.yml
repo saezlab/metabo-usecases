@@ -105,12 +105,12 @@ workbench:
   set: names
   tests: Organism, tissue and biofluid of measured metabolites
   source: https://www.metabolomicsworkbench.org (REST service)
-  version: 3,612 studies with named metabolites, fetched 2026-11-14 to 2026-11-17
+  version: 3,611 studies with named metabolites, fetched 2026-11-14 to 2026-11-17
   license: per study
   main: all studies
   files:
-    - glob: "studies/*_metabolites.json"
-      count: 3612
+    - glob: "studies/ST*_metabolites.json"
+      count: 3611
     - name: lists/species.json
     - name: lists/source.json
 

@@ -6,9 +6,11 @@ measured against published datasets. It continues the coverage benchmark of
 which matched eight datasets by structure. This analysis adds the other
 prior knowledge of the release: pathway, organism, tissue, disease and more.
 
-**Status (2026-12-30):** steps 01 to 09 run on beauty against release
+**Status (2026-12-30):** steps 01 to 10 run on beauty against release
 `2026.12.01` through `omnipath.client`. The source of the chemical classes in
-step 07 is open to change (decision D9). The plan is in
+step 07 and the groupings of step 10 are open to change (decisions D9, D17,
+D18). The results are drawn in `figures/dataset-coverage/` and
+`figures/dataset-knowledge/`. The plan is in
 [`docs/analysis_plan.md`](docs/analysis_plan.md), the decisions in
 [`docs/decision_log.md`](docs/decision_log.md).
 
@@ -21,13 +23,14 @@ step 07 is open to change (decision D9). The plan is in
 | 03 | `03_dataset_characterization.Rmd`: the datasets as published | `dataset_*.tsv` |
 | 04 | `04_inchikey_translation.Rmd`: from the published structure to an InChIKey | `translation*.tsv` |
 | 05 | `05_structure_matching.Rmd`: which structures OP holds, and at which level | `match_*.tsv` |
-| 06 | `06_knowledge_and_stereo.Rmd`: what OP knows about them, entities per compound | `knowledge_*.tsv`, `entities_*.tsv` |
-| 07 | `07_chemical_classes.Rmd`: shared, dataset only, OP only, and their ClassyFire classes (source open to change) | `set_sizes.tsv`, `class_*.tsv` |
+| 06 | `06_knowledge_and_stereo.Rmd`: what OP knows about them, entities per compound | `knowledge_*.tsv`, `entities_*.tsv`, `entries_*.tsv` |
+| 07 | `07_chemical_classes.Rmd`: shared, dataset only, OP only, and their ClassyFire classes (source open to change); overlap of the datasets | `set_sizes.tsv`, `class_*.tsv`, `dataset_overlap.tsv` |
 | 08 | `08_context_agreement.Rmd`: do organism, biofluid and tissue agree? | `context_agreement.tsv`, `context_groups.tsv`, `context_mapped.tsv`, `context_blood_evidence.tsv`, `context_food*.tsv` |
 | 09 | `09_coverage_by_term.Rmd`: structure coverage by organism, sample type and study | `coverage_*.tsv` |
+| 10 | `10_resources_and_links.Rmd`: resources per compound, types of protein links, areas of disease, tissue and pathway | `resources_*.tsv`, `resource_coverage.tsv`, `protein_link_types.tsv`, `knowledge_areas.tsv`, `pathway_grouped.tsv` |
 
-Steps 01 and 02 stand alone. Steps 03 to 09 read the tables of
-`prepare_datasets.py`; 06 to 09 also need step 05, and 09 needs 06. Chemical class, structural
+Steps 01 and 02 stand alone. Steps 03 to 10 read the tables of
+`prepare_datasets.py`; 06 to 10 also need step 05, and 09 and 10 need 06. Chemical class, structural
 specificity and metabolic domain are computed in `analyses/database-content/`
 (release `2026.11.27`) and not repeated here.
 
@@ -40,6 +43,9 @@ specificity and metabolic domain are computed in `analyses/database-content/`
   not as tissue.
 - `config/datasets.yml`: the datasets, their versions, licences and checksums.
 - `config/context_map.tsv`: dataset term to OP term, written by hand.
+- `config/protein_link_types.tsv`: resource to type of protein link.
+- `config/disease_groups.tsv`: name patterns of disease areas, written by hand;
+  the first match counts.
 - `config/sample_types.tsv`: spellings of one sample type in MassBank Human.
 
 ## Reading the numbers

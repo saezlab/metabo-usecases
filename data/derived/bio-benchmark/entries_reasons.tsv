@@ -1,0 +1,28 @@
+dataset	reason	compounds	share_of_several
+massbankhuman	stereoisomers or isotopes	608	0.5100671140939598
+massbankhuman	both	392	0.3288590604026846
+massbankhuman	charge states	192	0.1610738255033557
+lotus	stereoisomers or isotopes	12830	0.8268350841013082
+lotus	both	1614	0.10401495134368757
+lotus	charge states	1073	0.06914996455500419
+bloodexposome	stereoisomers or isotopes	10978	0.7698997124623045
+bloodexposome	both	2035	0.14271688056665965
+bloodexposome	charge states	1246	0.08738340697103583
+msnlib	stereoisomers or isotopes	3832	0.792882267742603
+msnlib	both	648	0.1340782122905028
+msnlib	charge states	353	0.07303951996689427
+massspecgym	stereoisomers or isotopes	5437	0.7750534568781183
+massspecgym	both	1017	0.1449750534568781
+massspecgym	charge states	561	0.07997148966500356
+gnpssynthesis	stereoisomers or isotopes	506	0.6719787516600265
+gnpssynthesis	both	152	0.20185922974767595
+gnpssynthesis	charge states	95	0.12616201859229748
+workbench	stereoisomers or isotopes	4987	0.5712485681557846
+workbench	both	2055	0.23539518900343642
+workbench	charge states	1688	0.19335624284077893
+motrpac	both	248	0.5961538461538461
+motrpac	stereoisomers or isotopes	102	0.24519230769230768
+motrpac	charge states	66	0.15865384615384615
+op	stereoisomers or isotopes	448773	0.9570802178725437
+op	both	10543	0.022484634184833374
+op	charge states	9582	0.020435147942622914
