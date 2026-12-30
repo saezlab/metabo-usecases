@@ -84,3 +84,6 @@ analyses/database-content/**/*.html
 data/derived/cancer-cell-lines-nrf2/05_sample_flags.tsv
 data/derived/cancer-cell-lines-nrf2/05_line_flags.tsv
 data/derived/cancer-cell-lines-nrf2/06_*
+
+# Bio-benchmark: published datasets (large, some without a licence)
+data/raw/bio-benchmark/*/

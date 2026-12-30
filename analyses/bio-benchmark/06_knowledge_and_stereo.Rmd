@@ -1,0 +1,258 @@
+---
+title: "Bio-benchmark 06: knowledge and stereochemistry of the matched compounds"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+Finding a structure is only the start. For the compounds that OmniPath Metabo
+(OP) holds, how much does it know (planned figure 1b), and how many OP entities
+stand behind one compound (planned figure 1c)?
+
+The unit is the matched first block (skeleton). Two versions are given:
+
+- **any stereoisomer**: links of every OP entity with that skeleton. This is
+  what a dataset without stereochemistry can use, and an upper bound.
+- **matched entity**: links of the entities that agree with the dataset in
+  stereochemistry as well.
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(ggplot2)
+library(omnipath.client)
+
+source(here::here("analyses", "bio-benchmark", "R", "release.R"))
+source(here::here("analyses", "bio-benchmark", "R", "datasets.R"))
+settings <- analysis_settings()
+registry <- dataset_registry(settings)
+con <- open_release(settings)
+match_file <- file.path(settings$paths$build, "match.parquet")
+if (!file.exists(match_file)) stop("Run step 05 first")
+invisible(DBI::dbExecute(con, sprintf("CREATE TEMP VIEW match AS SELECT * FROM read_parquet('%s')", match_file)))
+```
+
+## Links of the matched entities
+
+The context kinds are those of step 02 (`config/context_rules.tsv`). RaMP
+pathways that exist once per lipid are kept apart, so that pathways can be
+given with and without them.
+
+```{r links}
+create_partner_table(con, settings)
+create_link_table(con)
+invisible(DBI::dbExecute(con, sprintf("
+    CREATE TEMP TABLE entity_kind AS
+    SELECT l.entity_n, e.group_connectivity AS block1, l.kind, l.partner_n,
+           l.kind = 'pathway' AND regexp_matches(p.label, '%s') AS template
+    FROM link l JOIN entity e ON e.entity_n = l.entity_n JOIN entity p ON p.entity_n = l.partner_n
+    WHERE l.entity_type = 'chemical_entity' AND coalesce(e.group_connectivity, '') <> '' AND l.kind IN ('%s')
+", pathway_template, paste(biological_kinds, collapse = "','"))))
+# The skeletons to describe: the matched ones of each dataset, and all of OP.
+invisible(DBI::dbExecute(con, "
+    CREATE TEMP TABLE skeleton AS
+    SELECT DISTINCT dataset, block1 FROM match WHERE outcome <> 'Not in OP'
+    UNION ALL
+    SELECT DISTINCT 'op', group_connectivity FROM entity
+    WHERE entity_type = 'chemical_entity' AND coalesce(group_connectivity, '') <> ''
+"))
+invisible(DBI::dbExecute(con, "
+    CREATE TEMP TABLE matched_entity AS
+    SELECT DISTINCT m.dataset, m.block1, i.entity_n
+    FROM match m JOIN (SELECT DISTINCT entity_n, left(id, 25) AS block12 FROM entity_identifier WHERE ns = 'inchikey') i
+      USING (block12)
+    WHERE m.outcome IN ('Exact', 'Same stereochemistry')
+"))
+invisible(DBI::dbExecute(con, "
+    CREATE TEMP TABLE skeleton_kind AS
+    SELECT DISTINCT 'any stereoisomer' AS scope, dataset, block1, kind, template, partner_n
+    FROM skeleton JOIN entity_kind USING (block1)
+    UNION ALL
+    SELECT DISTINCT 'matched entity', m.dataset, m.block1, k.kind, k.template, k.partner_n
+    FROM matched_entity m JOIN entity_kind k USING (entity_n)
+"))
+```
+
+```{r labels}
+row_order <- c(registry$dataset, "op")
+row_title <- c(registry$title, "All of OmniPath Metabo")
+row_factor <- function(id) factor(row_title[match(id, row_order)], levels = rev(row_title))
+in_plot <- c(registry$dataset[registry$set != "names"], "op")
+scopes <- c("any stereoisomer", "matched entity")
+```
+
+## How many kinds of knowledge per compound (figure 1b)
+
+Kinds: `r paste(gsub("_", " ", biological_kinds), collapse = ", ")`. Chemical
+class, role and literature are not counted.
+
+```{r kinds-per-compound}
+knowledge_per_compound <- op_sql(con, "
+    WITH n AS (
+        SELECT c.scope, s.dataset, s.block1, count(DISTINCT k.kind) AS kinds
+        FROM skeleton s CROSS JOIN (VALUES ('any stereoisomer'), ('matched entity')) c(scope)
+        LEFT JOIN skeleton_kind k ON k.dataset = s.dataset AND k.block1 = s.block1 AND k.scope = c.scope
+        WHERE NOT (s.dataset = 'op' AND c.scope = 'matched entity')
+        GROUP BY ALL
+    )
+    SELECT scope, dataset, kinds, count(*) AS compounds FROM n GROUP BY ALL ORDER BY scope, dataset, kinds
+") |>
+    mutate(total = sum(compounds), share = compounds / total, .by = c(scope, dataset))
+knowledge_summary <- knowledge_per_compound |>
+    summarise(matched_compounds = first(total), with_knowledge = sum(share[kinds > 0]),
+              mean_kinds = sum(kinds * share), three_or_more = sum(share[kinds >= 3]), .by = c(scope, dataset))
+```
+
+```{r kinds-plot, fig.width = 9, fig.height = 4.5}
+bins <- c("0", "1", "2", "3-4", "5 or more")
+kinds_plot <- knowledge_per_compound |>
+    filter(scope == "any stereoisomer", dataset %in% in_plot) |>
+    mutate(bin = cut(kinds, c(-1, 0, 1, 2, 4, Inf), bins)) |>
+    summarise(share = sum(share), total = first(total), .by = c(dataset, bin)) |>
+    ggplot(aes(share, row_factor(dataset), fill = forcats::fct_rev(bin))) +
+    geom_col(width = 0.7) +
+    geom_text(data = \(d) distinct(d, dataset, total), inherit.aes = FALSE,
+              aes(1.01, row_factor(dataset), label = scales::label_comma()(total)), hjust = 0, size = 3) +
+    scale_x_continuous(labels = scales::percent, breaks = seq(0, 1, 0.25), expand = expansion(c(0, 0.14))) +
+    scale_fill_manual(values = setNames(c("#d9d9d9", "#c5dfe8", "#8cc0d2", "#3f8fab", "#006384"), bins), breaks = bins) +
+    labs(x = "Share of the matched compounds", y = NULL, fill = "Kinds of\nknowledge",
+         title = "Biological knowledge per matched compound") +
+    theme_bw()
+kinds_plot
+ggsave(file.path(settings$paths$figures, "knowledge_per_compound.png"), kinds_plot, width = 9, height = 4.5, dpi = 200)
+```
+
+## Which kinds
+
+```{r by-kind}
+by_kind <- op_sql(con, "
+    SELECT scope, dataset, kind, count(DISTINCT block1) AS compounds FROM skeleton_kind GROUP BY ALL
+    UNION ALL
+    SELECT scope, dataset, 'pathway, without lipid templates', count(DISTINCT block1)
+    FROM skeleton_kind WHERE kind = 'pathway' AND NOT template GROUP BY ALL
+")
+# Every combination is kept, so that a missing kind shows as zero.
+knowledge_by_kind <- tidyr::expand_grid(distinct(knowledge_per_compound, scope, dataset, total),
+                                        kind = c(biological_kinds, "pathway, without lipid templates")) |>
+    left_join(by_kind, by = c("scope", "dataset", "kind")) |>
+    mutate(compounds = coalesce(compounds, 0), share = compounds / total) |>
+    arrange(scope, match(dataset, row_order), desc(share))
+```
+
+```{r by-kind-plot, fig.width = 10, fig.height = 6.5}
+kind_plot <- knowledge_by_kind |>
+    filter(dataset %in% in_plot, !(dataset == "op" & scope == "matched entity")) |>
+    mutate(kind = forcats::fct_reorder(gsub("_", " ", kind), share, .fun = max),
+           scope = factor(scope, scopes)) |>
+    ggplot(aes(forcats::fct_rev(row_factor(dataset)), kind, fill = share)) +
+    geom_tile(colour = "white") +
+    geom_text(aes(label = scales::percent(share, 0.1), colour = share > 0.5), size = 2.6, show.legend = FALSE) +
+    facet_grid(~scope, scales = "free_x", space = "free_x") +
+    scale_fill_gradient(low = "#f3f8f9", high = "#006384", labels = scales::percent, limits = c(0, 1)) +
+    scale_colour_manual(values = c("black", "white")) +
+    labs(x = NULL, y = NULL, fill = "Share of\nmatched\ncompounds", title = "Matched compounds with each kind of knowledge") +
+    theme_bw() + theme(panel.grid = element_blank(), axis.text.x = element_text(angle = 40, hjust = 1))
+kind_plot
+ggsave(file.path(settings$paths$figures, "knowledge_by_kind.png"), kind_plot, width = 10, height = 6.5, dpi = 200)
+```
+
+How many different pathways, diseases and so on does a compound have, if it has
+any?
+
+```{r partners}
+knowledge_partners <- op_sql(con, "
+    WITH n AS (SELECT scope, dataset, kind, block1, count(DISTINCT partner_n) AS partners FROM skeleton_kind GROUP BY ALL)
+    SELECT scope, dataset, kind, count(*) AS compounds, quantile_cont(partners, 0.25) AS q25,
+           median(partners) AS median, quantile_cont(partners, 0.75) AS q75, max(partners) AS max
+    FROM n GROUP BY ALL
+") |> arrange(scope, match(dataset, row_order), kind)
+filter(knowledge_partners, scope == "any stereoisomer") |>
+    select(dataset, kind, median) |> tidyr::pivot_wider(names_from = kind, values_from = median)
+```
+
+## Entities per compound (figure 1c)
+
+One skeleton can have several OP entities: stereoisomers, a form without
+stereochemistry, and forms that differ in charge or isotopes. The number of
+stereo-specific forms is the number of different second blocks with
+stereochemistry. A label or a charge does not add one.
+
+```{r stereo}
+invisible(DBI::dbExecute(con, "
+    CREATE TEMP TABLE form AS
+    WITH k AS (
+        SELECT entity_n, id AS key, left(id, 14) AS block1, left(id, 25) AS block12
+        FROM entity_identifier JOIN entity USING (entity_n) WHERE ns = 'inchikey' AND entity_type = 'chemical_entity'
+    ),
+    i AS (SELECT entity_n, min(id) AS inchi FROM entity_identifier WHERE ns = 'inchi' GROUP BY entity_n)
+    SELECT block1, count(DISTINCT entity_n) AS entities,
+           count(DISTINCT block12) FILTER (stereo AND NOT isotope) AS stereo_forms,
+           bool_or(NOT stereo AND NOT isotope) AS has_flat_form
+    FROM (SELECT k.*, coalesce(contains(inchi, '/i'), false) AS isotope,
+                 coalesce(regexp_matches(split_part(inchi, '/i', 1), '/[tb]'), substr(key, 16, 8) <> 'UHFFFAOY') AS stereo
+          FROM k LEFT JOIN i USING (entity_n))
+    GROUP BY block1
+"))
+forms <- op_sql(con, "
+    WITH given AS (SELECT dataset, block1, bool_or(stereo) AS stereo_given FROM match GROUP BY ALL)
+    SELECT s.dataset, g.stereo_given, f.stereo_forms, f.has_flat_form, f.entities, count(*) AS compounds
+    FROM skeleton s JOIN form f USING (block1) LEFT JOIN given g USING (dataset, block1) GROUP BY ALL
+")
+entities_per_skeleton <- forms |>
+    mutate(stereo_forms = cut(stereo_forms, c(-1, 0, 1, 2, 5, Inf), c("0", "1", "2", "3-5", "6 or more"))) |>
+    summarise(compounds = sum(compounds), .by = c(dataset, stereo_given, stereo_forms)) |>
+    mutate(share = compounds / sum(compounds), .by = c(dataset, stereo_given)) |>
+    arrange(match(dataset, row_order), stereo_given, stereo_forms)
+entities_summary <- forms |>
+    summarise(matched_compounds = sum(compounds), mean_entities = weighted.mean(entities, compounds),
+              several_entities = sum(compounds[entities > 1]) / sum(compounds),
+              stereo_specific = sum(compounds[stereo_forms > 0]) / sum(compounds),
+              several_stereo_forms = sum(compounds[stereo_forms > 1]) / sum(compounds),
+              with_flat_form = sum(compounds[has_flat_form]) / sum(compounds), .by = dataset) |>
+    arrange(match(dataset, row_order))
+entities_summary
+```
+
+```{r stereo-plot, fig.width = 9, fig.height = 4.5}
+form_bins <- levels(entities_per_skeleton$stereo_forms)
+stereo_plot <- entities_per_skeleton |>
+    filter(dataset %in% in_plot) |>
+    summarise(compounds = sum(compounds), .by = c(dataset, stereo_forms)) |>
+    mutate(share = compounds / sum(compounds), .by = dataset) |>
+    ggplot(aes(share, row_factor(dataset), fill = forcats::fct_rev(stereo_forms))) +
+    geom_col(width = 0.7) +
+    scale_x_continuous(labels = scales::percent, expand = expansion(c(0, 0.02))) +
+    scale_fill_manual(values = setNames(c("#d9d9d9", "#f1d6a8", "#e0a458", "#b86b2b", "#7a3b10"), form_bins), breaks = form_bins) +
+    labs(x = "Share of the matched compounds", y = NULL, fill = "Stereo-specific\nforms in OP",
+         title = "Stereo-specific entities behind one matched compound") +
+    theme_bw()
+stereo_plot
+ggsave(file.path(settings$paths$figures, "stereo_forms.png"), stereo_plot, width = 9, height = 4.5, dpi = 200)
+```
+
+## Checks
+
+```{r checks}
+matched <- op_sql(con, "SELECT dataset, count(DISTINCT block1) AS n FROM match WHERE outcome <> 'Not in OP' GROUP BY dataset")
+stopifnot(
+    all(abs(summarise(knowledge_per_compound, s = sum(share), .by = c(scope, dataset))$s - 1) < 1e-9),
+    all.equal(matched$n, entities_summary$matched_compounds[match(matched$dataset, entities_summary$dataset)]),
+    all(knowledge_by_kind$compounds <= knowledge_by_kind$total)
+)
+# The matched entities are a subset, so their share can never be larger.
+wide <- knowledge_by_kind |> filter(dataset != "op") |>
+    tidyr::pivot_wider(id_cols = c(dataset, kind), names_from = scope, values_from = compounds)
+stopifnot(all(wide[["matched entity"]] <= wide[["any stereoisomer"]]))
+```
+
+## Results
+
+```{r write}
+list(knowledge_per_compound = knowledge_per_compound, knowledge_summary = knowledge_summary,
+     knowledge_by_kind = knowledge_by_kind, knowledge_partners = knowledge_partners,
+     entities_per_skeleton = entities_per_skeleton, entities_summary = entities_summary) |>
+    purrr::iwalk(\(table, name) readr::write_tsv(table, file.path(settings$paths$derived, paste0(name, ".tsv"))))
+knowledge_summary
+DBI::dbDisconnect(con)
+sessionInfo()
+```

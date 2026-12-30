@@ -1,0 +1,188 @@
+scope	dataset	total	kind	compounds	share
+any stereoisomer	massbankhuman	2110	gene_product	1152	0.5459715639810426
+any stereoisomer	massbankhuman	2110	biospecimen	1116	0.5289099526066351
+any stereoisomer	massbankhuman	2110	disease	982	0.4654028436018957
+any stereoisomer	massbankhuman	2110	subcellular	841	0.3985781990521327
+any stereoisomer	massbankhuman	2110	reaction	796	0.37725118483412323
+any stereoisomer	massbankhuman	2110	pathway	740	0.35071090047393366
+any stereoisomer	massbankhuman	2110	food	726	0.34407582938388626
+any stereoisomer	massbankhuman	2110	pathway, without lipid templates	683	0.323696682464455
+any stereoisomer	massbankhuman	2110	species_metabolite	589	0.2791469194312796
+any stereoisomer	massbankhuman	2110	tissue	534	0.25308056872037915
+any stereoisomer	massbankhuman	2110	cell_type	141	0.06682464454976303
+any stereoisomer	lotus	61926	gene_product	11154	0.18011820560023253
+any stereoisomer	lotus	61926	subcellular	9505	0.15348964893582664
+any stereoisomer	lotus	61926	food	8942	0.14439815263378872
+any stereoisomer	lotus	61926	species_metabolite	5775	0.0932564673965701
+any stereoisomer	lotus	61926	reaction	5136	0.08293769983528727
+any stereoisomer	lotus	61926	biospecimen	4318	0.06972838549236185
+any stereoisomer	lotus	61926	pathway	4129	0.06667635565029228
+any stereoisomer	lotus	61926	pathway, without lipid templates	4096	0.06614346155088331
+any stereoisomer	lotus	61926	disease	2373	0.038319930239317894
+any stereoisomer	lotus	61926	tissue	946	0.01527629751639053
+any stereoisomer	lotus	61926	cell_type	371	0.005991021541840261
+any stereoisomer	bloodexposome	35063	gene_product	21016	0.5993782619855689
+any stereoisomer	bloodexposome	35063	biospecimen	17088	0.48735133901833844
+any stereoisomer	bloodexposome	35063	subcellular	6038	0.17220431794199012
+any stereoisomer	bloodexposome	35063	pathway	5306	0.1513276103014574
+any stereoisomer	bloodexposome	35063	pathway, without lipid templates	5225	0.14901748281664431
+any stereoisomer	bloodexposome	35063	reaction	4707	0.13424407495080284
+any stereoisomer	bloodexposome	35063	food	3932	0.11214100333685081
+any stereoisomer	bloodexposome	35063	species_metabolite	3326	0.09485782733936057
+any stereoisomer	bloodexposome	35063	disease	3190	0.09097909477226707
+any stereoisomer	bloodexposome	35063	tissue	1652	0.0471151926532242
+any stereoisomer	bloodexposome	35063	cell_type	402	0.011465077146849956
+any stereoisomer	msnlib	11354	gene_product	8576	0.755328518583759
+any stereoisomer	msnlib	11354	biospecimen	3792	0.33397921437378897
+any stereoisomer	msnlib	11354	subcellular	2110	0.18583759027655453
+any stereoisomer	msnlib	11354	pathway	1875	0.16514003875286243
+any stereoisomer	msnlib	11354	pathway, without lipid templates	1874	0.16505196406552758
+any stereoisomer	msnlib	11354	food	1237	0.10894838823322177
+any stereoisomer	msnlib	11354	reaction	1134	0.0998766954377312
+any stereoisomer	msnlib	11354	species_metabolite	996	0.08772238858552052
+any stereoisomer	msnlib	11354	disease	851	0.07495155892196582
+any stereoisomer	msnlib	11354	tissue	408	0.03593447243262286
+any stereoisomer	msnlib	11354	cell_type	153	0.013475427162233574
+any stereoisomer	massspecgym	16776	gene_product	10461	0.6235693848354793
+any stereoisomer	massspecgym	16776	biospecimen	5306	0.31628516928946115
+any stereoisomer	massspecgym	16776	subcellular	3436	0.20481640438721985
+any stereoisomer	massspecgym	16776	pathway	2809	0.1674415832141154
+any stereoisomer	massspecgym	16776	pathway, without lipid templates	2659	0.15850023843586075
+any stereoisomer	massspecgym	16776	food	2240	0.1335240820219361
+any stereoisomer	massspecgym	16776	reaction	2214	0.13197424892703863
+any stereoisomer	massspecgym	16776	species_metabolite	1843	0.10985932284215547
+any stereoisomer	massspecgym	16776	disease	1805	0.10759418216499761
+any stereoisomer	massspecgym	16776	tissue	1014	0.06044349070100143
+any stereoisomer	massspecgym	16776	cell_type	262	0.015617548879351455
+any stereoisomer	gnpssynthesis	2153	gene_product	750	0.34835113794705064
+any stereoisomer	gnpssynthesis	2153	biospecimen	421	0.19554110543427775
+any stereoisomer	gnpssynthesis	2153	food	403	0.18718067812354855
+any stereoisomer	gnpssynthesis	2153	disease	386	0.17928471899674872
+any stereoisomer	gnpssynthesis	2153	reaction	313	0.14537854156990246
+any stereoisomer	gnpssynthesis	2153	subcellular	256	0.11890385508592662
+any stereoisomer	gnpssynthesis	2153	pathway	222	0.10311193683232699
+any stereoisomer	gnpssynthesis	2153	pathway, without lipid templates	211	0.09800278680910357
+any stereoisomer	gnpssynthesis	2153	species_metabolite	206	0.09568044588945657
+any stereoisomer	gnpssynthesis	2153	tissue	130	0.06038086391082211
+any stereoisomer	gnpssynthesis	2153	cell_type	59	0.02740362285183465
+any stereoisomer	workbench	19491	gene_product	7779	0.39910728028320763
+any stereoisomer	workbench	19491	biospecimen	5989	0.30727002206146425
+any stereoisomer	workbench	19491	subcellular	5917	0.3035760094402545
+any stereoisomer	workbench	19491	pathway	4944	0.25365553332307217
+any stereoisomer	workbench	19491	reaction	4749	0.24365091580729567
+any stereoisomer	workbench	19491	pathway, without lipid templates	4246	0.2178441331896773
+any stereoisomer	workbench	19491	food	4076	0.20912215894515418
+any stereoisomer	workbench	19491	disease	3495	0.17931352932122518
+any stereoisomer	workbench	19491	species_metabolite	3115	0.1598173515981735
+any stereoisomer	workbench	19491	tissue	1954	0.10025139808116566
+any stereoisomer	workbench	19491	cell_type	391	0.02006054076240316
+any stereoisomer	motrpac	480	gene_product	430	0.8958333333333334
+any stereoisomer	motrpac	480	disease	419	0.8729166666666667
+any stereoisomer	motrpac	480	biospecimen	417	0.86875
+any stereoisomer	motrpac	480	reaction	412	0.8583333333333333
+any stereoisomer	motrpac	480	subcellular	398	0.8291666666666667
+any stereoisomer	motrpac	480	species_metabolite	367	0.7645833333333333
+any stereoisomer	motrpac	480	pathway	352	0.7333333333333333
+any stereoisomer	motrpac	480	pathway, without lipid templates	352	0.7333333333333333
+any stereoisomer	motrpac	480	tissue	313	0.6520833333333333
+any stereoisomer	motrpac	480	food	297	0.61875
+any stereoisomer	motrpac	480	cell_type	135	0.28125
+any stereoisomer	op	2467584	gene_product	1455529	0.5898599601877789
+any stereoisomer	op	2467584	pathway	47413	0.019214340828924162
+any stereoisomer	op	2467584	food	45142	0.018294007417781928
+any stereoisomer	op	2467584	biospecimen	43463	0.01761358478576616
+any stereoisomer	op	2467584	subcellular	38300	0.015521254798215582
+any stereoisomer	op	2467584	disease	24122	0.009775553740014525
+any stereoisomer	op	2467584	reaction	13390	0.0054263603589583985
+any stereoisomer	op	2467584	pathway, without lipid templates	9221	0.0037368535377113807
+any stereoisomer	op	2467584	species_metabolite	8349	0.003383471444133209
+any stereoisomer	op	2467584	tissue	6464	0.0026195663450565413
+any stereoisomer	op	2467584	cell_type	539	2.1843228031953523e-4
+matched entity	massbankhuman	2110	gene_product	856	0.4056872037914692
+matched entity	massbankhuman	2110	biospecimen	780	0.3696682464454976
+matched entity	massbankhuman	2110	disease	513	0.24312796208530807
+matched entity	massbankhuman	2110	food	456	0.2161137440758294
+matched entity	massbankhuman	2110	subcellular	388	0.18388625592417063
+matched entity	massbankhuman	2110	pathway	358	0.16966824644549763
+matched entity	massbankhuman	2110	pathway, without lipid templates	347	0.16445497630331754
+matched entity	massbankhuman	2110	reaction	332	0.15734597156398103
+matched entity	massbankhuman	2110	species_metabolite	281	0.13317535545023695
+matched entity	massbankhuman	2110	tissue	164	0.07772511848341232
+matched entity	massbankhuman	2110	cell_type	59	0.027962085308056873
+matched entity	lotus	61926	gene_product	9510	0.15357039046604012
+matched entity	lotus	61926	subcellular	6321	0.10207344249588218
+matched entity	lotus	61926	food	6023	0.09726124729515874
+matched entity	lotus	61926	species_metabolite	5227	0.08440719568517263
+matched entity	lotus	61926	reaction	4522	0.07302263992507187
+matched entity	lotus	61926	pathway	3726	0.060168588315085744
+matched entity	lotus	61926	pathway, without lipid templates	3700	0.05974873235797565
+matched entity	lotus	61926	biospecimen	3404	0.054968833769337595
+matched entity	lotus	61926	disease	2081	0.03360462487485063
+matched entity	lotus	61926	tissue	798	0.012886348222071504
+matched entity	lotus	61926	cell_type	340	0.005490424054516681
+matched entity	bloodexposome	35063	gene_product	19804	0.5648119099905884
+matched entity	bloodexposome	35063	biospecimen	13129	0.3744402931865499
+matched entity	bloodexposome	35063	subcellular	5155	0.14702107634828737
+matched entity	bloodexposome	35063	pathway	5014	0.14299974331916834
+matched entity	bloodexposome	35063	pathway, without lipid templates	4946	0.1410603770356216
+matched entity	bloodexposome	35063	reaction	4323	0.12329235946724468
+matched entity	bloodexposome	35063	species_metabolite	3090	0.08812708553175712
+matched entity	bloodexposome	35063	food	3054	0.08710036220517355
+matched entity	bloodexposome	35063	disease	3039	0.08667256081909705
+matched entity	bloodexposome	35063	tissue	1499	0.04275161851524399
+matched entity	bloodexposome	35063	cell_type	386	0.011008755668368366
+matched entity	msnlib	11354	gene_product	8152	0.7179848511537784
+matched entity	msnlib	11354	biospecimen	2405	0.21181962304033822
+matched entity	msnlib	11354	pathway	1695	0.14928659503258762
+matched entity	msnlib	11354	pathway, without lipid templates	1694	0.14919852034525277
+matched entity	msnlib	11354	subcellular	1515	0.13343315131231284
+matched entity	msnlib	11354	reaction	1013	0.08921965827021314
+matched entity	msnlib	11354	species_metabolite	841	0.07407081204861722
+matched entity	msnlib	11354	disease	779	0.06861018143385592
+matched entity	msnlib	11354	food	745	0.06561564206447067
+matched entity	msnlib	11354	tissue	351	0.030914215254535846
+matched entity	msnlib	11354	cell_type	125	0.011009335916857495
+matched entity	massspecgym	16776	gene_product	9636	0.5743919885550787
+matched entity	massspecgym	16776	biospecimen	4304	0.2565569861707201
+matched entity	massspecgym	16776	subcellular	2828	0.16857415355269434
+matched entity	massspecgym	16776	pathway	2433	0.14502861230329042
+matched entity	massspecgym	16776	pathway, without lipid templates	2292	0.13662374821173104
+matched entity	massspecgym	16776	reaction	1803	0.10747496423462088
+matched entity	massspecgym	16776	food	1681	0.10020267048164044
+matched entity	massspecgym	16776	disease	1627	0.09698378636146876
+matched entity	massspecgym	16776	species_metabolite	1461	0.08708869814020029
+matched entity	massspecgym	16776	tissue	894	0.05329041487839771
+matched entity	massspecgym	16776	cell_type	230	0.013710061993323796
+matched entity	gnpssynthesis	2153	gene_product	528	0.24523920111472364
+matched entity	gnpssynthesis	2153	biospecimen	287	0.13330236878773805
+matched entity	gnpssynthesis	2153	food	245	0.1137947050627032
+matched entity	gnpssynthesis	2153	disease	198	0.09196470041802136
+matched entity	gnpssynthesis	2153	subcellular	120	0.0557361820715281
+matched entity	gnpssynthesis	2153	reaction	113	0.0524849047840223
+matched entity	gnpssynthesis	2153	pathway	107	0.04969809568044589
+matched entity	gnpssynthesis	2153	species_metabolite	100	0.046446818392940084
+matched entity	gnpssynthesis	2153	pathway, without lipid templates	96	0.04458894565722248
+matched entity	gnpssynthesis	2153	tissue	44	0.020436600092893636
+matched entity	gnpssynthesis	2153	cell_type	19	0.008824895494658615
+matched entity	workbench	19491	gene_product	7082	0.3633471858806629
+matched entity	workbench	19491	subcellular	4908	0.2518085270124673
+matched entity	workbench	19491	pathway	4534	0.23262018367451645
+matched entity	workbench	19491	biospecimen	4510	0.23138884613411317
+matched entity	workbench	19491	reaction	4275	0.21933199938433123
+matched entity	workbench	19491	pathway, without lipid templates	3888	0.1994766815453286
+matched entity	workbench	19491	disease	3168	0.16253655533323072
+matched entity	workbench	19491	species_metabolite	2805	0.14391257503463137
+matched entity	workbench	19491	food	2759	0.1415525114155251
+matched entity	workbench	19491	tissue	1753	0.08993894618028833
+matched entity	workbench	19491	cell_type	359	0.01841875737519881
+matched entity	motrpac	480	gene_product	417	0.86875
+matched entity	motrpac	480	reaction	397	0.8270833333333333
+matched entity	motrpac	480	disease	395	0.8229166666666666
+matched entity	motrpac	480	biospecimen	359	0.7479166666666667
+matched entity	motrpac	480	subcellular	358	0.7458333333333333
+matched entity	motrpac	480	species_metabolite	345	0.71875
+matched entity	motrpac	480	pathway	339	0.70625
+matched entity	motrpac	480	pathway, without lipid templates	339	0.70625
+matched entity	motrpac	480	tissue	286	0.5958333333333333
+matched entity	motrpac	480	food	217	0.45208333333333334
+matched entity	motrpac	480	cell_type	119	0.24791666666666667

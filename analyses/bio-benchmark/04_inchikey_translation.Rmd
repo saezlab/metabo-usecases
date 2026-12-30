@@ -1,0 +1,116 @@
+---
+title: "Bio-benchmark 04: from the published structure to an InChIKey"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+OmniPath Metabo (OP) stores one entity per InChIKey, so every dataset has to
+arrive at one. How many structures get there, by which route, and what is
+lost?
+
+One rule serves every dataset, in this order:
+
+1. a full InChIKey is kept as given;
+2. else the InChI is hashed;
+3. else the SMILES is converted;
+4. else the name is looked up in RefMet (the names sets only).
+
+Nothing is standardised: salts, charges and tautomers stay as published.
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(ggplot2)
+library(omnipath.client)
+
+source(here::here("analyses", "bio-benchmark", "R", "release.R"))
+source(here::here("analyses", "bio-benchmark", "R", "datasets.R"))
+settings <- analysis_settings()
+registry <- dataset_registry(settings)
+con <- open_release(settings)
+create_dataset_views(con, settings, registry$dataset)
+```
+
+## Routes and losses
+
+Counted on the main records: what goes in, what comes out.
+
+```{r routes}
+routes <- op_sql(con, "
+    WITH used AS (SELECT DISTINCT dataset, s FROM record WHERE main)
+    SELECT dataset, coalesce(route, 'none') AS route, failure, count(*) AS structures,
+           count(DISTINCT key) AS keys, count(DISTINCT left(key, 14)) AS first_blocks
+    FROM used JOIN structure USING (dataset, s)
+    GROUP BY ALL ORDER BY dataset, structures DESC
+")
+routes
+```
+
+```{r translation}
+translation <- op_sql(con, "
+    SELECT dataset, count(*) AS records, count(key) AS records_with_key,
+           count(DISTINCT s) AS structures, count(DISTINCT s) FILTER (key IS NOT NULL) AS structures_with_key,
+           count(DISTINCT key) AS keys, count(DISTINCT left(key, 14)) AS first_blocks
+    FROM record JOIN structure USING (dataset, s) WHERE main GROUP BY dataset
+") |>
+    mutate(share_structures = structures_with_key / structures) |>
+    arrange(match(dataset, registry$dataset))
+stopifnot(all(summarise(routes, n = sum(structures), .by = dataset)$n ==
+              translation$structures[match(unique(routes$dataset), translation$dataset)]))
+translation
+```
+
+```{r route-plot, fig.width = 8, fig.height = 4}
+route_plot <- routes |>
+    mutate(route = case_match(route, "inchikey" ~ "InChIKey", "inchi" ~ "InChI", "smiles" ~ "SMILES", .default = route),
+           outcome = coalesce(failure, paste("from", route)), share = structures / sum(structures), .by = dataset) |>
+    mutate(outcome = factor(outcome, unique(outcome[order(!is.na(failure), outcome)]))) |>
+    ggplot(aes(share, dataset_factor(dataset, registry), fill = outcome)) +
+    geom_col(width = 0.7) +
+    scale_x_continuous(labels = scales::percent, expand = expansion(c(0, 0.02))) +
+    scale_fill_manual(values = c("from InChIKey" = "#006384", "from InChI" = "#4a9ab5", "from SMILES" = "#9cc9d8",
+                                 "from name" = "#5b8c5a", "from name, notation adjusted" = "#a9c9a4",
+                                 "RefMet gives no structure" = "#c9c9c9", "name not in RefMet" = "#8f8f8f"),
+                      na.value = "#4d4d4d") +
+    labs(x = "Share of the distinct structures or names", y = NULL, fill = NULL, title = "Route to an InChIKey") +
+    theme_bw()
+route_plot
+ggsave(file.path(settings$paths$figures, "translation_routes.png"), route_plot, width = 8, height = 4, dpi = 200)
+```
+
+The structure sets lose almost nothing. The names sets lose most of their
+names, nearly all of them lipids: RefMet lists sum compositions such as
+`PC 38:4`, which stand for many structures and so have no InChIKey.
+
+## Does the given key agree with the given structure?
+
+Where a dataset gives a key and an InChI or SMILES, both should name the same
+skeleton. Disagreements are counted; the given key is used. MassSpecGym gives
+only a first block, which is compared with the one computed from its SMILES.
+
+```{r mismatch}
+key_check <- op_sql(con, "
+    SELECT dataset, count(*) AS compared,
+           count(*) FILTER (left(inchikey, 14) <> left(computed_key, 14)) AS other_skeleton
+    FROM structure WHERE inchikey IS NOT NULL AND computed_key IS NOT NULL
+    GROUP BY dataset ORDER BY dataset
+")
+key_check
+op_sql(con, "
+    SELECT dataset, inchikey, computed_key, smiles FROM structure
+    WHERE left(inchikey, 14) <> left(computed_key, 14) ORDER BY dataset, inchikey
+")
+```
+
+These are other tautomers, unusual charges and different valence models, not
+a problem of the conversion.
+
+## Results
+
+```{r write}
+list(translation = translation, translation_routes = routes, translation_key_check = key_check) |>
+    purrr::iwalk(\(table, name) readr::write_tsv(table, file.path(settings$paths$derived, paste0(name, ".tsv"))))
+DBI::dbDisconnect(con)
+sessionInfo()
+```

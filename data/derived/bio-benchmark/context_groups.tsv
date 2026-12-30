@@ -1,0 +1,599 @@
+dataset	op_kind	op_identifier	stated	op_says	compounds	op_label	total	share
+massbankhuman	biospecimen	UBERON:0000178	TRUE	same term	651	blood	1232	0.5284090909090909
+massbankhuman	biospecimen	UBERON:0000178	TRUE	other terms only	152	blood	1232	0.12337662337662338
+massbankhuman	biospecimen	UBERON:0000178	TRUE	nothing of this kind	429	blood	1232	0.3482142857142857
+massbankhuman	biospecimen	UBERON:0000178	FALSE	same term	179	blood	712	0.25140449438202245
+massbankhuman	biospecimen	UBERON:0000178	FALSE	other terms only	52	blood	712	0.07303370786516854
+massbankhuman	biospecimen	UBERON:0000178	FALSE	nothing of this kind	481	blood	712	0.675561797752809
+massbankhuman	biospecimen	UBERON:0001988	TRUE	same term	419	feces	1240	0.3379032258064516
+massbankhuman	biospecimen	UBERON:0001988	TRUE	other terms only	219	feces	1240	0.17661290322580644
+massbankhuman	biospecimen	UBERON:0001988	TRUE	nothing of this kind	602	feces	1240	0.4854838709677419
+massbankhuman	biospecimen	UBERON:0001988	FALSE	same term	159	feces	704	0.22585227272727273
+massbankhuman	biospecimen	UBERON:0001988	FALSE	other terms only	237	feces	704	0.3366477272727273
+massbankhuman	biospecimen	UBERON:0001988	FALSE	nothing of this kind	308	feces	704	0.4375
+massbankhuman	biospecimen	UBERON:0001968	TRUE	same term	3	semen	388	0.007731958762886598
+massbankhuman	biospecimen	UBERON:0001968	TRUE	other terms only	289	semen	388	0.7448453608247423
+massbankhuman	biospecimen	UBERON:0001968	TRUE	nothing of this kind	96	semen	388	0.24742268041237114
+massbankhuman	biospecimen	UBERON:0001968	FALSE	same term	2	semen	1556	0.0012853470437017994
+massbankhuman	biospecimen	UBERON:0001968	FALSE	other terms only	740	semen	1556	0.4755784061696658
+massbankhuman	biospecimen	UBERON:0001968	FALSE	nothing of this kind	814	semen	1556	0.5231362467866324
+massbankhuman	species_metabolite	CHEBI:77746	TRUE	same term	413	human metabolite	2110	0.1957345971563981
+massbankhuman	species_metabolite	CHEBI:77746	TRUE	broader term	10	human metabolite	2110	0.004739336492890996
+massbankhuman	species_metabolite	CHEBI:77746	TRUE	other terms only	166	human metabolite	2110	0.07867298578199051
+massbankhuman	species_metabolite	CHEBI:77746	TRUE	nothing of this kind	1521	human metabolite	2110	0.7208530805687203
+massbankhuman	tissue	UBERON:0000948	TRUE	same term	1	heart	51	0.0196078431372549
+massbankhuman	tissue	UBERON:0000948	TRUE	all tissues	9	heart	51	0.17647058823529413
+massbankhuman	tissue	UBERON:0000948	TRUE	other terms only	17	heart	51	0.3333333333333333
+massbankhuman	tissue	UBERON:0000948	TRUE	nothing of this kind	24	heart	51	0.47058823529411764
+massbankhuman	tissue	UBERON:0000948	FALSE	same term	4	heart	127	0.031496062992125984
+massbankhuman	tissue	UBERON:0000948	FALSE	all tissues	6	heart	127	0.047244094488188976
+massbankhuman	tissue	UBERON:0000948	FALSE	other terms only	58	heart	127	0.4566929133858268
+massbankhuman	tissue	UBERON:0000948	FALSE	nothing of this kind	59	heart	127	0.4645669291338583
+massbankhuman	tissue	UBERON:0001987	TRUE	same term	71	placenta	146	0.4863013698630137
+massbankhuman	tissue	UBERON:0001987	TRUE	all tissues	9	placenta	146	0.06164383561643835
+massbankhuman	tissue	UBERON:0001987	TRUE	other terms only	4	placenta	146	0.0273972602739726
+massbankhuman	tissue	UBERON:0001987	TRUE	nothing of this kind	62	placenta	146	0.4246575342465753
+massbankhuman	tissue	UBERON:0001987	FALSE	same term	3	placenta	32	0.09375
+massbankhuman	tissue	UBERON:0001987	FALSE	all tissues	6	placenta	32	0.1875
+massbankhuman	tissue	UBERON:0001987	FALSE	other terms only	2	placenta	32	0.0625
+massbankhuman	tissue	UBERON:0001987	FALSE	nothing of this kind	21	placenta	32	0.65625
+lotus	species_metabolite	CHEBI:140602	TRUE	same term	10	Arabidopsis thaliana metabolite	768	0.013020833333333334
+lotus	species_metabolite	CHEBI:140602	TRUE	broader term	261	Arabidopsis thaliana metabolite	768	0.33984375
+lotus	species_metabolite	CHEBI:140602	TRUE	other terms only	168	Arabidopsis thaliana metabolite	768	0.21875
+lotus	species_metabolite	CHEBI:140602	TRUE	nothing of this kind	329	Arabidopsis thaliana metabolite	768	0.4283854166666667
+lotus	species_metabolite	CHEBI:140602	FALSE	same term	17	Arabidopsis thaliana metabolite	60596	2.805465707307413e-4
+lotus	species_metabolite	CHEBI:140602	FALSE	broader term	2436	Arabidopsis thaliana metabolite	60596	0.040200673311769755
+lotus	species_metabolite	CHEBI:140602	FALSE	other terms only	2858	Arabidopsis thaliana metabolite	60596	0.047164829361674036
+lotus	species_metabolite	CHEBI:140602	FALSE	nothing of this kind	55285	Arabidopsis thaliana metabolite	60596	0.9123539507558255
+lotus	species_metabolite	CHEBI:76956	TRUE	same term	220	Aspergillus metabolite	3109	0.07076230299131553
+lotus	species_metabolite	CHEBI:76956	TRUE	broader term	62	Aspergillus metabolite	3109	0.019942103570279833
+lotus	species_metabolite	CHEBI:76956	TRUE	other terms only	96	Aspergillus metabolite	3109	0.03087809585075587
+lotus	species_metabolite	CHEBI:76956	TRUE	nothing of this kind	2731	Aspergillus metabolite	3109	0.8784174975876488
+lotus	species_metabolite	CHEBI:76956	FALSE	same term	14	Aspergillus metabolite	58255	2.403227190799073e-4
+lotus	species_metabolite	CHEBI:76956	FALSE	broader term	290	Aspergillus metabolite	58255	0.0049781134666552224
+lotus	species_metabolite	CHEBI:76956	FALSE	other terms only	5068	Aspergillus metabolite	58255	0.08699682430692644
+lotus	species_metabolite	CHEBI:76956	FALSE	nothing of this kind	52883	Aspergillus metabolite	58255	0.9077847395073384
+lotus	species_metabolite	CHEBI:140165	TRUE	broader term	73	Brassica napus metabolite	164	0.4451219512195122
+lotus	species_metabolite	CHEBI:140165	TRUE	other terms only	20	Brassica napus metabolite	164	0.12195121951219512
+lotus	species_metabolite	CHEBI:140165	TRUE	nothing of this kind	71	Brassica napus metabolite	164	0.4329268292682927
+lotus	species_metabolite	CHEBI:140165	FALSE	same term	15	Brassica napus metabolite	61200	2.4509803921568627e-4
+lotus	species_metabolite	CHEBI:140165	FALSE	broader term	2625	Brassica napus metabolite	61200	0.0428921568627451
+lotus	species_metabolite	CHEBI:140165	FALSE	other terms only	3017	Brassica napus metabolite	61200	0.049297385620915034
+lotus	species_metabolite	CHEBI:140165	FALSE	nothing of this kind	55543	Brassica napus metabolite	61200	0.9075653594771241
+lotus	species_metabolite	CHEBI:78804	TRUE	same term	112	Caenorhabditis elegans metabolite	596	0.18791946308724833
+lotus	species_metabolite	CHEBI:78804	TRUE	broader term	6	Caenorhabditis elegans metabolite	596	0.010067114093959731
+lotus	species_metabolite	CHEBI:78804	TRUE	other terms only	397	Caenorhabditis elegans metabolite	596	0.6661073825503355
+lotus	species_metabolite	CHEBI:78804	TRUE	nothing of this kind	81	Caenorhabditis elegans metabolite	596	0.13590604026845637
+lotus	species_metabolite	CHEBI:78804	FALSE	same term	3	Caenorhabditis elegans metabolite	60768	4.936808846761453e-5
+lotus	species_metabolite	CHEBI:78804	FALSE	broader term	139	Caenorhabditis elegans metabolite	60768	0.0022873880989994736
+lotus	species_metabolite	CHEBI:78804	FALSE	other terms only	5093	Caenorhabditis elegans metabolite	60768	0.08381055818852028
+lotus	species_metabolite	CHEBI:78804	FALSE	nothing of this kind	55533	Caenorhabditis elegans metabolite	60768	0.9138526856240127
+lotus	species_metabolite	CHEBI:140160	TRUE	same term	4	Camellia sinensis metabolite	452	0.008849557522123894
+lotus	species_metabolite	CHEBI:140160	TRUE	broader term	148	Camellia sinensis metabolite	452	0.3274336283185841
+lotus	species_metabolite	CHEBI:140160	TRUE	other terms only	35	Camellia sinensis metabolite	452	0.07743362831858407
+lotus	species_metabolite	CHEBI:140160	TRUE	nothing of this kind	265	Camellia sinensis metabolite	452	0.5862831858407079
+lotus	species_metabolite	CHEBI:140160	FALSE	same term	2	Camellia sinensis metabolite	60912	3.283425269240872e-5
+lotus	species_metabolite	CHEBI:140160	FALSE	broader term	2551	Camellia sinensis metabolite	60912	0.041880089309167326
+lotus	species_metabolite	CHEBI:140160	FALSE	other terms only	3010	Camellia sinensis metabolite	60912	0.049415550302075124
+lotus	species_metabolite	CHEBI:140160	FALSE	nothing of this kind	55349	Camellia sinensis metabolite	60912	0.9086715261360652
+lotus	species_metabolite	CHEBI:76960	TRUE	same term	76	Chaetomium metabolite	357	0.21288515406162464
+lotus	species_metabolite	CHEBI:76960	TRUE	broader term	6	Chaetomium metabolite	357	0.01680672268907563
+lotus	species_metabolite	CHEBI:76960	TRUE	other terms only	16	Chaetomium metabolite	357	0.04481792717086835
+lotus	species_metabolite	CHEBI:76960	TRUE	nothing of this kind	259	Chaetomium metabolite	357	0.7254901960784313
+lotus	species_metabolite	CHEBI:76960	FALSE	broader term	349	Chaetomium metabolite	61007	0.0057206550068024985
+lotus	species_metabolite	CHEBI:76960	FALSE	other terms only	5303	Chaetomium metabolite	61007	0.08692445129247463
+lotus	species_metabolite	CHEBI:76960	FALSE	nothing of this kind	55355	Chaetomium metabolite	61007	0.9073548937007229
+lotus	species_metabolite	CHEBI:83056	TRUE	same term	38	Daphnia magna metabolite	54	0.7037037037037037
+lotus	species_metabolite	CHEBI:83056	TRUE	other terms only	12	Daphnia magna metabolite	54	0.2222222222222222
+lotus	species_metabolite	CHEBI:83056	TRUE	nothing of this kind	4	Daphnia magna metabolite	54	0.07407407407407407
+lotus	species_metabolite	CHEBI:83056	FALSE	same term	10	Daphnia magna metabolite	61310	1.6310552927744252e-4
+lotus	species_metabolite	CHEBI:83056	FALSE	broader term	145	Daphnia magna metabolite	61310	0.0023650301745229163
+lotus	species_metabolite	CHEBI:83056	FALSE	other terms only	5545	Daphnia magna metabolite	61310	0.09044201598434187
+lotus	species_metabolite	CHEBI:83056	FALSE	nothing of this kind	55610	Daphnia magna metabolite	61310	0.9070298483118577
+lotus	species_metabolite	CHEBI:76971	TRUE	same term	456	Escherichia coli metabolite	704	0.6477272727272727
+lotus	species_metabolite	CHEBI:76971	TRUE	broader term	18	Escherichia coli metabolite	704	0.02556818181818182
+lotus	species_metabolite	CHEBI:76971	TRUE	other terms only	108	Escherichia coli metabolite	704	0.1534090909090909
+lotus	species_metabolite	CHEBI:76971	TRUE	nothing of this kind	122	Escherichia coli metabolite	704	0.17329545454545456
+lotus	species_metabolite	CHEBI:76971	FALSE	same term	43	Escherichia coli metabolite	60660	7.088691064952192e-4
+lotus	species_metabolite	CHEBI:76971	FALSE	broader term	528	Escherichia coli metabolite	60660	0.008704253214638972
+lotus	species_metabolite	CHEBI:76971	FALSE	other terms only	4597	Escherichia coli metabolite	60660	0.07578305308275635
+lotus	species_metabolite	CHEBI:76971	FALSE	nothing of this kind	55492	Escherichia coli metabolite	60660	0.9148038245961094
+lotus	species_metabolite	CHEBI:139566	TRUE	same term	14	Jacobaea metabolite	69	0.2028985507246377
+lotus	species_metabolite	CHEBI:139566	TRUE	broader term	19	Jacobaea metabolite	69	0.2753623188405797
+lotus	species_metabolite	CHEBI:139566	TRUE	other terms only	5	Jacobaea metabolite	69	0.07246376811594203
+lotus	species_metabolite	CHEBI:139566	TRUE	nothing of this kind	31	Jacobaea metabolite	69	0.4492753623188406
+lotus	species_metabolite	CHEBI:139566	FALSE	same term	7	Jacobaea metabolite	61295	1.1420181091443021e-4
+lotus	species_metabolite	CHEBI:139566	FALSE	broader term	2680	Jacobaea metabolite	61295	0.043722979035810426
+lotus	species_metabolite	CHEBI:139566	FALSE	other terms only	3025	Jacobaea metabolite	61295	0.0493514968594502
+lotus	species_metabolite	CHEBI:139566	FALSE	nothing of this kind	55583	Jacobaea metabolite	61295	0.906811322293825
+lotus	species_metabolite	CHEBI:76964	TRUE	same term	116	Penicillium metabolite	2393	0.04847471792728792
+lotus	species_metabolite	CHEBI:76964	TRUE	broader term	26	Penicillium metabolite	2393	0.010865022983702465
+lotus	species_metabolite	CHEBI:76964	TRUE	other terms only	65	Penicillium metabolite	2393	0.027162557459256165
+lotus	species_metabolite	CHEBI:76964	TRUE	nothing of this kind	2186	Penicillium metabolite	2393	0.9134977016297534
+lotus	species_metabolite	CHEBI:76964	FALSE	same term	10	Penicillium metabolite	58971	1.695748757864035e-4
+lotus	species_metabolite	CHEBI:76964	FALSE	broader term	330	Penicillium metabolite	58971	0.005595970900951315
+lotus	species_metabolite	CHEBI:76964	FALSE	other terms only	5203	Penicillium metabolite	58971	0.08822980787166573
+lotus	species_metabolite	CHEBI:76964	FALSE	nothing of this kind	53428	Penicillium metabolite	58971	0.9060046463515965
+lotus	species_metabolite	CHEBI:75772	TRUE	same term	45	Saccharomyces cerevisiae metabolite	82	0.5487804878048781
+lotus	species_metabolite	CHEBI:75772	TRUE	broader term	1	Saccharomyces cerevisiae metabolite	82	0.012195121951219513
+lotus	species_metabolite	CHEBI:75772	TRUE	other terms only	10	Saccharomyces cerevisiae metabolite	82	0.12195121951219512
+lotus	species_metabolite	CHEBI:75772	TRUE	nothing of this kind	26	Saccharomyces cerevisiae metabolite	82	0.3170731707317073
+lotus	species_metabolite	CHEBI:75772	FALSE	same term	446	Saccharomyces cerevisiae metabolite	61282	0.007277830358017036
+lotus	species_metabolite	CHEBI:75772	FALSE	broader term	349	Saccharomyces cerevisiae metabolite	61282	0.005694983845174766
+lotus	species_metabolite	CHEBI:75772	FALSE	other terms only	4899	Saccharomyces cerevisiae metabolite	61282	0.07994190790117817
+lotus	species_metabolite	CHEBI:75772	FALSE	nothing of this kind	55588	Saccharomyces cerevisiae metabolite	61282	0.9070852778956301
+lotus	species_metabolite	CHEBI:84735	TRUE	same term	85	algal metabolite	758	0.11213720316622691
+lotus	species_metabolite	CHEBI:84735	TRUE	other terms only	193	algal metabolite	758	0.2546174142480211
+lotus	species_metabolite	CHEBI:84735	TRUE	nothing of this kind	480	algal metabolite	758	0.633245382585752
+lotus	species_metabolite	CHEBI:84735	FALSE	same term	25	algal metabolite	60606	4.125004125004125e-4
+lotus	species_metabolite	CHEBI:84735	FALSE	broader term	2	algal metabolite	60606	3.3000033000033e-5
+lotus	species_metabolite	CHEBI:84735	FALSE	other terms only	5445	algal metabolite	60606	0.08984258984258985
+lotus	species_metabolite	CHEBI:84735	FALSE	nothing of this kind	55134	algal metabolite	60606	0.9097119097119097
+lotus	species_metabolite	CHEBI:75767	TRUE	same term	1572	animal metabolite	5612	0.28011404133998574
+lotus	species_metabolite	CHEBI:75767	TRUE	broader term	1	animal metabolite	5612	1.781895937277263e-4
+lotus	species_metabolite	CHEBI:75767	TRUE	other terms only	381	animal metabolite	5612	0.06789023521026372
+lotus	species_metabolite	CHEBI:75767	TRUE	nothing of this kind	3658	animal metabolite	5612	0.6518175338560228
+lotus	species_metabolite	CHEBI:75767	FALSE	same term	290	animal metabolite	55752	0.005201607117233462
+lotus	species_metabolite	CHEBI:75767	FALSE	other terms only	3506	animal metabolite	55752	0.06288563638972593
+lotus	species_metabolite	CHEBI:75767	FALSE	nothing of this kind	51956	animal metabolite	55752	0.9319127564930406
+lotus	species_metabolite	CHEBI:78947	TRUE	other terms only	23	archaeal metabolite	56	0.4107142857142857
+lotus	species_metabolite	CHEBI:78947	TRUE	nothing of this kind	33	archaeal metabolite	56	0.5892857142857143
+lotus	species_metabolite	CHEBI:78947	FALSE	same term	1	archaeal metabolite	61308	1.631108501337509e-5
+lotus	species_metabolite	CHEBI:78947	FALSE	other terms only	5726	archaeal metabolite	61308	0.09339727278658576
+lotus	species_metabolite	CHEBI:78947	FALSE	nothing of this kind	55581	archaeal metabolite	61308	0.9065864161284009
+lotus	species_metabolite	CHEBI:76969	TRUE	same term	982	bacterial metabolite	13868	0.07081049899048168
+lotus	species_metabolite	CHEBI:76969	TRUE	other terms only	426	bacterial metabolite	13868	0.030718200173060282
+lotus	species_metabolite	CHEBI:76969	TRUE	nothing of this kind	12460	bacterial metabolite	13868	0.898471300836458
+lotus	species_metabolite	CHEBI:76969	FALSE	same term	113	bacterial metabolite	47496	0.0023791477177025435
+lotus	species_metabolite	CHEBI:76969	FALSE	other terms only	4229	bacterial metabolite	47496	0.08903907697490315
+lotus	species_metabolite	CHEBI:76969	FALSE	nothing of this kind	43154	bacterial metabolite	47496	0.9085817753073943
+lotus	species_metabolite	CHEBI:76498	TRUE	same term	52	coral metabolite	610	0.08524590163934426
+lotus	species_metabolite	CHEBI:76498	TRUE	broader term	5	coral metabolite	610	0.00819672131147541
+lotus	species_metabolite	CHEBI:76498	TRUE	other terms only	64	coral metabolite	610	0.10491803278688525
+lotus	species_metabolite	CHEBI:76498	TRUE	nothing of this kind	489	coral metabolite	610	0.8016393442622951
+lotus	species_metabolite	CHEBI:76498	FALSE	same term	1	coral metabolite	60754	1.6459821575534122e-5
+lotus	species_metabolite	CHEBI:76498	FALSE	broader term	139	coral metabolite	60754	0.002287915198999243
+lotus	species_metabolite	CHEBI:76498	FALSE	other terms only	5489	coral metabolite	60754	0.0903479606281068
+lotus	species_metabolite	CHEBI:76498	FALSE	nothing of this kind	55125	coral metabolite	60754	0.9073476643513184
+lotus	species_metabolite	CHEBI:76946	TRUE	same term	870	fungal metabolite	19904	0.043709807073954984
+lotus	species_metabolite	CHEBI:76946	TRUE	broader term	1	fungal metabolite	19904	5.0241157556270096e-5
+lotus	species_metabolite	CHEBI:76946	TRUE	other terms only	471	fungal metabolite	19904	0.023663585209003215
+lotus	species_metabolite	CHEBI:76946	TRUE	nothing of this kind	18562	fungal metabolite	19904	0.9325763665594855
+lotus	species_metabolite	CHEBI:76946	FALSE	same term	381	fungal metabolite	41460	0.00918958031837916
+lotus	species_metabolite	CHEBI:76946	FALSE	broader term	1	fungal metabolite	41460	2.41196333815726e-5
+lotus	species_metabolite	CHEBI:76946	FALSE	other terms only	4026	fungal metabolite	41460	0.09710564399421129
+lotus	species_metabolite	CHEBI:76946	FALSE	nothing of this kind	37052	fungal metabolite	41460	0.893680656054028
+lotus	species_metabolite	CHEBI:77746	TRUE	same term	1086	human metabolite	1362	0.7973568281938326
+lotus	species_metabolite	CHEBI:77746	TRUE	broader term	3	human metabolite	1362	0.0022026431718061676
+lotus	species_metabolite	CHEBI:77746	TRUE	other terms only	102	human metabolite	1362	0.07488986784140969
+lotus	species_metabolite	CHEBI:77746	TRUE	nothing of this kind	171	human metabolite	1362	0.12555066079295155
+lotus	species_metabolite	CHEBI:77746	FALSE	same term	257	human metabolite	60002	0.004283190560314656
+lotus	species_metabolite	CHEBI:77746	FALSE	broader term	157	human metabolite	60002	0.002616579447351755
+lotus	species_metabolite	CHEBI:77746	FALSE	other terms only	4145	human metabolite	60002	0.06908103063231226
+lotus	species_metabolite	CHEBI:77746	FALSE	nothing of this kind	55443	human metabolite	60002	0.9240191993600213
+lotus	species_metabolite	CHEBI:75768	TRUE	same term	1172	mammalian metabolite	1495	0.7839464882943143
+lotus	species_metabolite	CHEBI:75768	TRUE	broader term	4	mammalian metabolite	1495	0.0026755852842809363
+lotus	species_metabolite	CHEBI:75768	TRUE	other terms only	89	mammalian metabolite	1495	0.05953177257525084
+lotus	species_metabolite	CHEBI:75768	TRUE	nothing of this kind	230	mammalian metabolite	1495	0.15384615384615385
+lotus	species_metabolite	CHEBI:75768	FALSE	same term	380	mammalian metabolite	59869	0.006347191367819739
+lotus	species_metabolite	CHEBI:75768	FALSE	broader term	126	mammalian metabolite	59869	0.002104595032487598
+lotus	species_metabolite	CHEBI:75768	FALSE	other terms only	3979	mammalian metabolite	59869	0.06646177487514407
+lotus	species_metabolite	CHEBI:75768	FALSE	nothing of this kind	55384	mammalian metabolite	59869	0.9250864387245485
+lotus	species_metabolite	CHEBI:75771	TRUE	same term	64	mouse metabolite	83	0.7710843373493976
+lotus	species_metabolite	CHEBI:75771	TRUE	broader term	1	mouse metabolite	83	0.012048192771084338
+lotus	species_metabolite	CHEBI:75771	TRUE	other terms only	10	mouse metabolite	83	0.12048192771084337
+lotus	species_metabolite	CHEBI:75771	TRUE	nothing of this kind	8	mouse metabolite	83	0.0963855421686747
+lotus	species_metabolite	CHEBI:75771	FALSE	same term	696	mouse metabolite	61281	0.01135751701179811
+lotus	species_metabolite	CHEBI:75771	FALSE	broader term	172	mouse metabolite	61281	0.0028067427098121766
+lotus	species_metabolite	CHEBI:75771	FALSE	other terms only	4807	mouse metabolite	61281	0.07844193143062286
+lotus	species_metabolite	CHEBI:75771	FALSE	nothing of this kind	55606	mouse metabolite	61281	0.9073938088477669
+lotus	species_metabolite	CHEBI:78803	TRUE	same term	112	nematode metabolite	611	0.18330605564648117
+lotus	species_metabolite	CHEBI:78803	TRUE	broader term	7	nematode metabolite	611	0.011456628477905073
+lotus	species_metabolite	CHEBI:78803	TRUE	other terms only	397	nematode metabolite	611	0.6497545008183306
+lotus	species_metabolite	CHEBI:78803	TRUE	nothing of this kind	95	nematode metabolite	611	0.15548281505728315
+lotus	species_metabolite	CHEBI:78803	FALSE	same term	3	nematode metabolite	60753	4.938027751715965e-5
+lotus	species_metabolite	CHEBI:78803	FALSE	broader term	138	nematode metabolite	60753	0.002271492765789344
+lotus	species_metabolite	CHEBI:78803	FALSE	other terms only	5093	nematode metabolite	60753	0.08383125113163135
+lotus	species_metabolite	CHEBI:78803	FALSE	nothing of this kind	55519	nematode metabolite	60753	0.9138478758250621
+lotus	species_metabolite	CHEBI:76924	TRUE	same term	2724	plant metabolite	27136	0.10038325471698113
+lotus	species_metabolite	CHEBI:76924	TRUE	broader term	1	plant metabolite	27136	3.685141509433962e-5
+lotus	species_metabolite	CHEBI:76924	TRUE	other terms only	860	plant metabolite	27136	0.031692216981132074
+lotus	species_metabolite	CHEBI:76924	TRUE	nothing of this kind	23551	plant metabolite	27136	0.8678876768867925
+lotus	species_metabolite	CHEBI:76924	FALSE	same term	39	plant metabolite	34228	0.0011394180203342292
+lotus	species_metabolite	CHEBI:76924	FALSE	broader term	1	plant metabolite	34228	2.921584667523665e-5
+lotus	species_metabolite	CHEBI:76924	FALSE	other terms only	2125	plant metabolite	34228	0.062083674184877875
+lotus	species_metabolite	CHEBI:76924	FALSE	nothing of this kind	32063	plant metabolite	34228	0.9367476919481127
+lotus	species_metabolite	CHEBI:86264	TRUE	same term	11	rat metabolite	16	0.6875
+lotus	species_metabolite	CHEBI:86264	TRUE	other terms only	3	rat metabolite	16	0.1875
+lotus	species_metabolite	CHEBI:86264	TRUE	nothing of this kind	2	rat metabolite	16	0.125
+lotus	species_metabolite	CHEBI:86264	FALSE	same term	49	rat metabolite	61348	7.987220447284345e-4
+lotus	species_metabolite	CHEBI:86264	FALSE	broader term	183	rat metabolite	61348	0.0029829823303123165
+lotus	species_metabolite	CHEBI:86264	FALSE	other terms only	5504	rat metabolite	61348	0.08971767620786333
+lotus	species_metabolite	CHEBI:86264	FALSE	nothing of this kind	55612	rat metabolite	61348	0.9065006194170959
+bloodexposome	biospecimen	UBERON:0000178	TRUE	same term	16302	blood	35063	0.4649345463879303
+bloodexposome	biospecimen	UBERON:0000178	TRUE	other terms only	786	blood	35063	0.022416792630408123
+bloodexposome	biospecimen	UBERON:0000178	TRUE	nothing of this kind	17975	blood	35063	0.5126486609816616
+workbench	biospecimen	UBERON:0000173	TRUE	same term	8	amniotic fluid	393	0.020356234096692113
+workbench	biospecimen	UBERON:0000173	TRUE	other terms only	355	amniotic fluid	393	0.9033078880407125
+workbench	biospecimen	UBERON:0000173	TRUE	nothing of this kind	30	amniotic fluid	393	0.07633587786259542
+workbench	biospecimen	UBERON:0000173	FALSE	same term	8	amniotic fluid	13185	6.067500948047023e-4
+workbench	biospecimen	UBERON:0000173	FALSE	other terms only	4858	amniotic fluid	13185	0.3684489950701555
+workbench	biospecimen	UBERON:0000173	FALSE	nothing of this kind	8319	amniotic fluid	13185	0.6309442548350398
+workbench	biospecimen	UBERON:0000178	TRUE	same term	3828	blood	10340	0.3702127659574468
+workbench	biospecimen	UBERON:0000178	TRUE	other terms only	687	blood	10340	0.06644100580270793
+workbench	biospecimen	UBERON:0000178	TRUE	nothing of this kind	5825	blood	10340	0.5633462282398453
+workbench	biospecimen	UBERON:0000178	FALSE	same term	622	blood	3238	0.19209388511426806
+workbench	biospecimen	UBERON:0000178	FALSE	other terms only	92	blood	3238	0.028412600370599134
+workbench	biospecimen	UBERON:0000178	FALSE	nothing of this kind	2524	blood	3238	0.7794935145151328
+workbench	biospecimen	UBERON:0001359	TRUE	same term	280	cerebrospinal fluid	2064	0.13565891472868216
+workbench	biospecimen	UBERON:0001359	TRUE	other terms only	1098	cerebrospinal fluid	2064	0.5319767441860465
+workbench	biospecimen	UBERON:0001359	TRUE	nothing of this kind	686	cerebrospinal fluid	2064	0.3323643410852713
+workbench	biospecimen	UBERON:0001359	FALSE	same term	61	cerebrospinal fluid	11514	0.005297898210873719
+workbench	biospecimen	UBERON:0001359	FALSE	other terms only	3790	cerebrospinal fluid	11514	0.3291644953969081
+workbench	biospecimen	UBERON:0001359	FALSE	nothing of this kind	7663	cerebrospinal fluid	11514	0.6655376063922182
+workbench	biospecimen	UBERON:0001988	TRUE	same term	1238	feces	9134	0.1355375520035034
+workbench	biospecimen	UBERON:0001988	TRUE	other terms only	2776	feces	9134	0.3039194219400044
+workbench	biospecimen	UBERON:0001988	TRUE	nothing of this kind	5120	feces	9134	0.5605430260564922
+workbench	biospecimen	UBERON:0001988	FALSE	same term	262	feces	4444	0.05895589558955896
+workbench	biospecimen	UBERON:0001988	FALSE	other terms only	953	feces	4444	0.21444644464446444
+workbench	biospecimen	UBERON:0001988	FALSE	nothing of this kind	3229	feces	4444	0.7265976597659766
+workbench	biospecimen	UBERON:0002391	TRUE	other terms only	208	lymph	357	0.5826330532212886
+workbench	biospecimen	UBERON:0002391	TRUE	nothing of this kind	149	lymph	357	0.4173669467787115
+workbench	biospecimen	UBERON:0002391	FALSE	other terms only	5021	lymph	13221	0.37977460101353905
+workbench	biospecimen	UBERON:0002391	FALSE	nothing of this kind	8200	lymph	13221	0.6202253989864609
+workbench	biospecimen	UBERON:0001913	TRUE	same term	55	milk	413	0.13317191283292978
+workbench	biospecimen	UBERON:0001913	TRUE	other terms only	321	milk	413	0.7772397094430993
+workbench	biospecimen	UBERON:0001913	TRUE	nothing of this kind	37	milk	413	0.08958837772397095
+workbench	biospecimen	UBERON:0001913	FALSE	same term	19	milk	13165	0.0014432206608431448
+workbench	biospecimen	UBERON:0001913	FALSE	other terms only	4834	milk	13165	0.3671857197113559
+workbench	biospecimen	UBERON:0001913	FALSE	nothing of this kind	8312	milk	13165	0.6313710596278009
+workbench	biospecimen	UBERON:0001836	TRUE	same term	285	saliva	615	0.4634146341463415
+workbench	biospecimen	UBERON:0001836	TRUE	other terms only	247	saliva	615	0.4016260162601626
+workbench	biospecimen	UBERON:0001836	TRUE	nothing of this kind	83	saliva	615	0.13495934959349593
+workbench	biospecimen	UBERON:0001836	FALSE	same term	326	saliva	12963	0.025148499575715497
+workbench	biospecimen	UBERON:0001836	FALSE	other terms only	4371	saliva	12963	0.33719046517009954
+workbench	biospecimen	UBERON:0001836	FALSE	nothing of this kind	8266	saliva	12963	0.6376610352541849
+workbench	biospecimen	UBERON:0001827	TRUE	other terms only	63	secretion of lacrimal gland	63	1
+workbench	biospecimen	UBERON:0001827	FALSE	other terms only	5166	secretion of lacrimal gland	13515	0.3822419533851276
+workbench	biospecimen	UBERON:0001827	FALSE	nothing of this kind	8349	secretion of lacrimal gland	13515	0.6177580466148723
+workbench	biospecimen	UBERON:0001968	TRUE	other terms only	64	semen	121	0.5289256198347108
+workbench	biospecimen	UBERON:0001968	TRUE	nothing of this kind	57	semen	121	0.47107438016528924
+workbench	biospecimen	UBERON:0001968	FALSE	same term	9	semen	13457	6.687969086720666e-4
+workbench	biospecimen	UBERON:0001968	FALSE	other terms only	5156	semen	13457	0.3831463179014639
+workbench	biospecimen	UBERON:0001968	FALSE	nothing of this kind	8292	semen	13457	0.616184885189864
+workbench	biospecimen	UBERON:0001088	TRUE	same term	1226	urine	3360	0.36488095238095236
+workbench	biospecimen	UBERON:0001088	TRUE	other terms only	780	urine	3360	0.23214285714285715
+workbench	biospecimen	UBERON:0001088	TRUE	nothing of this kind	1354	urine	3360	0.4029761904761905
+workbench	biospecimen	UBERON:0001088	FALSE	same term	1105	urine	10218	0.10814249363867684
+workbench	biospecimen	UBERON:0001088	FALSE	other terms only	2118	urine	10218	0.20728126834997063
+workbench	biospecimen	UBERON:0001088	FALSE	nothing of this kind	6995	urine	10218	0.6845762380113525
+workbench	biospecimen	UBERON:0001797	TRUE	other terms only	22	vitreous humor	22	1
+workbench	biospecimen	UBERON:0001797	FALSE	same term	1	vitreous humor	13556	7.376807317792859e-5
+workbench	biospecimen	UBERON:0001797	FALSE	other terms only	5206	vitreous humor	13556	0.38403658896429627
+workbench	biospecimen	UBERON:0001797	FALSE	nothing of this kind	8349	vitreous humor	13556	0.6158896429625258
+workbench	species_metabolite	CHEBI:140602	TRUE	same term	1	Arabidopsis thaliana metabolite	659	0.0015174506828528073
+workbench	species_metabolite	CHEBI:140602	TRUE	broader term	154	Arabidopsis thaliana metabolite	659	0.2336874051593323
+workbench	species_metabolite	CHEBI:140602	TRUE	other terms only	261	Arabidopsis thaliana metabolite	659	0.3960546282245827
+workbench	species_metabolite	CHEBI:140602	TRUE	nothing of this kind	243	Arabidopsis thaliana metabolite	659	0.36874051593323215
+workbench	species_metabolite	CHEBI:140602	FALSE	same term	9	Arabidopsis thaliana metabolite	16804	5.355867650559391e-4
+workbench	species_metabolite	CHEBI:140602	FALSE	broader term	797	Arabidopsis thaliana metabolite	16804	0.04742918352773149
+workbench	species_metabolite	CHEBI:140602	FALSE	other terms only	1750	Arabidopsis thaliana metabolite	16804	0.10414187098309927
+workbench	species_metabolite	CHEBI:140602	FALSE	nothing of this kind	14248	Arabidopsis thaliana metabolite	16804	0.8478933587241133
+workbench	species_metabolite	CHEBI:78804	TRUE	same term	1	Caenorhabditis elegans metabolite	1106	9.041591320072332e-4
+workbench	species_metabolite	CHEBI:78804	TRUE	broader term	13	Caenorhabditis elegans metabolite	1106	0.011754068716094032
+workbench	species_metabolite	CHEBI:78804	TRUE	other terms only	658	Caenorhabditis elegans metabolite	1106	0.5949367088607594
+workbench	species_metabolite	CHEBI:78804	TRUE	nothing of this kind	434	Caenorhabditis elegans metabolite	1106	0.3924050632911392
+workbench	species_metabolite	CHEBI:78804	FALSE	same term	6	Caenorhabditis elegans metabolite	16357	3.6681543070245156e-4
+workbench	species_metabolite	CHEBI:78804	FALSE	broader term	50	Caenorhabditis elegans metabolite	16357	0.003056795255853763
+workbench	species_metabolite	CHEBI:78804	FALSE	other terms only	2244	Caenorhabditis elegans metabolite	16357	0.13718897108271688
+workbench	species_metabolite	CHEBI:78804	FALSE	nothing of this kind	14057	Caenorhabditis elegans metabolite	16357	0.859387418230727
+workbench	species_metabolite	CHEBI:76971	TRUE	same term	288	Escherichia coli metabolite	4113	0.0700218818380744
+workbench	species_metabolite	CHEBI:76971	TRUE	broader term	60	Escherichia coli metabolite	4113	0.014587892049598834
+workbench	species_metabolite	CHEBI:76971	TRUE	other terms only	940	Escherichia coli metabolite	4113	0.22854364211038172
+workbench	species_metabolite	CHEBI:76971	TRUE	nothing of this kind	2825	Escherichia coli metabolite	4113	0.6868465840019451
+workbench	species_metabolite	CHEBI:76971	FALSE	same term	118	Escherichia coli metabolite	13350	0.008838951310861423
+workbench	species_metabolite	CHEBI:76971	FALSE	broader term	85	Escherichia coli metabolite	13350	0.006367041198501872
+workbench	species_metabolite	CHEBI:76971	FALSE	other terms only	1481	Escherichia coli metabolite	13350	0.11093632958801498
+workbench	species_metabolite	CHEBI:76971	FALSE	nothing of this kind	11666	Escherichia coli metabolite	13350	0.8738576779026217
+workbench	species_metabolite	CHEBI:75772	TRUE	same term	244	Saccharomyces cerevisiae metabolite	788	0.3096446700507614
+workbench	species_metabolite	CHEBI:75772	TRUE	broader term	10	Saccharomyces cerevisiae metabolite	788	0.012690355329949238
+workbench	species_metabolite	CHEBI:75772	TRUE	other terms only	308	Saccharomyces cerevisiae metabolite	788	0.39086294416243655
+workbench	species_metabolite	CHEBI:75772	TRUE	nothing of this kind	226	Saccharomyces cerevisiae metabolite	788	0.2868020304568528
+workbench	species_metabolite	CHEBI:75772	FALSE	same term	204	Saccharomyces cerevisiae metabolite	16675	0.012233883058470764
+workbench	species_metabolite	CHEBI:75772	FALSE	broader term	60	Saccharomyces cerevisiae metabolite	16675	0.003598200899550225
+workbench	species_metabolite	CHEBI:75772	FALSE	other terms only	2146	Saccharomyces cerevisiae metabolite	16675	0.12869565217391304
+workbench	species_metabolite	CHEBI:75772	FALSE	nothing of this kind	14265	Saccharomyces cerevisiae metabolite	16675	0.855472263868066
+workbench	species_metabolite	CHEBI:77746	TRUE	same term	1304	human metabolite	13810	0.0944243301955105
+workbench	species_metabolite	CHEBI:77746	TRUE	broader term	62	human metabolite	13810	0.004489500362056481
+workbench	species_metabolite	CHEBI:77746	TRUE	other terms only	1340	human metabolite	13810	0.09703113685734975
+workbench	species_metabolite	CHEBI:77746	TRUE	nothing of this kind	11104	human metabolite	13810	0.8040550325850833
+workbench	species_metabolite	CHEBI:77746	FALSE	same term	61	human metabolite	3653	0.016698603887215988
+workbench	species_metabolite	CHEBI:77746	FALSE	broader term	7	human metabolite	3653	0.0019162332329592116
+workbench	species_metabolite	CHEBI:77746	FALSE	other terms only	198	human metabolite	3653	0.054202025732274846
+workbench	species_metabolite	CHEBI:77746	FALSE	nothing of this kind	3387	human metabolite	3653	0.92718313714755
+workbench	species_metabolite	CHEBI:75771	TRUE	same term	858	mouse metabolite	12951	0.06624971044706972
+workbench	species_metabolite	CHEBI:75771	TRUE	broader term	71	mouse metabolite	12951	0.005482202146552389
+workbench	species_metabolite	CHEBI:75771	TRUE	other terms only	1745	mouse metabolite	12951	0.1347386302216045
+workbench	species_metabolite	CHEBI:75771	TRUE	nothing of this kind	10277	mouse metabolite	12951	0.7935294571847734
+workbench	species_metabolite	CHEBI:75771	FALSE	same term	44	mouse metabolite	4512	0.00975177304964539
+workbench	species_metabolite	CHEBI:75771	FALSE	broader term	13	mouse metabolite	4512	0.002881205673758865
+workbench	species_metabolite	CHEBI:75771	FALSE	other terms only	241	mouse metabolite	4512	0.053413120567375884
+workbench	species_metabolite	CHEBI:75771	FALSE	nothing of this kind	4214	mouse metabolite	4512	0.9339539007092199
+workbench	species_metabolite	CHEBI:86264	TRUE	same term	51	rat metabolite	6140	0.008306188925081432
+workbench	species_metabolite	CHEBI:86264	TRUE	broader term	62	rat metabolite	6140	0.010097719869706841
+workbench	species_metabolite	CHEBI:86264	TRUE	other terms only	1780	rat metabolite	6140	0.2899022801302932
+workbench	species_metabolite	CHEBI:86264	TRUE	nothing of this kind	4247	rat metabolite	6140	0.6916938110749186
+workbench	species_metabolite	CHEBI:86264	FALSE	same term	20	rat metabolite	11323	0.001766316347257794
+workbench	species_metabolite	CHEBI:86264	FALSE	broader term	31	rat metabolite	11323	0.0027377903382495806
+workbench	species_metabolite	CHEBI:86264	FALSE	other terms only	1028	rat metabolite	11323	0.0907886602490506
+workbench	species_metabolite	CHEBI:86264	FALSE	nothing of this kind	10244	rat metabolite	11323	0.904707233065442
+workbench	tissue	UBERON:0001013	TRUE	same term	74	adipose tissue	1370	0.05401459854014599
+workbench	tissue	UBERON:0001013	TRUE	all tissues	50	adipose tissue	1370	0.0364963503649635
+workbench	tissue	UBERON:0001013	TRUE	other terms only	462	adipose tissue	1370	0.3372262773722628
+workbench	tissue	UBERON:0001013	TRUE	nothing of this kind	784	adipose tissue	1370	0.5722627737226277
+workbench	tissue	UBERON:0001013	FALSE	same term	45	adipose tissue	9146	0.004920183686857643
+workbench	tissue	UBERON:0001013	FALSE	all tissues	250	adipose tissue	9146	0.027334353815875793
+workbench	tissue	UBERON:0001013	FALSE	other terms only	605	adipose tissue	9146	0.06614913623441941
+workbench	tissue	UBERON:0001013	FALSE	nothing of this kind	8246	adipose tissue	9146	0.9015963262628471
+workbench	tissue	UBERON:0002369	TRUE	same term	13	adrenal gland	151	0.08609271523178808
+workbench	tissue	UBERON:0002369	TRUE	all tissues	1	adrenal gland	151	0.006622516556291391
+workbench	tissue	UBERON:0002369	TRUE	other terms only	109	adrenal gland	151	0.7218543046357616
+workbench	tissue	UBERON:0002369	TRUE	nothing of this kind	28	adrenal gland	151	0.18543046357615894
+workbench	tissue	UBERON:0002369	FALSE	same term	76	adrenal gland	10365	0.00733236854799807
+workbench	tissue	UBERON:0002369	FALSE	all tissues	299	adrenal gland	10365	0.02884708152436083
+workbench	tissue	UBERON:0002369	FALSE	other terms only	988	adrenal gland	10365	0.09532079112397492
+workbench	tissue	UBERON:0002369	FALSE	nothing of this kind	9002	adrenal gland	10365	0.8684997588036661
+workbench	tissue	UBERON:0002371	TRUE	same term	2	bone marrow	698	0.0028653295128939827
+workbench	tissue	UBERON:0002371	TRUE	all tissues	15	bone marrow	698	0.02148997134670487
+workbench	tissue	UBERON:0002371	TRUE	other terms only	377	bone marrow	698	0.5401146131805158
+workbench	tissue	UBERON:0002371	TRUE	nothing of this kind	304	bone marrow	698	0.4355300859598854
+workbench	tissue	UBERON:0002371	FALSE	same term	14	bone marrow	9818	0.001425952332450601
+workbench	tissue	UBERON:0002371	FALSE	all tissues	285	bone marrow	9818	0.02902831533917295
+workbench	tissue	UBERON:0002371	FALSE	other terms only	793	bone marrow	9818	0.08077001425952332
+workbench	tissue	UBERON:0002371	FALSE	nothing of this kind	8726	bone marrow	9818	0.8887757180688531
+workbench	tissue	UBERON:0000955	TRUE	same term	159	brain	2888	0.05505540166204986
+workbench	tissue	UBERON:0000955	TRUE	all tissues	75	brain	2888	0.025969529085872575
+workbench	tissue	UBERON:0000955	TRUE	other terms only	589	brain	2888	0.20394736842105263
+workbench	tissue	UBERON:0000955	TRUE	nothing of this kind	2065	brain	2888	0.715027700831025
+workbench	tissue	UBERON:0000955	FALSE	same term	129	brain	7628	0.01691137912952281
+workbench	tissue	UBERON:0000955	FALSE	all tissues	225	brain	7628	0.029496591504981646
+workbench	tissue	UBERON:0000955	FALSE	other terms only	309	brain	7628	0.04050865233350813
+workbench	tissue	UBERON:0000955	FALSE	nothing of this kind	6965	brain	7628	0.9130833770319874
+workbench	tissue	UBERON:0000948	TRUE	same term	14	heart	1553	0.00901481004507405
+workbench	tissue	UBERON:0000948	TRUE	all tissues	65	heart	1553	0.04185447520927238
+workbench	tissue	UBERON:0000948	TRUE	other terms only	614	heart	1553	0.3953638119768191
+workbench	tissue	UBERON:0000948	TRUE	nothing of this kind	860	heart	1553	0.5537669027688346
+workbench	tissue	UBERON:0000948	FALSE	same term	26	heart	8963	0.0029008144594443825
+workbench	tissue	UBERON:0000948	FALSE	all tissues	235	heart	8963	0.02621889992190115
+workbench	tissue	UBERON:0000948	FALSE	other terms only	532	heart	8963	0.05935512663170813
+workbench	tissue	UBERON:0000948	FALSE	nothing of this kind	8170	heart	8963	0.9115251589869463
+workbench	tissue	UBERON:0000160	TRUE	same term	153	intestine	3920	0.03903061224489796
+workbench	tissue	UBERON:0000160	TRUE	all tissues	43	intestine	3920	0.01096938775510204
+workbench	tissue	UBERON:0000160	TRUE	other terms only	659	intestine	3920	0.16811224489795917
+workbench	tissue	UBERON:0000160	TRUE	nothing of this kind	3065	intestine	3920	0.7818877551020408
+workbench	tissue	UBERON:0000160	FALSE	same term	26	intestine	6596	0.003941782898726501
+workbench	tissue	UBERON:0000160	FALSE	all tissues	257	intestine	6596	0.0389630078835658
+workbench	tissue	UBERON:0000160	FALSE	other terms only	348	intestine	6596	0.05275924802910855
+workbench	tissue	UBERON:0000160	FALSE	nothing of this kind	5965	intestine	6596	0.9043359611885992
+workbench	tissue	UBERON:0002113	TRUE	same term	193	kidney	1830	0.10546448087431694
+workbench	tissue	UBERON:0002113	TRUE	all tissues	31	kidney	1830	0.016939890710382512
+workbench	tissue	UBERON:0002113	TRUE	other terms only	416	kidney	1830	0.2273224043715847
+workbench	tissue	UBERON:0002113	TRUE	nothing of this kind	1190	kidney	1830	0.6502732240437158
+workbench	tissue	UBERON:0002113	FALSE	same term	237	kidney	8686	0.027285286668201705
+workbench	tissue	UBERON:0002113	FALSE	all tissues	269	kidney	8686	0.03096937600736818
+workbench	tissue	UBERON:0002113	FALSE	other terms only	340	kidney	8686	0.039143449228643795
+workbench	tissue	UBERON:0002113	FALSE	nothing of this kind	7840	kidney	8686	0.9026018880957863
+workbench	tissue	UBERON:0002107	TRUE	same term	336	liver	6550	0.05129770992366412
+workbench	tissue	UBERON:0002107	TRUE	all tissues	263	liver	6550	0.04015267175572519
+workbench	tissue	UBERON:0002107	TRUE	other terms only	652	liver	6550	0.09954198473282443
+workbench	tissue	UBERON:0002107	TRUE	nothing of this kind	5299	liver	6550	0.8090076335877863
+workbench	tissue	UBERON:0002107	FALSE	same term	121	liver	3966	0.030509329299041855
+workbench	tissue	UBERON:0002107	FALSE	all tissues	37	liver	3966	0.009329299041855773
+workbench	tissue	UBERON:0002107	FALSE	other terms only	77	liver	3966	0.019415027735753907
+workbench	tissue	UBERON:0002107	FALSE	nothing of this kind	3731	liver	3966	0.9407463439233484
+workbench	tissue	UBERON:0002048	TRUE	same term	11	lung	1955	0.005626598465473146
+workbench	tissue	UBERON:0002048	TRUE	all tissues	28	lung	1955	0.01432225063938619
+workbench	tissue	UBERON:0002048	TRUE	other terms only	646	lung	1955	0.33043478260869563
+workbench	tissue	UBERON:0002048	TRUE	nothing of this kind	1270	lung	1955	0.649616368286445
+workbench	tissue	UBERON:0002048	FALSE	same term	2	lung	8561	2.336175680411167e-4
+workbench	tissue	UBERON:0002048	FALSE	all tissues	272	lung	8561	0.03177198925359187
+workbench	tissue	UBERON:0002048	FALSE	other terms only	527	lung	8561	0.061558229178834245
+workbench	tissue	UBERON:0002048	FALSE	nothing of this kind	7760	lung	8561	0.9064361639995328
+workbench	tissue	UBERON:0000992	TRUE	same term	4	ovary	204	0.0196078431372549
+workbench	tissue	UBERON:0000992	TRUE	all tissues	4	ovary	204	0.0196078431372549
+workbench	tissue	UBERON:0000992	TRUE	other terms only	144	ovary	204	0.7058823529411765
+workbench	tissue	UBERON:0000992	TRUE	nothing of this kind	52	ovary	204	0.2549019607843137
+workbench	tissue	UBERON:0000992	FALSE	same term	31	ovary	10312	0.0030062063615205587
+workbench	tissue	UBERON:0000992	FALSE	all tissues	296	ovary	10312	0.028704422032583398
+workbench	tissue	UBERON:0000992	FALSE	other terms only	1007	ovary	10312	0.09765321955003879
+workbench	tissue	UBERON:0000992	FALSE	nothing of this kind	8978	ovary	10312	0.8706361520558572
+workbench	tissue	UBERON:0001264	TRUE	same term	65	pancreas	1228	0.052931596091205214
+workbench	tissue	UBERON:0001264	TRUE	all tissues	30	pancreas	1228	0.024429967426710098
+workbench	tissue	UBERON:0001264	TRUE	other terms only	461	pancreas	1228	0.3754071661237785
+workbench	tissue	UBERON:0001264	TRUE	nothing of this kind	672	pancreas	1228	0.5472312703583062
+workbench	tissue	UBERON:0001264	FALSE	same term	38	pancreas	9288	0.00409130060292851
+workbench	tissue	UBERON:0001264	FALSE	all tissues	270	pancreas	9288	0.029069767441860465
+workbench	tissue	UBERON:0001264	FALSE	other terms only	622	pancreas	9288	0.0669681309216193
+workbench	tissue	UBERON:0001264	FALSE	nothing of this kind	8358	pancreas	9288	0.8998708010335917
+workbench	tissue	UBERON:0001987	TRUE	same term	421	placenta	1328	0.3170180722891566
+workbench	tissue	UBERON:0001987	TRUE	all tissues	23	placenta	1328	0.017319277108433735
+workbench	tissue	UBERON:0001987	TRUE	other terms only	130	placenta	1328	0.09789156626506024
+workbench	tissue	UBERON:0001987	TRUE	nothing of this kind	754	placenta	1328	0.5677710843373494
+workbench	tissue	UBERON:0001987	FALSE	same term	158	placenta	9188	0.017196343056160208
+workbench	tissue	UBERON:0001987	FALSE	all tissues	277	placenta	9188	0.030148019155420112
+workbench	tissue	UBERON:0001987	FALSE	other terms only	477	placenta	9188	0.051915542011319114
+workbench	tissue	UBERON:0001987	FALSE	nothing of this kind	8276	placenta	9188	0.9007400957771006
+workbench	tissue	UBERON:0002367	TRUE	same term	120	prostate gland	308	0.38961038961038963
+workbench	tissue	UBERON:0002367	TRUE	all tissues	8	prostate gland	308	0.025974025974025976
+workbench	tissue	UBERON:0002367	TRUE	other terms only	114	prostate gland	308	0.37012987012987014
+workbench	tissue	UBERON:0002367	TRUE	nothing of this kind	66	prostate gland	308	0.21428571428571427
+workbench	tissue	UBERON:0002367	FALSE	same term	125	prostate gland	10208	0.012245297805642633
+workbench	tissue	UBERON:0002367	FALSE	all tissues	292	prostate gland	10208	0.02860501567398119
+workbench	tissue	UBERON:0002367	FALSE	other terms only	827	prostate gland	10208	0.08101489028213166
+workbench	tissue	UBERON:0002367	FALSE	nothing of this kind	8964	prostate gland	10208	0.8781347962382445
+workbench	tissue	UBERON:0000966	TRUE	same term	1	retina	180	0.005555555555555556
+workbench	tissue	UBERON:0000966	TRUE	all tissues	7	retina	180	0.03888888888888889
+workbench	tissue	UBERON:0000966	TRUE	other terms only	148	retina	180	0.8222222222222222
+workbench	tissue	UBERON:0000966	TRUE	nothing of this kind	24	retina	180	0.13333333333333333
+workbench	tissue	UBERON:0000966	FALSE	same term	3	retina	10336	2.9024767801857584e-4
+workbench	tissue	UBERON:0000966	FALSE	all tissues	293	retina	10336	0.028347523219814243
+workbench	tissue	UBERON:0000966	FALSE	other terms only	1034	retina	10336	0.10003869969040248
+workbench	tissue	UBERON:0000966	FALSE	nothing of this kind	9006	retina	10336	0.8713235294117647
+workbench	tissue	UBERON:0001134	TRUE	same term	144	skeletal muscle tissue	2922	0.049281314168377825
+workbench	tissue	UBERON:0001134	TRUE	all tissues	63	skeletal muscle tissue	2922	0.021560574948665298
+workbench	tissue	UBERON:0001134	TRUE	other terms only	639	skeletal muscle tissue	2922	0.21868583162217659
+workbench	tissue	UBERON:0001134	TRUE	nothing of this kind	2076	skeletal muscle tissue	2922	0.7104722792607803
+workbench	tissue	UBERON:0001134	FALSE	same term	30	skeletal muscle tissue	7594	0.0039504872267579665
+workbench	tissue	UBERON:0001134	FALSE	all tissues	237	skeletal muscle tissue	7594	0.03120884909138794
+workbench	tissue	UBERON:0001134	FALSE	other terms only	373	skeletal muscle tissue	7594	0.049117724519357385
+workbench	tissue	UBERON:0001134	FALSE	nothing of this kind	6954	skeletal muscle tissue	7594	0.9157229391624967
+workbench	tissue	UBERON:0001003	TRUE	same term	86	skin epidermis	519	0.16570327552986513
+workbench	tissue	UBERON:0001003	TRUE	all tissues	14	skin epidermis	519	0.02697495183044316
+workbench	tissue	UBERON:0001003	TRUE	other terms only	212	skin epidermis	519	0.40847784200385356
+workbench	tissue	UBERON:0001003	TRUE	nothing of this kind	207	skin epidermis	519	0.3988439306358382
+workbench	tissue	UBERON:0001003	FALSE	same term	145	skin epidermis	9997	0.014504351305391617
+workbench	tissue	UBERON:0001003	FALSE	all tissues	286	skin epidermis	9997	0.02860858257477243
+workbench	tissue	UBERON:0001003	FALSE	other terms only	743	skin epidermis	9997	0.07432229668900671
+workbench	tissue	UBERON:0001003	FALSE	nothing of this kind	8823	skin epidermis	9997	0.8825647694308293
+workbench	tissue	UBERON:0001135	TRUE	same term	1	smooth muscle tissue	23	0.043478260869565216
+workbench	tissue	UBERON:0001135	TRUE	all tissues	3	smooth muscle tissue	23	0.13043478260869565
+workbench	tissue	UBERON:0001135	TRUE	other terms only	13	smooth muscle tissue	23	0.5652173913043478
+workbench	tissue	UBERON:0001135	TRUE	nothing of this kind	6	smooth muscle tissue	23	0.2608695652173913
+workbench	tissue	UBERON:0001135	FALSE	same term	7	smooth muscle tissue	10493	6.6711140760507e-4
+workbench	tissue	UBERON:0001135	FALSE	all tissues	297	smooth muscle tissue	10493	0.028304584008386542
+workbench	tissue	UBERON:0001135	FALSE	other terms only	1165	smooth muscle tissue	10493	0.11102639855141523
+workbench	tissue	UBERON:0001135	FALSE	nothing of this kind	9024	smooth muscle tissue	10493	0.8600019060325932
+workbench	tissue	UBERON:0002106	TRUE	same term	65	spleen	593	0.10961214165261383
+workbench	tissue	UBERON:0002106	TRUE	all tissues	13	spleen	593	0.021922428330522766
+workbench	tissue	UBERON:0002106	TRUE	other terms only	304	spleen	593	0.5126475548060708
+workbench	tissue	UBERON:0002106	TRUE	nothing of this kind	211	spleen	593	0.35581787521079256
+workbench	tissue	UBERON:0002106	FALSE	same term	67	spleen	9923	0.006751990325506399
+workbench	tissue	UBERON:0002106	FALSE	all tissues	287	spleen	9923	0.0289227048271692
+workbench	tissue	UBERON:0002106	FALSE	other terms only	750	spleen	9923	0.07558198125566865
+workbench	tissue	UBERON:0002106	FALSE	nothing of this kind	8819	spleen	9923	0.8887433235916558
+workbench	tissue	UBERON:0000473	TRUE	same term	72	testis	986	0.07302231237322515
+workbench	tissue	UBERON:0000473	TRUE	all tissues	14	testis	986	0.014198782961460446
+workbench	tissue	UBERON:0000473	TRUE	other terms only	351	testis	986	0.35598377281947263
+workbench	tissue	UBERON:0000473	TRUE	nothing of this kind	549	testis	986	0.5567951318458418
+workbench	tissue	UBERON:0000473	FALSE	same term	77	testis	9530	0.0080797481636936
+workbench	tissue	UBERON:0000473	FALSE	all tissues	286	testis	9530	0.030010493179433367
+workbench	tissue	UBERON:0000473	FALSE	other terms only	686	testis	9530	0.07198321091290662
+workbench	tissue	UBERON:0000473	FALSE	nothing of this kind	8481	testis	9530	0.8899265477439664
+workbench	tissue	UBERON:0002046	TRUE	same term	13	thyroid gland	335	0.03880597014925373
+workbench	tissue	UBERON:0002046	TRUE	all tissues	8	thyroid gland	335	0.023880597014925373
+workbench	tissue	UBERON:0002046	TRUE	other terms only	243	thyroid gland	335	0.7253731343283583
+workbench	tissue	UBERON:0002046	TRUE	nothing of this kind	71	thyroid gland	335	0.21194029850746268
+workbench	tissue	UBERON:0002046	FALSE	same term	30	thyroid gland	10181	0.0029466653570376193
+workbench	tissue	UBERON:0002046	FALSE	all tissues	292	thyroid gland	10181	0.028680876141832824
+workbench	tissue	UBERON:0002046	FALSE	other terms only	900	thyroid gland	10181	0.08839996071112857
+workbench	tissue	UBERON:0002046	FALSE	nothing of this kind	8959	thyroid gland	10181	0.879972497790001
+workbench	tissue	UBERON:0001255	TRUE	same term	16	urinary bladder	132	0.12121212121212122
+workbench	tissue	UBERON:0001255	TRUE	all tissues	1	urinary bladder	132	0.007575757575757576
+workbench	tissue	UBERON:0001255	TRUE	other terms only	89	urinary bladder	132	0.6742424242424242
+workbench	tissue	UBERON:0001255	TRUE	nothing of this kind	26	urinary bladder	132	0.19696969696969696
+workbench	tissue	UBERON:0001255	FALSE	same term	55	urinary bladder	10384	0.005296610169491525
+workbench	tissue	UBERON:0001255	FALSE	all tissues	299	urinary bladder	10384	0.028794298921417567
+workbench	tissue	UBERON:0001255	FALSE	other terms only	1026	urinary bladder	10384	0.09880585516178736
+workbench	tissue	UBERON:0001255	FALSE	nothing of this kind	9004	urinary bladder	10384	0.8671032357473035
+motrpac	biospecimen	UBERON:0000178	TRUE	same term	263	blood	297	0.8855218855218855
+motrpac	biospecimen	UBERON:0000178	TRUE	other terms only	13	blood	297	0.04377104377104377
+motrpac	biospecimen	UBERON:0000178	TRUE	nothing of this kind	21	blood	297	0.0707070707070707
+motrpac	species_metabolite	CHEBI:86264	TRUE	same term	17	rat metabolite	480	0.035416666666666666
+motrpac	species_metabolite	CHEBI:86264	TRUE	broader term	9	rat metabolite	480	0.01875
+motrpac	species_metabolite	CHEBI:86264	TRUE	other terms only	341	rat metabolite	480	0.7104166666666667
+motrpac	species_metabolite	CHEBI:86264	TRUE	nothing of this kind	113	rat metabolite	480	0.23541666666666666
+motrpac	tissue	UBERON:0001013	TRUE	same term	41	adipose tissue	359	0.11420612813370473
+motrpac	tissue	UBERON:0001013	TRUE	all tissues	8	adipose tissue	359	0.022284122562674095
+motrpac	tissue	UBERON:0001013	TRUE	other terms only	201	adipose tissue	359	0.5598885793871866
+motrpac	tissue	UBERON:0001013	TRUE	nothing of this kind	109	adipose tissue	359	0.30362116991643456
+motrpac	tissue	UBERON:0001013	FALSE	same term	10	adipose tissue	113	0.08849557522123894
+motrpac	tissue	UBERON:0001013	FALSE	all tissues	4	adipose tissue	113	0.035398230088495575
+motrpac	tissue	UBERON:0001013	FALSE	other terms only	44	adipose tissue	113	0.3893805309734513
+motrpac	tissue	UBERON:0001013	FALSE	nothing of this kind	55	adipose tissue	113	0.48672566371681414
+motrpac	tissue	UBERON:0002369	TRUE	same term	13	adrenal gland	145	0.0896551724137931
+motrpac	tissue	UBERON:0002369	TRUE	all tissues	1	adrenal gland	145	0.006896551724137931
+motrpac	tissue	UBERON:0002369	TRUE	other terms only	107	adrenal gland	145	0.7379310344827587
+motrpac	tissue	UBERON:0002369	TRUE	nothing of this kind	24	adrenal gland	145	0.16551724137931034
+motrpac	tissue	UBERON:0002369	FALSE	same term	12	adrenal gland	327	0.03669724770642202
+motrpac	tissue	UBERON:0002369	FALSE	all tissues	11	adrenal gland	327	0.03363914373088685
+motrpac	tissue	UBERON:0002369	FALSE	other terms only	164	adrenal gland	327	0.5015290519877675
+motrpac	tissue	UBERON:0002369	FALSE	nothing of this kind	140	adrenal gland	327	0.42813455657492355
+motrpac	tissue	UBERON:0000955	TRUE	same term	52	brain	287	0.18118466898954705
+motrpac	tissue	UBERON:0000955	TRUE	all tissues	8	brain	287	0.027874564459930314
+motrpac	tissue	UBERON:0000955	TRUE	other terms only	161	brain	287	0.5609756097560976
+motrpac	tissue	UBERON:0000955	TRUE	nothing of this kind	66	brain	287	0.22996515679442509
+motrpac	tissue	UBERON:0000955	FALSE	same term	14	brain	185	0.07567567567567568
+motrpac	tissue	UBERON:0000955	FALSE	all tissues	4	brain	185	0.021621621621621623
+motrpac	tissue	UBERON:0000955	FALSE	other terms only	69	brain	185	0.372972972972973
+motrpac	tissue	UBERON:0000955	FALSE	nothing of this kind	98	brain	185	0.5297297297297298
+motrpac	tissue	UBERON:0000948	TRUE	same term	5	heart	364	0.013736263736263736
+motrpac	tissue	UBERON:0000948	TRUE	all tissues	8	heart	364	0.02197802197802198
+motrpac	tissue	UBERON:0000948	TRUE	other terms only	234	heart	364	0.6428571428571429
+motrpac	tissue	UBERON:0000948	TRUE	nothing of this kind	117	heart	364	0.32142857142857145
+motrpac	tissue	UBERON:0000948	FALSE	all tissues	4	heart	108	0.037037037037037035
+motrpac	tissue	UBERON:0000948	FALSE	other terms only	57	heart	108	0.5277777777777778
+motrpac	tissue	UBERON:0000948	FALSE	nothing of this kind	47	heart	108	0.4351851851851852
+motrpac	tissue	UBERON:0000160	TRUE	same term	36	intestine	171	0.21052631578947367
+motrpac	tissue	UBERON:0000160	TRUE	all tissues	2	intestine	171	0.011695906432748537
+motrpac	tissue	UBERON:0000160	TRUE	other terms only	103	intestine	171	0.6023391812865497
+motrpac	tissue	UBERON:0000160	TRUE	nothing of this kind	30	intestine	171	0.17543859649122806
+motrpac	tissue	UBERON:0000160	FALSE	same term	40	intestine	301	0.132890365448505
+motrpac	tissue	UBERON:0000160	FALSE	all tissues	10	intestine	301	0.03322259136212625
+motrpac	tissue	UBERON:0000160	FALSE	other terms only	117	intestine	301	0.38870431893687707
+motrpac	tissue	UBERON:0000160	FALSE	nothing of this kind	134	intestine	301	0.44518272425249167
+motrpac	tissue	UBERON:0002113	TRUE	same term	75	kidney	365	0.2054794520547945
+motrpac	tissue	UBERON:0002113	TRUE	all tissues	9	kidney	365	0.024657534246575342
+motrpac	tissue	UBERON:0002113	TRUE	other terms only	174	kidney	365	0.4767123287671233
+motrpac	tissue	UBERON:0002113	TRUE	nothing of this kind	107	kidney	365	0.29315068493150687
+motrpac	tissue	UBERON:0002113	FALSE	same term	14	kidney	107	0.1308411214953271
+motrpac	tissue	UBERON:0002113	FALSE	all tissues	3	kidney	107	0.028037383177570093
+motrpac	tissue	UBERON:0002113	FALSE	other terms only	33	kidney	107	0.308411214953271
+motrpac	tissue	UBERON:0002113	FALSE	nothing of this kind	57	kidney	107	0.5327102803738317
+motrpac	tissue	UBERON:0002107	TRUE	same term	82	liver	397	0.20654911838790932
+motrpac	tissue	UBERON:0002107	TRUE	all tissues	9	liver	397	0.022670025188916875
+motrpac	tissue	UBERON:0002107	TRUE	other terms only	170	liver	397	0.4282115869017632
+motrpac	tissue	UBERON:0002107	TRUE	nothing of this kind	136	liver	397	0.3425692695214106
+motrpac	tissue	UBERON:0002107	FALSE	same term	13	liver	75	0.17333333333333334
+motrpac	tissue	UBERON:0002107	FALSE	all tissues	3	liver	75	0.04
+motrpac	tissue	UBERON:0002107	FALSE	other terms only	31	liver	75	0.41333333333333333
+motrpac	tissue	UBERON:0002107	FALSE	nothing of this kind	28	liver	75	0.37333333333333335
+motrpac	tissue	UBERON:0002048	TRUE	same term	6	lung	345	0.017391304347826087
+motrpac	tissue	UBERON:0002048	TRUE	all tissues	11	lung	345	0.03188405797101449
+motrpac	tissue	UBERON:0002048	TRUE	other terms only	231	lung	345	0.6695652173913044
+motrpac	tissue	UBERON:0002048	TRUE	nothing of this kind	97	lung	345	0.2811594202898551
+motrpac	tissue	UBERON:0002048	FALSE	same term	1	lung	127	0.007874015748031496
+motrpac	tissue	UBERON:0002048	FALSE	all tissues	1	lung	127	0.007874015748031496
+motrpac	tissue	UBERON:0002048	FALSE	other terms only	58	lung	127	0.4566929133858268
+motrpac	tissue	UBERON:0002048	FALSE	nothing of this kind	67	lung	127	0.5275590551181102
+motrpac	tissue	UBERON:0000992	TRUE	same term	4	ovary	155	0.025806451612903226
+motrpac	tissue	UBERON:0000992	TRUE	all tissues	2	ovary	155	0.012903225806451613
+motrpac	tissue	UBERON:0000992	TRUE	other terms only	120	ovary	155	0.7741935483870968
+motrpac	tissue	UBERON:0000992	TRUE	nothing of this kind	29	ovary	155	0.1870967741935484
+motrpac	tissue	UBERON:0000992	FALSE	same term	4	ovary	317	0.012618296529968454
+motrpac	tissue	UBERON:0000992	FALSE	all tissues	10	ovary	317	0.031545741324921134
+motrpac	tissue	UBERON:0000992	FALSE	other terms only	168	ovary	317	0.5299684542586751
+motrpac	tissue	UBERON:0000992	FALSE	nothing of this kind	135	ovary	317	0.42586750788643535
+motrpac	tissue	UBERON:0001134	TRUE	same term	68	skeletal muscle tissue	322	0.2111801242236025
+motrpac	tissue	UBERON:0001134	TRUE	all tissues	6	skeletal muscle tissue	322	0.018633540372670808
+motrpac	tissue	UBERON:0001134	TRUE	other terms only	151	skeletal muscle tissue	322	0.468944099378882
+motrpac	tissue	UBERON:0001134	TRUE	nothing of this kind	97	skeletal muscle tissue	322	0.30124223602484473
+motrpac	tissue	UBERON:0001134	FALSE	same term	13	skeletal muscle tissue	150	0.08666666666666667
+motrpac	tissue	UBERON:0001134	FALSE	all tissues	6	skeletal muscle tissue	150	0.04
+motrpac	tissue	UBERON:0001134	FALSE	other terms only	64	skeletal muscle tissue	150	0.4266666666666667
+motrpac	tissue	UBERON:0001134	FALSE	nothing of this kind	67	skeletal muscle tissue	150	0.44666666666666666
+motrpac	tissue	UBERON:0002106	TRUE	same term	24	spleen	156	0.15384615384615385
+motrpac	tissue	UBERON:0002106	TRUE	all tissues	2	spleen	156	0.01282051282051282
+motrpac	tissue	UBERON:0002106	TRUE	other terms only	104	spleen	156	0.6666666666666666
+motrpac	tissue	UBERON:0002106	TRUE	nothing of this kind	26	spleen	156	0.16666666666666666
+motrpac	tissue	UBERON:0002106	FALSE	same term	27	spleen	316	0.08544303797468354
+motrpac	tissue	UBERON:0002106	FALSE	all tissues	10	spleen	316	0.03164556962025317
+motrpac	tissue	UBERON:0002106	FALSE	other terms only	141	spleen	316	0.4462025316455696
+motrpac	tissue	UBERON:0002106	FALSE	nothing of this kind	138	spleen	316	0.43670886075949367
+motrpac	tissue	UBERON:0000473	TRUE	same term	22	testis	149	0.1476510067114094
+motrpac	tissue	UBERON:0000473	TRUE	all tissues	2	testis	149	0.013422818791946308
+motrpac	tissue	UBERON:0000473	TRUE	other terms only	98	testis	149	0.6577181208053692
+motrpac	tissue	UBERON:0000473	TRUE	nothing of this kind	27	testis	149	0.18120805369127516
+motrpac	tissue	UBERON:0000473	FALSE	same term	36	testis	323	0.11145510835913312
+motrpac	tissue	UBERON:0000473	FALSE	all tissues	10	testis	323	0.030959752321981424
+motrpac	tissue	UBERON:0000473	FALSE	other terms only	140	testis	323	0.43343653250773995
+motrpac	tissue	UBERON:0000473	FALSE	nothing of this kind	137	testis	323	0.4241486068111455

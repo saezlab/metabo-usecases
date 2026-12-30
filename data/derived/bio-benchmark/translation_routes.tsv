@@ -1,0 +1,16 @@
+dataset	route	failure	structures	keys	first_blocks
+bloodexposome	inchikey	NA	67229	67150	52842
+gnpssynthesis	inchikey	NA	83041	83041	82999
+lotus	inchikey	NA	227302	227298	151885
+massbankhuman	inchi	NA	2571	2571	2571
+massbankhuman	none	no structure	1	0	0
+massspecgym	smiles	NA	31612	31588	28923
+motrpac	none	RefMet gives no structure	1719	0	0
+motrpac	name	NA	434	434	422
+motrpac	none	name not in RefMet	193	0	0
+motrpac	name, notation adjusted	NA	84	58	58
+msnlib	inchikey	NA	48594	47658	46907
+workbench	none	RefMet gives no structure	28903	0	0
+workbench	none	name not in RefMet	21347	0	0
+workbench	name	NA	20209	20204	19545
+workbench	none	no name	1	0	0

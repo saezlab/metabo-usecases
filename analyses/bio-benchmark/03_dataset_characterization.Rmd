@@ -1,0 +1,158 @@
+---
+title: "Bio-benchmark 03: the datasets as published"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+What does each published dataset hold before anything is changed? This step
+counts the annotations as written: which kind of structure is given, how
+detailed it is, and which organisms and samples are named.
+
+`prepare_datasets.py` read the files into one layout. It checked their
+checksums and changed no value.
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(ggplot2)
+library(omnipath.client)
+
+source(here::here("analyses", "bio-benchmark", "R", "release.R"))
+source(here::here("analyses", "bio-benchmark", "R", "datasets.R"))
+settings <- analysis_settings()
+registry <- dataset_registry(settings)
+con <- open_release(settings)
+create_dataset_views(con, settings, registry$dataset)
+select(registry, -dataset)
+```
+
+- The **structure** sets are matched by structure, and their coverage is a
+  result.
+- The **control** should be mostly absent from OmniPath Metabo (OP).
+- The **names** sets give metabolite names only. Their structures come from
+  RefMet, which is a resource of OP, so their coverage is not a result. They
+  are used for organism and tissue (step 08).
+
+## Records and distinct structures
+
+A record is one row of the source: a spectrum, a feature, or a
+structure-organism pair. A record that is not in the main result (for example
+a sample that is not human) stays in the table and is counted here.
+
+```{r overview}
+overview <- op_sql(con, "
+    SELECT dataset, count(*) AS records, count(*) FILTER (main) AS records_main,
+           count(name) AS with_name, count(database_id) AS with_database_id,
+           count(inchikey) AS with_inchikey, count(inchi) AS with_inchi, count(smiles) AS with_smiles,
+           count(DISTINCT s) AS structures_as_written
+    FROM (SELECT r.dataset, r.main, r.name, r.database_id, r.s, t.inchikey, t.inchi, t.smiles
+          FROM record r JOIN structure t USING (dataset, s))
+    GROUP BY dataset
+")
+stopifnot(setequal(overview$dataset, registry$dataset))
+overview
+```
+
+Rows that the reader left out because they state no structure or belong to
+another library:
+
+```{r left-out}
+left_out <- purrr::map(registry$dataset, \(id) {
+    reader <- jsonlite::read_json(file.path(settings$paths$build, id, "reader.json"))
+    stopifnot(reader$records == overview$records[overview$dataset == id])
+    if (length(reader$left_out)) {
+        tibble(dataset = id, reason = names(reader$left_out), rows = as.integer(unlist(reader$left_out)))
+    }
+}) |> purrr::list_rbind()
+left_out
+```
+
+## Which annotation is given
+
+```{r annotation-plot, fig.width = 8, fig.height = 4.5}
+annotation <- overview |>
+    tidyr::pivot_longer(starts_with("with_"), names_to = "annotation", values_to = "n", names_prefix = "with_") |>
+    mutate(annotation = factor(annotation, c("name", "database_id", "smiles", "inchi", "inchikey"),
+                               c("Name", "Database ID", "SMILES", "InChI", "InChIKey")),
+           share = n / records)
+annotation_plot <- ggplot(annotation, aes(annotation, dataset_factor(dataset, registry), fill = share)) +
+    geom_tile(colour = "white") +
+    geom_text(aes(label = scales::percent(share, 1), colour = share > 0.5), size = 3, show.legend = FALSE) +
+    scale_fill_gradient(low = "#f3f8f9", high = "#006384", labels = scales::percent, limits = c(0, 1)) +
+    scale_colour_manual(values = c("black", "white")) +
+    scale_x_discrete(position = "top") +
+    labs(x = NULL, y = NULL, fill = "Share of\nrecords", title = "Annotation given per record") +
+    theme_bw() + theme(panel.grid = element_blank())
+annotation_plot
+ggsave(file.path(settings$paths$figures, "dataset_annotation.png"), annotation_plot, width = 8, height = 4.5, dpi = 200)
+```
+
+## How detailed the InChIKeys are
+
+The first block holds the skeleton, the second stereochemistry and isotopes,
+the third protonation. A second block that starts with `UHFFFAOY` states
+neither stereochemistry nor isotopes.
+
+```{r key-blocks}
+key_detail <- op_sql(con, "
+    SELECT dataset, count(DISTINCT s) AS structures, detail
+    FROM (SELECT dataset, s,
+                 CASE WHEN inchikey IS NULL THEN 'no InChIKey'
+                      WHEN regexp_full_match(inchikey, '[A-Z]{14}') THEN 'first block only'
+                      WHEN NOT regexp_full_match(inchikey, '[A-Z]{14}-[A-Z]{10}-[A-Z]') THEN 'malformed'
+                      WHEN substr(inchikey, 16, 8) = 'UHFFFAOY' THEN 'all blocks, flat'
+                      ELSE 'all blocks, stereochemistry or isotopes' END AS detail
+          FROM structure)
+    GROUP BY dataset, detail ORDER BY dataset, structures DESC
+")
+stopifnot(all(summarise(key_detail, n = sum(structures), .by = dataset)$n ==
+              overview$structures_as_written[match(unique(key_detail$dataset), overview$dataset)]))
+key_detail
+```
+
+## Oddities
+
+Counted on the distinct structures as written, and left as they are. Charge
+and components are read from the InChI, given or computed.
+
+```{r oddities}
+oddities <- op_sql(con, "
+    SELECT dataset, count(*) AS structures,
+           count(*) FILTER (mixture) AS several_components,
+           count(*) FILTER (charged) AS charged_or_protonated,
+           count(*) FILTER (isotope) AS isotope_labelled
+    FROM structure GROUP BY dataset ORDER BY structures DESC
+") |> semi_join(filter(registry, set != "names"), by = "dataset")   # names give no InChI
+oddities
+```
+
+## Organisms, samples and tissues
+
+What the datasets say about where a compound was found, by number of distinct
+structures with a key. The words are the datasets' own.
+
+```{r context}
+stated_terms <- op_sql(con, "
+    SELECT dataset, field, term, count(DISTINCT inchikey) AS structures
+    FROM stated_context GROUP BY ALL ORDER BY dataset, field, structures DESC, term
+")
+stated_terms |>
+    summarise(terms = n(), most_common = paste0(head(term, 5), " (", scales::label_comma()(head(structures, 5)), ")",
+                                                collapse = ", "), .by = c(dataset, field))
+```
+
+## Results
+
+LOTUS names tens of thousands of organisms, so the table of terms keeps the 50
+most frequent per field.
+
+```{r write}
+overview <- registry |> select(dataset, title, set, version, license) |> right_join(overview, by = "dataset")
+list(dataset_overview = overview, dataset_left_out = left_out, dataset_key_detail = key_detail,
+     dataset_oddities = oddities,
+     dataset_terms = slice_max(stated_terms, structures, n = 50, by = c(dataset, field), with_ties = FALSE)) |>
+    purrr::iwalk(\(table, name) readr::write_tsv(table, file.path(settings$paths$derived, paste0(name, ".tsv"))))
+DBI::dbDisconnect(con)
+sessionInfo()
+```

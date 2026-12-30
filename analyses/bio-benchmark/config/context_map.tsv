@@ -1,0 +1,118 @@
+dataset	field	term	op_kind	op_identifier	op_label	fit
+massbankhuman	sample_type	Blood (serum)	biospecimen	UBERON:0000178	blood	OP has no separate plasma or serum
+massbankhuman	sample_type	Serum	biospecimen	UBERON:0000178	blood	OP has no separate plasma or serum
+massbankhuman	sample_type	serum	biospecimen	UBERON:0000178	blood	OP has no separate plasma or serum
+massbankhuman	sample_type	blood serum	biospecimen	UBERON:0000178	blood	OP has no separate plasma or serum
+massbankhuman	sample_type	Blood (plasma)	biospecimen	UBERON:0000178	blood	OP has no separate plasma or serum
+massbankhuman	sample_type	Plasma	biospecimen	UBERON:0000178	blood	OP has no separate plasma or serum
+massbankhuman	sample_type	blood plasma	biospecimen	UBERON:0000178	blood	OP has no separate plasma or serum
+massbankhuman	sample_type	Blood, Blood plasma, erythrocyte	biospecimen	UBERON:0000178	blood	OP has no separate plasma or serum
+massbankhuman	sample_type	Feces	biospecimen	UBERON:0001988	feces	same
+massbankhuman	sample_type	Semen	biospecimen	UBERON:0001968	semen	same
+massbankhuman	sample_type	Seminal plasma	biospecimen	UBERON:0001968	semen	part of it
+massbankhuman	sample_type	Placenta	tissue	UBERON:0001987	placenta	same
+massbankhuman	sample_type	Heart	tissue	UBERON:0000948	heart	same
+massbankhuman	organism	Homo sapiens	species_metabolite	CHEBI:77746	human metabolite	same
+bloodexposome	sample_type	blood	biospecimen	UBERON:0000178	blood	same
+motrpac	tissue	ADRNL	tissue	UBERON:0002369	adrenal gland	same
+motrpac	tissue	BAT	tissue	UBERON:0001013	adipose tissue	brown fat; part of it
+motrpac	tissue	WAT-SC	tissue	UBERON:0001013	adipose tissue	white fat; part of it
+motrpac	tissue	COLON	tissue	UBERON:0000160	intestine	part of it
+motrpac	tissue	SMLINT	tissue	UBERON:0000160	intestine	part of it
+motrpac	tissue	CORTEX	tissue	UBERON:0000955	brain	cerebral cortex; part of it
+motrpac	tissue	HIPPOC	tissue	UBERON:0000955	brain	part of it
+motrpac	tissue	HYPOTH	tissue	UBERON:0000955	brain	part of it
+motrpac	tissue	HEART	tissue	UBERON:0000948	heart	same
+motrpac	tissue	KIDNEY	tissue	UBERON:0002113	kidney	same
+motrpac	tissue	LIVER	tissue	UBERON:0002107	liver	same
+motrpac	tissue	LUNG	tissue	UBERON:0002048	lung	same
+motrpac	tissue	OVARY	tissue	UBERON:0000992	ovary	same
+motrpac	tissue	PLASMA	biospecimen	UBERON:0000178	blood	OP has no separate plasma
+motrpac	tissue	SKM-GN	tissue	UBERON:0001134	skeletal muscle tissue	gastrocnemius; part of it
+motrpac	tissue	SKM-VL	tissue	UBERON:0001134	skeletal muscle tissue	vastus lateralis; part of it
+motrpac	tissue	SPLEEN	tissue	UBERON:0002106	spleen	same
+motrpac	tissue	TESTES	tissue	UBERON:0000473	testis	same
+motrpac	organism	Rattus norvegicus	species_metabolite	CHEBI:86264	rat metabolite	same
+workbench	source	Blood	biospecimen	UBERON:0000178	blood	includes plasma and serum
+workbench	source	Feces	biospecimen	UBERON:0001988	feces	same
+workbench	source	Stool	biospecimen	UBERON:0001988	feces	same
+workbench	source	Urine	biospecimen	UBERON:0001088	urine	same
+workbench	source	Saliva	biospecimen	UBERON:0001836	saliva	same
+workbench	source	Cerebrospinal fluid	biospecimen	UBERON:0001359	cerebrospinal fluid	same
+workbench	source	Milk	biospecimen	UBERON:0001913	milk	same
+workbench	source	Breast milk	biospecimen	UBERON:0001913	milk	same
+workbench	source	Amniotic fluid	biospecimen	UBERON:0000173	amniotic fluid	same
+workbench	source	Semen	biospecimen	UBERON:0001968	semen	same
+workbench	source	Vitreous	biospecimen	UBERON:0001797	vitreous humor	same
+workbench	source	Tear	biospecimen	UBERON:0001827	secretion of lacrimal gland	same
+workbench	source	Lymph fluid	biospecimen	UBERON:0002391	lymph	same
+workbench	source	Liver	tissue	UBERON:0002107	liver	same
+workbench	source	Brain	tissue	UBERON:0000955	brain	same
+workbench	source	Brain tissue	tissue	UBERON:0000955	brain	same
+workbench	source	Kidney	tissue	UBERON:0002113	kidney	same
+workbench	source	Lung	tissue	UBERON:0002048	lung	same
+workbench	source	Heart	tissue	UBERON:0000948	heart	same
+workbench	source	Muscle	tissue	UBERON:0001134	skeletal muscle tissue	type of muscle not stated
+workbench	source	Adipose tissue	tissue	UBERON:0001013	adipose tissue	same
+workbench	source	Adipose Tissue	tissue	UBERON:0001013	adipose tissue	same
+workbench	source	Spleen	tissue	UBERON:0002106	spleen	same
+workbench	source	Intestine	tissue	UBERON:0000160	intestine	same
+workbench	source	Pancreas	tissue	UBERON:0001264	pancreas	same
+workbench	source	Placenta	tissue	UBERON:0001987	placenta	same
+workbench	source	Skin	tissue	UBERON:0001003	skin epidermis	nearest term
+workbench	source	Prostate	tissue	UBERON:0002367	prostate gland	same
+workbench	source	Bone marrow	tissue	UBERON:0002371	bone marrow	same
+workbench	source	Retina	tissue	UBERON:0000966	retina	same
+workbench	source	Testes	tissue	UBERON:0000473	testis	same
+workbench	source	Ovaries	tissue	UBERON:0000992	ovary	same
+workbench	source	Thyroid	tissue	UBERON:0002046	thyroid gland	same
+workbench	source	Adrenal gland	tissue	UBERON:0002369	adrenal gland	same
+workbench	source	Bladder	tissue	UBERON:0001255	urinary bladder	same
+workbench	source	Smooth muscle	tissue	UBERON:0001135	smooth muscle tissue	same
+workbench	source	Mesenteric lymph	biospecimen	UBERON:0002391	lymph	part of it
+workbench	source	Umbilical cord plasma	biospecimen	UBERON:0000178	blood	part of it
+workbench	source	White adipose	tissue	UBERON:0001013	adipose tissue	part of it
+workbench	source	Brown adipose	tissue	UBERON:0001013	adipose tissue	part of it
+workbench	source	Colon	tissue	UBERON:0000160	intestine	part of it
+workbench	source	Cecum	tissue	UBERON:0000160	intestine	part of it
+workbench	source	Colonic mucosa	tissue	UBERON:0000160	intestine	part of it
+workbench	source	Jejunum	tissue	UBERON:0000160	intestine	part of it
+workbench	source	Duodenum	tissue	UBERON:0000160	intestine	part of it
+workbench	source	Rectum	tissue	UBERON:0000160	intestine	part of it
+workbench	source	SI	tissue	UBERON:0000160	intestine	part of it
+workbench	source	Brain cortex	tissue	UBERON:0000955	brain	part of it
+workbench	source	Hippocampus	tissue	UBERON:0000955	brain	part of it
+workbench	source	Hypothalamus	tissue	UBERON:0000955	brain	part of it
+workbench	source	Vastus lateralis	tissue	UBERON:0001134	skeletal muscle tissue	part of it
+workbench	organism	Homo sapiens	species_metabolite	CHEBI:77746	human metabolite	same
+workbench	organism	Mus musculus	species_metabolite	CHEBI:75771	mouse metabolite	same
+workbench	organism	Rattus norvegicus	species_metabolite	CHEBI:86264	rat metabolite	same
+workbench	organism	Escherichia coli	species_metabolite	CHEBI:76971	Escherichia coli metabolite	same
+workbench	organism	Caenorhabditis elegans	species_metabolite	CHEBI:78804	Caenorhabditis elegans metabolite	same
+workbench	organism	Saccharomyces cerevisiae	species_metabolite	CHEBI:75772	Saccharomyces cerevisiae metabolite	same
+workbench	organism	Arabidopsis thaliana	species_metabolite	CHEBI:140602	Arabidopsis thaliana metabolite	same
+lotus	phylum	Streptophyta	species_metabolite	CHEBI:76924	plant metabolite	land plants and their closest algae
+lotus	phylum	Rhodophyta	species_metabolite	CHEBI:84735	algal metabolite	red algae
+lotus	phylum	Chlorophyta	species_metabolite	CHEBI:84735	algal metabolite	green algae
+lotus	phylum	Bacillariophyta	species_metabolite	CHEBI:84735	algal metabolite	diatoms
+lotus	kingdom	Fungi	species_metabolite	CHEBI:76946	fungal metabolite	same
+lotus	kingdom	Metazoa	species_metabolite	CHEBI:75767	animal metabolite	same
+lotus	domain	Bacteria	species_metabolite	CHEBI:76969	bacterial metabolite	same
+lotus	domain	Archaea	species_metabolite	CHEBI:78947	archaeal metabolite	same
+lotus	phylum	Nematoda	species_metabolite	CHEBI:78803	nematode metabolite	same
+lotus	class	Mammalia	species_metabolite	CHEBI:75768	mammalian metabolite	same
+lotus	class	Anthozoa	species_metabolite	CHEBI:76498	coral metabolite	corals and sea anemones; wider
+lotus	species	Homo sapiens	species_metabolite	CHEBI:77746	human metabolite	same
+lotus	species	Mus musculus	species_metabolite	CHEBI:75771	mouse metabolite	same
+lotus	species	Rattus norvegicus	species_metabolite	CHEBI:86264	rat metabolite	same
+lotus	species	Escherichia coli	species_metabolite	CHEBI:76971	Escherichia coli metabolite	same
+lotus	species	Saccharomyces cerevisiae	species_metabolite	CHEBI:75772	Saccharomyces cerevisiae metabolite	same
+lotus	species	Caenorhabditis elegans	species_metabolite	CHEBI:78804	Caenorhabditis elegans metabolite	same
+lotus	species	Arabidopsis thaliana	species_metabolite	CHEBI:140602	Arabidopsis thaliana metabolite	same
+lotus	species	Brassica napus	species_metabolite	CHEBI:140165	Brassica napus metabolite	same
+lotus	species	Camellia sinensis	species_metabolite	CHEBI:140160	Camellia sinensis metabolite	same
+lotus	species	Daphnia magna	species_metabolite	CHEBI:83056	Daphnia magna metabolite	same
+lotus	genus	Jacobaea	species_metabolite	CHEBI:139566	Jacobaea metabolite	same
+lotus	genus	Aspergillus	species_metabolite	CHEBI:76956	Aspergillus metabolite	same
+lotus	genus	Penicillium	species_metabolite	CHEBI:76964	Penicillium metabolite	same
+lotus	genus	Chaetomium	species_metabolite	CHEBI:76960	Chaetomium metabolite	same

@@ -1,0 +1,14 @@
+dataset	field	structures	comparable	terms	terms_mapped
+bloodexposome	sample_type	67150	67150	1	1
+lotus	class	205165	6697	145	2
+lotus	domain	225416	22513	3	2
+lotus	genus	224445	9527	8240	4
+lotus	kingdom	202764	54460	3	2
+lotus	phylum	223441	152925	42	5
+lotus	species	204918	4498	32492	10
+massbankhuman	organism	2571	2571	1	1
+massbankhuman	sample_type	2571	2421	18	13
+motrpac	organism	492	492	1	1
+motrpac	tissue	492	492	19	18
+workbench	organism	19980	18128	210	7
+workbench	source	19546	16219	246	51

@@ -1,0 +1,5 @@
+dataset	reason	rows
+massbankhuman	annotation level 5	182273
+massbankhuman	annotation level 4	77676
+bloodexposome	Workbench table, row not readable	0
+gnpssynthesis	library MONA_ML_Export	315224

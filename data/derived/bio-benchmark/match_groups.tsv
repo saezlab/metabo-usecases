@@ -1,0 +1,28 @@
+dataset	field	term	first_blocks	in_op	share
+bloodexposome	evidence	literature only	50368	32600	0.6472363405336722
+bloodexposome	evidence	Workbench blood studies	3226	3216	0.9969001859888407
+bloodexposome	evidence	PMC metabolomics papers	1681	1678	0.9982153480071386
+lotus	domain	Eukaryota	135402	49299	0.3640935879824522
+lotus	domain	Bacteria	17158	13868	0.8082527101060729
+lotus	domain	Archaea	70	56	0.8
+lotus	kingdom	Archaeplastida	98854	27520	0.27839035345054325
+lotus	kingdom	Fungi	25299	19904	0.786750464445235
+lotus	kingdom	Metazoa	14693	5612	0.38195058871571497
+massbankhuman	sample_type	Feces	1486	1240	0.8344549125168237
+massbankhuman	sample_type	Blood (serum)	975	815	0.8358974358974359
+massbankhuman	sample_type	Serum	595	526	0.8840336134453781
+massbankhuman	sample_type	Cell	429	390	0.9090909090909091
+massbankhuman	sample_type	Blood (plasma)	406	374	0.9211822660098522
+massbankhuman	sample_type	Plasma	395	359	0.9088607594936708
+massbankhuman	sample_type	Seminal plasma	258	246	0.9534883720930233
+massbankhuman	sample_type	Semen	205	194	0.9463414634146341
+massbankhuman	sample_type	blood serum	164	156	0.9512195121951219
+massbankhuman	sample_type	Placenta	156	146	0.9358974358974359
+massbankhuman	sample_type	Cultured cells	138	134	0.9710144927536232
+massbankhuman	sample_type	Medium	80	74	0.925
+massbankhuman	sample_type	nasal mucosa	58	48	0.8275862068965517
+massbankhuman	sample_type	Blood, Blood plasma, erythrocyte	57	54	0.9473684210526315
+massbankhuman	sample_type	Heart	53	51	0.9622641509433962
+massbankhuman	sample_type	serum	21	20	0.9523809523809523
+massbankhuman	sample_type	blood plasma	16	16	1
+massbankhuman	sample_type	Gingiva	13	12	0.9230769230769231

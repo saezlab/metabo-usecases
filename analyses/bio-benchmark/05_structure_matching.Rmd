@@ -1,0 +1,218 @@
+---
+title: "Bio-benchmark 05: matching the structures"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+Which structures of the published datasets does OmniPath Metabo (OP) hold, and
+in how much detail do the two agree?
+
+A structure is looked up by its first InChIKey block (the skeleton), then by
+the first two (stereochemistry and isotopes), then by the full key. If only
+the skeleton agrees, the reason matters: a dataset that gives no
+stereochemistry cannot match a stereo-specific entity, and that is no gap in
+OP.
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(ggplot2)
+library(omnipath.client)
+
+source(here::here("analyses", "bio-benchmark", "R", "release.R"))
+source(here::here("analyses", "bio-benchmark", "R", "datasets.R"))
+settings <- analysis_settings()
+registry <- dataset_registry(settings)
+con <- open_release(settings)
+create_dataset_views(con, settings, registry$dataset)
+```
+
+## The two sides
+
+The dataset side is one row per key of the main records. The OP side is every
+key of a chemical entity, with what its InChI states. Entities without an
+InChI are read from the second block instead.
+
+```{r sides}
+invisible(DBI::dbExecute(con, "
+    CREATE TEMP TABLE dataset_key AS
+    SELECT dataset, key, left(key, 14) AS block1, left(key, 25) AS block12,
+           bool_or(coalesce(stereo, false)) AS stereo, bool_or(coalesce(isotope, false)) AS isotope
+    FROM (SELECT DISTINCT dataset, s FROM record WHERE main) JOIN structure USING (dataset, s)
+    WHERE key IS NOT NULL GROUP BY ALL
+"))
+invisible(DBI::dbExecute(con, "
+    CREATE TEMP TABLE op_key AS
+    WITH wanted AS (SELECT DISTINCT block1 FROM dataset_key),
+    k AS (
+        SELECT entity_n, id AS key, left(id, 14) AS block1, left(id, 25) AS block12
+        FROM entity_identifier JOIN entity USING (entity_n)
+        WHERE ns = 'inchikey' AND entity_type = 'chemical_entity' AND left(id, 14) IN (SELECT block1 FROM wanted)
+    ),
+    i AS (
+        SELECT entity_n, min(id) AS inchi FROM entity_identifier
+        WHERE ns = 'inchi' AND entity_n IN (SELECT entity_n FROM k) GROUP BY entity_n
+    )
+    SELECT DISTINCT k.*,
+           coalesce(contains(inchi, '/i'), false) AS isotope,
+           -- layers /t and /b before the isotope layer state stereochemistry
+           coalesce(regexp_matches(split_part(inchi, '/i', 1), '/[tb]'),
+                    substr(key, 16, 8) <> 'UHFFFAOY') AS stereo
+    FROM k LEFT JOIN i USING (entity_n)
+"))
+op_sql(con, "
+    SELECT count(*) AS op_keys, count(DISTINCT entity_n) AS op_entities, count(DISTINCT block1) AS first_blocks,
+           count(*) FILTER (stereo) AS with_stereo, count(*) FILTER (isotope) AS isotope_labelled
+    FROM op_key
+")
+```
+
+## The outcome of each structure
+
+```{r match}
+outcomes <- c("Exact", "Same stereochemistry", "Skeleton: dataset is flat", "Skeleton: OP is flat",
+              "Skeleton: other stereochemistry", "Skeleton: isotopes differ", "Not in OP")
+invisible(DBI::dbExecute(con, "
+    CREATE TEMP TABLE match AS
+    WITH skeleton AS (
+        SELECT block1, count(DISTINCT entity_n) AS op_entities, bool_or(stereo) AS op_has_stereo,
+               bool_or(NOT stereo) AS op_has_flat
+        FROM op_key GROUP BY block1
+    ),
+    second AS (SELECT DISTINCT block12 FROM op_key),
+    exact AS (SELECT DISTINCT key FROM op_key)
+    SELECT d.*, coalesce(o.op_entities, 0) AS op_entities,
+           coalesce(o.op_has_stereo, false) AS op_has_stereo, coalesce(o.op_has_flat, false) AS op_has_flat,
+           CASE WHEN o.block1 IS NULL THEN 'Not in OP'
+                WHEN e.key IS NOT NULL THEN 'Exact'
+                WHEN s.block12 IS NOT NULL THEN 'Same stereochemistry'
+                WHEN NOT d.stereo AND o.op_has_stereo THEN 'Skeleton: dataset is flat'
+                WHEN d.stereo AND NOT o.op_has_stereo THEN 'Skeleton: OP is flat'
+                WHEN d.stereo THEN 'Skeleton: other stereochemistry'
+                ELSE 'Skeleton: isotopes differ' END AS outcome
+    FROM dataset_key d
+    LEFT JOIN skeleton o USING (block1) LEFT JOIN second s USING (block12) LEFT JOIN exact e USING (key)
+"))
+key_levels <- op_sql(con, "
+    SELECT dataset, 'structure' AS unit, outcome, count(*) AS n FROM match GROUP BY ALL
+")
+```
+
+"Other stereochemistry" includes partly defined stereochemistry: a structure
+with one of two centres given has another key than the complete one.
+
+For the first block, the main counting unit, a skeleton takes the best outcome
+of its structures.
+
+```{r first-block}
+DBI::dbWriteTable(con, "outcome_rank", tibble(outcome = outcomes, rank = seq_along(outcomes)), temporary = TRUE)
+block_levels <- op_sql(con, "
+    WITH best AS (SELECT dataset, block1, min(rank) AS rank FROM match JOIN outcome_rank USING (outcome) GROUP BY ALL)
+    SELECT dataset, 'first block' AS unit, outcome, count(*) AS n FROM best JOIN outcome_rank USING (rank) GROUP BY ALL
+")
+match_levels <- bind_rows(block_levels, key_levels) |>
+    mutate(total = sum(n), share = n / total, .by = c(dataset, unit)) |>
+    left_join(select(registry, dataset, set), by = "dataset") |>
+    arrange(unit, match(dataset, registry$dataset), match(outcome, outcomes))
+```
+
+```{r coverage}
+coverage <- match_levels |>
+    summarise(total = first(total),
+              in_op = sum(n[outcome != "Not in OP"]),
+              same_stereochemistry = sum(n[outcome %in% c("Exact", "Same stereochemistry")]),
+              exact = sum(n[outcome == "Exact"]), .by = c(dataset, set, unit)) |>
+    mutate(share_in_op = in_op / total, share_same_stereochemistry = same_stereochemistry / total,
+           share_exact = exact / total)
+filter(coverage, set != "names")
+```
+
+```{r level-plot, fig.width = 9, fig.height = 5.5}
+level_plot <- match_levels |>
+    filter(set != "names") |>
+    mutate(outcome = factor(outcome, rev(outcomes)),
+           unit = factor(unit, c("first block", "structure"), c("First blocks (skeletons)", "Structures (full InChIKeys)"))) |>
+    ggplot(aes(share, dataset_factor(dataset, registry), fill = outcome)) +
+    geom_col(width = 0.7) +
+    geom_text(data = \(d) summarise(d, total = first(total), .by = c(dataset, unit)), inherit.aes = FALSE,
+              aes(1.01, dataset_factor(dataset, registry), label = scales::label_comma()(total)), hjust = 0, size = 3) +
+    facet_wrap(~unit, ncol = 1) +
+    scale_x_continuous(labels = scales::percent, breaks = seq(0, 1, 0.25), expand = expansion(c(0, 0.12))) +
+    scale_fill_manual(values = setNames(c("#006384", "#4a9ab5", "#5b8c5a", "#e0a458", "#c8553d", "#8d6a9f", "#d9d9d9"), outcomes),
+                      breaks = outcomes) +
+    labs(x = "Share of the dataset", y = NULL, fill = NULL, title = "Structures of published datasets in OmniPath Metabo") +
+    theme_bw()
+level_plot
+ggsave(file.path(settings$paths$figures, "match_levels.png"), level_plot, width = 9, height = 5.5, dpi = 200)
+```
+
+The names sets are matched as well, because step 08 needs it. Their structures
+come from RefMet, which is in OP, so these numbers say nothing about coverage.
+
+```{r names}
+filter(coverage, set == "names")
+```
+
+## Within a dataset
+
+Two datasets name groups that explain part of the result: how a compound got
+into the Blood Exposome, and the sample type in MassBank Human.
+
+```{r groups}
+match_groups <- op_sql(con, "
+    SELECT m.dataset, field, term, count(DISTINCT m.block1) AS first_blocks,
+           count(DISTINCT m.block1) FILTER (m.outcome <> 'Not in OP') AS in_op
+    FROM match m JOIN stated_context c ON c.dataset = m.dataset AND c.inchikey = m.key
+    WHERE (m.dataset = 'bloodexposome' AND field = 'evidence')
+       OR (m.dataset = 'massbankhuman' AND field = 'sample_type')
+       OR (m.dataset = 'lotus' AND field IN ('domain', 'kingdom'))
+    GROUP BY ALL
+") |>
+    mutate(share = in_op / first_blocks) |> arrange(dataset, field, desc(first_blocks))
+match_groups
+```
+
+## Checks
+
+Groups add up, the first blocks agree with an independent count on another
+column of the release, and the control stays low.
+
+```{r checks}
+independent <- op_sql(con, "
+    SELECT dataset, count(*) AS in_op FROM (SELECT DISTINCT dataset, block1 FROM dataset_key) d
+    WHERE EXISTS (SELECT 1 FROM entity e WHERE e.group_connectivity = d.block1 AND e.entity_type = 'chemical_entity')
+    GROUP BY dataset
+")
+by_block <- filter(coverage, unit == "first block")
+stopifnot(
+    all.equal(by_block$in_op[match(independent$dataset, by_block$dataset)], independent$in_op),
+    all(abs(summarise(match_levels, s = sum(share), .by = c(dataset, unit))$s - 1) < 1e-9),
+    max(by_block$share_in_op[by_block$set == "control"]) < 0.1
+)
+# Matched and missed structures to read by hand (compound level, output/ only).
+for_review <- op_sql(con, "
+    WITH ranked AS (
+        SELECT m.dataset, m.outcome <> 'Not in OP' AS in_op, m.key, m.outcome, m.op_entities,
+               row_number() OVER (PARTITION BY m.dataset, m.outcome <> 'Not in OP' ORDER BY md5(m.key)) AS i
+        FROM match m
+    )
+    SELECT r.* EXCLUDE (i), any_value(t.smiles) AS smiles, any_value(rec.name) AS name
+    FROM ranked r JOIN structure t ON t.dataset = r.dataset AND t.key = r.key
+    JOIN record rec ON rec.dataset = t.dataset AND rec.s = t.s
+    WHERE i <= 20 GROUP BY ALL ORDER BY dataset, in_op DESC, key
+")
+readr::write_tsv(for_review, file.path(settings$paths$analysis, "output", "05_for_review.tsv"))
+```
+
+## Results
+
+The outcome of every structure goes to `build/` for steps 06 and 08.
+
+```{r write}
+invisible(DBI::dbExecute(con, sprintf("COPY match TO '%s' (FORMAT parquet)", file.path(settings$paths$build, "match.parquet"))))
+list(match_levels = match_levels, match_coverage = coverage, match_groups = match_groups) |>
+    purrr::iwalk(\(table, name) readr::write_tsv(table, file.path(settings$paths$derived, paste0(name, ".tsv"))))
+DBI::dbDisconnect(con)
+sessionInfo()
+```

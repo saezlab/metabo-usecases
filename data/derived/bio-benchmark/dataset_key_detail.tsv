@@ -1,0 +1,13 @@
+dataset	structures	detail
+bloodexposome	34219	all blocks, flat
+bloodexposome	33010	all blocks, stereochemistry or isotopes
+gnpssynthesis	82998	all blocks, flat
+gnpssynthesis	43	all blocks, stereochemistry or isotopes
+lotus	172712	all blocks, stereochemistry or isotopes
+lotus	54590	all blocks, flat
+massbankhuman	2615	no InChIKey
+massspecgym	31612	first block only
+motrpac	2489	no InChIKey
+msnlib	39515	all blocks, flat
+msnlib	9079	all blocks, stereochemistry or isotopes
+workbench	70460	no InChIKey

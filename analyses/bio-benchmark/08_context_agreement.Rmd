@@ -1,0 +1,267 @@
+---
+title: "Bio-benchmark 08: does the context agree?"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+Some datasets state where a compound was found: an organism, a tissue, a
+biofluid. Does OmniPath Metabo (OP) say the same about it?
+
+A missing link in OP means "not recorded", not "wrong". And a common
+metabolite is linked to many places, so some agreement arises by chance. Each
+share is therefore read against a **baseline**: how often OP gives the same
+term to the dataset's compounds that were *not* reported there.
+
+The unit is the matched first block, with the links of any stereoisomer.
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(ggplot2)
+library(omnipath.client)
+
+source(here::here("analyses", "bio-benchmark", "R", "release.R"))
+source(here::here("analyses", "bio-benchmark", "R", "datasets.R"))
+settings <- analysis_settings()
+registry <- dataset_registry(settings)
+con <- open_release(settings)
+create_dataset_views(con, settings, registry$dataset)
+match_file <- file.path(settings$paths$build, "match.parquet")
+if (!file.exists(match_file)) stop("Run step 05 first")
+invisible(DBI::dbExecute(con, sprintf("CREATE TEMP VIEW match AS SELECT * FROM read_parquet('%s')", match_file)))
+create_partner_table(con, settings)
+create_link_table(con)
+```
+
+## The mapping
+
+`config/context_map.tsv` was written by hand and connects a dataset's term to
+the OP term. `fit` says if the two mean the same or how they differ. A term
+without a counterpart in OP is not in the map.
+
+```{r map}
+context_map <- readr::read_tsv(file.path(settings$paths$analysis, "config", "context_map.tsv"), show_col_types = FALSE)
+stopifnot(!anyDuplicated(context_map[c("dataset", "field", "term")]))
+DBI::dbWriteTable(con, "context_map", context_map, temporary = TRUE)
+# Every OP term of the map has to exist with that kind and label.
+known_terms <- op_sql(con, "
+    SELECT DISTINCT kind AS op_kind, p.identifier AS op_identifier, p.label AS op_label
+    FROM link l JOIN partner p ON p.entity_n = l.partner_n
+    WHERE l.entity_type = 'chemical_entity' AND kind IN ('biospecimen', 'tissue', 'species_metabolite')
+")
+unknown <- anti_join(context_map, known_terms, by = c("op_kind", "op_identifier", "op_label"))
+if (nrow(unknown)) stop("Terms of the map that OP does not use: ", paste(unique(unknown$op_label), collapse = ", "))
+unused <- op_sql(con, "SELECT dataset, field, term FROM context_map ANTI JOIN stated_context USING (dataset, field, term)")
+stopifnot(nrow(unused) == 0)
+context_map
+```
+
+How much of what the datasets state can be compared at all? The table lists
+the most frequent terms that have no counterpart. For LOTUS, only the ranks in
+the map are used, so its share is given per rank.
+
+```{r mapped}
+mapped <- op_sql(con, "
+    SELECT c.dataset, c.field, count(DISTINCT c.inchikey) AS structures,
+           count(DISTINCT c.inchikey) FILTER (m.term IS NOT NULL) AS comparable,
+           count(DISTINCT c.term) AS terms, count(DISTINCT c.term) FILTER (m.term IS NOT NULL) AS terms_mapped
+    FROM stated_context c LEFT JOIN context_map m USING (dataset, field, term)
+    WHERE (c.dataset, c.field) IN (SELECT DISTINCT dataset, field FROM context_map)
+    GROUP BY ALL ORDER BY 1, 2
+")
+mapped
+op_sql(con, "
+    SELECT dataset, field, term, count(DISTINCT inchikey) AS structures
+    FROM stated_context ANTI JOIN context_map USING (dataset, field, term)
+    WHERE (dataset, field) IN (SELECT DISTINCT dataset, field FROM context_map) AND dataset <> 'lotus'
+    GROUP BY dataset, field, term
+") |>
+    slice_max(structures, n = 12, by = c(dataset, field), with_ties = FALSE)
+```
+
+## What OP says about each matched compound
+
+A narrower OP term counts as agreement: "Aspergillus metabolite" agrees with a
+compound from a fungus. A broader one ("fungal metabolite" for *Aspergillus*)
+is its own group. The hierarchy is OP's ontology. Roles that name no organism
+(mycotoxin, phytotoxin) are not used, so agreement for fungi and plants is
+understated a little.
+
+```{r op-side}
+invisible(DBI::dbExecute(con, "
+    CREATE TEMP TABLE op_context AS
+    SELECT DISTINCT e.group_connectivity AS block1, l.kind, l.partner_n, p.identifier
+    FROM link l JOIN entity e ON e.entity_n = l.entity_n JOIN partner p ON p.entity_n = l.partner_n
+    WHERE l.entity_type = 'chemical_entity' AND l.kind IN ('biospecimen', 'tissue', 'species_metabolite')
+      AND e.group_connectivity IN (SELECT block1 FROM match)
+"))
+# narrower.below is target itself or any term under it.
+invisible(DBI::dbExecute(con, "
+    CREATE TEMP TABLE narrower AS
+    WITH RECURSIVE term AS (SELECT DISTINCT e.entity_key, c.identifier FROM op_context c JOIN entity e ON e.entity_n = c.partner_n),
+    walk(target_key, below_key) AS (
+        SELECT entity_key, entity_key FROM term
+        UNION
+        SELECT w.target_key, o.child_key FROM walk w JOIN ontology_edge o ON o.parent_key = w.below_key
+        WHERE o.predicate IN ('subclass_of', 'part_of')
+    )
+    SELECT t.identifier AS target, b.identifier AS below
+    FROM walk w JOIN term t ON t.entity_key = w.target_key JOIN term b ON b.entity_key = w.below_key
+"))
+op_sql(con, "SELECT target, count(*) - 1 AS narrower_terms FROM narrower GROUP BY target HAVING count(*) > 1 ORDER BY 2 DESC")
+```
+
+```{r compare}
+# One row per dataset, target term and matched compound of that dataset that
+# states anything comparable of the same kind; `stated` marks the compounds
+# reported there, the others are the baseline.
+invisible(DBI::dbExecute(con, "
+    CREATE TEMP TABLE comparison AS
+    WITH stated AS (
+        SELECT DISTINCT c.dataset, m.block1, t.op_kind, t.op_identifier AS target
+        FROM stated_context c JOIN context_map t USING (dataset, field, term)
+        JOIN match m ON m.dataset = c.dataset AND m.key = c.inchikey
+        WHERE m.outcome <> 'Not in OP'
+    ),
+    universe AS (SELECT DISTINCT dataset, op_kind, block1 FROM stated),
+    target AS (SELECT DISTINCT dataset, op_kind, target FROM stated),
+    pair AS (
+        SELECT u.dataset, u.op_kind, t.target, u.block1, s.block1 IS NOT NULL AS stated
+        FROM universe u JOIN target t USING (dataset, op_kind)
+        LEFT JOIN stated s USING (dataset, op_kind, target, block1)
+    ),
+    same AS (SELECT DISTINCT n.target, c.block1 FROM narrower n JOIN op_context c ON c.identifier = n.below),
+    broader AS (SELECT DISTINCT n.below AS target, c.block1 FROM narrower n JOIN op_context c ON c.identifier = n.target
+                WHERE n.target <> n.below),
+    has AS (SELECT kind, block1, bool_and(identifier = 'All Tissues') AS all_tissues_only FROM op_context GROUP BY ALL)
+    SELECT p.*,
+           CASE WHEN s.block1 IS NOT NULL THEN 'same term'
+                WHEN b.block1 IS NOT NULL THEN 'broader term'
+                WHEN h.all_tissues_only THEN 'all tissues'
+                WHEN h.block1 IS NOT NULL THEN 'other terms only'
+                ELSE 'nothing of this kind' END AS op_says
+    FROM pair p
+    LEFT JOIN same s USING (target, block1) LEFT JOIN broader b USING (target, block1)
+    LEFT JOIN has h ON h.kind = p.op_kind AND h.block1 = p.block1
+"))
+says <- c("same term", "broader term", "all tissues", "other terms only", "nothing of this kind")
+context_groups <- op_sql(con, "
+    SELECT dataset, op_kind, target AS op_identifier, stated, op_says, count(*) AS compounds FROM comparison GROUP BY ALL
+") |>
+    left_join(distinct(context_map, op_identifier, op_label), by = "op_identifier") |>
+    mutate(total = sum(compounds), share = compounds / total, .by = c(dataset, op_identifier, stated)) |>
+    arrange(match(dataset, registry$dataset), op_kind, op_label, desc(stated), match(op_says, says))
+context_agreement <- context_groups |>
+    summarise(same = sum(compounds[op_says == "same term"]),
+              nothing = sum(compounds[op_says == "nothing of this kind"]), compounds = first(total), .by = c(dataset, op_kind, op_identifier, op_label, stated)) |>
+    mutate(share_same = same / compounds, share_nothing = nothing / compounds) |>
+    tidyr::pivot_wider(id_cols = c(dataset, op_kind, op_identifier, op_label), names_from = stated,
+                       values_from = c(compounds, same, share_same, share_nothing),
+                       names_glue = "{.value}_{ifelse(stated, 'reported', 'baseline')}") |>
+    arrange(match(dataset, registry$dataset), op_kind, desc(compounds_reported))
+context_agreement
+```
+
+```{r agreement-plot, fig.width = 9, fig.height = 13}
+kind_titles <- c(species_metabolite = "Organism", biospecimen = "Biofluid", tissue = "Tissue")
+smallest <- 20   # shares of fewer compounds are in the table, not in the plot
+agreement_plot <- context_agreement |>
+    filter(compounds_reported >= smallest) |>
+    mutate(panel = paste0(sub(" ", "\n", registry$title[match(dataset, registry$dataset)]), "\n", tolower(kind_titles[op_kind])),
+           panel = factor(panel, unique(panel)),
+           # unique per panel, so that each panel has its own order
+           label = reorder(paste(op_label, panel, sep = "___"), share_same_reported)) |>
+    ggplot(aes(y = label)) +
+    geom_segment(aes(x = share_same_baseline, xend = share_same_reported, yend = label), colour = "grey70", na.rm = TRUE) +
+    geom_point(aes(share_same_baseline, colour = "Not reported there (baseline)"), size = 2, na.rm = TRUE) +
+    geom_point(aes(share_same_reported, colour = "Reported there"), size = 2.5) +
+    geom_text(aes(x = 1.03, label = scales::label_comma()(compounds_reported)), hjust = 0, size = 2.6, colour = "grey30") +
+    facet_grid(panel ~ ., scales = "free_y", space = "free_y", switch = "y") +
+    scale_y_discrete(labels = \(x) sub("___.*$", "", x)) +
+    scale_x_continuous(labels = scales::percent, limits = c(0, 1.12), breaks = seq(0, 1, 0.25)) +
+    scale_colour_manual(values = c("Reported there" = "#006384", "Not reported there (baseline)" = "#e0a458")) +
+    labs(x = "Matched compounds for which OP gives the same term", y = NULL, colour = NULL,
+         title = "Organism, biofluid and tissue: OP against the datasets",
+         caption = "Right: compounds reported there.") +
+    theme_bw() + theme(legend.position = "top", strip.text.y.left = element_text(angle = 0, size = 7),
+                       strip.placement = "outside", strip.clip = "off", plot.title.position = "plot")
+agreement_plot
+ggsave(file.path(settings$paths$figures, "context_agreement.png"), agreement_plot, width = 9, height = 13, dpi = 200)
+```
+
+The Blood Exposome has no baseline, because all of it is blood. Its own evidence
+groups show the contrast instead: compounds that metabolomics studies detected
+in blood against compounds known from the literature only.
+
+```{r blood-evidence}
+blood_evidence <- op_sql(con, "
+    SELECT c.term AS evidence, count(DISTINCT p.block1) AS compounds,
+           count(DISTINCT p.block1) FILTER (p.op_says = 'same term') AS same
+    FROM comparison p JOIN match m ON m.dataset = p.dataset AND m.block1 = p.block1
+    JOIN stated_context c ON c.dataset = m.dataset AND c.inchikey = m.key AND c.field = 'evidence'
+    WHERE p.dataset = 'bloodexposome' GROUP BY ALL
+") |> mutate(share_same = same / compounds) |> arrange(desc(share_same))
+blood_evidence
+```
+
+## Food plants and animals
+
+LOTUS names the organism and OP the food (FooDB), and both give an NCBI taxon.
+For every taxon that is a FooDB food, how often does OP link the compound that
+LOTUS reports to that food?
+
+This is partly circular: LOTUS gathered FooDB and Phenol-Explorer among its
+sources, and the published file does not say which statement came from there.
+
+```{r food}
+food_agreement <- op_sql(con, "
+    WITH food AS (
+        SELECT entity_n, regexp_extract(taxon, '[0-9]+$') AS taxon FROM entity
+        WHERE entity_type = 'food' AND coalesce(taxon, '') <> ''
+    ),
+    op AS (
+        SELECT DISTINCT e.group_connectivity AS block1, f.taxon FROM link l
+        JOIN food f ON f.entity_n = l.partner_n JOIN entity e ON e.entity_n = l.entity_n
+        WHERE l.entity_type = 'chemical_entity' AND l.kind = 'food'
+    ),
+    lotus AS (SELECT DISTINCT m.block1, regexp_extract(c.term, '^[0-9]+') AS taxon
+              FROM stated_context c JOIN match m ON m.dataset = c.dataset AND m.key = c.inchikey
+              WHERE c.dataset = 'lotus' AND c.field = 'ncbi_taxon' AND m.outcome <> 'Not in OP'),
+    everything AS (SELECT count(DISTINCT block1) AS n FROM match WHERE dataset = 'lotus' AND outcome <> 'Not in OP'),
+    reported AS (SELECT taxon, count(*) AS reported, count(o.block1) AS same
+                 FROM lotus LEFT JOIN op o USING (block1, taxon)
+                 WHERE taxon IN (SELECT taxon FROM op) GROUP BY taxon),
+    listed AS (SELECT taxon, count(*) AS listed FROM op
+               WHERE block1 IN (SELECT block1 FROM match WHERE dataset = 'lotus') GROUP BY taxon)
+    SELECT taxon, reported, same, listed - same AS baseline_same, n - reported AS baseline
+    FROM reported JOIN listed USING (taxon) CROSS JOIN everything ORDER BY reported DESC, taxon
+")
+food_summary <- food_agreement |>
+    summarise(foods = n(), pairs = sum(reported), pairs_same = sum(same), share_same = pairs_same / pairs,
+              # the same foods with the same weights, for compounds not reported there
+              share_baseline = weighted.mean(baseline_same / baseline, reported))
+food_summary
+```
+
+## Checks
+
+```{r checks}
+stopifnot(
+    all(abs(summarise(context_groups, s = sum(share), .by = c(dataset, op_identifier, stated))$s - 1) < 1e-9),
+    all(food_agreement$same <= food_agreement$reported),
+    # every matched human structure of MassBank Human is in the comparison
+    filter(context_agreement, dataset == "massbankhuman", op_label == "human metabolite")$compounds_reported ==
+        op_sql(con, "SELECT count(DISTINCT block1) AS n FROM match WHERE dataset = 'massbankhuman' AND outcome <> 'Not in OP'")$n
+)
+```
+
+## Results
+
+```{r write}
+list(context_agreement = context_agreement, context_groups = context_groups, context_mapped = mapped,
+     context_blood_evidence = blood_evidence, context_food = food_agreement, context_food_summary = food_summary) |>
+    purrr::iwalk(\(table, name) readr::write_tsv(table, file.path(settings$paths$derived, paste0(name, ".tsv"))))
+DBI::dbDisconnect(con)
+sessionInfo()
+```

@@ -1,0 +1,140 @@
+# The published datasets of the benchmark.
+#
+# files:   relative to data/raw/bio-benchmark/<dataset>/. `url` is used by
+#          `prepare_datasets.py fetch`; without it the README of the raw data
+#          says how to get the files. `sha256` or `md5` is checked every run.
+# set:     structure (coverage is a result), control (should be mostly absent)
+#          or names (structures come from RefMet, so coverage is NOT a result).
+# main:    which records count for the main result.
+
+massbankhuman:
+  title: MassBank Human
+  set: structure
+  tests: Human metabolites measured in samples
+  source: https://github.com/Shin-MassBank/MassBank-Human (mzTab-M files)
+  version: commit 34f740e, fetched 2026-11-14
+  license: CC BY-NC-SA 4.0
+  main: human samples, annotation level 2 or 3
+  files:
+    - glob: "HSA*/*.mztab"
+      count: 76
+      sha256_of_list: 3c26ce9823eaa67a76238f49fe244261b2d47015dd23c382e9bc8c6991b44eb8
+
+lotus:
+  title: LOTUS
+  set: structure
+  tests: Natural products and their organisms
+  source: https://zenodo.org/records/19360665
+  version: "2026-04-13"
+  license: CC BY 4.0
+  main: all records
+  files:
+    - name: 260413_frozen_metadata.csv.gz
+      url: https://zenodo.org/records/19360665/files/260413_frozen_metadata.csv.gz?download=1
+      md5: b17048b3b77daae9ab1e480b6591aabd
+
+bloodexposome:
+  title: Blood Exposome
+  set: structure
+  tests: Blood, drugs, environmental chemicals
+  source: https://zenodo.org/records/8146024
+  version: version 2 (2023-07-12)
+  license: CC BY 4.0
+  main: all records
+  files:
+    - name: blood_exposome_chemicals_july_2023.csv
+      url: https://zenodo.org/records/8146024/files/blood_exposome_chemicals_july_2023.csv?download=1
+      md5: b839b91cd6481dd775987d88e309c16f
+    - name: metabolomics_wb_blood_july_2023.csv
+      url: https://zenodo.org/records/8146024/files/metabolomics_wb_blood_july_2023.csv?download=1
+      md5: e1c38c5b52b2985e817198262053b162
+    - name: pmc_metabolomics_july_2023.csv
+      url: https://zenodo.org/records/8146024/files/pmc_metabolomics_july_2023.csv?download=1
+      md5: e110010ba098922bba2ab5567ff1b158
+
+msnlib:
+  title: MSnLib
+  set: structure
+  tests: Bioactive compounds
+  source: https://zenodo.org/records/23494858
+  version: v4 (2026-10-20), MS2 spectra derived from MSnLib v8
+  license: CC BY 4.0
+  main: all records
+  files:
+    - name: msnlib_ms2.parquet
+      url: https://zenodo.org/records/23494858/files/msnlib_ms2.parquet?download=1
+      md5: 58a9aa63d2ef395ca8fb9745cf3a43e3
+
+massspecgym:
+  title: MassSpecGym
+  set: structure
+  tests: Benchmark for identifying compounds from spectra
+  source: https://huggingface.co/datasets/roman-bushuiev/MassSpecGym
+  version: MassSpecGym.tsv, fetched 2026-11-14
+  license: MIT
+  main: all records
+  files:
+    - name: MassSpecGym.tsv
+      url: https://huggingface.co/datasets/roman-bushuiev/MassSpecGym/resolve/main/data/MassSpecGym.tsv
+      sha256: 0c9cc50450def3f0d4fe2dc09dea1105fc15e635db8c6656bc3e3be37a3bcd95
+
+gnpssynthesis:
+  title: GNPS Synthesis
+  set: control
+  tests: "Control: products of multiplexed synthesis"
+  source: https://external.gnps2.org/processed_gnps_library/
+  version: filtered partitions 1-4, modified 2026-07-12 to 2026-07-25
+  license: not stated
+  main: MULTIPLEX partitions (the files also hold a MoNA export)
+  files:
+    - name: MULTIPLEX-SYNTHESIS-LIBRARY-FILTERED-PARTITION-1.csv
+      url: https://external.gnps2.org/processed_gnps_library/MULTIPLEX-SYNTHESIS-LIBRARY-FILTERED-PARTITION-1.csv
+      sha256: 036c0af4c1529396530e84ef7f9670388ed7a557c72e53769a8fe6963523634a
+    - name: MULTIPLEX-SYNTHESIS-LIBRARY-FILTERED-PARTITION-2.csv
+      url: https://external.gnps2.org/processed_gnps_library/MULTIPLEX-SYNTHESIS-LIBRARY-FILTERED-PARTITION-2.csv
+      sha256: 5870a88bbbe18258a2ba8b742f2fc2c730e906ed29b79a8549d9b1a1aeb7cfce
+    - name: MULTIPLEX-SYNTHESIS-LIBRARY-FILTERED-PARTITION-3.csv
+      url: https://external.gnps2.org/processed_gnps_library/MULTIPLEX-SYNTHESIS-LIBRARY-FILTERED-PARTITION-3.csv
+      sha256: 7316961023ecb4803da79eba8a32dfee23a32fa23963f31f4cc673d266b4b3aa
+    - name: MULTIPLEX-SYNTHESIS-LIBRARY-FILTERED-PARTITION-4.csv
+      url: https://external.gnps2.org/processed_gnps_library/MULTIPLEX-SYNTHESIS-LIBRARY-FILTERED-PARTITION-4.csv
+      sha256: f1171c7ed4b1dd6dc154b60b2d0442c573ecc06a1cdfef5ec9cad3340cffc1d3
+
+workbench:
+  title: Metabolomics Workbench
+  set: names
+  tests: Organism, tissue and biofluid of measured metabolites
+  source: https://www.metabolomicsworkbench.org (REST service)
+  version: 3,612 studies with named metabolites, fetched 2026-11-14 to 2026-11-17
+  license: per study
+  main: all studies
+  files:
+    - glob: "studies/*_metabolites.json"
+      count: 3612
+    - name: lists/species.json
+    - name: lists/source.json
+
+motrpac:
+  title: MoTrPAC
+  set: names
+  tests: Tissue (rat)
+  source: https://github.com/MoTrPAC/MotrpacRatTraining6moData
+  version: METAB_FEATURE_ID_MAP.rda, commit 0cf44b0
+  license: CC BY 4.0
+  main: all features except labelled internal standards
+  files:
+    - name: METAB_FEATURE_ID_MAP.rda
+      url: https://raw.githubusercontent.com/MoTrPAC/MotrpacRatTraining6moData/0cf44b0934a2555c0be71b1637246249965c3031/data/METAB_FEATURE_ID_MAP.rda
+      sha256: c05a5c52f203fe8261e476777ce45ac40e4d09bf59d732df04c25293557110fe
+
+# Not a dataset: turns the names of the `names` set into structures.
+refmet:
+  title: RefMet
+  set: lookup
+  source: https://www.metabolomicsworkbench.org/databases/refmet/refmet_download.php
+  version: fetched 2026-12-27
+  license: not stated
+  files:
+    - name: refmet.csv
+      url: https://www.metabolomicsworkbench.org/databases/refmet/refmet_download.php
+      sha256: d362722f748ac72ddd99986468f776fff81f6d4e569846294c7c442a923981b8

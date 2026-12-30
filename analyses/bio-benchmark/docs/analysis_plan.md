@@ -3,11 +3,10 @@
 How each dataset is matched to OmniPath Metabo (OP) by structure and by
 biological context, and where the work goes in this repository.
 
-**Status (2026-12-29): decided, except the source of the classes.** Steps 01
-and 02 exist (they describe the release) and are committed separately.
-Nothing from step 03 on is built. Numbers marked *pilot* come from a quick
-check that ranked the datasets; the steps below replace them. Decisions are
-in `decision_log.md`.
+**Status (2026-12-30): steps 03 to 06 and 08 are built and run.** Step 07
+waits for the source of the classes. Numbers marked *pilot* come from a quick
+check that ranked the datasets; the results of the steps replace them.
+Decisions are in `decision_log.md`.
 
 ## 1. Questions
 
@@ -44,9 +43,9 @@ knowledge that this branch is about.
 | **MassBank Human** (76 mzTab-M files) | Human metabolites measured in samples | InChI | InChI to InChIKey | Species, sample type | 82% of 2,571 |
 | **LOTUS** (2026-04-13) | Natural products | Full InChIKey, InChI, SMILES | None | Organism with NCBI id and lineage | 41% of 151,895 |
 | **Blood Exposome** (v2, 2023) | Blood, drugs, environmental chemicals | Full InChIKey, SMILES | None | Found in blood (the whole dataset) | 66% of 52,842 |
-| **MSnLib** (v8, MassSpecGym layout) | Bioactive compounds | Full InChIKey, SMILES | None | None | 11% of 133,473 |
+| **MSnLib** (v8, MassSpecGym layout) | Bioactive compounds | Full InChIKey, SMILES | None | None | 11% of 133,473 (Giné); the published file has 47,658 structures, see D6 |
 | **MassSpecGym** (fetched 2026-11-14) | Standard benchmark for identifying compounds from spectra | First block only, SMILES | SMILES to InChIKey for blocks 2 and 3 | None | 58% of 28,929 |
-| **GNPS Synthesis** (filtered partitions) | Control: should be mostly absent | SMILES | SMILES to InChIKey | None | 2.6% of 82,999 |
+| **GNPS Synthesis** (filtered partitions) | Control: should be mostly absent | Full InChIKey, InChI, SMILES | None | None | 2.6% of 82,999 |
 
 Points to handle per dataset:
 
@@ -204,8 +203,8 @@ lipids by notation is a possible extension, not part of this plan.
 | MoTrPAC and Workbench tissue | Tissue terms (32, all from HMDB) | By UBERON id |
 | Blood Exposome | Blood | Fixed |
 
-The mapping is a hand-written table, `config/context_map.tsv`, to be
-reviewed before the step runs. HMDB's "All Tissues" is counted on its own.
+The mapping is a hand-written table, `config/context_map.tsv`. The first run
+used it before its review (O3). HMDB's "All Tissues" is counted on its own.
 
 Each matched compound falls into one group: OP has the **same** term, OP has
 **another** term of that kind, or OP has **nothing** of that kind.

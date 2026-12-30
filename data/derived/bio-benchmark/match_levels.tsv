@@ -1,0 +1,86 @@
+dataset	unit	outcome	n	total	share	set
+massbankhuman	first block	Exact	1424	2571	0.5538700894593543	structure
+massbankhuman	first block	Same stereochemistry	13	2571	0.005056398288603656	structure
+massbankhuman	first block	Skeleton: dataset is flat	654	2571	0.2543757292882147	structure
+massbankhuman	first block	Skeleton: OP is flat	18	2571	0.007001166861143524	structure
+massbankhuman	first block	Skeleton: other stereochemistry	1	2571	3.8895371450797355e-4	structure
+massbankhuman	first block	Not in OP	461	2571	0.1793076623881758	structure
+lotus	first block	Exact	53478	151885	0.3520953352865655	structure
+lotus	first block	Same stereochemistry	103	151885	6.781446489120058e-4	structure
+lotus	first block	Skeleton: dataset is flat	2550	151885	0.016789018007044805	structure
+lotus	first block	Skeleton: OP is flat	1958	151885	0.012891332257958323	structure
+lotus	first block	Skeleton: other stereochemistry	3837	151885	0.025262534154129768	structure
+lotus	first block	Not in OP	89959	151885	0.5922836356453896	structure
+bloodexposome	first block	Exact	32179	52842	0.6089663525226146	structure
+bloodexposome	first block	Same stereochemistry	91	52842	0.0017221149842927973	structure
+bloodexposome	first block	Skeleton: dataset is flat	325	52842	0.006150410658188562	structure
+bloodexposome	first block	Skeleton: OP is flat	1309	52842	0.024771961697134855	structure
+bloodexposome	first block	Skeleton: other stereochemistry	1153	52842	0.021819764581204344	structure
+bloodexposome	first block	Skeleton: isotopes differ	6	52842	1.1354604292040422e-4	structure
+bloodexposome	first block	Not in OP	17779	52842	0.33645584951364443	structure
+msnlib	first block	Exact	10585	46907	0.22565928326262605	structure
+msnlib	first block	Same stereochemistry	26	46907	5.542882725392799e-4	structure
+msnlib	first block	Skeleton: dataset is flat	164	46907	0.003496279872940073	structure
+msnlib	first block	Skeleton: OP is flat	172	46907	0.0036668301106444665	structure
+msnlib	first block	Skeleton: other stereochemistry	407	46907	0.008676743343211035	structure
+msnlib	first block	Not in OP	35553	46907	0.7579465751380391	structure
+massspecgym	first block	Exact	14739	28923	0.5095944404107458	structure
+massspecgym	first block	Same stereochemistry	13	28923	4.494692805034056e-4	structure
+massspecgym	first block	Skeleton: dataset is flat	1295	28923	0.044774055250146945	structure
+massspecgym	first block	Skeleton: OP is flat	157	28923	0.005428205926079591	structure
+massspecgym	first block	Skeleton: other stereochemistry	572	28923	0.019776648342149847	structure
+massspecgym	first block	Not in OP	12147	28923	0.41997718079037444	structure
+gnpssynthesis	first block	Exact	978	82999	0.0117832744972831	control
+gnpssynthesis	first block	Same stereochemistry	28	82999	3.373534620899047e-4	control
+gnpssynthesis	first block	Skeleton: dataset is flat	1147	82999	0.013819443607754311	control
+gnpssynthesis	first block	Not in OP	80846	82999	0.9740599284328727	control
+workbench	first block	Exact	19462	19545	0.995753389613712	names
+workbench	first block	Same stereochemistry	1	19545	5.1163980557687386e-5	names
+workbench	first block	Skeleton: dataset is flat	3	19545	1.5349194167306216e-4	names
+workbench	first block	Skeleton: OP is flat	8	19545	4.093118444614991e-4	names
+workbench	first block	Skeleton: other stereochemistry	17	19545	8.697876694806856e-4	names
+workbench	first block	Not in OP	54	19545	0.002762854950115119	names
+motrpac	first block	Exact	480	480	1	names
+massbankhuman	structure	Exact	1424	2571	0.5538700894593543	structure
+massbankhuman	structure	Same stereochemistry	13	2571	0.005056398288603656	structure
+massbankhuman	structure	Skeleton: dataset is flat	654	2571	0.2543757292882147	structure
+massbankhuman	structure	Skeleton: OP is flat	18	2571	0.007001166861143524	structure
+massbankhuman	structure	Skeleton: other stereochemistry	1	2571	3.8895371450797355e-4	structure
+massbankhuman	structure	Not in OP	461	2571	0.1793076623881758	structure
+lotus	structure	Exact	62794	227298	0.27626287956779205	structure
+lotus	structure	Same stereochemistry	197	227298	8.667036225571716e-4	structure
+lotus	structure	Skeleton: dataset is flat	9108	227298	0.04007074413325238	structure
+lotus	structure	Skeleton: OP is flat	5404	227298	0.023774956224867794	structure
+lotus	structure	Skeleton: other stereochemistry	26627	227298	0.11714577338999903	structure
+lotus	structure	Not in OP	123168	227298	0.5418789430615315	structure
+bloodexposome	structure	Exact	38366	67150	0.5713477289650037	structure
+bloodexposome	structure	Same stereochemistry	119	67150	0.0017721518987341772	structure
+bloodexposome	structure	Skeleton: dataset is flat	700	67150	0.010424422933730455	structure
+bloodexposome	structure	Skeleton: OP is flat	2323	67150	0.034594192107222636	structure
+bloodexposome	structure	Skeleton: other stereochemistry	7113	67150	0.10592702903946388	structure
+bloodexposome	structure	Skeleton: isotopes differ	6	67150	8.935219657483247e-5	structure
+bloodexposome	structure	Not in OP	18523	67150	0.27584512285927026	structure
+msnlib	structure	Exact	10986	47658	0.23051743673674935	structure
+msnlib	structure	Same stereochemistry	31	47658	6.504679172436947e-4	structure
+msnlib	structure	Skeleton: dataset is flat	181	47658	0.003797893323261572	structure
+msnlib	structure	Skeleton: OP is flat	195	47658	0.004091653027823241	structure
+msnlib	structure	Skeleton: other stereochemistry	613	47658	0.012862478492593058	structure
+msnlib	structure	Not in OP	35652	47658	0.748080070502329	structure
+massspecgym	structure	Exact	16518	31588	0.5229200962390781	structure
+massspecgym	structure	Same stereochemistry	16	31588	5.065214638470306e-4	structure
+massspecgym	structure	Skeleton: dataset is flat	1477	31588	0.046758262631379006	structure
+massspecgym	structure	Skeleton: OP is flat	208	31588	0.006584779030011397	structure
+massspecgym	structure	Skeleton: other stereochemistry	1118	31588	0.03539318728631126	structure
+massspecgym	structure	Not in OP	12251	31588	0.3878371533493732	structure
+gnpssynthesis	structure	Exact	978	83041	0.011777314820389928	control
+gnpssynthesis	structure	Same stereochemistry	28	83041	3.371828373935767e-4	control
+gnpssynthesis	structure	Skeleton: dataset is flat	1149	83041	0.013836538577329272	control
+gnpssynthesis	structure	Skeleton: isotopes differ	5	83041	6.021122096313869e-5	control
+gnpssynthesis	structure	Not in OP	80881	83041	0.9739887525439241	control
+workbench	structure	Exact	20117	20204	0.9956939219956444	names
+workbench	structure	Same stereochemistry	1	20204	4.9495149475351414e-5	names
+workbench	structure	Skeleton: dataset is flat	3	20204	1.4848544842605425e-4	names
+workbench	structure	Skeleton: OP is flat	8	20204	3.959611958028113e-4	names
+workbench	structure	Skeleton: other stereochemistry	21	20204	0.0010393981389823798	names
+workbench	structure	Not in OP	54	20204	0.0026727380716689763	names
+motrpac	structure	Exact	492	492	1	names

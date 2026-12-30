@@ -1,0 +1,442 @@
+dataset	field	term	structures
+bloodexposome	evidence	literature only	63100
+bloodexposome	evidence	Workbench blood studies	3661
+bloodexposome	evidence	PMC metabolomics papers	1819
+bloodexposome	sample_type	blood	67150
+lotus	class	Magnoliopsida	142020
+lotus	class	Eurotiomycetes	10442
+lotus	class	Sordariomycetes	10324
+lotus	class	Agaricomycetes	8064
+lotus	class	Demospongiae	6942
+lotus	class	Anthozoa	4624
+lotus	class	Dothideomycetes	4535
+lotus	class	Gammaproteobacteria	2601
+lotus	class	Florideophycidae	2336
+lotus	class	Polypodiopsida	2183
+lotus	class	Mammalia	2107
+lotus	class	Insecta	1908
+lotus	class	Jungermanniopsida	1868
+lotus	class	Phaeophyceae	1727
+lotus	class	Gastropoda	1301
+lotus	class	Ascidiacea	1248
+lotus	class	Lecanoromycetes	1078
+lotus	class	Bacilli	1038
+lotus	class	Leotiomycetes	952
+lotus	class	Deltaproteobacteria	905
+lotus	class	Chromadorea	806
+lotus	class	Lycopodiopsida	694
+lotus	class	Asteroidea	572
+lotus	class	Alphaproteobacteria	549
+lotus	class	Betaproteobacteria	431
+lotus	class	Marchantiopsida	417
+lotus	class	Ulvophyceae	400
+lotus	class	Homoscleromorpha	376
+lotus	class	Amphibia	335
+lotus	class	Dinophyceae	306
+lotus	class	Bivalvia	304
+lotus	class	Mucoromycetes	297
+lotus	class	Gymnolaemata	273
+lotus	class	Actinopteri	259
+lotus	class	Holothuroidea	194
+lotus	class	Bryopsida	186
+lotus	class	Trebouxiophyceae	178
+lotus	class	Chlorophyceae	163
+lotus	class	Myxogastria	163
+lotus	class	Flavobacteria	146
+lotus	class	Malacostraca	138
+lotus	class	Branchiopoda	137
+lotus	class	Arachnida	132
+lotus	class	Saccharomycetes	129
+lotus	class	Echinoidea	116
+lotus	class	Peronosporomycetes	102
+lotus	class	Calcarea	92
+lotus	class	Hydrozoa	84
+lotus	class	Polychaeta	83
+lotus	class	Cytophagia	80
+lotus	domain	Eukaryota	204736
+lotus	domain	Bacteria	22432
+lotus	domain	Archaea	92
+lotus	genus	Streptomyces	10620
+lotus	genus	Aspergillus	5166
+lotus	genus	Penicillium	3844
+lotus	genus	Artemisia	2841
+lotus	genus	Salvia	2244
+lotus	genus	Euphorbia	2124
+lotus	genus	Solanum	1933
+lotus	genus	Homo	1888
+lotus	genus	Piper	1626
+lotus	genus	Isodon	1550
+lotus	genus	Ganoderma	1521
+lotus	genus	Garcinia	1514
+lotus	genus	Annona	1479
+lotus	genus	Citrus	1152
+lotus	genus	Zanthoxylum	1112
+lotus	genus	Panax	1086
+lotus	genus	Laurencia	1053
+lotus	genus	Hypericum	1050
+lotus	genus	Arabidopsis	1019
+lotus	genus	Allium	998
+lotus	genus	Zingiber	998
+lotus	genus	Pinus	995
+lotus	genus	Nicotiana	989
+lotus	genus	Baccharis	966
+lotus	genus	Senecio	952
+lotus	genus	Hypocrea	944
+lotus	genus	Croton	941
+lotus	genus	Fusarium	936
+lotus	genus	Camellia	933
+lotus	genus	Prunus	912
+lotus	genus	Achillea	910
+lotus	genus	Eucalyptus	861
+lotus	genus	Taxus	857
+lotus	genus	Aconitum	856
+lotus	genus	Glycyrrhiza	848
+lotus	genus	Helichrysum	840
+lotus	genus	Magnolia	834
+lotus	genus	Juniperus	833
+lotus	genus	Tripterygium	777
+lotus	genus	Centaurea	774
+lotus	genus	Mangifera	772
+lotus	genus	Alpinia	768
+lotus	genus	Caenorhabditis	768
+lotus	genus	Helianthus	768
+lotus	genus	Ferula	763
+lotus	genus	Sophora	761
+lotus	genus	Sinularia	756
+lotus	genus	Teucrium	751
+lotus	genus	Phaseolus	750
+lotus	genus	Pseudomonas	747
+lotus	kingdom	Archaeplastida	152418
+lotus	kingdom	Fungi	34765
+lotus	kingdom	Metazoa	20641
+lotus	ncbi_taxon	1883	5419
+lotus	ncbi_taxon	9606	1878
+lotus	ncbi_taxon	5073	1278
+lotus	ncbi_taxon	3702	1017
+lotus	ncbi_taxon	562	952
+lotus	ncbi_taxon	5052	945
+lotus	ncbi_taxon	4097	860
+lotus	ncbi_taxon	4081	809
+lotus	ncbi_taxon	29780	770
+lotus	ncbi_taxon	6239	768
+lotus	ncbi_taxon	458696	747
+lotus	ncbi_taxon	4442	715
+lotus	ncbi_taxon	94328	714
+lotus	ncbi_taxon	5315	696
+lotus	ncbi_taxon	3885	662
+lotus	ncbi_taxon	4054	653
+lotus	ncbi_taxon	4072	650
+lotus	ncbi_taxon	558547	573
+lotus	ncbi_taxon	85571	573
+lotus	ncbi_taxon	35608	556
+lotus	ncbi_taxon	3483	527
+lotus	ncbi_taxon	22663	507
+lotus	ncbi_taxon	29760	505
+lotus	ncbi_taxon	746128	490
+lotus	ncbi_taxon	4232	487
+lotus	ncbi_taxon	3486	486
+lotus	ncbi_taxon	3498	464
+lotus	ncbi_taxon	33178	461
+lotus	ncbi_taxon	49827	461
+lotus	ncbi_taxon	4113	460
+lotus	ncbi_taxon	46472	460
+lotus	ncbi_taxon	4530	456
+lotus	ncbi_taxon	124943	449
+lotus	ncbi_taxon	155640	449
+lotus	ncbi_taxon	38868	446
+lotus	ncbi_taxon	13216	432
+lotus	ncbi_taxon	4577	430
+lotus	ncbi_taxon	3369	419
+lotus	ncbi_taxon	3888	416
+lotus	ncbi_taxon	4039	415
+lotus	ncbi_taxon	120290	402
+lotus	ncbi_taxon	43711	400
+lotus	ncbi_taxon	151328	398
+lotus	ncbi_taxon	3847	396
+lotus	ncbi_taxon	19953	392
+lotus	ncbi_taxon	1126	386
+lotus	ncbi_taxon	13337	386
+lotus	ncbi_taxon	700169	386
+lotus	ncbi_taxon	2849586	385
+lotus	ncbi_taxon	301693	385
+lotus	organism	Streptomyces	5419
+lotus	organism	Homo sapiens	1878
+lotus	organism	Penicillium	1278
+lotus	organism	Arabidopsis thaliana	1017
+lotus	organism	Escherichia coli	952
+lotus	organism	Aspergillus	945
+lotus	organism	Nicotiana tabacum	860
+lotus	organism	Solanum lycopersicum	809
+lotus	organism	Mangifera indica	770
+lotus	organism	Caenorhabditis elegans	768
+lotus	organism	Tripterygium wilfordii	747
+lotus	organism	Camellia sinensis	715
+lotus	organism	Zingiber officinale	714
+lotus	organism	Ganoderma lucidum	696
+lotus	organism	Phaseolus vulgaris	662
+lotus	organism	Panax ginseng	653
+lotus	organism	Capsicum annuum	650
+lotus	organism	Citrus deliciosa	573
+lotus	organism	Citrus reticulata	573
+lotus	organism	Artemisia annua	556
+lotus	organism	Cannabis sativa	527
+lotus	organism	Punica granatum	507
+lotus	organism	Vitis vinifera	505
+lotus	organism	Aspergillus fumigatus	490
+lotus	organism	Helianthus annuus	487
+lotus	organism	Humulus lupulus	486
+lotus	organism	Morus alba	464
+lotus	organism	Aspergillus terreus	461
+lotus	organism	Glycyrrhiza glabra	461
+lotus	organism	Aspergillus versicolor	460
+lotus	organism	Solanum tuberosum	460
+lotus	organism	Oryza sativa	456
+lotus	organism	Azadirachta indica	449
+lotus	organism	Melia azedarach	449
+lotus	organism	Salvia officinalis	446
+lotus	organism	Piper nigrum	432
+lotus	organism	Zea mays	430
+lotus	organism	Cryptomeria japonica	419
+lotus	organism	Pisum sativum	416
+lotus	organism	Daucus carota	415
+lotus	organism	Psidium guajava	402
+lotus	organism	Murraya paniculata	400
+lotus	organism	Perilla frutescens	398
+lotus	organism	Glycine max	396
+lotus	organism	Valeriana officinalis	392
+lotus	organism	Annona muricata	386
+lotus	organism	Laurencia dendroidea	386
+lotus	organism	Microcystis aeruginosa	386
+lotus	organism	Annona squamosa	385
+lotus	organism	Foeniculum vulgare	385
+lotus	phylum	Streptophyta	149845
+lotus	phylum	Ascomycota	26692
+lotus	phylum	Actinobacteria	13650
+lotus	phylum	Basidiomycota	8259
+lotus	phylum	Porifera	7406
+lotus	phylum	Cnidaria	4709
+lotus	phylum	Proteobacteria	4343
+lotus	phylum	Chordata	3978
+lotus	phylum	Cyanobacteria	3491
+lotus	phylum	Rhodophyta	2396
+lotus	phylum	Arthropoda	2293
+lotus	phylum	Mollusca	1594
+lotus	phylum	Firmicutes	1072
+lotus	phylum	Echinodermata	828
+lotus	phylum	Nematoda	806
+lotus	phylum	Chlorophyta	713
+lotus	phylum	Bryozoa	273
+lotus	phylum	Bacteroidetes	255
+lotus	phylum	Amoebozoa	214
+lotus	phylum	Annelida	118
+lotus	phylum	Bacillariophyta	90
+lotus	phylum	Ciliophora	81
+lotus	phylum	Euryarchaeota	76
+lotus	phylum	Euglenida	70
+lotus	phylum	Deinococcus-Thermus	37
+lotus	phylum	Hemichordata	30
+lotus	phylum	Platyhelminthes	24
+lotus	phylum	Chloroflexi	17
+lotus	phylum	Crenarchaeota	16
+lotus	phylum	Chlorobi	12
+lotus	phylum	Glomeromycota	12
+lotus	phylum	Foraminifera	11
+lotus	phylum	Cryptophyceae	9
+lotus	phylum	Brachiopoda	4
+lotus	phylum	Verrucomicrobia	4
+lotus	phylum	Planctomycetes	3
+lotus	phylum	Tenericutes	3
+lotus	phylum	Ctenophora	2
+lotus	phylum	Nemertea	2
+lotus	phylum	Spirochaetae	2
+lotus	phylum	Apicomplexa	1
+lotus	phylum	Cercozoa	1
+lotus	species	Homo sapiens	1878
+lotus	species	Arabidopsis thaliana	1017
+lotus	species	Escherichia coli	952
+lotus	species	Nicotiana tabacum	860
+lotus	species	Solanum lycopersicum	809
+lotus	species	Mangifera indica	770
+lotus	species	Caenorhabditis elegans	768
+lotus	species	Tripterygium wilfordii	747
+lotus	species	Camellia sinensis	715
+lotus	species	Zingiber officinale	714
+lotus	species	Ganoderma lucidum	699
+lotus	species	Capsicum annuum	674
+lotus	species	Phaseolus vulgaris	662
+lotus	species	Panax ginseng	653
+lotus	species	Citrus deliciosa	573
+lotus	species	Citrus reticulata	573
+lotus	species	Artemisia annua	556
+lotus	species	Cannabis sativa	527
+lotus	species	Punica granatum	507
+lotus	species	Vitis vinifera	505
+lotus	species	Aspergillus fumigatus	490
+lotus	species	Helianthus annuus	487
+lotus	species	Humulus lupulus	486
+lotus	species	Aspergillus terreus	475
+lotus	species	Morus alba	467
+lotus	species	Glycyrrhiza glabra	461
+lotus	species	Aspergillus versicolor	460
+lotus	species	Solanum tuberosum	460
+lotus	species	Oryza sativa	456
+lotus	species	Azadirachta indica	449
+lotus	species	Melia azedarach	449
+lotus	species	Salvia officinalis	446
+lotus	species	Piper nigrum	432
+lotus	species	Zea mays	430
+lotus	species	Perilla frutescens	427
+lotus	species	Cryptomeria japonica	425
+lotus	species	Pisum sativum	416
+lotus	species	Daucus carota	415
+lotus	species	Psidium guajava	402
+lotus	species	Murraya paniculata	400
+lotus	species	Glycine max	396
+lotus	species	Valeriana officinalis	392
+lotus	species	Taxus wallichiana	389
+lotus	species	Annona muricata	386
+lotus	species	Laurencia dendroidea	386
+lotus	species	Microcystis aeruginosa	386
+lotus	species	Annona squamosa	385
+lotus	species	Foeniculum vulgare	385
+lotus	species	Prunus avium	379
+lotus	species	Lyngbya majuscula	376
+massbankhuman	organism	Homo sapiens	2571
+massbankhuman	sample_type	Feces	1486
+massbankhuman	sample_type	Blood (serum)	975
+massbankhuman	sample_type	Serum	595
+massbankhuman	sample_type	Cell	429
+massbankhuman	sample_type	Blood (plasma)	406
+massbankhuman	sample_type	Plasma	395
+massbankhuman	sample_type	Seminal plasma	258
+massbankhuman	sample_type	Semen	205
+massbankhuman	sample_type	blood serum	164
+massbankhuman	sample_type	Placenta	156
+massbankhuman	sample_type	Cultured cells	138
+massbankhuman	sample_type	Medium	80
+massbankhuman	sample_type	nasal mucosa	58
+massbankhuman	sample_type	Blood, Blood plasma, erythrocyte	57
+massbankhuman	sample_type	Heart	53
+massbankhuman	sample_type	serum	21
+massbankhuman	sample_type	blood plasma	16
+massbankhuman	sample_type	Gingiva	13
+motrpac	organism	Rattus norvegicus	492
+motrpac	tissue	LIVER	409
+motrpac	tissue	KIDNEY	376
+motrpac	tissue	HEART	375
+motrpac	tissue	LUNG	355
+motrpac	tissue	WAT-SC	353
+motrpac	tissue	SKM-GN	324
+motrpac	tissue	PLASMA	307
+motrpac	tissue	BAT	286
+motrpac	tissue	HIPPOC	279
+motrpac	tissue	COLON	165
+motrpac	tissue	SPLEEN	156
+motrpac	tissue	OVARY	155
+motrpac	tissue	SMLINT	150
+motrpac	tissue	HYPOTH	149
+motrpac	tissue	TESTES	149
+motrpac	tissue	ADRNL	145
+motrpac	tissue	VENACV	142
+motrpac	tissue	CORTEX	140
+motrpac	tissue	SKM-VL	130
+workbench	organism	Homo sapiens	14338
+workbench	organism	Mus musculus	13471
+workbench	organism	Rattus norvegicus	6404
+workbench	organism	Sus scrofa	4731
+workbench	organism	Escherichia coli	4194
+workbench	organism	Ovis aries	3485
+workbench	organism	Rumex patientia L.× Rumex tianschanicus A. LOS	3222
+workbench	organism	Lactobacillus fermentum	2398
+workbench	organism	Bos taurus	2259
+workbench	organism	Staphylococcus aureus	1943
+workbench	organism	Triticum aestivum	1876
+workbench	organism	Plasmodium falciparum	1781
+workbench	organism	Cervus nippon	1674
+workbench	organism	Akkermansia muciniphila	1354
+workbench	organism	Danio rerio	1349
+workbench	organism	Pseudomonas aeruginosa	1266
+workbench	organism	Astragalus mongholicus	1234
+workbench	organism	Caenorhabditis elegans	1161
+workbench	organism	Oryza sativa	1139
+workbench	organism	Other Organism	1044
+workbench	organism	Rumex patientia	889
+workbench	organism	Gallus gallus	844
+workbench	organism	Zea mays	822
+workbench	organism	Drosophila melanogaster	821
+workbench	organism	Saccharomyces cerevisiae	813
+workbench	organism	Lactuca sativa L.	796
+workbench	organism	Glycine max	768
+workbench	organism	Gentiana crassicaulis	756
+workbench	organism	Haliotis discus hannai	754
+workbench	organism	Bacteria	716
+workbench	organism	Arabidopsis thaliana	698
+workbench	organism	Panax notoginseng	678
+workbench	organism	Propsilocerus akamusi	632
+workbench	organism	Prunus armeniaca	609
+workbench	organism	Ophiocordyceps sinensis	607
+workbench	organism	Macaca mulatta	604
+workbench	organism	Bombyx mori	602
+workbench	organism	Acinetobacter baumannii	599
+workbench	organism	Capsicum	586
+workbench	organism	Trypanosoma brucei brucei	584
+workbench	organism	Eriobotrya japonica	583
+workbench	organism	Toxoplasma gondii	557
+workbench	organism	Capsicum Chinense	553
+workbench	organism	Vitis vinifera	540
+workbench	organism	Canis lupus familiaris	528
+workbench	organism	Solanum lycopersicum	527
+workbench	organism	Papio hamadryas	511
+workbench	organism	Xenopus laevis	500
+workbench	organism	Lacticaseibacillus rhamnosus GG	486
+workbench	organism	Treponema pectinovorum	477
+workbench	source	Blood	10792
+workbench	source	Feces	9506
+workbench	source	Bacterial cells	6818
+workbench	source	Liver	6785
+workbench	source	Cultured cells	5927
+workbench	source	Urine	3496
+workbench	source	Rumen fluid	3394
+workbench	source	Cecum	3188
+workbench	source	Culture media	3130
+workbench	source	Muscle	3026
+workbench	source	Eye tissue	2933
+workbench	source	Cerebrospinal fluid	2159
+workbench	source	Leaves	2128
+workbench	source	Brain	2121
+workbench	source	Bacterial media	2075
+workbench	source	Lung	2038
+workbench	source	Tissue	2034
+workbench	source	Roots	2020
+workbench	source	Intestine	1955
+workbench	source	Kidney	1922
+workbench	source	Macrophages	1884
+workbench	source	Cecal content	1760
+workbench	source	Plant	1657
+workbench	source	Heart	1631
+workbench	source	Seeds	1542
+workbench	source	Aorta Tissue	1468
+workbench	source	Brain cortex	1422
+workbench	source	Placenta	1371
+workbench	source	Adipose tissue	1347
+workbench	source	Muscular macrophages	1296
+workbench	source	Cells	1294
+workbench	source	Pancreas	1249
+workbench	source	Whole Plant	1234
+workbench	source	Fibroblast cells	1161
+workbench	source	Human iPSC	1152
+workbench	source	Whole insect	1152
+workbench	source	Colon	1150
+workbench	source	Tumor cells	1113
+workbench	source	Plasmodium cells	1069
+workbench	source	T-cells	1056
+workbench	source	Worms	1026
+workbench	source	Rhizosphere	1019
+workbench	source	Testes	1015
+workbench	source	Epithelial cells	1004
+workbench	source	Leaf	956
+workbench	source	Yeast cells	940
+workbench	source	iPSC cells	871
+workbench	source	Hepatopancreas	854
+workbench	source	Jejunum	736
+workbench	source	Unspecified	727
