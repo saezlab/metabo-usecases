@@ -1,0 +1,22 @@
+{
+  "release": "2026.12.01",
+  "neighbours": 15,
+  "datasets": [
+    "massbankhuman",
+    "bloodexposome",
+    "massspecgym",
+    "lotus",
+    "cmnpd",
+    "msnlib"
+  ],
+  "cells": {
+    "tree_1400": 509203,
+    "umap_110": 5297,
+    "umap_700": 68228
+  },
+  "compounds_without_a_place": {
+    "tree": 0,
+    "umap": 331
+  },
+  "note": "UMAP runs in parallel, so a new run gives a slightly different map; the exported cells belong to one run."
+}

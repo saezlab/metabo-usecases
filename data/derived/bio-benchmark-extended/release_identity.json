@@ -1,0 +1,14 @@
+{
+  "step": "01_structure_coverage",
+  "written": "2027-01-01 14:34:37 UTC",
+  "path": "/scratch/instances/metsig1/data-2026.11.19/serving/2026.12.01.duckdb",
+  "release": "2026.12.01",
+  "built_at": "2026-12-04T10:02:38.346191Z",
+  "built_by": "build_release_database",
+  "database_format": 13,
+  "query_layer": "749526b74dba5dcb",
+  "size_bytes": 18986840064,
+  "modified_at": 1796379353.8768,
+  "sha256": "35ded3f20f85492df85616c2b596dd819c8ea64db92c1b5a7db5a4dc5c15df45",
+  "code_version": "4fb3624a1"
+}

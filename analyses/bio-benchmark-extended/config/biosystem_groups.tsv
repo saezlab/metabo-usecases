@@ -1,0 +1,8 @@
+pattern	group
+photolysis|irradiation|plasma-based|ozon|chlorin|hydrolysis|abiotic|thirdhand|uv|fenton|advanced oxidation	Without organisms
+human|hepatocyte	Human
+\brats?\b|mouse|mice|mammal|rabbit|\bdogs?\b|monkey|pig|goat|cow|bovine|hamster|sheep|liver	Other mammals
+fish|bird|quail|mussel|turbot|solea|tilapia|cunner|mytilus|anodonta|danio|trout|carp|animal|hen|chicken|insect|daphnia|gammarus|hyalella|worm|crustacean|amphibian	Other animals
+wastewater|waste water|treatment plant|wwtp	Microbes, soil and water
+plants?\b|alfalfa|radish|rice|soybean|wheat|maize|corn|potato|lettuce|arabidopsis|tomato|carrot|apple|choi|leaf|grass|cotton|bean|barley	Plants
+soil|sludge|wwtp|wastewater|waste water|bacteri|microb|fung|sediment|compost|environment|water|aerobic|anaerobic|pseudomonas|rhodococcus|arthrobacter|cunninghamella|yeast|algae	Microbes, soil and water

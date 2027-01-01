@@ -1,0 +1,29 @@
+dataset	category	set	added	unit	total	in_op	same_stereochemistry	share_in_op	share_same_stereochemistry
+lotus	organism	structure	FALSE	first block	151885	61926	53581	0.4077163643546104	0.3527734799354775
+cmnpd	organism	structure	TRUE	first block	27233	9212	7357	0.3382660742481548	0.27015018543678626
+mibig	organism	structure	TRUE	first block	3599	2693	2285	0.748263406501806	0.6348985829397055
+massbankhuman	sample_type	structure	FALSE	first block	2571	2110	1437	0.8206923376118241	0.558926487747958
+workbench	sample_type	names	FALSE	first block	19545	19491	19463	0.9972371450498849	0.9958045535942697
+brainatlas	tissue	structure	TRUE	first block	1399	1124	735	0.8034310221586848	0.5253752680486061
+coma	tissue	structure	TRUE	first block	837	679	333	0.8112305854241338	0.3978494623655914
+motrpac	tissue	names	FALSE	first block	480	480	480	1	1
+mite	reaction	structure	TRUE	first block	1122	500	299	0.44563279857397503	0.26648841354723707
+transformations	reaction	structure	TRUE	first block	8771	4660	4256	0.5312963174096454	0.4852354349561053
+bloodexposome	exposure	structure	FALSE	first block	52842	35063	32270	0.6635441504863555	0.6106884675069074
+msnlib	structure_only	structure	FALSE	first block	46907	11354	10611	0.2420534248619609	0.22621357153516533
+massspecgym	structure_only	structure	FALSE	first block	28923	16776	14752	0.5800228192096255	0.5100439096912491
+gnpssynthesis	control	control	FALSE	first block	82999	2153	1006	0.025940071567127316	0.012120627959373005
+lotus	organism	structure	FALSE	structure	227298	104130	62991	0.45812105693846844	0.27712958319034925
+cmnpd	organism	structure	TRUE	structure	31526	10819	7877	0.34317706020427585	0.24985726067372963
+mibig	organism	structure	TRUE	structure	3750	2825	2352	0.7533333333333333	0.6272
+massbankhuman	sample_type	structure	FALSE	structure	2571	2110	1437	0.8206923376118241	0.558926487747958
+workbench	sample_type	names	FALSE	structure	20204	20150	20118	0.997327261928331	0.9957434171451198
+brainatlas	tissue	structure	TRUE	structure	1460	1183	770	0.8102739726027397	0.5273972602739726
+coma	tissue	structure	TRUE	structure	842	684	337	0.8123515439429929	0.4002375296912114
+motrpac	tissue	names	FALSE	structure	492	492	492	1	1
+mite	reaction	structure	TRUE	structure	1193	546	309	0.45766974015088013	0.25901089689857504
+transformations	reaction	structure	TRUE	structure	9475	5210	4567	0.549868073878628	0.4820052770448549
+bloodexposome	exposure	structure	FALSE	structure	67150	48627	38485	0.7241548771407297	0.5731198808637379
+msnlib	structure_only	structure	FALSE	structure	47658	12006	11017	0.2519199294976709	0.23116790465399303
+massspecgym	structure_only	structure	FALSE	structure	31588	19337	16534	0.6121628466506268	0.5234266177029252
+gnpssynthesis	control	control	FALSE	structure	83041	2160	1006	0.026011247456075914	0.012114497657783505

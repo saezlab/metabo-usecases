@@ -1,0 +1,1052 @@
+dataset	field	term	pairs	substrate_in_op	product_in_op	both_in_op	both_have_reactions	same_reaction	share_both_in_op	share_same_reaction
+mite	all	all	732	388	315	249	159	144	0.3401639344262295	0.5783132530120482
+mite	source	MITE	732	388	315	249	159	144	0.3401639344262295	0.5783132530120482
+mite	type	Halogenation	116	73	47	43	27	25	0.3706896551724138	0.5813953488372093
+mite	type	Hydroxylation	111	68	52	43	20	19	0.38738738738738737	0.4418604651162791
+mite	type	Oxidation	101	55	52	39	26	21	0.38613861386138615	0.5384615384615384
+mite	type	Methylation	92	49	53	42	26	22	0.45652173913043476	0.5238095238095238
+mite	type	Cyclization	55	22	25	21	16	15	0.38181818181818183	0.7142857142857143
+mite	type	Prenylation	46	35	11	10	6	6	0.21739130434782608	0.6
+mite	type	Monooxygenation	42	23	21	20	13	12	0.47619047619047616	0.6
+mite	type	Biaryl bond formation	41	6	7	3	3	3	0.07317073170731707	1
+mite	type	Glycosylation	40	28	8	7	5	5	0.175	0.7142857142857143
+mite	type	Other	39	17	19	13	10	9	0.3333333333333333	0.6923076923076923
+mite	type	Reduction	28	14	15	12	9	7	0.42857142857142855	0.5833333333333334
+mite	type	Hydrolysis	20	3	7	2	1	1	0.1	0.5
+mite	type	Acetylation	14	4	5	3	1	1	0.21428571428571427	0.3333333333333333
+mite	type	Decarboxylation	14	6	9	5	3	3	0.35714285714285715	0.6
+mite	type	Dehydrogenation	13	7	6	4	4	4	0.3076923076923077	1
+mite	type	Dehydration	12	2	5	2	2	1	0.16666666666666666	0.5
+mite	type	Heterocyclization	8	3	4	2	0	0	0.25	0
+mite	type	Acylation	7	2	2	2	1	1	0.2857142857142857	0.5
+mite	type	Amination	6	1	3	1	1	1	0.16666666666666666	1
+mite	type	Deamination	6	4	5	3	2	2	0.5	0.6666666666666666
+mite	type	Dioxygenation	5	1	2	1	1	1	0.2	1
+mite	type	Ring expansion	5	3	3	3	2	2	0.6	0.6666666666666666
+mite	type	Carboxylation	3	2	1	1	0	0	0.3333333333333333	0
+mite	type	Macrolactam formation	3	0	0	0	0	0	0	NA
+mite	type	Ring contraction	2	1	1	0	0	0	0	NA
+mite	type	Phosphorylation	1	1	1	1	0	0	1	0
+mite	type	Sulfonation	1	1	1	1	0	0	1	0
+transformations	all	all	8766	7541	4516	4165	1739	1380	0.4751311886835501	0.33133253301320525
+transformations	source	METXBIODB	2026	1794	1015	992	283	257	0.48963474827245806	0.2590725806451613
+transformations	source	EAWAGBBD	1649	1433	1452	1322	1045	950	0.8016979987871438	0.7186081694402421
+transformations	source	SWISSPHARMA24	1507	1506	675	674	158	93	0.44724618447246184	0.13798219584569732
+transformations	source	ChEMBL	1268	933	537	501	141	121	0.3951104100946372	0.24151696606786427
+transformations	source	SWISSPEST19	1215	1168	333	325	31	15	0.2674897119341564	0.046153846153846156
+transformations	source	HSDBTPS	825	809	638	625	268	127	0.7575757575757576	0.2032
+transformations	source	REFTPS	755	390	306	176	9	4	0.23311258278145697	0.022727272727272728
+transformations	source	SLUPESTTPS	290	270	123	115	12	7	0.39655172413793105	0.06086956521739131
+transformations	source	EAWAGTPS	203	198	189	184	21	16	0.9064039408866995	0.08695652173913043
+transformations	source	THSTPS	57	55	44	42	20	6	0.7368421052631579	0.14285714285714285
+transformations	source	UACCSCEC	30	30	12	12	1	1	0.4	0.08333333333333333
+transformations	system	Not given	5464	4853	3018	2833	1371	1153	0.5184846266471449	0.40698905753618075
+transformations	system	Human	2567	2326	1269	1242	372	287	0.48383326840670043	0.23107890499194847
+transformations	system	Microbes, soil and water	720	460	343	233	43	27	0.3236111111111111	0.11587982832618025
+transformations	system	Other mammals	493	412	343	307	129	60	0.6227180527383367	0.19543973941368079
+transformations	system	Other animals	189	168	64	61	15	8	0.32275132275132273	0.13114754098360656
+transformations	system	Without organisms	120	98	77	71	8	2	0.5916666666666667	0.028169014084507043
+transformations	system	Other	89	69	60	57	29	16	0.6404494382022472	0.2807017543859649
+transformations	system	Plants	86	77	44	40	12	9	0.46511627906976744	0.225
+transformations	type	Eawag-BBD	1649	1433	1452	1322	1045	950	0.8016979987871438	0.7186081694402421
+transformations	type	Environmental Transformation	1215	1168	333	325	31	15	0.2674897119341564	0.046153846153846156
+transformations	type	Phase I	1100	1099	544	543	132	76	0.49363636363636365	0.13996316758747698
+transformations	type	Metabolism	672	660	522	513	229	109	0.7633928571428571	0.2124756335282651
+transformations	type	Environmental	320	300	138	130	13	8	0.40625	0.06153846153846154
+transformations	type	O-glucuronidation / Human Phase II	259	220	95	90	14	13	0.3474903474903475	0.14444444444444443
+transformations	type	Phase I + II	245	245	53	53	5	1	0.2163265306122449	0.018867924528301886
+transformations	type	Aliphatic Hydroxylation / Human Phase I	213	172	68	68	27	25	0.3192488262910798	0.36764705882352944
+transformations	type	Oxidation	151	88	72	58	9	6	0.3841059602649007	0.10344827586206896
+transformations	type	Phase II	142	142	59	59	14	11	0.4154929577464789	0.1864406779661017
+transformations	type	Aromatic Hydroxylation / Human Phase I	116	106	48	48	14	9	0.41379310344827586	0.1875
+transformations	type	Aromatic-OH glucuronidation / Human Phase II	99	84	35	34	8	8	0.3434343434343434	0.23529411764705882
+transformations	type	Hydrolysis	82	41	43	31	6	4	0.3780487804878049	0.12903225806451613
+transformations	type	Aromatic hydroxylation of fused benzene ring / Human Phase I	65	62	27	27	7	7	0.4153846153846154	0.25925925925925924
+transformations	type	O-Demethylation / Human Phase I	58	46	28	26	2	2	0.4482758620689655	0.07692307692307693
+transformations	type	O-sulfonation / Human Phase II	58	35	24	20	5	5	0.3448275862068966	0.25
+transformations	type	Thirdhand Smoke	57	55	44	42	20	6	0.7368421052631579	0.14285714285714285
+transformations	type	Mammalian metabolism	53	53	34	34	11	4	0.6415094339622641	0.11764705882352941
+transformations	type	Demethylation	40	39	34	33	9	9	0.825	0.2727272727272727
+transformations	type	N-dealkylation of alicyclic tertiary amine / Human Phase I	37	36	27	27	2	2	0.7297297297297297	0.07407407407407407
+transformations	type	Hydroxylation of alicyclic secondary carbon / Human Phase I	36	33	27	27	14	14	0.75	0.5185185185185185
+transformations	type	Oxidation(x2)	36	11	16	4	0	0	0.1111111111111111	0
+transformations	type	Hydroxylation	35	31	15	15	5	0	0.42857142857142855	0
+transformations	type	Reduction	34	19	21	14	7	4	0.4117647058823529	0.2857142857142857
+transformations	type	Conjugation	33	11	3	3	2	1	0.09090909090909091	0.3333333333333333
+transformations	type	Plant metabolism	33	33	22	22	6	5	0.6666666666666666	0.22727272727272727
+transformations	type	Photocatalytic oxidation, Microbial/abiotic transformation	30	3	15	2	0	0	0.06666666666666667	0
+transformations	type	N-demethylation / Human Phase I	30	30	22	22	5	5	0.7333333333333333	0.22727272727272727
+transformations	type	N-Dealkylation / Human Phase I	29	25	14	14	0	0	0.4827586206896552	0
+transformations	type	N-Demethylation / Human Phase I	29	24	13	12	3	2	0.41379310344827586	0.16666666666666666
+transformations	type	GSH-conjugation / Human Phase II	26	20	9	6	2	2	0.23076923076923078	0.3333333333333333
+transformations	type	N-dealkylation of acyclic tertiary amine / Human Phase I	26	24	22	22	5	5	0.8461538461538461	0.22727272727272727
+transformations	type	Epoxidation / Human Phase I	25	23	9	9	4	3	0.36	0.3333333333333333
+transformations	type	S-Oxidation / Human Phase I	24	16	8	8	1	1	0.3333333333333333	0.125
+transformations	type	P-Hydroxylation of monosubstituted benzene / Human Phase I	23	23	14	14	5	4	0.6086956521739131	0.2857142857142857
+transformations	type	Aliphatic hydroxylation of methyl carbon adjacent to aromatic ring / Human Phase I	23	23	15	15	8	8	0.6521739130434783	0.5333333333333333
+transformations	type	Human metabolism	23	23	20	20	7	3	0.8695652173913043	0.15
+transformations	type	N-dealkylation of acyclic secondary amine / Human Phase I	22	22	16	16	3	3	0.7272727272727273	0.1875
+transformations	type	N-dealkylation / Human Phase I	22	19	9	9	0	0	0.4090909090909091	0
+transformations	type	O-dealkylation / Human Phase I	21	17	12	12	2	1	0.5714285714285714	0.08333333333333333
+transformations	type	Oxidation(x3)	20	11	11	7	0	0	0.35	0
+transformations	type	O-demethylation / Human Phase I	20	18	13	13	3	3	0.65	0.23076923076923078
+transformations	type	Alkyl-OH glucuronidation / Human Phase II	19	14	2	2	1	1	0.10526315789473684	0.5
+transformations	type	Hydroxylation of terminal methyl / Human Phase I	18	17	11	11	3	3	0.6111111111111112	0.2727272727272727
+transformations	type	Dehydrogenation / Human Phase I	18	18	6	6	2	2	0.3333333333333333	0.3333333333333333
+transformations	type	O-aryl dealkylation not adjacent to substituted carbon / Human Phase I	18	17	17	16	1	1	0.8888888888888888	0.0625
+transformations	type	O-glucuronidation of aliphatic acid / Human Phase II	17	16	11	11	3	3	0.6470588235294118	0.2727272727272727
+transformations	type	N-Oxidation / Human Phase I	17	14	5	5	1	1	0.29411764705882354	0.2
+transformations	type	Decarboxylation	16	8	9	6	2	2	0.375	0.3333333333333333
+transformations	type	N-oxidation	16	16	10	10	1	1	0.625	0.1
+transformations	type	O-aryl demethylation / Human Phase I	16	16	13	13	3	3	0.8125	0.23076923076923078
+transformations	type	N-hydroxylation of primary arylamine / Human Phase I	14	11	4	4	2	1	0.2857142857142857	0.25
+transformations	type	N-demethylation	14	13	10	9	2	1	0.6428571428571429	0.1111111111111111
+transformations	type	Multiple	14	14	14	14	0	0	1	0
+transformations	type	Dealkylation	13	12	8	8	3	1	0.6153846153846154	0.125
+transformations	type	Hydroxylation of aromatic carbon ortho to halide group / Human Phase I	13	13	10	10	2	0	0.7692307692307693	0
+transformations	type	N-acetylation of arylamine / Human Phase II	12	11	7	7	0	0	0.5833333333333334	0
+transformations	type	Cleavage	12	11	12	11	0	0	0.9166666666666666	0
+transformations	type	Phase I + II, Phase II	12	12	8	8	4	2	0.6666666666666666	0.25
+transformations	type	Hydroxylation of benzene on carbon para to a strongly electron donating group / Human Phase I	11	11	10	10	2	1	0.9090909090909091	0.1
+transformations	type	Epoxidation of 1,2-disubstituted alkene / Human Phase I	11	11	9	9	8	8	0.8181818181818182	0.8888888888888888
+transformations	type	Deethylation	11	11	10	10	2	1	0.9090909090909091	0.1
+transformations	type	N-dealkylation	11	10	8	7	1	0	0.6363636363636364	0
+transformations	type	N-glucuronidation of tertiary aliphatic amine / Human Phase II	11	11	3	3	0	0	0.2727272727272727	0
+transformations	type	Alpha hydroxylation of carbonyl group / Human Phase I	11	11	9	9	5	5	0.8181818181818182	0.5555555555555556
+transformations	type	Oxidation(x4)	11	7	7	5	0	0	0.45454545454545453	0
+transformations	type	N-Demethylation	11	8	5	5	0	0	0.45454545454545453	0
+transformations	type	Hydroxylation of heteroalicyclic secondary carbon / Human Phase I	10	10	5	5	1	1	0.5	0.2
+transformations	type	Degradation	10	10	6	6	0	0	0.6	0
+transformations	type	O-dealkylation of dialkylether / Human Phase I	10	10	7	7	1	1	0.7	0.14285714285714285
+transformations	type	Hydroxylation of aromatic carbon / Human Phase I	10	10	6	6	2	2	0.6	0.3333333333333333
+transformations	type	Animal and plant metabolism	9	9	8	8	4	4	0.8888888888888888	0.5
+transformations	type	N-dealkylation of mixed tertiary amine / Human Phase I	9	9	8	8	2	2	0.8888888888888888	0.25
+transformations	type	N-dealkylation of tertiary carboxamide / Human Phase I	9	9	7	7	1	1	0.7777777777777778	0.14285714285714285
+transformations	type	Hydroxylation of heteroaromatic carbon / Human Phase I	9	9	7	7	0	0	0.7777777777777778	0
+transformations	type	(-HF)	9	1	2	1	0	0	0.1111111111111111	0
+transformations	type	Allylic hydroxylation / Human Phase I	9	9	9	9	7	7	1	0.7777777777777778
+transformations	type	O-aryl dealkylation adjacent to substituted carbon / Human Phase I	9	9	4	4	0	0	0.4444444444444444	0
+transformations	type	N-dealkylation of aliphatic tertiary amines (pattern1); N-dealkylation of acyclic tertiary amines / Human Phase I	9	9	7	7	0	0	0.7777777777777778	0
+transformations	type	Nitro reduction	9	6	9	6	0	0	0.6666666666666666	0
+transformations	type	N-acetylation / Human Phase II	8	7	5	5	0	0	0.625	0
+transformations	type	Amide hydrolysis	8	8	7	7	0	0	0.875	0
+transformations	type	Animal metabolism	8	8	8	8	3	3	1	0.375
+transformations	type	Sulfation of primary alcohol / Human Phase II	8	4	2	2	0	0	0.25	0
+transformations	type	C-Oxidation / Human Phase I	8	7	4	4	1	1	0.5	0.25
+transformations	type	Arene epoxidation / Human Phase I	8	8	5	5	4	4	0.625	0.8
+transformations	type	Oxidation(x5)	8	7	5	4	0	0	0.5	0
+transformations	type	Dearylation of organphosphosulfur compound / Human Phase I	7	7	7	7	0	0	1	0
+transformations	type	4-OH sulfonation of phenolic compound / Human Phase II	7	7	5	5	0	0	0.7142857142857143	0
+transformations	type	Aliphatic hydroxylation of acyclic 1,2-disubstituted alkene / Human Phase I	7	7	7	7	7	6	1	0.8571428571428571
+transformations	type	GSH-conjugation of organohalide / Human Phase II	7	5	3	2	1	0	0.2857142857142857	0
+transformations	type	O-glucuronidation of aromatic acid / Human Phase II	7	7	2	2	0	0	0.2857142857142857	0
+transformations	type	Hydroxylation of acyclic aliphatic secondary carbon / Human Phase I	7	7	4	4	3	3	0.5714285714285714	0.75
+transformations	type	Acetylation	7	7	6	6	0	0	0.8571428571428571	0
+transformations	type	Hydroxylation of penultimate aliphatic secondary carbon / Human Phase I	7	7	5	5	4	4	0.7142857142857143	0.8
+transformations	type	N-dechloroethylation / Human Phase I	7	7	7	7	5	5	1	0.7142857142857143
+transformations	type	Bacterial metabolism	7	7	4	4	3	2	0.5714285714285714	0.5
+transformations	type	N-glucuronidation / Human Phase II	7	7	1	1	0	0	0.14285714285714285	0
+transformations	type	Oxidative N-dealkylation	7	1	7	1	0	0	0.14285714285714285	0
+transformations	type	Avian metabolism	7	7	7	7	3	1	1	0.14285714285714285
+transformations	type	Dehalogenation	7	7	7	7	1	1	1	0.14285714285714285
+transformations	type	Oxidative deamination	6	5	4	3	2	0	0.5	0
+transformations	type	Fungal metabolism	6	6	5	5	2	1	0.8333333333333334	0.2
+transformations	type	Tertiary amine cleavage	6	6	6	6	0	0	1	0
+transformations	type	N-deisopropylation / Human Phase I	6	6	4	4	0	0	0.6666666666666666	0
+transformations	type	S-oxidation of sulfoxide to sulfone / Human Phase I	6	5	4	4	0	0	0.6666666666666666	0
+transformations	type	Phase II, Phase I + II	6	6	6	6	0	0	1	0
+transformations	type	Hydroxylation of carbon gamma to conjugated carbonyl / Human Phase I	6	6	5	5	3	3	0.8333333333333334	0.6
+transformations	type	Didesmethyl	6	6	6	6	0	0	1	0
+transformations	type	N-desmethylation / Human Phase I	6	6	5	5	0	0	0.8333333333333334	0
+transformations	type	Urea derivative	6	6	6	6	2	0	1	0
+transformations	type	O-methylation / Human Phase II	6	6	5	5	5	5	0.8333333333333334	1
+transformations	type	Demethylation of phenolic hydroxyl	6	4	3	3	0	0	0.5	0
+transformations	type	Glucuronidation of primary aromatic amine / Human Phase II	6	5	1	1	0	0	0.16666666666666666	0
+transformations	type	Phosphorylation	6	5	5	4	1	1	0.6666666666666666	0.25
+transformations	type	Oxidation(x6)	6	6	3	3	0	0	0.5	0
+transformations	type	OXA	6	6	6	6	0	0	1	0
+transformations	type	Photolysis	6	6	4	4	0	0	0.6666666666666666	0
+transformations	type	Environmental biotransformation	6	6	6	6	0	0	1	0
+transformations	type	(-CH3)	6	0	0	0	0	0	0	NA
+transformations	type	O-demethylation	6	6	1	1	0	0	0.16666666666666666	0
+transformations	type	Photodegradation	6	6	5	5	1	0	0.8333333333333334	0
+transformations	type	O-acetylation of N-hydroxylarylamine / Human Phase II	6	2	1	1	0	0	0.16666666666666666	0
+transformations	type	CF2 loss	5	4	5	4	0	0	0.8	0
+transformations	type	Human metabolism / Environmental	5	5	5	5	1	1	1	0.2
+transformations	type	Oxidation / Human Phase I	5	5	4	4	2	2	0.8	0.5
+transformations	type	S-oxidation of dialkylthioether to sulfoxide / Human Phase I	5	5	1	1	0	0	0.2	0
+transformations	type	(-HF)/Oxidation	5	0	3	0	0	0	0	NA
+transformations	type	Hydroxylation of penultimate aliphatic tertiary carbon / Human Phase I	5	5	2	2	1	1	0.4	0.5
+transformations	type	Hydroxlation of methyl carbon adjacent to an aliphatic ring / Human Phase I	5	5	3	3	2	2	0.6	0.6666666666666666
+transformations	type	Terminal desaturation / Human Phase I	5	5	3	3	3	3	0.6	1
+transformations	type	Hydroxylation of benzene on carbon ortho to a strongly electron donating group / Human Phase I	5	5	3	3	0	0	0.6	0
+transformations	type	N-glucuronidation of azole / Human Phase II	5	4	1	1	1	1	0.2	1
+transformations	type	Thiophene S-oxidation / Human Phase I	5	5	3	3	0	0	0.6	0
+transformations	type	Dealkylation, carboxylation	5	5	2	2	0	0	0.4	0
+transformations	type	Aromatic hydroxylation / Human Phase I	5	5	3	3	0	0	0.6	0
+transformations	type	Desisopropyl	5	5	5	5	1	0	1	0
+transformations	type	Sulphoxidation	5	5	5	5	0	0	1	0
+transformations	type	Sulfoxidation	5	5	5	5	0	0	1	0
+transformations	type	Deamination	5	5	5	5	2	1	1	0.2
+transformations	type	Amide bond hydrolysis	5	5	5	5	3	3	1	0.6
+transformations	type	Glucuronidation	5	3	0	0	0	0	0	NA
+transformations	type	Biotransformation	5	5	2	2	0	0	0.4	0
+transformations	type	Ester cleavage	5	5	5	5	2	2	1	0.4
+transformations	type	N-Glucuronidation / Human Phase II	5	5	2	2	0	0	0.4	0
+transformations	type	ESA	5	5	5	5	0	0	1	0
+transformations	type	N-dealkylation of secondary arylalkylamine / Human Phase I	5	5	1	1	0	0	0.2	0
+transformations	type	hydroxylation	5	5	5	5	1	1	1	0.2
+transformations	type	Transformation	5	5	5	5	1	1	1	0.2
+transformations	type	S-oxidation of diarylthioether to sulfoxide / Human Phase I	5	5	4	4	0	0	0.8	0
+transformations	type	N-Deacetylation	5	3	3	3	0	0	0.6	0
+transformations	type	Dehydration	4	3	2	1	0	0	0.25	0
+transformations	type	Oxidation/(-HF)	4	2	0	0	0	0	0	NA
+transformations	type	Oxidation(x2)/(-HF)	4	2	2	2	0	0	0.5	0
+transformations	type	3-OH sulfonation of phenolic compound / Human Phase II	4	4	3	3	1	1	0.75	0.3333333333333333
+transformations	type	Hydroxylation at the 6 position	4	4	4	4	0	0	1	0
+transformations	type	Oxidation of halotrifluoroethane / Human Phase I	4	4	3	3	1	1	0.75	0.3333333333333333
+transformations	type	Rearrangement	4	4	3	3	1	1	0.75	0.3333333333333333
+transformations	type	3-Hydroxylation of 5-aryl-1,4-benzodiazepine / Human Phase I	4	4	3	3	1	1	0.75	0.3333333333333333
+transformations	type	(-HF)/Oxidation(x2)	4	0	4	0	0	0	0	NA
+transformations	type	Hydroxylation of alkyl methine / Human Phase I	4	4	2	2	1	1	0.5	0.5
+transformations	type	Hydrolysis/Oxidation	4	3	1	1	0	0	0.25	0
+transformations	type	N-oxidation of alicyclic tertiary amine / Human Phase I	4	4	2	2	0	0	0.5	0
+transformations	type	Alpha hydroxylation	4	2	2	0	0	0	0	NA
+transformations	type	Hydroxylation of aromatic carbon meta to halide group / Human Phase I	4	4	3	3	0	0	0.75	0
+transformations	type	N-dealkylation of aliphatic tertiary amines (pattern1) / Human Phase I	4	3	2	2	0	0	0.5	0
+transformations	type	(-CH3)x2	4	0	0	0	0	0	0	NA
+transformations	type	Cleavage of the C7 sulfur containing moiety	4	4	4	4	0	0	1	0
+transformations	type	Oxidation(x7)	4	4	2	2	0	0	0.5	0
+transformations	type	Alkene epoxidation / Human Phase I	4	3	3	2	0	0	0.5	0
+transformations	type	Hydroxylation of benzene on carbon ortho to an electron donating group / Human Phase I	4	4	3	3	1	1	0.75	0.3333333333333333
+transformations	type	Oxidation(x6)/Decarboxylation/(-CH3COOH)/(-NH2)	4	0	4	0	0	0	0	NA
+transformations	type	Methylation	4	4	3	3	2	1	0.75	0.3333333333333333
+transformations	type	Secondary amine cleavage	4	4	4	4	0	0	1	0
+transformations	type	Oxidation(x2)/Decarboxylation	4	0	1	0	0	0	0	NA
+transformations	type	Oxidation(x3)/(-HF)	4	2	4	2	0	0	0.5	0
+transformations	type	Hydrolysis of carboxylic ester / Human Phase I	4	4	2	2	0	0	0.5	0
+transformations	type	Demethylation at amino acid 4	4	4	4	4	1	1	1	0.25
+transformations	type	Ring-opening hydrolysis of lactone producing a carboxylic acid and hydroxyl	4	4	3	3	3	3	0.75	1
+transformations	type	O-Demethylation	4	3	3	3	0	0	0.75	0
+transformations	type	Oxidation(x4)/Decarboxylation	4	0	1	0	0	0	0	NA
+transformations	type	Alpha-Oxidation	4	1	4	1	0	0	0.25	0
+transformations	type	N-dealkylation of N-acylurea / Human Phase I	4	4	4	4	4	4	1	1
+transformations	type	Dehydroxylation of catechol / Human Gut Microbial	4	4	4	4	4	2	1	0.5
+transformations	type	O-desmethylation / Human Phase I	4	4	4	4	0	0	1	0
+transformations	type	Dehydrogenation of 4-aryl substituted 1,4-dihydropyridine / Human Phase I	4	4	2	2	0	0	0.5	0
+transformations	type	Hydroxylation of benzene on carbon para to an electron donating group / Human Phase I	4	4	2	2	0	0	0.5	0
+transformations	type	Hydroxylation/mineralization	4	4	4	4	0	0	1	0
+transformations	type	Desulfonation/F loss/Radical cyclization/CF2 loss	4	4	1	1	0	0	0.25	0
+transformations	type	reduction of the ketone moiety to a secondary alcohol	4	2	2	2	0	0	0.5	0
+transformations	type	M-Hydroxylation of monosubstituted benzene / Human Phase I	4	4	2	2	0	0	0.5	0
+transformations	type	Oxidation(x3)/Decarboxylation	4	0	0	0	0	0	0	NA
+transformations	type	Beta-Oxidation	4	2	4	2	0	0	0.5	0
+transformations	type	(-CH3COOH)	4	2	3	2	0	0	0.5	0
+transformations	type	Aliphatic hydroxylation / Human Phase I	3	3	1	1	0	0	0.3333333333333333	0
+transformations	type	Glycosidic bond cleavage	3	3	3	3	1	1	1	0.3333333333333333
+transformations	type	Oxidation/HF loss	3	0	3	0	0	0	0	NA
+transformations	type	P-Hydroxylation of phenol / Human Phase I	3	3	3	3	2	2	1	0.6666666666666666
+transformations	type	Dehydrogenation	3	3	3	3	2	2	1	0.6666666666666666
+transformations	type	Dealkylation, oxidation	3	3	1	1	0	0	0.3333333333333333	0
+transformations	type	Oxidation/-(C7H15NO4S)	3	0	2	0	0	0	0	NA
+transformations	type	In vitro mammalian metabolism	3	3	2	2	2	0	0.6666666666666666	0
+transformations	type	Decarboxylation/Oxidation(x4)/(-CH3COOH)/(-NH2)	3	1	3	1	0	0	0.3333333333333333	0
+transformations	type	17-OH glucuronidation of sterol / Human Phase II	3	3	2	2	2	2	0.6666666666666666	1
+transformations	type	Deamination/degradation	3	3	3	3	3	0	1	0
+transformations	type	(-HF)/beta-Oxidation	3	1	3	1	0	0	0.3333333333333333	0
+transformations	type	Cytochrome P450 monooxygenasedependent oxidative N-dealkylation	3	3	3	3	3	1	1	0.3333333333333333
+transformations	type	Hydroxylamine O-sulfonation / Human Phase II	3	1	1	1	0	0	0.3333333333333333	0
+transformations	type	Decarboxylation/F loss/Radical cyclization/CF2 loss	3	3	1	1	0	0	0.3333333333333333	0
+transformations	type	N-demethoxymethylation / Human Phase I	3	3	1	1	1	1	0.3333333333333333	1
+transformations	type	N-oxidation / Human Phase I	3	3	2	2	0	0	0.6666666666666666	0
+transformations	type	N-Hydroxylation / Human Phase I	3	3	1	1	0	0	0.3333333333333333	0
+transformations	type	Hydroxylation of non-terminal aliphatic carbon adjacent to aromatic ring / Human Phase I	3	3	3	3	0	0	1	0
+transformations	type	Dechlorination	3	3	0	0	0	0	0	NA
+transformations	type	Cross-coupling with phenol	3	3	3	3	0	0	1	0
+transformations	type	N-dealkylation of secondary carboxamide / Human Phase I	3	3	1	1	1	1	0.3333333333333333	1
+transformations	type	Glucuronide conjugation	3	2	0	0	0	0	0	NA
+transformations	type	Hydroxylation / Human Phase I	3	3	1	1	0	0	0.3333333333333333	0
+transformations	type	Sulfation of secondary alcohol / Human Phase II	3	0	0	0	0	0	0	NA
+transformations	type	Desulfuration of organophosphothioates / Human Phase I	3	3	3	3	0	0	1	0
+transformations	type	Cross-coupling with aniline	3	3	3	3	0	0	1	0
+transformations	type	N-Dealkylation	3	3	2	2	0	0	0.6666666666666666	0
+transformations	type	Demethylation of the methoxy at position 15	3	3	3	3	3	3	1	1
+transformations	type	Cleavage of phosphodiester bond	3	0	0	0	0	0	0	NA
+transformations	type	In vitro (rats, pigs, humans) metabolism	3	3	2	2	0	0	0.6666666666666666	0
+transformations	type	O-Hydroxylation of phenol / Human Phase I	3	3	0	0	0	0	0	NA
+transformations	type	Hydroxylation of the azaspironedecanedione moiety.	3	3	2	2	0	0	0.6666666666666666	0
+transformations	type	Epoxidation	3	1	1	1	1	1	0.3333333333333333	1
+transformations	type	Hydroxylation at the 5 position	3	3	2	2	0	0	0.6666666666666666	0
+transformations	type	Pyrrole ring opening	3	3	3	3	0	0	1	0
+transformations	type	Ether cleavage	3	3	3	3	0	0	1	0
+transformations	type	Dearylation	3	3	2	2	0	0	0.6666666666666666	0
+transformations	type	Bisallylic hydroxylation / Human Phase I	3	3	3	3	3	3	1	1
+transformations	type	Hydrogenation / Human Phase I	3	3	0	0	0	0	0	NA
+transformations	type	Demethylation of the methoxy at position 13	3	3	3	3	3	3	1	1
+transformations	type	Glucuronide conjugation to the carboxylic acid forming an ester	3	3	1	1	0	0	0.3333333333333333	0
+transformations	type	Ring oxidation and N-demethylation	3	3	3	3	2	1	1	0.3333333333333333
+transformations	type	N-glucuronide conjugation	3	3	0	0	0	0	0	NA
+transformations	type	Hydroxylation at the 4' position	3	3	2	2	0	0	0.6666666666666666	0
+transformations	type	addition of a phosphate group	3	3	3	3	3	3	1	1
+transformations	type	Oxidation(x3)/-CF2	3	2	3	2	0	0	0.6666666666666666	0
+transformations	type	Reduction of nitro to amine / Human Phase I	3	3	0	0	0	0	0	NA
+transformations	type	Oxidative N-demethylation	3	0	1	0	0	0	0	NA
+transformations	type	C-de-esterification / Human Phase I	3	3	3	3	0	0	1	0
+transformations	type	Ester hydrolysis	3	3	3	3	0	0	1	0
+transformations	type	Oxidation(x5)/Decarboxylation/(-CH3COOH)	3	0	2	0	0	0	0	NA
+transformations	type	Dealkylation, hydroxylation	3	3	1	1	0	0	0.3333333333333333	0
+transformations	type	Hydroxylation at the 4 position	3	3	1	1	0	0	0.3333333333333333	0
+transformations	type	O-Desmethylation / Human Phase I	3	3	1	1	1	1	0.3333333333333333	1
+transformations	type	Demethylation of the methoxy at position 31	3	3	3	3	3	3	1	1
+transformations	type	N-oxidation of aliphatic tertiary amine / Human Phase I	3	3	2	2	1	1	0.6666666666666666	0.5
+transformations	type	N-dealkoxylation of N-aryl-N-chloroacetamide / Human Phase I	3	3	3	3	3	3	1	1
+transformations	type	carbonyl reduction	3	3	3	3	1	0	1	0
+transformations	type	Hydroxylation at the 7 position	2	2	2	2	0	0	1	0
+transformations	type	CF2 loss (x2)	2	2	2	2	0	0	1	0
+transformations	type	S-oxidation of alkylarylthioether to sulfoxide / Human Phase I	2	2	2	2	0	0	1	0
+transformations	type	Oxidative metabolism	2	1	2	1	1	0	0.5	0
+transformations	type	Flavan-3-ol C-ring fission / Human Gut Microbial	2	2	2	2	1	0	1	0
+transformations	type	Reduction of azobenzene / Human Gut Microbial	2	2	2	2	0	0	1	0
+transformations	type	epoxidation and epoxide opening.	2	0	0	0	0	0	0	NA
+transformations	type	Decarboxylation/Oxidation(x2)	2	0	0	0	0	0	0	NA
+transformations	type	Oxidation of nitrogen in a strained ring system / Human Phase I	2	2	1	1	0	0	0.5	0
+transformations	type	Desulphuration	2	2	2	2	0	0	1	0
+transformations	type	hydrolysis	2	0	1	0	0	0	0	NA
+transformations	type	Oxidation(x2)/(-CH3COOH)	2	0	1	0	0	0	0	NA
+transformations	type	3-OH glucuronidation of sterol / Human Phase II	2	2	2	2	1	1	1	0.5
+transformations	type	Oxidation of secondary alcohol to ketone / Human Phase I	2	2	2	2	1	1	1	0.5
+transformations	type	HF loss	2	0	0	0	0	0	0	NA
+transformations	type	Dechlorination/Oxidation	2	2	1	1	1	1	0.5	1
+transformations	type	Thermally induced deconjugation and demethylation	2	2	0	0	0	0	0	NA
+transformations	type	Oxidation/(-CH3COOH)	2	0	1	0	0	0	0	NA
+transformations	type	Hydroxylation of the isopropyl side-chain	2	2	1	1	0	0	0.5	0
+transformations	type	N-dealkylation, triazole is lost from the benzoic acid moiety	2	2	2	2	0	0	1	0
+transformations	type	Decarboxylation/Oxidation(x3)	2	0	1	0	0	0	0	NA
+transformations	type	Oxidation(x6)/-CF2	2	2	2	2	0	0	1	0
+transformations	type	Oxidative deamination of tertiary amines; N-dealkylation of alicyclic tertiary amines (pattern1) / Human Phase I	2	2	1	1	0	0	0.5	0
+transformations	type	Sulfur reduction	2	2	1	1	0	0	0.5	0
+transformations	type	Decarboxylation/hydroxylation/HF loss	2	2	1	1	0	0	0.5	0
+transformations	type	Oxidation(x5)/Decarboxylation	2	0	1	0	0	0	0	NA
+transformations	type	S-oxidation / Human Phase I	2	2	1	1	0	0	0.5	0
+transformations	type	Unknown reaction / Human Phase I	2	0	0	0	0	0	0	NA
+transformations	type	subsequent hydroxylation of an existing metabolite producing a dihydroxylated metabolite, hydroxyls are added to amino acids 1 and 9	2	2	2	2	0	0	1	0
+transformations	type	Di-demethylation	2	2	0	0	0	0	0	NA
+transformations	type	Anthocyanidin C-ring fission / Human Gut Microbial	2	2	2	2	1	0	1	0
+transformations	type	Cleavage, oxidation	2	0	2	0	0	0	0	NA
+transformations	type	Hydroxylation of carbon next to amide / Human Phase I	2	2	1	1	0	0	0.5	0
+transformations	type	Oxidation(x2)/-CF2	2	2	2	2	0	0	1	0
+transformations	type	Carboxylation	2	2	2	2	0	0	1	0
+transformations	type	Deisopropylation	2	2	1	1	1	0	0.5	0
+transformations	type	N-dealcyaltion	2	2	2	2	0	0	1	0
+transformations	type	O-deethylation / Human Phase I	2	1	1	0	0	0	0	NA
+transformations	type	Glycosylation	2	2	0	0	0	0	0	NA
+transformations	type	Methylation of the hydroxyl at the 3 position of the phenol ring	2	2	2	2	0	0	1	0
+transformations	type	non enzymatic	2	2	0	0	0	0	0	NA
+transformations	type	Oxidation/-CF2	2	0	2	0	0	0	0	NA
+transformations	type	(-CH3)x2/Oxidation(x6)/Decarboxylation/(-CH3COOH)/(-NH2)	2	0	2	0	0	0	0	NA
+transformations	type	Reduction of halotrifluoroethane / Human Phase I	2	2	2	2	0	0	1	0
+transformations	type	Oxidation(x4)/Decarboxylation/(-CH3COOH)	2	0	1	0	0	0	0	NA
+transformations	type	(-CH3)x2/Oxidation(x2)	2	0	0	0	0	0	0	NA
+transformations	type	Oxidative N-demethylation(x2)	2	0	1	0	0	0	0	NA
+transformations	type	Oxidation of prim alcohol to carboxylic acid / Human Phase I	2	2	1	1	1	1	0.5	1
+transformations	type	Glycine conjugation to the carboxylic acid group	2	2	2	2	2	0	1	0
+transformations	type	hydrolase-type deglycosidation	2	2	2	2	0	0	1	0
+transformations	type	2,4-thiazolidinedione ring opening / Human Phase I	2	2	0	0	0	0	0	NA
+transformations	type	(-CH3)x3/Oxidation	2	0	0	0	0	0	0	NA
+transformations	type	Cleavage of the methylthiazole.	2	2	1	1	0	0	0.5	0
+transformations	type	aromatic hydroxylation	2	2	2	2	1	1	1	0.5
+transformations	type	Lysis of choline to trimethylamine / Human Gut Microbial	2	2	2	2	2	2	1	1
+transformations	type	Spontaneous hydrolysis, replacing terminal chlorine atoms with hydroxyls	2	2	2	2	0	0	1	0
+transformations	type	Decarboxylation/sulphonation	2	2	2	2	0	0	1	0
+transformations	type	N-demethylations / Human Phase I	2	2	0	0	0	0	0	NA
+transformations	type	beta-elimination	2	2	2	2	2	2	1	1
+transformations	type	(-NH2)/Oxidation	2	1	2	1	0	0	0.5	0
+transformations	type	N-desethylation / Human Phase I	2	1	0	0	0	0	0	NA
+transformations	type	P-Hydroxylation of anilide / Human Phase I	2	2	1	1	1	0	0.5	0
+transformations	type	Oxidative cleavage of the C2-C3 bond	2	0	0	0	0	0	0	NA
+transformations	type	(-CH3)x3	2	0	0	0	0	0	0	NA
+transformations	type	Cleavage/N4-acetylation	2	2	2	2	0	0	1	0
+transformations	type	Oxidation(x4)/-CF2	2	1	2	1	0	0	0.5	0
+transformations	type	O-Deethylation / Human Phase I	2	1	1	1	0	0	0.5	0
+transformations	type	reductase-type deglycosidation	2	2	2	2	0	0	1	0
+transformations	type	Glycoside hydrolysis / Human Gut Microbial	2	2	2	2	2	2	1	1
+transformations	type	Glucuronic acid conjugation to the carboxylic acid forming an ester	2	1	1	1	0	0	0.5	0
+transformations	type	N-oxidation of pyrimidine / Human Phase I	2	2	1	1	0	0	0.5	0
+transformations	type	Desulfonation/oxidation/HF loss	2	2	1	1	0	0	0.5	0
+transformations	type	Epoxidation of thiophene / Human Phase I	2	2	1	1	0	0	0.5	0
+transformations	type	Oxidation/Decarboxylation	2	0	1	0	0	0	0	NA
+transformations	type	Hydrolysis(-C6H17N2+)	2	0	2	0	0	0	0	NA
+transformations	type	(-CH3)x2/Oxidation	2	0	0	0	0	0	0	NA
+transformations	type	Formamidine derivatibe	2	2	2	2	0	0	1	0
+transformations	type	Deacetylation of the ester at position 25	2	1	0	0	0	0	0	NA
+transformations	type	Hydroxylation of the alkyl side chain	2	2	1	1	0	0	0.5	0
+transformations	type	N-acetylation of Hydrazine derivative / Human Phase II	2	2	2	2	1	1	1	0.5
+transformations	type	Oxidation(x5)/Decarboxylation/(-CH3COOH)/(-NH2)	2	0	2	0	0	0	0	NA
+transformations	type	N-Methylation	2	2	0	0	0	0	0	NA
+transformations	type	Oxidation(x7)/-CF2	2	2	2	2	0	0	1	0
+transformations	type	N-dealkylation of the substituted butyl side-chain.	2	2	1	1	0	0	0.5	0
+transformations	type	Aldehyde oxidation / Human Phase I	2	2	2	2	2	2	1	1
+transformations	type	Glucuronidation (Phase 2 metabolism)	2	2	1	1	0	0	0.5	0
+transformations	type	Hydroxylation of the pyrimidine ring.	2	2	1	1	0	0	0.5	0
+transformations	type	2-Hydroxylation of 1,4-disubstituted benzene / Human Phase I	2	2	1	1	1	0	0.5	0
+transformations	type	Desamino	2	2	2	2	0	0	1	0
+transformations	type	O-Thioether_substitution	2	2	2	2	0	0	1	0
+transformations	type	7-Hydroxylation of coumarin / Human Phase I	2	2	2	2	1	1	1	0.5
+transformations	type	Oxidation(x4)/-C2F4	2	1	2	1	0	0	0.5	0
+transformations	type	4'-Dehydroxylation of substitued benzene / Human Gut Microbial	2	2	2	2	2	2	1	1
+transformations	type	Conjugation of ribose sugar to N1	2	2	0	0	0	0	0	NA
+transformations	type	(-CH3)/Oxidation	2	0	0	0	0	0	0	NA
+transformations	type	(-CH3)/Oxidation(x6)/Decarboxylation/(-CH3COOH)/(-NH2)	2	0	2	0	0	0	0	NA
+transformations	type	Reduction of a ketone to a secondary alcohol	2	2	2	2	1	1	1	0.5
+transformations	type	(-CH3)/Oxidation(x2)	2	0	0	0	0	0	0	NA
+transformations	type	Decarboxylation/Oxidation(x3)/(-CH3COOH)	2	0	1	0	0	0	0	NA
+transformations	type	Oxidation(x3)/(-CH3COOH)	2	1	1	1	0	0	0.5	0
+transformations	type	Oxidative degradation	2	0	0	0	0	0	0	NA
+transformations	type	NS-cleavage / Human Phase I	2	2	1	1	0	0	0.5	0
+transformations	type	Non-enzymatic hydrolysis	2	2	0	0	0	0	0	NA
+transformations	type	(-CH3)x3/Oxidation(x6)/Decarboxylation/(-CH3COOH)/(-NH2)	2	0	2	0	0	0	0	NA
+transformations	type	S-methylation	2	2	2	2	0	0	1	0
+transformations	type	Oxidation(x2)/(-CH3COOH)/(-NH2)	2	0	2	0	0	0	0	NA
+transformations	type	Hydroxylation of carbon alpha to conjugated carbonyl / Human Phase I	2	2	1	1	0	0	0.5	0
+transformations	type	O-Hydroxylation of monosubstituted benzene / Human Phase I	2	2	1	1	1	1	0.5	1
+transformations	type	4-alkyl hydroxylation of oxoazaphosphorine / Human Phase I	2	2	1	1	1	1	0.5	1
+transformations	type	Desulfuration of organophosphorodithioate / Human Phase I	2	2	2	2	0	0	1	0
+transformations	type	C-dealkylation / Human Phase I	2	1	1	1	0	0	0.5	0
+transformations	type	N-hydroxylation of secondary arylamide / Human Phase I	2	2	2	2	1	1	1	0.5
+transformations	type	Conjugation of a ribose 5-phosphate to N1	2	2	0	0	0	0	0	NA
+transformations	type	Reduction / Human Phase I	2	2	1	1	0	0	0.5	0
+transformations	type	Sulfate conjugation	2	1	0	0	0	0	0	NA
+transformations	type	Hydroxylation at the 2 position on the phenolic ring	2	2	0	0	0	0	0	NA
+transformations	type	Desaturation/Glucoside conjugation	2	2	0	0	0	0	0	NA
+transformations	type	(-CH3)x3/Oxidation(x2)	2	0	0	0	0	0	0	NA
+transformations	type	Reduction, Conjugation, Hydrolysis, Redox	2	2	2	2	0	0	1	0
+transformations	type	Ring hydroxylation	2	2	2	2	0	0	1	0
+transformations	type	O-glucuronidation	2	1	1	1	0	0	0.5	0
+transformations	type	Oxidation of primary alcohol to aldehyde / Human Phase I	2	2	2	2	2	2	1	1
+transformations	type	Oxidation(x4)/(-CH3COOH)/(-NH2)	2	1	2	1	0	0	0.5	0
+transformations	type	Decarboxylation/Oxidation	2	0	0	0	0	0	0	NA
+transformations	type	S-oxidation	2	2	2	2	0	0	1	0
+transformations	type	O-dealkylation	2	2	0	0	0	0	0	NA
+transformations	type	Glutathione conjugation	2	1	0	0	0	0	0	NA
+transformations	type	Oxidative_dechlorination	2	2	2	2	1	1	1	0.5
+transformations	type	Hydroxylation at the 1 position	2	2	1	1	0	0	0.5	0
+transformations	type	Desulphonation/carboxylation/CF2 loss (x2)	2	2	2	2	0	0	1	0
+transformations	type	Oxidation(x3)/(-CH3COOH)(-NH2)	2	0	2	0	0	0	0	NA
+transformations	type	Oxidative dealkylation	2	2	0	0	0	0	0	NA
+transformations	type	Identified in urine and feces	2	2	2	2	0	0	1	0
+transformations	type	N-dealkylation of urea / Human Phase I	2	2	2	2	1	1	1	0.5
+transformations	type	Desulphonation/carboxylation/CF2 loss	2	2	2	2	0	0	1	0
+transformations	type	Hydrolysis of clarithrose sugar	2	2	1	1	0	0	0.5	0
+transformations	type	Synthesis	2	2	1	1	0	0	0.5	0
+transformations	type	Hydroxylation at the 10 position of the aliphatic ring at the nucleus of the molecule	2	2	2	2	0	0	1	0
+transformations	type	Hydroxylation of aromatic carbon; Hydroxylation of benzene para to EDG / Human Phase I	2	2	1	1	0	0	0.5	0
+transformations	type	Keto hydrolysis / Human Gut Microbial	2	0	1	0	0	0	0	NA
+transformations	type	N-desalkylation / Human Phase I	2	2	2	2	0	0	1	0
+transformations	type	C-glucuronide conjugation at the C4 position, forming an ether.	2	2	0	0	0	0	0	NA
+transformations	type	Deiodination	2	2	2	2	2	2	1	1
+transformations	type	N-glucuronide conjugation at the 1 position	2	2	0	0	0	0	0	NA
+transformations	type	O-demethylation of the methoxypropoxy side chain	2	2	0	0	0	0	0	NA
+transformations	type	Dealkylation/Glucoside conjugation	2	2	0	0	0	0	0	NA
+transformations	type	Conjugation of a choline group to the terminal phosphate	1	0	0	0	0	0	0	NA
+transformations	type	aldehyde is oxidised to a carboxylic acid	1	1	1	1	1	1	1	1
+transformations	type	Nitroguanidine derivative	1	1	1	1	0	0	1	0
+transformations	type	Ring hydroxylation, in the position para to the amine side chain.	1	1	1	1	1	1	1	1
+transformations	type	Conjugation of sulfuric acid to the phenolic hydroxyl	1	1	1	1	1	1	1	1
+transformations	type	3-Hydroxy-glucuronidation of a phenolic compound / Human Phase II	1	1	0	0	0	0	0	NA
+transformations	type	conjugation of pyruvic acid to the hydrazine functional group.	1	1	1	1	1	1	1	1
+transformations	type	N-glucuronide conjugation at the 10 position	1	1	0	0	0	0	0	NA
+transformations	type	ether glucuronide formation as O-glucuronide conjugation occurs at the phenolic hydroxyls	1	0	0	0	0	0	0	NA
+transformations	type	Oxidation of the methyl group at position 31 to a hydroxyl.	1	1	0	0	0	0	0	NA
+transformations	type	O-sulfonation oxidation / Human Phase II	1	1	0	0	0	0	0	NA
+transformations	type	Hydroxylation of aliphatic secondary carbon / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	Alpha-carbon hydroxylation followed by water elimination	1	1	0	0	0	0	0	NA
+transformations	type	(-OH)	1	0	0	0	0	0	0	NA
+transformations	type	Base-catalysed rearrangement	1	1	0	0	0	0	0	NA
+transformations	type	Epoxitation of 1,1,2-trisubstituted alkene / Human Phase I	1	1	0	0	0	0	0	NA
+transformations	type	Hydrolysis, Oxidation, Hydroxylation, Isomerization, N-demethylation, conjugation	1	1	0	0	0	0	0	NA
+transformations	type	GSH-conjugation of benzene substituted with an electron donating group / Human Phase II	1	1	1	1	0	0	1	0
+transformations	type	Ring forming epoxidation (cyclisation)	1	1	1	1	1	0	1	0
+transformations	type	Tri-demethylation	1	1	0	0	0	0	0	NA
+transformations	type	Hydroxylation at the terminal position of the ethyl group at the 2 position	1	1	0	0	0	0	0	NA
+transformations	type	Oxidation of amine to an amide followed by amide cleavage leading a carboxylic acid group.	1	1	1	1	1	0	1	0
+transformations	type	Cyclization of the carboxylic acid intermediate	1	1	0	0	0	0	0	NA
+transformations	type	hydroxylation of the phenolic rings.	1	1	0	0	0	0	0	NA
+transformations	type	N-dehydrogenation of alicyclic tertiary amines (pattern1) / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	Oxidation+Oxidative N-demethylation(x3)	1	0	1	0	0	0	0	NA
+transformations	type	Deisopropylation/dechlorination	1	1	0	0	0	0	0	NA
+transformations	type	oxidation of the terminal hydroxyl group of one of the side chains.	1	1	0	0	0	0	0	NA
+transformations	type	Conjugation of a ribose 5-phosphate to N7	1	1	0	0	0	0	0	NA
+transformations	type	Formed via 7-hydroxylation which reacts with glutathione	1	1	0	0	0	0	0	NA
+transformations	type	ester glucuronide formation as o-glucuronide conjugation occurs at the carboxylic acid	1	0	0	0	0	0	0	NA
+transformations	type	conjugation of alpha-ketoglutaric acid to the hydrazine group	1	1	1	1	1	1	1	1
+transformations	type	N-(dichloromethyl)sulfanylaniline derivative	1	1	1	1	0	0	1	0
+transformations	type	Amide hydrolysis and then conversion of an amine into an ketone	1	1	1	1	0	0	1	0
+transformations	type	Hydroxylation of alicyclic secondary carbon; Hydroxylation of alicyclic secondary carbon (pattern1) / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	CF2 Flake off	1	0	0	0	0	0	0	NA
+transformations	type	Deacylation	1	1	1	1	0	0	1	0
+transformations	type	Amide hydrolysis and S-oxidation	1	1	1	1	0	0	1	0
+transformations	type	Hydroxylation of the methyl group of the pyrrole ring N atom	1	1	1	1	0	0	1	0
+transformations	type	Deethylation, deacetylation	1	1	1	1	0	0	1	0
+transformations	type	Opening of the piperdine ring to form an acid	1	1	0	0	0	0	0	NA
+transformations	type	cleavage of peptide bond of the conjugated glutamate, eliminating it from the structure.	1	1	1	1	0	0	1	0
+transformations	type	N-didealkylation/N-thioether_substitution	1	1	1	1	0	0	1	0
+transformations	type	Demethoxymethyl, demethylation, oxidation	1	1	0	0	0	0	0	NA
+transformations	type	Mammalian, bacterial, plant metabolism	1	1	1	1	1	0	1	0
+transformations	type	a second S-oxidation at the 2 position, forming a sulfone	1	1	1	1	0	0	1	0
+transformations	type	Acetylation at the N4 atom	1	1	0	0	0	0	0	NA
+transformations	type	Cysteine conjugation	1	1	1	1	1	0	1	0
+transformations	type	Hydroxylation at the 5' position of the pyridyl side chain	1	1	1	1	0	0	1	0
+transformations	type	Hydroxylation at the 5' position of the pyrrole ring	1	1	1	1	0	0	1	0
+transformations	type	Dehydration of isoflavanone / Human Gut Microbial	1	1	1	1	1	1	1	1
+transformations	type	Hydrolysis/terminal or subterminal oxidation; Oxidation	1	1	1	1	0	0	1	0
+transformations	type	Oxidation of p-substituted anilides / Human Phase I	1	1	1	1	1	1	1	1
+transformations	type	Oxidation at position 6	1	1	1	1	1	1	1	1
+transformations	type	N-methylation of the pyridine ring	1	1	1	1	0	0	1	0
+transformations	type	cleavage of the C-S bond at the imidazole group, eliminating the imidazole	1	1	1	1	1	1	1	1
+transformations	type	Desethylation / Human Phase I	1	1	0	0	0	0	0	NA
+transformations	type	Hydroxylation, dearylation	1	1	0	0	0	0	0	NA
+transformations	type	Dephosphorylation	1	1	1	1	0	0	1	0
+transformations	type	Methylation of the hydroxyl at the 2 position	1	1	0	0	0	0	0	NA
+transformations	type	oxidative hydroxylation at the allylic moiety	1	1	1	1	0	0	1	0
+transformations	type	oxidation of the hydroxyl group into a carboxylic acid	1	1	1	1	0	0	1	0
+transformations	type	Cleavage, deethylation, deacetylation	1	0	1	0	0	0	0	NA
+transformations	type	Formation of cycloguanide / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	Desulfinyl	1	1	1	1	0	0	1	0
+transformations	type	Cross-coupling with BHA	1	1	0	0	0	0	0	NA
+transformations	type	Oxidation+Oxidative N-demethylation	1	0	0	0	0	0	0	NA
+transformations	type	thiol methylation	1	1	1	1	1	1	1	1
+transformations	type	Formation of pyridinium from 4-substituted piperidine / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	Reduction of the carbonyl moiety to a benzhodryl metabolite	1	1	1	1	0	0	1	0
+transformations	type	Deamination followed by carboxylation	1	1	0	0	0	0	0	NA
+transformations	type	Ring hydroxylation ortho to the other hydroxyl	1	1	1	1	1	1	1	1
+transformations	type	Hydroxylation at the 8 position	1	1	1	1	0	0	1	0
+transformations	type	Conjugation of glycine	1	1	0	0	0	0	0	NA
+transformations	type	Reductive hydroxylation at the 3 position forming the alpha isomer	1	0	0	0	0	0	0	NA
+transformations	type	Desulfurization of thioamide into amide / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	N-dealkylation of N-alkylnitrosamine / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	Aliphatic Hydroxylation (14-(R)-hydroxylation) / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	Methyl conjugation	1	1	0	0	0	0	0	NA
+transformations	type	O-demethylation at the 39 position	1	1	1	1	0	0	1	0
+transformations	type	Hydroxylation of the ethyl group (at the 1 position) on the 8 position of the fused ring system	1	1	1	1	0	0	1	0
+transformations	type	Carbamyl derivative	1	1	1	1	1	1	1	1
+transformations	type	Aromatic O-glucuronidation / Human Phase II	1	1	1	1	0	0	1	0
+transformations	type	Amide bond cleavage and dealkylation of the ketone group.	1	0	0	0	0	0	0	NA
+transformations	type	Hydroxylation of the 2 position	1	1	0	0	0	0	0	NA
+transformations	type	Glucuronide conjugation at the carboxylic group forming an ester.	1	1	1	1	0	0	1	0
+transformations	type	Ring-opening thiolysis	1	0	0	0	0	0	0	NA
+transformations	type	Glucuronide conjugation at the hydroxyl forming an ether	1	0	0	0	0	0	0	NA
+transformations	type	Hydroxylation of aromatic carbon para to halide group / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	Oxidation(x2)/Hydrolysis	1	0	0	0	0	0	0	NA
+transformations	type	Proposed route: reductive cleavage of the N-O bind in isoxizale to a proposed enamine ketone intermediate which hydrolyses into another proposed intermediate, which reduces producing the target	1	1	1	1	0	0	1	0
+transformations	type	Anaerobic biotransformation	1	1	1	1	0	0	1	0
+transformations	type	Oxidative hydroxylation at the 12 position	1	1	1	1	1	1	1	1
+transformations	type	Di-demethoxymethyl, demethylation, oxidation	1	1	0	0	0	0	0	NA
+transformations	type	(-HF)/CF2 Flake off	1	0	0	0	0	0	0	NA
+transformations	type	Hydroxylation of the isobutyl ester side chain	1	1	0	0	0	0	0	NA
+transformations	type	S-oxidation at the 5 position	1	1	1	1	0	0	1	0
+transformations	type	conjugation of a uridine group followed by the addition of a phosphate group	1	1	1	1	1	1	1	1
+transformations	type	Demethoxymethyl, di-demethylation, di-oxidation	1	1	0	0	0	0	0	NA
+transformations	type	Oxidation(x8)/-C2F4	1	1	1	1	0	0	1	0
+transformations	type	Denitrosation / Human Phase I	1	1	0	0	0	0	0	NA
+transformations	type	Formation of a oxide at the N atom of the piperidine.	1	0	0	0	0	0	0	NA
+transformations	type	GSH-conjugation	1	1	0	0	0	0	0	NA
+transformations	type	ketone formation at the 2' position of the pyrrole ring	1	1	1	1	0	0	1	0
+transformations	type	GSH-conjugation of alpha,beta-unsaturated carbonyl / Human Phase II	1	1	1	1	1	1	1	1
+transformations	type	Aliphatic Hydroxylation (6 beta-hydroxylation) / Human Phase I	1	1	1	1	1	1	1	1
+transformations	type	6-OH glucuronidation of sterol / Human Phase II	1	1	1	1	1	1	1	1
+transformations	type	Methylation of the hydroxyl at the 3 position	1	1	1	1	0	0	1	0
+transformations	type	Oxidation(x5)/-C2F4	1	0	1	0	0	0	0	NA
+transformations	type	Ring hydroxylation para to one of the hydroxyls and meta to the other hydroxyl	1	1	1	1	0	0	1	0
+transformations	type	O-debenzylation	1	1	0	0	0	0	0	NA
+transformations	type	Mammalian fetal metabolism	1	1	1	1	1	0	1	0
+transformations	type	O-demthylation  of the quinazoline at the 7 position	1	1	0	0	0	0	0	NA
+transformations	type	Penta-demethoxymethyl	1	1	0	0	0	0	0	NA
+transformations	type	Oxidative hydroxylation	1	1	1	1	0	0	1	0
+transformations	type	S-Glutathione conjugation	1	1	0	0	0	0	0	NA
+transformations	type	Deisoproplyation/Oxidation	1	1	1	1	1	0	1	0
+transformations	type	Hydroxylation at the C3 atom	1	1	1	1	0	0	1	0
+transformations	type	Deamino / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	Oxidation/Hydrolysis	1	0	0	0	0	0	0	NA
+transformations	type	Dechlorination/Glutathione conjugation	1	1	0	0	0	0	0	NA
+transformations	type	Isomerisation	1	1	1	1	0	0	1	0
+transformations	type	Hydroxylation of the methyl group of the 2-methylpropionitrile moiety	1	1	1	1	0	0	1	0
+transformations	type	Oxidative N- demethylation/hydroxylation	1	1	1	1	0	0	1	0
+transformations	type	Hydroxylation at the C2 atom	1	1	1	1	0	0	1	0
+transformations	type	Ester hydrolysis, leaving a hydroxyl group substituent on the aromatic ring.	1	1	1	1	1	1	1	1
+transformations	type	Recombination via radical oxidation of active metabolite	1	1	1	1	1	1	1	1
+transformations	type	Dehydrogenation of alpha,beta-unsaturated amide / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	HF loss/oxidation	1	0	1	0	0	0	0	NA
+transformations	type	Oxidation and Hydrolysis	1	1	0	0	0	0	0	NA
+transformations	type	Biotransformation, Metabolism	1	1	1	1	1	0	1	0
+transformations	type	Demethoxymethyl	1	1	0	0	0	0	0	NA
+transformations	type	Glucuronide conjugation to the hydroxyl forming an ether	1	1	1	1	0	0	1	0
+transformations	type	Cross-coupling with Bisphenol A	1	1	0	0	0	0	0	NA
+transformations	type	Oxidative degradation/(-HF)	1	0	0	0	0	0	0	NA
+transformations	type	Demethylation at the terminal amine group.	1	1	1	1	0	0	1	0
+transformations	type	Demethoxymethyl, di-demethylation, oxidation	1	1	0	0	0	0	0	NA
+transformations	type	carboxylation of hydroxyl on the ether chain.	1	1	1	1	0	0	1	0
+transformations	type	Deisopropylation/N-Dealkylation	1	1	1	1	0	0	1	0
+transformations	type	Shortening of the hydroxyl side-chain via N-demethylation	1	0	0	0	0	0	0	NA
+transformations	type	Oxidation on thiophene ring	1	1	0	0	0	0	0	NA
+transformations	type	Aromatic Oxidation / Human Phase I	1	1	0	0	0	0	0	NA
+transformations	type	hydroxylation at the 24 position	1	1	1	1	1	1	1	1
+transformations	type	O-demethylation of the methoxy group	1	1	1	1	0	0	1	0
+transformations	type	De-esterification	1	1	1	1	0	0	1	0
+transformations	type	Di-demethoxymethyl	1	1	0	0	0	0	0	NA
+transformations	type	Oxidation(x4)/Decarboxylation/(-CH3COOH)/(-NH2)	1	0	1	0	0	0	0	NA
+transformations	type	Epoxidation of arene / Human Phase I	1	1	0	0	0	0	0	NA
+transformations	type	Oxidative degradation/(-HF)/CF2 Flake off	1	0	0	0	0	0	0	NA
+transformations	type	Formation of iminium from pyrrolidine ring / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	N-hydroxylation of anilide / Human Phase I	1	1	0	0	0	0	0	NA
+transformations	type	N-Deethylation / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	Removal of amine forming  the corresponding keto acid	1	1	1	1	1	1	1	1
+transformations	type	Hydrogenation	1	1	1	1	0	0	1	0
+transformations	type	Cleavage of the ether bonds on both phenol groups, leaving hydroxyls	1	1	1	1	0	0	1	0
+transformations	type	(-OH)/(-CH2)	1	0	0	0	0	0	0	NA
+transformations	type	Di-demethoxymethyl, demethylation	1	1	0	0	0	0	0	NA
+transformations	type	Tri-demethoxymethyl, demethylation	1	1	0	0	0	0	0	NA
+transformations	type	O-Detrifluoromethylation / Human Phase I	1	1	0	0	0	0	0	NA
+transformations	type	Saturation of amino acid 1	1	1	0	0	0	0	0	NA
+transformations	type	ring opening via hydrolysis of an amide bond	1	1	1	1	0	0	1	0
+transformations	type	Glucuronide conjugation at the carboxylic acid forming an ester	1	1	1	1	0	0	1	0
+transformations	type	Di-demethylation, oxidation	1	1	0	0	0	0	0	NA
+transformations	type	Stereoselective hydroxylation at the 3' position of the pyrrole ring forming the trans isomer	1	1	1	1	0	0	1	0
+transformations	type	Hydroxylamine O-glucuronidation / Human Phase II	1	1	0	0	0	0	0	NA
+transformations	type	Hydroxylation of the tert-butyl group	1	1	1	1	0	0	1	0
+transformations	type	Isoflavanone C-ring fission / Human Gut Microbial	1	1	0	0	0	0	0	NA
+transformations	type	Hydroxylation of one of the methyl groups at positions 2 or 6	1	1	0	0	0	0	0	NA
+transformations	type	Oxidative carboxylation at the allylic moiety	1	1	0	0	0	0	0	NA
+transformations	type	Conjugation of phosphate groups via an alcohol substituent on the deoxyuridine ring	1	1	1	1	1	1	1	1
+transformations	type	Hydroxylation of heteroaromatic carbon; Hydroxylation of aromatic carbon adjacent to N / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	O-deisopropylation / Human Phase I	1	1	0	0	0	0	0	NA
+transformations	type	Rhamnohydrolysis of alpha-L-rhamnoside / Human Gut Microbial	1	1	1	1	1	1	1	1
+transformations	type	O-glucuronide conjugation at the hydroxyl on the pyrrole ring.	1	1	1	1	0	0	1	0
+transformations	type	Hydroxylation of the first carbon atom of the ethyl chain at the 2 position	1	1	0	0	0	0	0	NA
+transformations	type	N-methylated	1	1	1	1	1	1	1	1
+transformations	type	Hydroxylation of the methyl group on the toluene ring.	1	1	1	1	0	0	1	0
+transformations	type	Carboxylation/hydrolysis_or_Hydrolysis/Oxidative_deamination	1	1	0	0	0	0	0	NA
+transformations	type	Nifedipine Oxidation / Human Phase I	1	1	0	0	0	0	0	NA
+transformations	type	O-glucuronide conjugation to the hydroxyl group forming an ether	1	1	1	1	0	0	1	0
+transformations	type	cabrpxylation of the cyano cabon converting the cyanide into a ketone and amine	1	1	0	0	0	0	0	NA
+transformations	type	Oxidative defluorination / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	Oxidation (x2), glycosylation	1	1	0	0	0	0	0	NA
+transformations	type	Sulfoxidiation	1	1	1	1	0	0	1	0
+transformations	type	S-Methylation	1	1	0	0	0	0	0	NA
+transformations	type	Ester Hydrolysis	1	1	0	0	0	0	0	NA
+transformations	type	S-oxidation of dithiocarbamate / Human Phase I	1	1	0	0	0	0	0	NA
+transformations	type	Elimination of part of the ether side chain and formation of carboxylic acid	1	1	1	1	0	0	1	0
+transformations	type	Formation of phosphodiester bond at the 5' position of the ribose sugar with a phosphate	1	0	0	0	0	0	0	NA
+transformations	type	O-demethylenation / Human Phase I	1	1	0	0	0	0	0	NA
+transformations	type	reduction	1	1	1	1	1	1	1	1
+transformations	type	Desnitro	1	1	1	1	0	0	1	0
+transformations	type	Ether link cleavage removing the phenol	1	1	0	0	0	0	0	NA
+transformations	type	Cross-coupling with DBP	1	0	0	0	0	0	0	NA
+transformations	type	Epoxidation of vinyl ether / Human Phase I	1	1	1	1	1	1	1	1
+transformations	type	removal of methyl group from the 4' position	1	1	1	1	0	0	1	0
+transformations	type	Penta-demethoxymethyl, demethylation	1	1	0	0	0	0	0	NA
+transformations	type	Desulfonation/F loss/Radical cyclization	1	1	0	0	0	0	0	NA
+transformations	type	aromatic dihydroxylation	1	1	1	1	0	0	1	0
+transformations	type	Loss of amine and oxidation of the alcohol to a carboxylic acid.	1	1	1	1	0	0	1	0
+transformations	type	Carboxylation/hydrolysis	1	1	0	0	0	0	0	NA
+transformations	type	Hydroxylation at the 10 position	1	1	1	1	0	0	1	0
+transformations	type	Tautomerisation	1	0	0	0	0	0	0	NA
+transformations	type	O-methyl-carboxylation	1	1	0	0	0	0	0	NA
+transformations	type	Cleavage of the isopropylmethylthiazole.	1	1	0	0	0	0	0	NA
+transformations	type	Oxidative deamnination	1	1	1	1	1	1	1	1
+transformations	type	Acetylation of hydrazine	1	1	1	1	1	1	1	1
+transformations	type	Oxidation of methyl to carboxylic acid / Human Phase I	1	1	0	0	0	0	0	NA
+transformations	type	double hydrogen abstraction catalysed by a Cytochrome P450	1	1	1	1	1	1	1	1
+transformations	type	Double Omega Oxidation	1	1	0	0	0	0	0	NA
+transformations	type	Oxidation of the methyl group at the 6' position to an alkene	1	1	1	1	1	1	1	1
+transformations	type	Diketo	1	1	1	1	0	0	1	0
+transformations	type	Aliphatic hydroxylation of carbon alpha to secondary or tertiary alkyl-N / Human Phase I	1	1	0	0	0	0	0	NA
+transformations	type	Dechlorination/Oxidation/Glucuronide conjugation	1	1	0	0	0	0	0	NA
+transformations	type	O-glucuronide conjugation	1	1	0	0	0	0	0	NA
+transformations	type	Selective reduction of the 2-keto group	1	0	0	0	0	0	0	NA
+transformations	type	Demethylation of part of the chain follwed by carboxylation	1	1	1	1	0	0	1	0
+transformations	type	Sulfate cinjugation at the phenolic hydroxyl	1	1	1	1	1	1	1	1
+transformations	type	S-oxidation of thiocarbamate / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	(-HF)/Oxidative degradation	1	0	0	0	0	0	0	NA
+transformations	type	Glucuronide conjugation at the 7 hydroxyl forming an ether.	1	1	0	0	0	0	0	NA
+transformations	type	Ester hydrolysis followed by oxidation of the hydroxyl into a carboxylic acid	1	0	1	0	0	0	0	NA
+transformations	type	Oxidation/-C2F4	1	0	1	0	0	0	0	NA
+transformations	type	Hydroxylation of the benzedioxan motif at the 6' position	1	1	0	0	0	0	0	NA
+transformations	type	N-methylation of the pyridine N atom	1	1	1	1	0	0	1	0
+transformations	type	Reduction of terminal aliphatic trihalide / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	Reduction; dehydrogenation	1	1	1	1	1	0	1	0
+transformations	type	Oxidation of the ethyl group at position 2 producing a ketone	1	1	0	0	0	0	0	NA
+transformations	type	(-OH)/(-CH2)/(-HF)	1	0	0	0	0	0	0	NA
+transformations	type	Oxidation of the hydroxyl at C3 to a carboxylic acid group	1	1	1	1	0	0	1	0
+transformations	type	Oxidative hydroxylation of the methyl group at the 4 position	1	1	1	1	0	0	1	0
+transformations	type	Desaturation	1	1	0	0	0	0	0	NA
+transformations	type	Dechlorination/Dealkylation/Glucoside conjugation	1	1	0	0	0	0	0	NA
+transformations	type	Desacetylation	1	1	1	1	0	0	1	0
+transformations	type	C13 and C14 oxidative bond cleavage  (via several intermediates supposedly)	1	1	0	0	0	0	0	NA
+transformations	type	Hydroxylation, demethylation	1	1	0	0	0	0	0	NA
+transformations	type	glucuronide conjugation at the 13 hydroxyl forming an ether	1	1	1	1	0	0	1	0
+transformations	type	N-dealkylation of hydrazide / Human Phase I	1	0	0	0	0	0	0	NA
+transformations	type	Oxidation(x7)/-C2F4	1	1	1	1	0	0	1	0
+transformations	type	Dechlorination/Oxidation/Glutathione conjugation	1	1	0	0	0	0	0	NA
+transformations	type	Ring-opening amide hydrolysis	1	1	1	1	1	1	1	1
+transformations	type	Soybean metabolism	1	1	0	0	0	0	0	NA
+transformations	type	O-methyl-carboxylation/Hydrolysis	1	1	0	0	0	0	0	NA
+transformations	type	Aryl hydroxylation	1	1	0	0	0	0	0	NA
+transformations	type	Pyridine N-oxidation / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	Cleavage of glucuronide conjugation at hydroxylation of the phenolic rings.	1	0	0	0	0	0	0	NA
+transformations	type	N-Hydroxylation; N-Oxidation / Human Phase I	1	1	0	0	0	0	0	NA
+transformations	type	one of the terminal sulfate groups of Busulfan breaks off, which is the acid	1	1	1	1	0	0	1	0
+transformations	type	subsequent hydroxylation of an existing metabolite producing a dihydroxylated metabolite, hydroxyls are added to amino acids 4 and 9	1	1	1	1	0	0	1	0
+transformations	type	Conjugation of glucuronic acid to carboxylic acid group, forming an ester.	1	1	0	0	0	0	0	NA
+transformations	type	Demethoxymethyl, tri-demethylation, oxidation	1	1	0	0	0	0	0	NA
+transformations	type	Methylation of the hydroxyl in the meta position	1	1	1	1	0	0	1	0
+transformations	type	Aliphatic hydroxylation of methyl carbon adjacent to alkyne ring / Human Phase I	1	1	0	0	0	0	0	NA
+transformations	type	Disulphide bridge forms beween 2 penicillamine molecules	1	1	1	1	0	0	1	0
+transformations	type	Oxidative dehydrogenation of the pyrrole ring	1	1	1	1	0	0	1	0
+transformations	type	(-OH)/(-CH2)/(-HF)/CF2 Flake off	1	0	0	0	0	0	0	NA
+transformations	type	N-hydroxylation of aniline to hydroxylamine / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	Dechlorination/Oxidation/Cysteinylglycine conjugation	1	1	0	0	0	0	0	NA
+transformations	type	Glucuronide conjugation at the 4' hydroxyl forming an ether.	1	1	0	0	0	0	0	NA
+transformations	type	Bile acid C24 acyl glucuronidation / Human Phase II	1	1	1	1	1	1	1	1
+transformations	type	Hydrolysis, demethylation	1	1	0	0	0	0	0	NA
+transformations	type	Conjugation of glycine to carboxylic acid group	1	1	1	1	1	1	1	1
+transformations	type	N-hydroxy glucuronidation / Human Phase II	1	1	1	1	0	0	1	0
+transformations	type	Glucuronide conjugation at the 8 hydroxyl forming an ether.	1	1	0	0	0	0	0	NA
+transformations	type	reduction of ring A forming the beta isomer	1	1	0	0	0	0	0	NA
+transformations	type	CF2 loss (x3)	1	1	1	1	0	0	1	0
+transformations	type	Delta-hydroxylation of the ester side-chain	1	1	0	0	0	0	0	NA
+transformations	type	O-acetylation / Human Phase II	1	0	0	0	0	0	0	NA
+transformations	type	Hydroxylation in the 14 position	1	1	1	1	0	0	1	0
+transformations	type	Oxidation of the S atom in the aliphatic side chain	1	1	1	1	0	0	1	0
+transformations	type	Ring Hydroxylation	1	1	0	0	0	0	0	NA
+transformations	type	Oxidation+Oxidative N-demethylation(x2)	1	0	0	0	0	0	0	NA
+transformations	type	Isoflavan-4-ol dehydroxylation / Human Gut Microbial	1	1	1	1	1	1	1	1
+transformations	type	hydroxylation at the 2' position of the pyrrole ring.	1	1	1	1	0	0	1	0
+transformations	type	Phenolic hydroxylation at the 7 position.	1	1	1	1	0	0	1	0
+transformations	type	subsequent hydroxylation of an existing metabolite producing a dihydroxylated metabolite, hydroxyls are added to amino acids 6 and 9	1	1	1	1	0	0	1	0
+transformations	type	Epoxitation of 1,1,2,2-tetrasubstituted alkene / Human Phase I	1	1	1	1	1	1	1	1
+transformations	type	S-Demethylation	1	1	0	0	0	0	0	NA
+transformations	type	Reductive hydroxylation at the 3 position, forming the beta isomer	1	0	0	0	0	0	0	NA
+transformations	type	Dechlorination/Oxidation/Glucuronidation	1	1	0	0	0	0	0	NA
+transformations	type	N-hydroxylation of guanidine or aminohydrazone / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	O-deacetylation / Human Phase I	1	1	0	0	0	0	0	NA
+transformations	type	oxidative carboxylation	1	1	0	0	0	0	0	NA
+transformations	type	Aerobic transformation	1	1	1	1	0	0	1	0
+transformations	type	Oxidation (x2)	1	1	1	1	0	0	1	0
+transformations	type	Tri-demethoxymethyl	1	1	0	0	0	0	0	NA
+transformations	type	Oxidation(x8)	1	1	1	1	0	0	1	0
+transformations	type	Oxide formation at the pyrrole N atom	1	1	1	1	1	1	1	1
+transformations	type	Oxiadtion via  removal of hydrogen of the bnd between positons 10 amd 9	1	1	1	1	0	0	1	0
+transformations	type	O-Dealklyation / Human Phase I	1	0	1	0	0	0	0	NA
+transformations	type	Amine oxidation	1	1	1	1	0	0	1	0
+transformations	type	cleavage of the C-S bond at the imidazole group, eliminating the purine, with the thiol attached to the purine.	1	1	1	1	1	1	1	1
+transformations	type	Decarboxylation shortening the alkyl chain followed by carboxylation	1	1	1	1	0	0	1	0
+transformations	type	Oxidation(x8)/-CF2	1	1	1	1	0	0	1	0
+transformations	type	removal of one of the ethane groups from the N atom.	1	1	1	1	0	0	1	0
+transformations	type	Reduction of nitroimine / Human Phase I	1	1	0	0	0	0	0	NA
+transformations	type	Oxidation of the 4a-hydroxyl group to a keto group	1	1	0	0	0	0	0	NA
+transformations	type	Hexa-demethoxymethyl	1	1	1	1	0	0	1	0
+transformations	type	Reduction of the hydroxyl in the C11 position	1	1	1	1	0	0	1	0
+transformations	type	O-demthylation  of the quinazoline at the 6 position	1	1	0	0	0	0	0	NA
+transformations	type	(-CH3)/Oxidation(x5)/Decarboxylation/(-CH3COOH)	1	0	1	0	0	0	0	NA
+transformations	type	Pyrrole expoxidation / Human Phase I	1	1	0	0	0	0	0	NA
+transformations	type	Ring hydroxylation para to the other hydroxyl group	1	1	1	1	1	0	1	0
+transformations	type	Oxidation of the methyl group at position 30 to a hydroxyl.	1	1	0	0	0	0	0	NA
+transformations	type	Reduction of aldehyde to alcohol / Human Phase I	1	1	1	1	1	1	1	1
+transformations	type	Dealkylation at the nitrogen atom of the aliphatic side chain.	1	1	1	1	0	0	1	0
+transformations	type	Liver metabolism	1	1	1	1	0	0	1	0
+transformations	type	beta-lactam ring cleavage as via reaction with glycerone via nucleophilic attack of the carbonyl of the amide.	1	1	0	0	0	0	0	NA
+transformations	type	Oxidation of the primary alcohol functional group to a carboxylic acid	1	1	1	1	0	0	1	0
+transformations	type	Oxide formation at the pyridine N atom	1	1	1	1	0	0	1	0
+transformations	type	Hydroxylation of sp3-carbon adjacent to N in nitrosamine / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	cleavage of the C-S bond at the imidazole group, eliminating the purine, with the thiol attached to the imidazole.	1	1	0	0	0	0	0	NA
+transformations	type	Aliphatic hydroxylation of carbon adjacent to oxygen / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	Rat metabolism	1	1	1	1	0	0	1	0
+transformations	type	Oxidation of the hydroxyl at position 4' to a ketone	1	1	1	1	1	1	1	1
+transformations	type	Hydrolysis of lactam ring	1	1	1	1	1	1	1	1
+transformations	type	Conjugation of ribose sugar to N7	1	1	0	0	0	0	0	NA
+transformations	type	Hydrazine decays to its constituent components including ammonia	1	1	1	1	1	1	1	1
+transformations	type	Decarboxylation/hydroxylation	1	1	0	0	0	0	0	NA
+transformations	type	Taurine_conjugation	1	1	0	0	0	0	0	NA
+transformations	type	N-depropargylation of secondary or tertiary amine / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	Esterification / Human Phase I	1	1	0	0	0	0	0	NA
+transformations	type	Dechlorination/hydroxylation	1	1	0	0	0	0	0	NA
+transformations	type	Alpha-hydroxylation	1	1	1	1	0	0	1	0
+transformations	type	Decarboxylation (removal of the carboxylic acid)	1	0	1	0	0	0	0	NA
+transformations	type	N-O bond cleavage / Human Phase I	1	1	0	0	0	0	0	NA
+transformations	type	Monohydroxylation at amino acid 9	1	1	1	1	1	1	1	1
+transformations	type	Desulfonation/hydroxylation	1	1	0	0	0	0	0	NA
+transformations	type	Oxidation of the hydroxyl producing a carboxylic acid	1	0	0	0	0	0	0	NA
+transformations	type	oxidation of the terminal hydroxyl groups on both of the side chains.	1	1	1	1	0	0	1	0
+transformations	type	Ring opening amide bond cleavage.	1	1	1	1	1	0	1	0
+transformations	type	Glucuronide conjugation at the 6 hydroxyl forming an ether.	1	1	0	0	0	0	0	NA
+transformations	type	Deacetalisation	1	1	1	1	0	0	1	0
+transformations	type	Desulphonation/carboxylation/CF2 loss (x4)	1	1	1	1	0	0	1	0
+transformations	type	N-dehydroxyethylation / Human Phase I	1	1	0	0	0	0	0	NA
+transformations	type	Hydrogenation; Reduction / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	Demethylation at C7	1	1	0	0	0	0	0	NA
+transformations	type	Oxidation(x3)+Oxidative N-dealkylation	1	0	1	0	0	0	0	NA
+transformations	type	Hydroxylation at the 2 position	1	1	1	1	0	0	1	0
+transformations	type	Dealkylation of the Pyrrole ring N atom	1	1	1	1	0	0	1	0
+transformations	type	Unknown Reduction / Human Phase I	1	1	0	0	0	0	0	NA
+transformations	type	O-demthylation of ether side-chain	1	1	1	1	0	0	1	0
+transformations	type	Acid-base reaction	1	0	0	0	0	0	0	NA
+transformations	type	Oxidation of the amide group in  the beta-lactam ring to a carboxylic acid, cleaving the beat-lactam ring	1	1	1	1	1	1	1	1
+transformations	type	C-C cleavage followed by oxidation forming a carboxylic acid	1	1	1	1	0	0	1	0
+transformations	type	Reduction of alpha,beta unsaturated carbon-carbon double bond adjacent to an electron withdrawing group / Human Gut Microbial	1	0	1	0	0	0	0	NA
+transformations	type	Cleavage of a P-N  single bond, leaving the mustard	1	1	1	1	1	0	1	0
+transformations	type	Deamination/Oxidation	1	1	0	0	0	0	0	NA
+transformations	type	oxidation of the hydroxyl on toluene to a carboxylic acid	1	0	0	0	0	0	0	NA
+transformations	type	Tautomerization	1	0	0	0	0	0	0	NA
+transformations	type	Thiophene-like ring breaks away from the glutathione conjugation	1	0	1	0	0	0	0	NA
+transformations	type	N-O bond Cleavage	1	1	1	1	0	0	1	0
+transformations	type	N-Nitrosation	1	1	1	1	0	0	1	0
+transformations	type	N-oxidation of the piperazine ring.	1	1	1	1	0	0	1	0
+transformations	type	Hydroxylation at the 11 position of the aliphatic ring at the nucleus of the molecule	1	1	0	0	0	0	0	NA
+transformations	type	allylic rearrangement as 6'-OH group moves to the 3' position, and double bond rearrangement	1	1	1	1	1	1	1	1
+transformations	type	N-acetylation	1	1	0	0	0	0	0	NA
+transformations	type	Methylation of the hydroxyl in the para position	1	1	1	1	0	0	1	0
+transformations	type	Hydroxylation of aromatic carbon; Hydroxylation of benzene ortho to EDG / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	Degradation/glucoronidation	1	1	0	0	0	0	0	NA
+transformations	type	O-demethylation/hydrolysis	1	1	0	0	0	0	0	NA
+transformations	type	Hydroxylation at amino acid 9	1	1	1	1	0	0	1	0
+transformations	type	Glycination of aromatic acid / Human Phase II	1	1	0	0	0	0	0	NA
+transformations	type	Nitrosative cleavage	1	1	1	1	1	1	1	1
+transformations	type	Oxidation(x3)/-C2F4	1	1	1	1	0	0	1	0
+transformations	type	Beta-lactam ring attack via nucleophilic attack of the amide carbonyl by cysteine	1	1	0	0	0	0	0	NA
+transformations	type	O-Glucuronide conjugation with the carboxylic acid group forming an ester.	1	1	1	1	0	0	1	0
+transformations	type	S-oxidation of organosulfurous compounds / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	N-Dealkylation that results in a carboxylic acid	1	1	1	1	0	0	1	0
+transformations	type	N-dealkylation/Desulphuration	1	1	0	0	0	0	0	NA
+transformations	type	oxidation of the hydroxyl at the 6' position to form a carboxylic acid functional group	1	1	1	1	1	1	1	1
+transformations	type	Glucuronideglycine_conjugation	1	1	0	0	0	0	0	NA
+transformations	type	Oxidation of alkyl formamide / Human Phase I	1	1	1	1	1	0	1	0
+transformations	type	amide hydrolysis	1	1	1	1	0	0	1	0
+transformations	type	Tetra-demethoxymethyl	1	1	0	0	0	0	0	NA
+transformations	type	Demethylation, oxidation	1	1	0	0	0	0	0	NA
+transformations	type	Oxidative cleavage	1	1	1	1	0	0	1	0
+transformations	type	hydroxyl methylation	1	1	0	0	0	0	0	NA
+transformations	type	Oxidation(x2)+Oxidative N-dealkylation	1	0	1	0	0	0	0	NA
+transformations	type	Hydroxylation at the 6 position forming the beta isomer	1	1	1	1	0	0	1	0
+transformations	type	Epoxitation of monosubstituted alkene / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	Oxidation(x6)/-C2F4	1	1	1	1	0	0	1	0
+transformations	type	S-reduction / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	Reduction of carbonyl moiety to a hydroxyl	1	1	1	1	0	0	1	0
+transformations	type	Oxidative demthylation of the pyrrole N-atom	1	1	1	1	1	1	1	1
+transformations	type	Sulfate conjugation at the hydroxyl at position 17	1	1	1	1	0	0	1	0
+transformations	type	Ring-opening tautomerisation (a process which is in equilibrium)	1	1	1	1	1	1	1	1
+transformations	type	Desulfonation	1	1	1	1	0	0	1	0
+transformations	type	O-demethylation/hydrolysis/oxidative_deamination	1	1	0	0	0	0	0	NA
+transformations	type	Reduction of the 3-keto group	1	0	0	0	0	0	0	NA
+transformations	type	N-dealkylation of hydrazine / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	sulfate conjugation to the hydroxyl at the 4' position	1	1	1	1	0	0	1	0
+transformations	type	N-hydroxylation	1	1	0	0	0	0	0	NA
+transformations	type	formation of a glycosidic bond between the N atom at the 9' position of 6'-mercaptopurine and the carbon at the 1' position of the ribose sugar of a phosphoribose	1	1	1	1	1	1	1	1
+transformations	type	Acetylation at the N2 position	1	1	1	1	0	0	1	0
+transformations	type	O-glucuronide conjugation to the carboxylic acid group forming an ester	1	1	1	1	1	1	1	1
+transformations	type	O-DEMETHYLATION / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	(-CH2)/(-HF)/Oxidative degradation	1	0	0	0	0	0	0	NA
+transformations	type	Cross-coupling with Sulfamethoxazole	1	1	0	0	0	0	0	NA
+transformations	type	Desaturation/Glutathione conjugation	1	1	0	0	0	0	0	NA
+transformations	type	N-Desalkylation / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	N-deethylation / Human Phase I	1	1	0	0	0	0	0	NA
+transformations	type	(-CH2)/(-HF)	1	0	0	0	0	0	0	NA
+transformations	type	Hydroxylation of carbon adjacent to halogen / Human Phase I	1	1	0	0	0	0	0	NA
+transformations	type	demethylation	1	1	0	0	0	0	0	NA
+transformations	type	Hydrolysis of the lactone via microsomal and plasma esterases	1	1	1	1	1	1	1	1
+transformations	type	Dehydroxylation leading to alkene formation	1	1	1	1	0	0	1	0
+transformations	type	Metabolism in presence of alcohol	1	1	1	1	0	0	1	0
+transformations	type	Desaturation/Cysteinylglycine conjugation	1	1	0	0	0	0	0	NA
+transformations	type	Flavonoid C-ring reduction / Human Gut Microbial	1	1	1	1	1	1	1	1
+transformations	type	Conjugation of a urea molecule at the 10 position	1	1	0	0	0	0	0	NA
+transformations	type	Formation of imminium ion from N-substituted piperidine / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	oxidation	1	1	1	1	0	0	1	0
+transformations	type	N12 and C13 oxidative bond cleavage (via several intermediates supposedly)	1	1	0	0	0	0	0	NA
+transformations	type	Hydroxylation at the 6 alpha position	1	1	0	0	0	0	0	NA
+transformations	type	hydroxylation at the 8' position	1	1	1	1	0	0	1	0
+transformations	type	Oxidative ring hydroxylation, in the position para to the hydrazine side chain.	1	1	0	0	0	0	0	NA
+transformations	type	Cross-coupling with Triclosan	1	1	0	0	0	0	0	NA
+transformations	type	Reductive dehydration	1	1	1	1	0	0	1	0
+transformations	type	Demaination followed by further step leading to the formation of a carboxylic acid group on the butyl side-chain.	1	1	0	0	0	0	0	NA
+transformations	type	Hydroxylation/_hydrolysis	1	1	1	1	0	0	1	0
+transformations	type	degradation of hydrazine to an amine	1	1	1	1	0	0	1	0
+transformations	type	Glucuronide conjugation at the hydroxyl forming an ether.	1	1	1	1	1	1	1	1
+transformations	type	Descyclopropyl	1	1	1	1	0	0	1	0
+transformations	type	N-dealkylation of cyclic tertiary amines; N-dealkylation of alicyclic tertiary amines (pattern1) / Human Phase I	1	1	1	1	1	1	1	1
+transformations	type	Ozone	1	1	1	1	0	0	1	0
+transformations	type	Oxidation/conjugation	1	1	0	0	0	0	0	NA
+transformations	type	N-oxidation of the side-chain amine.	1	1	1	1	0	0	1	0
+transformations	type	Deamination and carboxylation.	1	1	1	1	0	0	1	0
+transformations	type	Oxidation(x2)/-C2F4	1	1	1	1	0	0	1	0
+transformations	type	Ring formation.	1	1	1	1	0	0	1	0
+transformations	type	Desphenyl	1	1	1	1	0	0	1	0
+transformations	type	Dechlorination/Oxidation/Glucoside conjugation	1	1	0	0	0	0	0	NA
+transformations	type	Oxidation of the methyl group at position 32 to a hydroxyl.	1	1	0	0	0	0	0	NA
+transformations	type	Hydrolysis/Oxidation(x2)	1	0	0	0	0	0	0	NA
+transformations	type	Cross-coupling with C8C8	1	1	0	0	0	0	0	NA
+transformations	type	Cross-coupling with 6PPD	1	1	0	0	0	0	0	NA
+transformations	type	Elimination of the 2-carboxylic acid	1	0	0	0	0	0	0	NA
+transformations	type	oxidation of hydroxyl n and loss of the alkene at the 17 postio	1	0	1	0	0	0	0	NA
+transformations	type	Cyclopropane_loss/N,N-dimethylation	1	1	0	0	0	0	0	NA
+transformations	type	Lactate conjugation	1	1	0	0	0	0	0	NA
+transformations	type	Tetrahydrofuran ring formation	1	1	0	0	0	0	0	NA
+transformations	type	Loss of pyrazole structure	1	1	1	1	0	0	1	0
+transformations	type	Conjugation of a ethanolamine group to the terminal phosphate	1	0	0	0	0	0	0	NA
+transformations	type	Ring hydroxylation ortho to one of the hydroxyl groups and meta to the other hydroxyl group	1	1	1	1	0	0	1	0
+transformations	type	hydroxylation at position 7	1	1	1	1	0	0	1	0
+transformations	type	deamination	1	1	1	1	0	0	1	0
+transformations	type	methylation of the hydroxyl at the 6' position	1	1	1	1	1	1	1	1
+transformations	type	Removal of ketone moiety from the sulfurous side-chain	1	1	1	1	0	0	1	0
+transformations	type	Hydrolysis/Dephosphorylation	1	1	1	1	0	0	1	0
+transformations	type	Glucuronide conjugation to the alcohol forming an ether.	1	1	0	0	0	0	0	NA
+transformations	type	Piperazine N-demethylation	1	1	1	1	0	0	1	0
+transformations	type	(-CH3)x2/Oxidation(x5)/Decarboxylation/(-CH3COOH)	1	0	1	0	0	0	0	NA
+transformations	type	Sulfate-conjugation	1	1	0	0	0	0	0	NA
+transformations	type	Reductive hydroxylation at position 5 of the side-chain	1	1	1	1	0	0	1	0
+transformations	type	N-glucuronide conjugation at the 4' position	1	1	0	0	0	0	0	NA
+transformations	type	N-hydroxylation of primary or secondary aliphatic amine / Human Phase I	1	1	0	0	0	0	0	NA
+transformations	type	Cyclisation forming a lactone	1	1	0	0	0	0	0	NA
+transformations	type	Lactam cyclisation	1	1	0	0	0	0	0	NA
+transformations	type	Decarboxylation/F loss/Radical cyclization	1	1	0	0	0	0	0	NA
+transformations	type	3-hydroxy-sulfation of sterol / Human Phase II	1	1	1	1	1	1	1	1
+transformations	type	N-dealkylation/S-Oxidation	1	1	0	0	0	0	0	NA
+transformations	type	glucuronide conjugation at the 17 hydroxyl forming an ether	1	1	0	0	0	0	0	NA
+transformations	type	Hydroxylation of the aliphatic side chain	1	1	1	1	0	0	1	0
+transformations	type	Desulfation / Human Phase I	1	1	1	1	1	1	1	1
+transformations	type	Desulphonation/carboxylation/CF2 loss (x3)	1	1	1	1	0	0	1	0
+transformations	type	Oxidation+Oxidative N-dealkylation	1	0	1	0	0	0	0	NA
+transformations	type	Hydroxylation of the nitrogen atom of the amide adjacent to the isopropylmethylthiazole group	1	1	0	0	0	0	0	NA
+transformations	type	(-CH3)x3/Oxidation(x5)/Decarboxylation/(-CH3COOH)	1	0	1	0	0	0	0	NA
+transformations	type	Hydroxylation at the 6' - beta position of the beta hydroxyl	1	1	1	1	1	1	1	1
+transformations	type	Oxidation of the S atom to forma sulfoxide	1	1	1	1	0	0	1	0
+transformations	type	Glucuronide acid conjugates to the hydroxyl of the carboxylic acid group	1	1	1	1	0	0	1	0
+transformations	type	N-Desmethylation / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	Hydroxylation of the piperidine ring	1	1	0	0	0	0	0	NA
+transformations	type	Hydroxylation at the 12 position	1	1	0	0	0	0	0	NA
+transformations	type	Reduction of ketone to a hydroxyl group	1	1	1	1	1	1	1	1
+transformations	type	N-dealkylation of nitrosodialkylamine / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	Oxidation of 4-substituted phenol / Human Phase I	1	1	0	0	0	0	0	NA
+transformations	type	Alpha-oxidation of carboxylic acid / Human Gut Microbial	1	1	1	1	1	0	1	0
+transformations	type	Hydroxylation of the phenolic rings.	1	1	1	1	0	0	1	0
+transformations	type	S-oxidation at the 2 position	1	1	1	1	0	0	1	0
+transformations	type	amide bond cleavage	1	1	1	1	0	0	1	0
+transformations	type	Saturation of pyrrole ring	1	1	1	1	0	0	1	0
+transformations	type	Oxidative_dechlorination/N-dealkylation	1	1	1	1	1	0	1	0
+transformations	type	Alkyl hydroxylation / Human Phase I	1	1	0	0	0	0	0	NA
+transformations	type	a second S-oxidation at the 5 position, forming a sulfone	1	1	0	0	0	0	0	NA
+transformations	type	CF2 loss (x4)	1	1	1	1	0	0	1	0
+transformations	type	Reduction of ketones to alcohol / Human Phase I	1	1	0	0	0	0	0	NA
+transformations	type	reduction of ring A forming the alpha isomer	1	1	0	0	0	0	0	NA
+transformations	type	S-demethylation	1	1	0	0	0	0	0	NA
+transformations	type	Conjugation of a Glucuronide substituent to the carboxylic acid functional group (O-glucuronidation)	1	1	1	1	0	0	1	0
+transformations	type	Glucuronide conjugation at a hydroxyl forming an ether	1	1	1	1	0	0	1	0
+transformations	type	Fish metabolism	1	1	0	0	0	0	0	NA
+transformations	type	N-acetylation of the hydrazine group	1	1	1	1	1	1	1	1
+transformations	type	Ring opening of N-substituted piperidine / Human Phase I	1	1	1	1	1	1	1	1
+transformations	type	Taurine conjugation of aliphatic acid / Human Phase II	1	0	0	0	0	0	0	NA
+transformations	type	Dealkylation/Oxidation/Glucoside conjugation	1	1	0	0	0	0	0	NA
+transformations	type	saturation of an alkene to an alkane	1	1	1	1	1	1	1	1
+transformations	type	Sulfate conjugation at the hydroxyl at position 13	1	1	1	1	1	1	1	1
+transformations	type	amide bond hydrolysis, producing a piperazinyl	1	1	1	1	0	0	1	0
+transformations	type	N-demethylation of the amine on the sugar motif.	1	1	1	1	0	0	1	0
+transformations	type	3'-Dehydroxylation of substitued benzene / Human Gut Microbial	1	1	1	1	1	1	1	1
+transformations	type	imidazole cleaved from azathioprine undergoes glutathione conjugation at the S atom	1	1	0	0	0	0	0	NA
+transformations	type	Pyrimidine ring-opening	1	1	1	1	1	1	1	1
+transformations	type	Ester cleavage/loss of the hydroxymethyl group/reduction/and oxidation	1	1	1	1	0	0	1	0
+transformations	type	Hydroxylation at the 6' - beta position of the lactone	1	1	1	1	1	1	1	1
+transformations	type	O-sulfation / Human Phase II	1	1	0	0	0	0	0	NA
+transformations	type	Hydroxylation at the 3 position	1	1	0	0	0	0	0	NA
+transformations	type	Methylenedioxy ring opening / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	Desaturation/Oxidation/Glutathione conjugation	1	1	0	0	0	0	0	NA
+transformations	type	conjugation of glucose to the hydrazine functional group	1	1	0	0	0	0	0	NA
+transformations	type	Cyclization	1	0	1	0	0	0	0	NA
+transformations	type	Thiol_substitution	1	1	0	0	0	0	0	NA
+transformations	type	Dealkylation/Methyl conjugation	1	1	0	0	0	0	0	NA
+transformations	type	hydroxylation and methoxylation	1	1	1	1	0	0	1	0
+transformations	type	conjugation of uridine group	1	1	1	1	1	1	1	1
+transformations	type	N-dealkylation that leads to removal of the fluorophenyl group.	1	1	1	1	0	0	1	0
+transformations	type	Glycine_Conjugation	1	1	0	0	0	0	0	NA
+transformations	type	Oxidation of the sulfur atom in the ring	1	1	1	1	0	0	1	0
+transformations	type	Desacetylation (hydrolysis)	1	1	1	1	0	0	1	0
+transformations	type	Disulphide bridge forms between cysteine and penicillamine	1	1	1	1	0	0	1	0
+transformations	type	side-chain oxidative cleavage	1	1	1	1	1	1	1	1
+transformations	type	Hydroxylation at the 16 beta position	1	1	0	0	0	0	0	NA
+transformations	type	Demethylenation / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	Dechlorination/Cysteine conjugation	1	1	0	0	0	0	0	NA
+transformations	type	N-hydroxylation of alicyclic tertiary amine / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	Dehydrazination	1	1	1	1	1	1	1	1
+transformations	type	Oxidation(x5)/-CF2	1	0	1	0	0	0	0	NA
+transformations	type	Addition of ribose phosphate group	1	1	1	1	1	1	1	1
+transformations	type	Monohydroxylation at amino acid 1	1	1	1	1	1	1	1	1
+transformations	type	hydroxyl-O-glucuronidation to the terminal hydroxyl group	1	1	0	0	0	0	0	NA
+transformations	type	Dehydroxylation / Human Phase I	1	1	0	0	0	0	0	NA
+transformations	type	S-demethylation/Oxidation	1	1	0	0	0	0	0	NA
+transformations	type	Amide cleavage that causes loss of part of the urea molecule from the compound	1	1	1	1	1	1	1	1
+transformations	type	Hydroxylation of aromatic carbon adjacent to N / Human Phase I	1	1	1	1	1	1	1	1
+transformations	type	O-demethylation at the 16 position	1	1	1	1	0	0	1	0
+transformations	type	Hydroxylation of the methyl group at position 2	1	1	0	0	0	0	0	NA
+transformations	type	O-methyl-carboxylation/Dechlorination	1	1	1	1	0	0	1	0
+transformations	type	Tri-demethoxymethyl, demethylation, oxidation	1	1	0	0	0	0	0	NA
+transformations	type	Dihydrogenation of double bond / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	Ring hydroxylation, in the position para to the carboxyl side chain.	1	1	1	1	1	1	1	1
+transformations	type	N-conjugation of deoxyuridine group	1	1	1	1	1	1	1	1
+transformations	type	""Hydroxylation at the 3"""" position of the lactone""	1	1	1	1	1	1	1	1
+transformations	type	Desaturation/Oxidation/Glucoside conjugation	1	1	0	0	0	0	0	NA
+transformations	type	N-Despropylation / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	N glucuronide conjugation at the pyridien N atom.	1	1	1	1	0	0	1	0
+transformations	type	Oxidation of S adjacent to an aliphatic nitrogen / Human Phase I	1	1	0	0	0	0	0	NA
+transformations	type	(-CH2)	1	0	0	0	0	0	0	NA
+transformations	type	Oxidation of the formyl at the 2 position to give a carboxylic acid	1	1	0	0	0	0	0	NA
+transformations	type	Oxidative N-demethylation(x3)	1	0	1	0	0	0	0	NA
+transformations	type	Hydroxylation of one of the pyridine's ring methyl groups	1	0	1	0	0	0	0	NA
+transformations	type	Removal of ethyl group from terminal amine	1	1	1	1	0	0	1	0
+transformations	type	Cleavage, deethylation	1	0	1	0	0	0	0	NA
+transformations	type	Acetylation, hydroxylation	1	1	0	0	0	0	0	NA
+transformations	type	Hydroxylation, 4'-O-methylation	1	1	1	1	0	0	1	0
+transformations	type	(-CH2)/(-HF)/CF2 Flake off	1	0	0	0	0	0	0	NA
+transformations	type	Dihydroxylation	1	1	1	1	1	0	1	0
+transformations	type	O-methylation	1	1	0	0	0	0	0	NA
+transformations	type	N-glucuronide conjugation of the pyridine ring	1	1	0	0	0	0	0	NA
+transformations	type	7-O-glucuronidation of isoflavone / Human Phase II	1	1	1	1	0	0	1	0
+transformations	type	N-Hydroxylation	1	1	1	1	0	0	1	0
+transformations	type	Ring hydroxylation para to the other hydroxyl	1	1	1	1	1	1	1	1
+transformations	type	Oxidative hydroxylation of the methyl group of the toluene	1	1	0	0	0	0	0	NA
+transformations	type	Beta-oxidation of the carboxyl side-chain	1	1	0	0	0	0	0	NA
+transformations	type	Reduction of the carbonyl group on the side chain	1	1	1	1	0	0	1	0
+transformations	type	Hydrolysis/_Oxidative_deamination	1	1	0	0	0	0	0	NA
+transformations	type	dealkylation at the 4' position	1	1	0	0	0	0	0	NA
+transformations	type	Cross-coupling with Triclocarban	1	1	0	0	0	0	0	NA
+transformations	type	Hydroxylation of the benzedioxan motif at the 7' position	1	1	0	0	0	0	0	NA
+transformations	type	Phenolic hydroxylation.	1	1	0	0	0	0	0	NA
+transformations	type	Demethylation of the terminal amine.	1	0	0	0	0	0	0	NA
+transformations	type	O-Debenzylation / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	microsomal oxidation	1	1	1	1	1	1	1	1
+transformations	type	N-desisopropylation / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	N-dealkylation and glucuronide conjugation to the carboxylic acid forming an ester	1	0	0	0	0	0	0	NA
+transformations	type	Ether link cleavage	1	1	1	1	1	1	1	1
+transformations	type	Formation of an oxide at the N atom	1	1	0	0	0	0	0	NA
+transformations	type	Elimination of formaldehyde via a reverse aldol reaction	1	1	1	1	0	0	1	0
+transformations	type	ring opening amide hydrolysis and deamination	1	1	0	0	0	0	0	NA
+transformations	type	Glutathione conjugatio at the phenolic hydroxyl	1	1	1	1	1	0	1	0
+transformations	type	Deamination/O-Methylation	1	0	0	0	0	0	0	NA
+transformations	type	Dechlorination/Oxidation/Methyl conjugation	1	1	1	1	0	0	1	0
+transformations	type	beta-lactam ring opening amide bond hydrolysis	1	1	0	0	0	0	0	NA
+transformations	type	Carboxylation at amino acid 1	1	1	1	1	1	0	1	0
+transformations	type	Reduction of isoflavone to isoflavanone / Human Gut Microbial	1	1	1	1	1	1	1	1
+transformations	type	O-glucuronide conjugation at the phenolic hydroxyls producing an ether.	1	1	0	0	0	0	0	NA
+transformations	type	N-didealkylation/N-thioether_substitution/oxidation	1	1	0	0	0	0	0	NA
+transformations	type	Deacetylation	1	1	1	1	0	0	1	0
+transformations	type	Oxidation, glycosylation	1	1	0	0	0	0	0	NA
+transformations	type	Oxidation of the hydroxyl group to a ketone	1	1	1	1	0	0	1	0
+transformations	type	Reduction of the 3-keto group to a hydroxyl	1	1	1	1	0	0	1	0
+transformations	type	ketone formation at the 2' position of the pyrrole ring (oxidative metabolism of nornicotine)	1	1	1	1	0	0	1	0
+transformations	type	GSH-conjugation of epoxide / Human Phase II	1	1	0	0	0	0	0	NA
+transformations	type	Hydration	1	1	1	1	0	0	1	0
+transformations	type	N-dealkylation of dicarboximide / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	Oxide formation at the Nitrogen atom on the piperazine ring	1	1	1	1	0	0	1	0
+transformations	type	C-oxidation	1	0	0	0	0	0	0	NA
+transformations	type	Reduction of the ketone in the glycerone moiety	1	0	0	0	0	0	0	NA
+transformations	type	Penta-demethoxymethyl, demethylation, oxidation	1	1	0	0	0	0	0	NA
+transformations	type	O-Demethylenation / Human Phase I	1	1	1	1	0	0	1	0
+transformations	type	Aromatic Hydroxylation at position 4	1	1	1	1	0	0	1	0
+transformations	type	(-OH)/(-CH2)/(-HF)/Oxidative degradation	1	0	0	0	0	0	0	NA
+transformations	type	conjugation of glucuronic acid to the phenolic hydroxyl.	1	1	0	0	0	0	0	NA

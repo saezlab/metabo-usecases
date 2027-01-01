@@ -1,0 +1,158 @@
+dataset	unit	outcome	n	total	share	set	category	added
+lotus	first block	Exact	53478	151885	0.3520953352865655	structure	organism	FALSE
+lotus	first block	Same stereochemistry	103	151885	6.781446489120058e-4	structure	organism	FALSE
+lotus	first block	Skeleton: dataset is flat	2550	151885	0.016789018007044805	structure	organism	FALSE
+lotus	first block	Skeleton: OP is flat	1958	151885	0.012891332257958323	structure	organism	FALSE
+lotus	first block	Skeleton: other stereochemistry	3837	151885	0.025262534154129768	structure	organism	FALSE
+lotus	first block	Not in OP	89959	151885	0.5922836356453896	structure	organism	FALSE
+cmnpd	first block	Exact	7299	27233	0.26802041640656554	structure	organism	TRUE
+cmnpd	first block	Same stereochemistry	58	27233	0.002129769030220688	structure	organism	TRUE
+cmnpd	first block	Skeleton: dataset is flat	250	27233	0.009180038923365035	structure	organism	TRUE
+cmnpd	first block	Skeleton: OP is flat	79	27233	0.002900892299783351	structure	organism	TRUE
+cmnpd	first block	Skeleton: other stereochemistry	1526	27233	0.05603495758822018	structure	organism	TRUE
+cmnpd	first block	Not in OP	18021	27233	0.6617339257518452	structure	organism	TRUE
+mibig	first block	Exact	2277	3599	0.6326757432620173	structure	organism	TRUE
+mibig	first block	Same stereochemistry	8	3599	0.0022228396776882466	structure	organism	TRUE
+mibig	first block	Skeleton: dataset is flat	106	3599	0.02945262572936927	structure	organism	TRUE
+mibig	first block	Skeleton: OP is flat	33	3599	0.009169213670464018	structure	organism	TRUE
+mibig	first block	Skeleton: other stereochemistry	269	3599	0.0747429841622673	structure	organism	TRUE
+mibig	first block	Not in OP	906	3599	0.25173659349819394	structure	organism	TRUE
+massbankhuman	first block	Exact	1424	2571	0.5538700894593543	structure	sample_type	FALSE
+massbankhuman	first block	Same stereochemistry	13	2571	0.005056398288603656	structure	sample_type	FALSE
+massbankhuman	first block	Skeleton: dataset is flat	654	2571	0.2543757292882147	structure	sample_type	FALSE
+massbankhuman	first block	Skeleton: OP is flat	18	2571	0.007001166861143524	structure	sample_type	FALSE
+massbankhuman	first block	Skeleton: other stereochemistry	1	2571	3.8895371450797355e-4	structure	sample_type	FALSE
+massbankhuman	first block	Not in OP	461	2571	0.1793076623881758	structure	sample_type	FALSE
+workbench	first block	Exact	19462	19545	0.995753389613712	names	sample_type	FALSE
+workbench	first block	Same stereochemistry	1	19545	5.1163980557687386e-5	names	sample_type	FALSE
+workbench	first block	Skeleton: dataset is flat	3	19545	1.5349194167306216e-4	names	sample_type	FALSE
+workbench	first block	Skeleton: OP is flat	8	19545	4.093118444614991e-4	names	sample_type	FALSE
+workbench	first block	Skeleton: other stereochemistry	17	19545	8.697876694806856e-4	names	sample_type	FALSE
+workbench	first block	Not in OP	54	19545	0.002762854950115119	names	sample_type	FALSE
+brainatlas	first block	Exact	729	1399	0.5210864903502502	structure	tissue	TRUE
+brainatlas	first block	Same stereochemistry	6	1399	0.004288777698355968	structure	tissue	TRUE
+brainatlas	first block	Skeleton: dataset is flat	56	1399	0.040028591851322376	structure	tissue	TRUE
+brainatlas	first block	Skeleton: OP is flat	1	1399	7.147962830593281e-4	structure	tissue	TRUE
+brainatlas	first block	Skeleton: other stereochemistry	332	1399	0.23731236597569694	structure	tissue	TRUE
+brainatlas	first block	Not in OP	275	1399	0.19656897784131522	structure	tissue	TRUE
+coma	first block	Exact	332	837	0.3966547192353644	structure	tissue	TRUE
+coma	first block	Same stereochemistry	1	837	0.0011947431302270011	structure	tissue	TRUE
+coma	first block	Skeleton: dataset is flat	320	837	0.3823178016726404	structure	tissue	TRUE
+coma	first block	Skeleton: other stereochemistry	24	837	0.02867383512544803	structure	tissue	TRUE
+coma	first block	Skeleton: isotopes differ	2	837	0.0023894862604540022	structure	tissue	TRUE
+coma	first block	Not in OP	158	837	0.18876941457586618	structure	tissue	TRUE
+motrpac	first block	Exact	480	480	1	names	tissue	FALSE
+mite	first block	Exact	282	1122	0.25133689839572193	structure	reaction	TRUE
+mite	first block	Same stereochemistry	17	1122	0.015151515151515152	structure	reaction	TRUE
+mite	first block	Skeleton: dataset is flat	66	1122	0.058823529411764705	structure	reaction	TRUE
+mite	first block	Skeleton: OP is flat	8	1122	0.0071301247771836	structure	reaction	TRUE
+mite	first block	Skeleton: other stereochemistry	127	1122	0.11319073083778966	structure	reaction	TRUE
+mite	first block	Not in OP	622	1122	0.5543672014260249	structure	reaction	TRUE
+transformations	first block	Exact	4193	8771	0.47805267358339987	structure	reaction	TRUE
+transformations	first block	Same stereochemistry	63	8771	0.007182761372705506	structure	reaction	TRUE
+transformations	first block	Skeleton: dataset is flat	88	8771	0.010033063504731501	structure	reaction	TRUE
+transformations	first block	Skeleton: OP is flat	129	8771	0.014707559001254132	structure	reaction	TRUE
+transformations	first block	Skeleton: other stereochemistry	187	8771	0.021320259947554442	structure	reaction	TRUE
+transformations	first block	Not in OP	4111	8771	0.46870368259035455	structure	reaction	TRUE
+bloodexposome	first block	Exact	32179	52842	0.6089663525226146	structure	exposure	FALSE
+bloodexposome	first block	Same stereochemistry	91	52842	0.0017221149842927973	structure	exposure	FALSE
+bloodexposome	first block	Skeleton: dataset is flat	325	52842	0.006150410658188562	structure	exposure	FALSE
+bloodexposome	first block	Skeleton: OP is flat	1309	52842	0.024771961697134855	structure	exposure	FALSE
+bloodexposome	first block	Skeleton: other stereochemistry	1153	52842	0.021819764581204344	structure	exposure	FALSE
+bloodexposome	first block	Skeleton: isotopes differ	6	52842	1.1354604292040422e-4	structure	exposure	FALSE
+bloodexposome	first block	Not in OP	17779	52842	0.33645584951364443	structure	exposure	FALSE
+msnlib	first block	Exact	10585	46907	0.22565928326262605	structure	structure_only	FALSE
+msnlib	first block	Same stereochemistry	26	46907	5.542882725392799e-4	structure	structure_only	FALSE
+msnlib	first block	Skeleton: dataset is flat	164	46907	0.003496279872940073	structure	structure_only	FALSE
+msnlib	first block	Skeleton: OP is flat	172	46907	0.0036668301106444665	structure	structure_only	FALSE
+msnlib	first block	Skeleton: other stereochemistry	407	46907	0.008676743343211035	structure	structure_only	FALSE
+msnlib	first block	Not in OP	35553	46907	0.7579465751380391	structure	structure_only	FALSE
+massspecgym	first block	Exact	14739	28923	0.5095944404107458	structure	structure_only	FALSE
+massspecgym	first block	Same stereochemistry	13	28923	4.494692805034056e-4	structure	structure_only	FALSE
+massspecgym	first block	Skeleton: dataset is flat	1295	28923	0.044774055250146945	structure	structure_only	FALSE
+massspecgym	first block	Skeleton: OP is flat	157	28923	0.005428205926079591	structure	structure_only	FALSE
+massspecgym	first block	Skeleton: other stereochemistry	572	28923	0.019776648342149847	structure	structure_only	FALSE
+massspecgym	first block	Not in OP	12147	28923	0.41997718079037444	structure	structure_only	FALSE
+gnpssynthesis	first block	Exact	978	82999	0.0117832744972831	control	control	FALSE
+gnpssynthesis	first block	Same stereochemistry	28	82999	3.373534620899047e-4	control	control	FALSE
+gnpssynthesis	first block	Skeleton: dataset is flat	1147	82999	0.013819443607754311	control	control	FALSE
+gnpssynthesis	first block	Not in OP	80846	82999	0.9740599284328727	control	control	FALSE
+lotus	structure	Exact	62794	227298	0.27626287956779205	structure	organism	FALSE
+lotus	structure	Same stereochemistry	197	227298	8.667036225571716e-4	structure	organism	FALSE
+lotus	structure	Skeleton: dataset is flat	9108	227298	0.04007074413325238	structure	organism	FALSE
+lotus	structure	Skeleton: OP is flat	5404	227298	0.023774956224867794	structure	organism	FALSE
+lotus	structure	Skeleton: other stereochemistry	26627	227298	0.11714577338999903	structure	organism	FALSE
+lotus	structure	Not in OP	123168	227298	0.5418789430615315	structure	organism	FALSE
+cmnpd	structure	Exact	7813	31526	0.247827190255662	structure	organism	TRUE
+cmnpd	structure	Same stereochemistry	64	31526	0.0020300704180676267	structure	organism	TRUE
+cmnpd	structure	Skeleton: dataset is flat	273	31526	0.00865951912706972	structure	organism	TRUE
+cmnpd	structure	Skeleton: OP is flat	102	31526	0.00323542472879528	structure	organism	TRUE
+cmnpd	structure	Skeleton: other stereochemistry	2567	31526	0.08142485567468122	structure	organism	TRUE
+cmnpd	structure	Not in OP	20707	31526	0.6568229397957241	structure	organism	TRUE
+mibig	structure	Exact	2343	3750	0.6248	structure	organism	TRUE
+mibig	structure	Same stereochemistry	9	3750	0.0024	structure	organism	TRUE
+mibig	structure	Skeleton: dataset is flat	113	3750	0.030133333333333335	structure	organism	TRUE
+mibig	structure	Skeleton: OP is flat	34	3750	0.009066666666666667	structure	organism	TRUE
+mibig	structure	Skeleton: other stereochemistry	326	3750	0.08693333333333333	structure	organism	TRUE
+mibig	structure	Not in OP	925	3750	0.24666666666666667	structure	organism	TRUE
+massbankhuman	structure	Exact	1424	2571	0.5538700894593543	structure	sample_type	FALSE
+massbankhuman	structure	Same stereochemistry	13	2571	0.005056398288603656	structure	sample_type	FALSE
+massbankhuman	structure	Skeleton: dataset is flat	654	2571	0.2543757292882147	structure	sample_type	FALSE
+massbankhuman	structure	Skeleton: OP is flat	18	2571	0.007001166861143524	structure	sample_type	FALSE
+massbankhuman	structure	Skeleton: other stereochemistry	1	2571	3.8895371450797355e-4	structure	sample_type	FALSE
+massbankhuman	structure	Not in OP	461	2571	0.1793076623881758	structure	sample_type	FALSE
+workbench	structure	Exact	20117	20204	0.9956939219956444	names	sample_type	FALSE
+workbench	structure	Same stereochemistry	1	20204	4.9495149475351414e-5	names	sample_type	FALSE
+workbench	structure	Skeleton: dataset is flat	3	20204	1.4848544842605425e-4	names	sample_type	FALSE
+workbench	structure	Skeleton: OP is flat	8	20204	3.959611958028113e-4	names	sample_type	FALSE
+workbench	structure	Skeleton: other stereochemistry	21	20204	0.0010393981389823798	names	sample_type	FALSE
+workbench	structure	Not in OP	54	20204	0.0026727380716689763	names	sample_type	FALSE
+brainatlas	structure	Exact	763	1460	0.5226027397260274	structure	tissue	TRUE
+brainatlas	structure	Same stereochemistry	7	1460	0.004794520547945206	structure	tissue	TRUE
+brainatlas	structure	Skeleton: dataset is flat	59	1460	0.04041095890410959	structure	tissue	TRUE
+brainatlas	structure	Skeleton: OP is flat	1	1460	6.849315068493151e-4	structure	tissue	TRUE
+brainatlas	structure	Skeleton: other stereochemistry	353	1460	0.24178082191780823	structure	tissue	TRUE
+brainatlas	structure	Not in OP	277	1460	0.18972602739726027	structure	tissue	TRUE
+coma	structure	Exact	336	842	0.3990498812351544	structure	tissue	TRUE
+coma	structure	Same stereochemistry	1	842	0.0011876484560570072	structure	tissue	TRUE
+coma	structure	Skeleton: dataset is flat	321	842	0.3812351543942993	structure	tissue	TRUE
+coma	structure	Skeleton: other stereochemistry	24	842	0.028503562945368172	structure	tissue	TRUE
+coma	structure	Skeleton: isotopes differ	2	842	0.0023752969121140144	structure	tissue	TRUE
+coma	structure	Not in OP	158	842	0.1876484560570071	structure	tissue	TRUE
+motrpac	structure	Exact	492	492	1	names	tissue	FALSE
+mite	structure	Exact	292	1193	0.24476110645431684	structure	reaction	TRUE
+mite	structure	Same stereochemistry	17	1193	0.014249790444258172	structure	reaction	TRUE
+mite	structure	Skeleton: dataset is flat	72	1193	0.06035205364626991	structure	reaction	TRUE
+mite	structure	Skeleton: OP is flat	9	1193	0.0075440067057837385	structure	reaction	TRUE
+mite	structure	Skeleton: other stereochemistry	156	1193	0.13076278290025148	structure	reaction	TRUE
+mite	structure	Not in OP	647	1193	0.5423302598491199	structure	reaction	TRUE
+transformations	structure	Exact	4490	9475	0.47387862796833774	structure	reaction	TRUE
+transformations	structure	Same stereochemistry	77	9475	0.00812664907651715	structure	reaction	TRUE
+transformations	structure	Skeleton: dataset is flat	102	9475	0.010765171503957784	structure	reaction	TRUE
+transformations	structure	Skeleton: OP is flat	218	9475	0.023007915567282322	structure	reaction	TRUE
+transformations	structure	Skeleton: other stereochemistry	323	9475	0.034089709762532984	structure	reaction	TRUE
+transformations	structure	Not in OP	4265	9475	0.45013192612137204	structure	reaction	TRUE
+bloodexposome	structure	Exact	38366	67150	0.5713477289650037	structure	exposure	FALSE
+bloodexposome	structure	Same stereochemistry	119	67150	0.0017721518987341772	structure	exposure	FALSE
+bloodexposome	structure	Skeleton: dataset is flat	700	67150	0.010424422933730455	structure	exposure	FALSE
+bloodexposome	structure	Skeleton: OP is flat	2323	67150	0.034594192107222636	structure	exposure	FALSE
+bloodexposome	structure	Skeleton: other stereochemistry	7113	67150	0.10592702903946388	structure	exposure	FALSE
+bloodexposome	structure	Skeleton: isotopes differ	6	67150	8.935219657483247e-5	structure	exposure	FALSE
+bloodexposome	structure	Not in OP	18523	67150	0.27584512285927026	structure	exposure	FALSE
+msnlib	structure	Exact	10986	47658	0.23051743673674935	structure	structure_only	FALSE
+msnlib	structure	Same stereochemistry	31	47658	6.504679172436947e-4	structure	structure_only	FALSE
+msnlib	structure	Skeleton: dataset is flat	181	47658	0.003797893323261572	structure	structure_only	FALSE
+msnlib	structure	Skeleton: OP is flat	195	47658	0.004091653027823241	structure	structure_only	FALSE
+msnlib	structure	Skeleton: other stereochemistry	613	47658	0.012862478492593058	structure	structure_only	FALSE
+msnlib	structure	Not in OP	35652	47658	0.748080070502329	structure	structure_only	FALSE
+massspecgym	structure	Exact	16518	31588	0.5229200962390781	structure	structure_only	FALSE
+massspecgym	structure	Same stereochemistry	16	31588	5.065214638470306e-4	structure	structure_only	FALSE
+massspecgym	structure	Skeleton: dataset is flat	1477	31588	0.046758262631379006	structure	structure_only	FALSE
+massspecgym	structure	Skeleton: OP is flat	208	31588	0.006584779030011397	structure	structure_only	FALSE
+massspecgym	structure	Skeleton: other stereochemistry	1118	31588	0.03539318728631126	structure	structure_only	FALSE
+massspecgym	structure	Not in OP	12251	31588	0.3878371533493732	structure	structure_only	FALSE
+gnpssynthesis	structure	Exact	978	83041	0.011777314820389928	control	control	FALSE
+gnpssynthesis	structure	Same stereochemistry	28	83041	3.371828373935767e-4	control	control	FALSE
+gnpssynthesis	structure	Skeleton: dataset is flat	1149	83041	0.013836538577329272	control	control	FALSE
+gnpssynthesis	structure	Skeleton: isotopes differ	5	83041	6.021122096313869e-5	control	control	FALSE
+gnpssynthesis	structure	Not in OP	80881	83041	0.9739887525439241	control	control	FALSE

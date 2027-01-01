@@ -1,0 +1,5 @@
+dataset	baseline	pairs	both_in_op	same_reaction	share_same_reaction
+mite	FALSE	732	249	144	0.5783132530120482
+mite	TRUE	731	169	0	0
+transformations	FALSE	8766	4165	1380	0.33133253301320525
+transformations	TRUE	8766	3883	4	0.0010301313417460727

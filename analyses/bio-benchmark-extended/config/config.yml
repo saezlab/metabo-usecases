@@ -1,0 +1,27 @@
+# Settings of the extended bio-benchmark. The release, its sha256 and the DuckDB
+# settings come from analyses/bio-benchmark/config/config.yml, so that both
+# analyses always use the same database.
+
+derived_directory: "data/derived/bio-benchmark-extended"
+build_directory: "build/bio-benchmark-extended"
+spill_directory: "build/duckdb-spill-bio-benchmark-extended"
+
+# A compound of COMA counts as detected in an organ if it has a value above
+# zero in at least this share of the samples of that organ.
+detected_share: 0.5
+
+# Terms with fewer compounds are in the tables, not in the plots.
+smallest_term: 20
+
+# The datasets of the extended figures and of the map, in plot order. This is
+# the only place to add, remove or rename one (README, "Change the datasets").
+# title:  name in the plots
+# origin: organisms, as the dataset itself states them: one group for all of its
+#         compounds, `stated` if it names them per compound, or `Not given`
+figure_datasets:
+  massbankhuman: {title: MassBank Human, origin: Human}
+  bloodexposome: {title: Blood Exposome, origin: Human}
+  massspecgym: {title: MassSpecGym, origin: Not given}
+  lotus: {title: LOTUS, origin: stated}
+  cmnpd: {title: CMNPD, origin: Marine organisms}
+  msnlib: {title: MSnLib, origin: Not given}

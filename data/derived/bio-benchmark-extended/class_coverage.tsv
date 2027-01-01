@@ -1,0 +1,125 @@
+dataset	superclass	compounds	in_op	share_in_op
+lotus	Lipids and lipid-like molecules	56131	16128	0.28732785804635586
+lotus	Organoheterocyclic compounds	24252	11116	0.45835395018967506
+lotus	Phenylpropanoids and polyketides	21962	10854	0.49421728440032786
+lotus	Benzenoids	12114	5612	0.4632656430576193
+lotus	Organic acids and derivatives	12059	7403	0.613898333195124
+lotus	Organic oxygen compounds	10664	4512	0.423105776444111
+lotus	unclassified	5781	2810	0.4860750735166926
+lotus	Alkaloids and derivatives	4002	1184	0.2958520739630185
+lotus	Lignans, neolignans and related compounds	2060	633	0.30728155339805824
+lotus	Organic Polymers	709	480	0.6770098730606487
+lotus	Hydrocarbons	660	273	0.41363636363636364
+lotus	Organic nitrogen compounds	409	243	0.5941320293398533
+lotus	Nucleosides, nucleotides, and analogues	332	281	0.8463855421686747
+lotus	Organosulfur compounds	303	158	0.5214521452145214
+lotus	Organohalogen compounds	206	63	0.3058252427184466
+lotus	Hydrocarbon derivatives	92	50	0.5434782608695652
+lotus	Homogeneous non-metal compounds	44	44	1
+lotus	Homogeneous metal compounds	31	31	1
+lotus	Organic 1,3-dipolar compounds	24	19	0.7916666666666666
+lotus	Organometallic compounds	23	12	0.5217391304347826
+lotus	Mixed metal/non-metal compounds	13	12	0.9230769230769231
+lotus	Acetylides	6	1	0.16666666666666666
+lotus	Allenes	4	4	1
+lotus	Organophosphorus compounds	2	1	0.5
+lotus	Miscellaneous inorganic compounds	1	1	1
+lotus	Organic salts	1	1	1
+cmnpd	Lipids and lipid-like molecules	11404	2557	0.22421957207997195
+cmnpd	Organoheterocyclic compounds	5888	2408	0.40896739130434784
+cmnpd	Organic acids and derivatives	3148	1528	0.48538754764930114
+cmnpd	Benzenoids	2025	1031	0.5091358024691358
+cmnpd	Organic oxygen compounds	1655	543	0.32809667673716014
+cmnpd	Phenylpropanoids and polyketides	1444	696	0.481994459833795
+cmnpd	unclassified	905	254	0.28066298342541435
+cmnpd	Alkaloids and derivatives	202	67	0.3316831683168317
+cmnpd	Organohalogen compounds	148	22	0.14864864864864866
+cmnpd	Organic nitrogen compounds	141	38	0.2695035460992908
+cmnpd	Hydrocarbons	58	4	0.06896551724137931
+cmnpd	Organosulfur compounds	57	11	0.19298245614035087
+cmnpd	Lignans, neolignans and related compounds	57	19	0.3333333333333333
+cmnpd	Nucleosides, nucleotides, and analogues	51	21	0.4117647058823529
+cmnpd	Organic Polymers	38	8	0.21052631578947367
+cmnpd	Organometallic compounds	7	1	0.14285714285714285
+cmnpd	Hydrocarbon derivatives	3	3	1
+cmnpd	Organic 1,3-dipolar compounds	1	1	1
+cmnpd	Acetylides	1	0	0
+massbankhuman	Organic acids and derivatives	888	824	0.9279279279279279
+massbankhuman	Lipids and lipid-like molecules	433	408	0.9422632794457275
+massbankhuman	unclassified	339	98	0.2890855457227139
+massbankhuman	Organoheterocyclic compounds	232	203	0.875
+massbankhuman	Benzenoids	160	140	0.875
+massbankhuman	Organic oxygen compounds	154	104	0.6753246753246753
+massbankhuman	Organic Polymers	141	141	1
+massbankhuman	Organic nitrogen compounds	85	63	0.7411764705882353
+massbankhuman	Phenylpropanoids and polyketides	56	55	0.9821428571428571
+massbankhuman	Nucleosides, nucleotides, and analogues	53	51	0.9622641509433962
+massbankhuman	Alkaloids and derivatives	21	16	0.7619047619047619
+massbankhuman	Organosulfur compounds	5	4	0.8
+massbankhuman	Lignans, neolignans and related compounds	2	2	1
+massbankhuman	Hydrocarbons	2	1	0.5
+bloodexposome	unclassified	16309	5819	0.3567968606291005
+bloodexposome	Organoheterocyclic compounds	9169	7275	0.7934343985167412
+bloodexposome	Benzenoids	7410	5719	0.7717948717948718
+bloodexposome	Organic acids and derivatives	6027	4986	0.8272772523643603
+bloodexposome	Lipids and lipid-like molecules	4695	3930	0.8370607028753994
+bloodexposome	Organic oxygen compounds	2552	2103	0.8240595611285266
+bloodexposome	Phenylpropanoids and polyketides	2409	2067	0.8580323785803238
+bloodexposome	Organic nitrogen compounds	944	694	0.7351694915254238
+bloodexposome	Nucleosides, nucleotides, and analogues	762	610	0.800524934383202
+bloodexposome	Alkaloids and derivatives	449	387	0.8619153674832962
+bloodexposome	Organohalogen compounds	377	242	0.6419098143236074
+bloodexposome	Organosulfur compounds	348	276	0.7931034482758621
+bloodexposome	Organic Polymers	237	191	0.8059071729957806
+bloodexposome	Mixed metal/non-metal compounds	207	117	0.5652173913043478
+bloodexposome	Organometallic compounds	172	42	0.2441860465116279
+bloodexposome	Hydrocarbons	168	131	0.7797619047619048
+bloodexposome	Lignans, neolignans and related compounds	163	128	0.7852760736196319
+bloodexposome	Homogeneous non-metal compounds	159	141	0.8867924528301887
+bloodexposome	Organic 1,3-dipolar compounds	88	53	0.6022727272727273
+bloodexposome	Homogeneous metal compounds	86	83	0.9651162790697675
+bloodexposome	Organophosphorus compounds	39	27	0.6923076923076923
+bloodexposome	Hydrocarbon derivatives	38	23	0.6052631578947368
+bloodexposome	Organic salts	15	3	0.2
+bloodexposome	Acetylides	11	10	0.9090909090909091
+bloodexposome	Allenes	3	3	1
+bloodexposome	Inorganic salts	3	1	0.3333333333333333
+bloodexposome	Miscellaneous inorganic compounds	2	2	1
+msnlib	Organoheterocyclic compounds	21865	3851	0.1761262291333181
+msnlib	Benzenoids	11747	2407	0.20490337958627736
+msnlib	Organic acids and derivatives	4864	1057	0.21731085526315788
+msnlib	Lipids and lipid-like molecules	2377	1038	0.436684896928902
+msnlib	Phenylpropanoids and polyketides	1783	1271	0.7128435221536736
+msnlib	Organic oxygen compounds	1268	585	0.4613564668769716
+msnlib	Organic nitrogen compounds	1247	124	0.09943865276663993
+msnlib	unclassified	727	496	0.6822558459422283
+msnlib	Organosulfur compounds	357	66	0.18487394957983194
+msnlib	Alkaloids and derivatives	283	168	0.5936395759717314
+msnlib	Nucleosides, nucleotides, and analogues	190	178	0.9368421052631579
+msnlib	Lignans, neolignans and related compounds	118	80	0.6779661016949152
+msnlib	Organic Polymers	35	18	0.5142857142857142
+msnlib	Organohalogen compounds	27	2	0.07407407407407407
+msnlib	Organic 1,3-dipolar compounds	8	5	0.625
+msnlib	Hydrocarbon derivatives	7	6	0.8571428571428571
+msnlib	Organometallic compounds	2	0	0
+msnlib	Organophosphorus compounds	2	2	1
+massspecgym	Organoheterocyclic compounds	9026	4560	0.5052071792599158
+massspecgym	Benzenoids	4894	2787	0.5694728238659583
+massspecgym	Organic acids and derivatives	3875	2192	0.5656774193548387
+massspecgym	Lipids and lipid-like molecules	3217	2284	0.7099782405968293
+massspecgym	Phenylpropanoids and polyketides	3174	1946	0.6131064902331443
+massspecgym	unclassified	1870	1217	0.6508021390374331
+massspecgym	Organic oxygen compounds	1042	678	0.65067178502879075
+massspecgym	Alkaloids and derivatives	722	433	0.5997229916897507
+massspecgym	Organic nitrogen compounds	437	235	0.5377574370709383
+massspecgym	Nucleosides, nucleotides, and analogues	265	242	0.9132075471698113
+massspecgym	Organosulfur compounds	181	74	0.4088397790055249
+massspecgym	Lignans, neolignans and related compounds	150	92	0.6133333333333333
+massspecgym	Hydrocarbon derivatives	23	11	0.4782608695652174
+massspecgym	Organic Polymers	21	6	0.2857142857142857
+massspecgym	Organophosphorus compounds	11	8	0.7272727272727273
+massspecgym	Organohalogen compounds	4	2	0.5
+massspecgym	Organic 1,3-dipolar compounds	4	3	0.75
+massspecgym	Organometallic compounds	4	3	0.75
+massspecgym	Hydrocarbons	2	2	1
+massspecgym	Homogeneous non-metal compounds	1	1	1

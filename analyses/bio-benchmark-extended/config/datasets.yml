@@ -1,0 +1,92 @@
+# The datasets added to the benchmark. Same fields as
+# analyses/bio-benchmark/config/datasets.yml, where the first eight are.
+#
+# category: the home category (config/categories.tsv names them).
+
+mite:
+  title: MITE
+  set: structure
+  category: reaction
+  tests: Enzymes that modify natural products
+  source: https://github.com/mite-standard/mite_data (release 1.33)
+  version: "1.33"
+  license: CC0 1.0
+  main: active entries
+  files:
+    - name: mite_data-1.33.zip
+      url: https://github.com/mite-standard/mite_data/archive/refs/tags/1.33.zip
+      sha256: 83721670225ec20cc03f7bbf4f14a82560b76084dfbb9e45a29c0c6f3159dae9
+
+transformations:
+  title: PubChem Transformations
+  set: structure
+  category: reaction
+  tests: Drugs, pesticides and other chemicals and what they turn into
+  source: https://zenodo.org/records/19150892
+  version: 0.2.3
+  license: CC BY 4.0
+  main: all compounds of a transformation
+  files:
+    - name: PubChem_all_transformations_wExtraInfo.csv
+      url: https://zenodo.org/api/records/19150892/files/PubChem_all_transformations_wExtraInfo.csv/content
+      md5: f5c30094b0a2a6e242e22575a0fb2473
+    - name: Transformations_CID_Info_all.csv
+      url: https://zenodo.org/api/records/19150892/files/Transformations_CID_Info_all.csv/content
+      md5: ca8fbc5af97d80f45b41b27520bf2109
+
+mibig:
+  title: MIBiG
+  set: structure
+  category: organism
+  tests: Products of known gene clusters and their organisms
+  source: https://dl.secondarymetabolites.org/mibig/
+  version: "5.0"
+  license: CC BY 4.0
+  main: active entries, complete structures
+  files:
+    - name: mibig_json_5.0.tar.gz
+      url: https://dl.secondarymetabolites.org/mibig/mibig_json_5.0.tar.gz
+      sha256: 8f68b0b179e7b1d0ac76059a828b69e155e113fdf9bf145a4a25ba1297ba70a7
+    - name: ncbi_lineage.tsv   # written by `prepare_new_datasets.py lineage`
+
+cmnpd:
+  title: CMNPD
+  set: structure
+  category: organism
+  tests: Natural products of marine organisms
+  source: https://docs.cmnpd.org/downloads
+  version: "1.0"
+  license: CC BY-NC-SA 4.0
+  main: all compounds
+  files:
+    - name: CMNPD_1.0_calc_prop.tsv
+      url: https://www.cmnpd.org/cmnpd/supplement/Downloads/CMNPD_1.0_calc_prop.tsv
+      sha256: 149ccc214d8f8fc8c1f00cd06e3fdb608c64710c6e35ce2e957d55debbc8e8df
+
+brainatlas:
+  title: Mouse brain atlas
+  set: structure
+  category: tissue
+  tests: Metabolites measured in the mouse brain
+  source: https://doi.org/10.1038/s41467-021-26310-y (Supplementary Data 2)
+  version: Ding et al. 2021
+  license: CC BY 4.0
+  main: all annotated features
+  files:
+    - name: 41467_2021_26310_MOESM5_ESM.xlsx
+      url: https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-021-26310-y/MediaObjects/41467_2021_26310_MOESM5_ESM.xlsx
+      sha256: e2b24fe1bf0bd4c24b3fabadb5c6b51909be420e5f41cb6bac9fda804a99ce38
+
+coma:
+  title: COMA rat atlas
+  set: structure
+  category: tissue
+  tests: Metabolites measured in 16 rat organs and fluids
+  source: https://coma.metabolomics.fgu.cas.cz/download
+  version: complete data set, fetched 2027-01-01
+  license: CC BY 4.0 (article, doi:10.1007/s00018-025-05783-w)
+  main: all features with an InChIKey
+  files:
+    - name: complete_data_set.xlsx
+      url: https://coma.metabolomics.fgu.cas.cz/download/download_xlsx/complete_data_set.xlsx
+      sha256: 590db051923a51afc26b6d6029c00a9c9a9d5a7afcc84df4fe4322d99d7cc73a

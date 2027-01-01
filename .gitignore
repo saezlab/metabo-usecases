@@ -87,3 +87,6 @@ data/derived/cancer-cell-lines-nrf2/06_*
 
 # Bio-benchmark: published datasets (large, some without a licence)
 data/raw/bio-benchmark/*/
+
+# The same for the extended benchmark (new datasets, kept apart)
+data/raw/bio-benchmark-extended/*/

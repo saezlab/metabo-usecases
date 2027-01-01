@@ -1,0 +1,27 @@
+dataset	field	term	op_kind	op_identifier	op_label	fit
+coma	tissue	PLS	biospecimen	UBERON:0000178	blood	OP has no separate plasma
+coma	tissue	FCS	biospecimen	UBERON:0001988	feces	same
+coma	tissue	LIV	tissue	UBERON:0002107	liver	same
+coma	tissue	KID	tissue	UBERON:0002113	kidney	same
+coma	tissue	HRT	tissue	UBERON:0000948	heart	same
+coma	tissue	LNG	tissue	UBERON:0002048	lung	same
+coma	tissue	SPL	tissue	UBERON:0002106	spleen	same
+coma	tissue	PNC	tissue	UBERON:0001264	pancreas	same
+coma	tissue	SINT	tissue	UBERON:0000160	intestine	jejunum; part of it
+coma	tissue	GMSC	tissue	UBERON:0001134	skeletal muscle tissue	gastrocnemius; part of it
+coma	tissue	isWAT	tissue	UBERON:0001013	adipose tissue	white fat; part of it
+coma	tissue	dlWAT	tissue	UBERON:0001013	adipose tissue	white fat; part of it
+coma	tissue	iBAT	tissue	UBERON:0001013	adipose tissue	brown fat; part of it
+coma	tissue	SCN	tissue	UBERON:0000955	brain	suprachiasmatic nucleus; part of it
+coma	tissue	mPFC	tissue	UBERON:0000955	brain	medial prefrontal cortex; part of it
+coma	organism	Rattus norvegicus	species_metabolite	CHEBI:86264	rat metabolite	same
+brainatlas	tissue	brain	tissue	UBERON:0000955	brain	same
+brainatlas	organism	Mus musculus	species_metabolite	CHEBI:75771	mouse metabolite	same
+mibig	domain	Bacteria	species_metabolite	CHEBI:76969	bacterial metabolite	same
+mibig	kingdom	Fungi	species_metabolite	CHEBI:76946	fungal metabolite	same
+mibig	phylum	Streptophyta	species_metabolite	CHEBI:76924	plant metabolite	land plants and their closest algae
+mibig	kingdom	Metazoa	species_metabolite	CHEBI:75767	animal metabolite	same
+mibig	genus	Aspergillus	species_metabolite	CHEBI:76956	Aspergillus metabolite	same
+mibig	genus	Penicillium	species_metabolite	CHEBI:76964	Penicillium metabolite	same
+mibig	genus	Chaetomium	species_metabolite	CHEBI:76960	Chaetomium metabolite	same
+mibig	species	Escherichia coli	species_metabolite	CHEBI:76971	Escherichia coli metabolite	same

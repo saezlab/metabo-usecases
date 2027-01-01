@@ -1,0 +1,155 @@
+---
+title: "Extended bio-benchmark 01: structure coverage by category"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+How much of each dataset does OmniPath Metabo (OP) hold? The six added
+datasets are matched by the rules of `analyses/bio-benchmark` (step 05), next to
+the first eight. Every dataset has one result, and one home category: the kind
+of context that it states.
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(ggplot2)
+library(omnipath.client)
+
+source(here::here("analyses", "bio-benchmark-extended", "R", "setup.R"))
+settings <- extended_settings()
+datasets <- all_datasets(settings)
+con <- open_release(settings)
+create_all_views(con, datasets)
+select(datasets, category, title, set, added, tests, version, license)
+```
+
+## From the dataset to an InChIKey
+
+```{r translation}
+translation <- op_sql(con, "
+    SELECT r.dataset, count(*) AS records, count(*) FILTER (s.key IS NOT NULL) AS records_with_key,
+           count(DISTINCT s.s) AS structures, count(DISTINCT s.s) FILTER (s.key IS NOT NULL) AS structures_with_key,
+           count(DISTINCT s.key) AS keys, count(DISTINCT left(s.key, 14)) AS first_blocks
+    FROM record r JOIN structure s USING (dataset, s) WHERE r.main GROUP BY r.dataset
+") |>
+    right_join(select(datasets, dataset, category, added), by = "dataset") |>
+    arrange(match(dataset, datasets$dataset)) |> relocate(category, added, .after = dataset)
+translation
+op_sql(con, "
+    SELECT dataset, failure, count(*) AS structures, min(smiles) AS example FROM structure
+    WHERE failure IS NOT NULL GROUP BY ALL ORDER BY dataset, structures DESC
+") |> semi_join(filter(datasets, added), by = "dataset")
+```
+
+Where a dataset gives both a key and a structure, do the two agree?
+
+```{r key-check}
+op_sql(con, "
+    SELECT dataset, count(*) AS compared, count(*) FILTER (left(key, 14) <> left(computed_key, 14)) AS other_skeleton
+    FROM structure WHERE route = 'inchikey' AND computed_key IS NOT NULL GROUP BY dataset
+") |> semi_join(filter(datasets, added), by = "dataset")
+```
+
+## Coverage
+
+```{r match}
+create_match_table(con)
+DBI::dbWriteTable(con, "outcome_rank", tibble(outcome = outcomes, rank = seq_along(outcomes)), temporary = TRUE)
+match_levels <- bind_rows(
+    op_sql(con, "
+        WITH best AS (SELECT dataset, block1, min(rank) AS rank FROM match JOIN outcome_rank USING (outcome) GROUP BY ALL)
+        SELECT dataset, 'first block' AS unit, outcome, count(*) AS n FROM best JOIN outcome_rank USING (rank) GROUP BY ALL"),
+    op_sql(con, "SELECT dataset, 'structure' AS unit, outcome, count(*) AS n FROM match GROUP BY ALL")
+) |>
+    mutate(total = sum(n), share = n / total, .by = c(dataset, unit)) |>
+    left_join(select(datasets, dataset, set, category, added), by = "dataset") |>
+    arrange(unit, match(dataset, datasets$dataset), match(outcome, outcomes))
+coverage <- match_levels |>
+    summarise(total = first(total), in_op = sum(n[outcome != "Not in OP"]),
+              same_stereochemistry = sum(n[outcome %in% outcomes[1:2]]), .by = c(dataset, category, set, added, unit)) |>
+    mutate(share_in_op = in_op / total, share_same_stereochemistry = same_stereochemistry / total)
+filter(coverage, unit == "first block")
+```
+
+```{r plot, fig.width = 9, fig.height = 6.5}
+coverage_plot <- match_levels |>
+    filter(unit == "first block") |>
+    mutate(outcome = factor(outcome, rev(outcomes)), category = factor(category_titles[category], category_titles),
+           title = datasets$title[match(dataset, datasets$dataset)],
+           title = paste0(title, ifelse(set == "names", " *", "")),
+           title = factor(title, rev(unique(title)))) |>
+    ggplot(aes(share, title, fill = outcome, alpha = set == "names")) +
+    geom_col(width = 0.7) +
+    geom_text(data = \(d) summarise(d, total = first(total), .by = c(title, category)), inherit.aes = FALSE,
+              aes(1.01, title, label = scales::label_comma()(total)), hjust = 0, size = 3) +
+    facet_grid(category ~ ., scales = "free_y", space = "free_y", switch = "y") +
+    scale_alpha_manual(values = c(`FALSE` = 1, `TRUE` = 0.45), guide = "none") +
+    scale_x_continuous(labels = scales::percent, breaks = seq(0, 1, 0.25), expand = expansion(c(0, 0.2))) +
+    scale_fill_manual(values = setNames(c("#006384", "#4a9ab5", "#5b8c5a", "#e0a458", "#c8553d", "#8d6a9f", "#d9d9d9"), outcomes),
+                      breaks = outcomes) +
+    labs(x = "Share of the compounds (first InChIKey blocks)", y = NULL, fill = NULL,
+         caption = "* Structures come from RefMet, which is part of OP: not a result on coverage.") +
+    theme_bw() + theme(strip.text.y.left = element_text(angle = 0), strip.placement = "outside")
+coverage_plot
+ggsave(file.path(settings$paths$figures, "structure_coverage.png"), coverage_plot, width = 9, height = 6.5, dpi = 200)
+```
+
+## How new are the added datasets?
+
+Compounds of each dataset that no other dataset has (the control is left out).
+
+```{r overlap}
+only_here <- op_sql(con, "
+    WITH b AS (SELECT DISTINCT dataset, block1 FROM match WHERE dataset <> 'gnpssynthesis'),
+    n AS (SELECT block1, count(*) AS datasets FROM b GROUP BY block1)
+    SELECT dataset, count(*) AS first_blocks, count(*) FILTER (datasets = 1) AS only_here
+    FROM b JOIN n USING (block1) GROUP BY dataset
+") |>
+    mutate(share_only_here = only_here / first_blocks) |> arrange(match(dataset, datasets$dataset))
+only_here
+```
+
+## Checks
+
+The first eight datasets have to give exactly the numbers of the first
+benchmark, and a count on another column of the release has to agree.
+
+```{r checks}
+before <- readr::read_tsv(file.path(settings$base$paths$derived, "match_levels.tsv"), show_col_types = FALSE)
+compared <- full_join(before, filter(match_levels, !added), by = c("dataset", "unit", "outcome"), suffix = c("_before", "_now"))
+independent <- op_sql(con, "
+    SELECT dataset, count(*) AS in_op FROM (SELECT DISTINCT dataset, block1 FROM dataset_key) d
+    WHERE EXISTS (SELECT 1 FROM entity e WHERE e.group_connectivity = d.block1 AND e.entity_type = 'chemical_entity')
+    GROUP BY dataset
+")
+by_block <- filter(coverage, unit == "first block")
+stopifnot(
+    nrow(compared) == nrow(before), identical(as.numeric(compared$n_before), as.numeric(compared$n_now)),
+    all.equal(as.numeric(by_block$in_op[match(independent$dataset, by_block$dataset)]), as.numeric(independent$in_op)),
+    all(abs(summarise(match_levels, s = sum(share), .by = c(dataset, unit))$s - 1) < 1e-9)
+)
+for_review <- op_sql(con, "
+    WITH ranked AS (
+        SELECT dataset, outcome <> 'Not in OP' AS in_op, key, outcome,
+               row_number() OVER (PARTITION BY dataset, outcome <> 'Not in OP' ORDER BY md5(key)) AS i
+        FROM match WHERE dataset IN ('mite', 'transformations', 'mibig', 'cmnpd', 'brainatlas', 'coma')
+    )
+    SELECT r.* EXCLUDE (i), any_value(t.smiles) AS smiles, any_value(rec.name) AS name
+    FROM ranked r JOIN structure t ON t.dataset = r.dataset AND t.key = r.key
+    JOIN record rec ON rec.dataset = t.dataset AND rec.s = t.s
+    WHERE i <= 20 GROUP BY ALL ORDER BY dataset, in_op DESC, key
+")
+readr::write_tsv(for_review, file.path(settings$paths$analysis, "output", "01_for_review.tsv"))
+```
+
+## Results
+
+```{r write}
+invisible(DBI::dbExecute(con, sprintf("COPY match TO '%s' (FORMAT parquet)", file.path(settings$paths$build, "match.parquet"))))
+write_results(settings, translation = translation, match_levels = match_levels, match_coverage = coverage, only_here = only_here)
+jsonlite::write_json(c(list(step = "01_structure_coverage", written = format(Sys.time(), tz = "UTC", usetz = TRUE)), op_database_info(con)),
+                     file.path(settings$paths$derived, "release_identity.json"), auto_unbox = TRUE, pretty = TRUE)
+DBI::dbDisconnect(con)
+sessionInfo()
+```

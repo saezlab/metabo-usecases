@@ -1,0 +1,109 @@
+---
+title: "Extended step 04: organisms and overlap of the datasets"
+output: html_document
+---
+
+Input of the figure `dataset-coverage-extended`. Only the datasets of the figures
+are used (`figure_datasets` in `config/config.yml`, decision X28).
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(omnipath.client)
+
+source(here::here("analyses", "bio-benchmark-extended", "R", "setup.R"))
+settings <- extended_settings()
+datasets <- all_datasets(settings) |> filter(dataset %in% names(settings$figure_datasets))
+stopifnot(nrow(datasets) == length(settings$figure_datasets))
+con <- open_release(settings)
+create_all_views(con, datasets)
+read_match(con, settings)
+run <- \(sql) invisible(DBI::dbExecute(con, sql))
+from_base <- \(name) readr::read_tsv(file.path(settings$base$paths$derived, paste0(name, ".tsv")), show_col_types = FALSE)
+in_order <- \(data, ...) arrange(data, match(dataset, datasets$dataset), ...)
+run(sprintf("CREATE TEMP TABLE block AS SELECT dataset, block1, bool_or(outcome <> 'Not in OP') AS in_op FROM match
+             WHERE dataset IN ('%s') GROUP BY ALL", paste(datasets$dataset, collapse = "','")))
+run("CREATE TEMP TABLE stated AS SELECT DISTINCT dataset, left(inchikey, 14) AS block1, field, term FROM stated_context")
+run(sprintf("CREATE TEMP VIEW lineage AS SELECT * FROM read_parquet('%s')", file.path(settings$base$paths$build, "lotus", "lineage.parquet")))
+```
+
+## Organisms that a dataset names
+
+Nothing is looked up elsewhere. `origin` in `figure_datasets` gives the group of a
+dataset that covers one (MassBank Human and the Blood Exposome human samples,
+CMNPD marine organisms), says that it names organisms per compound (`stated`), or
+that it names none. The groups of LOTUS are those of the first benchmark.
+
+```{r origin}
+given <- data.frame(dataset = names(settings$figure_datasets), origin = vapply(settings$figure_datasets, \(x) x$origin, ""))
+DBI::dbWriteTable(con, "given", given, temporary = TRUE)
+run("
+    CREATE TEMP TABLE origin AS
+    WITH animal AS (SELECT DISTINCT species FROM lineage WHERE kingdom = 'Metazoa' AND species <> 'Homo sapiens'),
+    named AS (
+        SELECT dataset, block1, origin FROM block JOIN given USING (dataset) WHERE origin <> 'stated'
+        UNION ALL
+        SELECT dataset, block1, CASE WHEN field = 'species' AND term = 'Homo sapiens' THEN 'Human'
+                                     WHEN field = 'species' AND term IN (SELECT species FROM animal) THEN 'Other animals'
+                                     WHEN field = 'kingdom' AND term = 'Archaeplastida' THEN 'Plants and algae'
+                                     WHEN field = 'kingdom' AND term = 'Fungi' THEN 'Fungi'
+                                     WHEN field = 'domain' AND term = 'Bacteria' THEN 'Bacteria' END
+        FROM stated WHERE dataset IN (SELECT dataset FROM given WHERE origin = 'stated')
+        UNION ALL
+        -- animals without a species
+        SELECT dataset, block1, 'Other animals' FROM stated WHERE field = 'kingdom' AND term = 'Metazoa'
+          AND dataset IN (SELECT dataset FROM given WHERE origin = 'stated')
+          AND (dataset, block1) NOT IN (SELECT (dataset, block1) FROM stated WHERE field = 'species' AND term = 'Homo sapiens')
+    ),
+    tidy AS (SELECT DISTINCT dataset, block1, origin FROM named WHERE origin IS NOT NULL)
+    SELECT * FROM tidy
+    UNION ALL
+    SELECT dataset, block1, 'Other or unspecified'
+    FROM block WHERE (dataset, block1) NOT IN (SELECT (dataset, block1) FROM tidy)
+")
+origin_coverage <- op_sql(con, "
+    SELECT dataset, origin, count(*) AS compounds, count(*) FILTER (in_op) AS in_op
+    FROM origin JOIN block USING (dataset, block1) GROUP BY ALL
+") |> mutate(share_in_op = in_op / compounds) |> in_order(desc(compounds))
+origin_coverage
+```
+
+Species are named by LOTUS only. Their coverage is that of the first benchmark
+(`data/derived/bio-benchmark/coverage_by_term.tsv`) and is not repeated here.
+
+## Overlap of the datasets
+
+```{r overlap}
+dataset_overlap <- op_sql(con, "
+    WITH m AS (SELECT block1, string_agg(dataset, '+' ORDER BY dataset) AS datasets, bool_or(in_op) AS in_op
+               FROM block GROUP BY block1)
+    SELECT datasets, count(*) AS compounds, count(*) FILTER (in_op) AS in_op FROM m GROUP BY ALL ORDER BY compounds DESC, datasets
+") |> mutate(share_in_op = in_op / compounds)
+head(dataset_overlap, 16)
+# The more datasets share a compound, the more likely OP has it.
+overlap_by_number <- dataset_overlap |> mutate(datasets = lengths(strsplit(datasets, "+", fixed = TRUE))) |>
+    summarise(compounds = sum(compounds), in_op = sum(in_op), .by = datasets) |> mutate(share_in_op = in_op / compounds) |> arrange(datasets)
+overlap_by_number
+```
+
+## Checks
+
+```{r checks}
+totals <- op_sql(con, "SELECT dataset, count(*) AS n FROM block GROUP BY 1")
+old <- from_base("coverage_by_origin")
+same <- inner_join(old, origin_coverage, by = c("dataset", "origin"), suffix = c("_before", ""))
+per_dataset <- sapply(datasets$dataset, \(d)
+    sum(dataset_overlap$compounds[sapply(strsplit(dataset_overlap$datasets, "+", fixed = TRUE), \(x) d %in% x)]))
+covered <- op_sql(con, "SELECT dataset, count(DISTINCT block1) AS n FROM origin GROUP BY 1")
+stopifnot(
+    nrow(same) == sum(old$dataset %in% datasets$dataset & old$origin != "Not given in the dataset"), same$compounds_before == same$compounds, same$in_op_before == same$in_op,
+    per_dataset == totals$n[match(names(per_dataset), totals$dataset)],
+    covered$n == totals$n[match(covered$dataset, totals$dataset)], nrow(covered) == nrow(totals)
+)
+```
+
+```{r write}
+write_results(settings, origin_coverage = origin_coverage,
+              dataset_overlap = dataset_overlap, overlap_by_number = overlap_by_number)
+DBI::dbDisconnect(con)
+sessionInfo()
+```

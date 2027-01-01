@@ -1,0 +1,15 @@
+dataset	category	added	records	records_with_key	structures	structures_with_key	keys	first_blocks
+lotus	organism	FALSE	709740	709740	227302	227302	227298	151885
+cmnpd	organism	TRUE	31561	31561	31561	31561	31526	27233
+mibig	organism	TRUE	4124	4113	3845	3834	3750	3599
+massbankhuman	sample_type	FALSE	13365	13358	2572	2571	2571	2571
+workbench	sample_type	FALSE	1313007	599274	70460	20209	20204	19545
+brainatlas	tissue	TRUE	1547	1538	1475	1466	1460	1399
+coma	tissue	TRUE	851	851	842	842	842	837
+motrpac	tissue	FALSE	14192	5947	2430	518	492	480
+mite	reaction	TRUE	1623	1541	1259	1200	1193	1122
+transformations	reaction	TRUE	9483	9483	9483	9483	9475	8771
+bloodexposome	exposure	FALSE	67291	67291	67229	67229	67150	52842
+msnlib	structure_only	FALSE	560017	560017	48594	48594	47658	46907
+massspecgym	structure_only	FALSE	231104	231104	31612	31612	31588	28923
+gnpssynthesis	control	FALSE	270723	270723	83041	83041	83041	82999

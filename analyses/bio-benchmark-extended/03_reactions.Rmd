@@ -1,0 +1,153 @@
+---
+title: "Extended bio-benchmark 03: reactions"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+MITE and PubChem Transformations state pairs: a compound and what it turns into.
+Does OmniPath Metabo (OP) hold both, and does it link both to one reaction?
+
+"One reaction" means one reaction entity (Rhea, Reactome, MetaNetX, Human-GEM,
+KEGG, BiGG) with both compounds as participants, by skeleton and in any direction.
+The **baseline** pairs every substrate with the product of another pair.
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(ggplot2)
+library(omnipath.client)
+
+source(here::here("analyses", "bio-benchmark-extended", "R", "setup.R"))
+settings <- extended_settings()
+datasets <- all_datasets(settings) |> filter(category == "reaction")
+con <- open_release(settings)
+create_all_views(con, datasets)
+read_match(con, settings)
+create_partner_table(con, settings$base)
+create_link_table(con)
+run <- \(sql) invisible(DBI::dbExecute(con, sql))
+parts <- paste(sprintf("SELECT '%s' AS dataset, * FROM read_parquet('%s/pairs.parquet')", datasets$dataset, datasets$folder),
+               collapse = " UNION ALL BY NAME ")
+run(sprintf("CREATE TEMP VIEW stated_pair AS %s", parts))
+```
+
+## The pairs
+
+A pair is two skeletons. Steps that change only stereochemistry, charge or
+isotopes have the same skeleton on both sides and are left out.
+
+```{r pairs}
+run("
+    CREATE TEMP TABLE pair AS
+    SELECT p.dataset, left(a.key, 14) AS substrate, left(b.key, 14) AS product, p.type, p.system, p.source, p.enzyme
+    FROM stated_pair p
+    JOIN record ra ON ra.dataset = p.dataset AND ra.record = p.substrate JOIN structure a ON a.dataset = ra.dataset AND a.s = ra.s
+    JOIN record rb ON rb.dataset = p.dataset AND rb.record = p.product JOIN structure b ON b.dataset = rb.dataset AND b.s = rb.s
+")
+op_sql(con, "
+    SELECT dataset, count(*) AS rows, count(*) FILTER (substrate IS NULL OR product IS NULL) AS no_key,
+           count(*) FILTER (substrate = product) AS same_skeleton,
+           count(DISTINCT (substrate, product)) FILTER (substrate <> product) AS pairs
+    FROM pair GROUP BY dataset
+")
+run("DELETE FROM pair WHERE substrate IS NULL OR product IS NULL OR substrate = product")
+```
+
+## Both compounds, one reaction
+
+```{r compare}
+run("CREATE TEMP TABLE known AS SELECT DISTINCT block1 FROM match WHERE outcome <> 'Not in OP'")
+run("
+    CREATE TEMP TABLE participant AS
+    SELECT DISTINCT e.group_connectivity AS block1, l.partner_n AS reaction
+    FROM link l JOIN entity e ON e.entity_n = l.entity_n
+    WHERE l.entity_type = 'chemical_entity' AND l.kind = 'reaction'
+      AND e.group_connectivity IN (SELECT substrate FROM pair UNION SELECT product FROM pair)
+")
+# The baseline moves the products by one within a dataset, in a fixed random order.
+run("
+    CREATE TEMP TABLE compared AS
+    WITH distinct_pair AS (SELECT DISTINCT dataset, substrate, product FROM pair),
+    shifted AS (
+        SELECT dataset, substrate,
+               coalesce(lead(product) OVER w, first_value(product) OVER w) AS product
+        FROM distinct_pair WINDOW w AS (PARTITION BY dataset ORDER BY md5(substrate || product))
+    ),
+    every AS (SELECT *, false AS baseline FROM distinct_pair UNION ALL SELECT *, true FROM shifted WHERE substrate <> product),
+    one AS (SELECT DISTINCT a.block1 AS substrate, b.block1 AS product FROM participant a JOIN participant b USING (reaction)
+            SEMI JOIN every v ON v.substrate = a.block1 AND v.product = b.block1)
+    SELECT e.*, e.substrate IN (SELECT block1 FROM known) AS substrate_in_op, e.product IN (SELECT block1 FROM known) AS product_in_op,
+           e.substrate IN (SELECT block1 FROM participant) AS substrate_has_reaction,
+           e.product IN (SELECT block1 FROM participant) AS product_has_reaction, o.substrate IS NOT NULL AS same_reaction
+    FROM every e LEFT JOIN one o USING (substrate, product)
+")
+count_pairs <- function(group) {
+    op_sql(con, sprintf("
+        SELECT p.dataset, '%1$s' AS field, %2$s AS term, count(*) AS pairs, count(*) FILTER (substrate_in_op) AS substrate_in_op,
+               count(*) FILTER (product_in_op) AS product_in_op, count(*) FILTER (substrate_in_op AND product_in_op) AS both_in_op,
+               count(*) FILTER (substrate_has_reaction AND product_has_reaction) AS both_have_reactions,
+               count(*) FILTER (same_reaction) AS same_reaction
+        FROM (SELECT DISTINCT dataset, substrate, product%3$s FROM pair) p
+        JOIN compared c USING (dataset, substrate, product) WHERE NOT c.baseline GROUP BY ALL
+    ", group, if (group == "all") "'all'" else group, if (group == "all") "" else paste0(", ", group)))
+}
+reaction_pairs <- purrr::map(c("all", "type", "system", "source"), count_pairs) |> bind_rows() |>
+    filter(!is.na(term)) |>
+    mutate(share_both_in_op = both_in_op / pairs, share_same_reaction = same_reaction / both_in_op) |>
+    arrange(dataset, field, desc(pairs))
+reaction_baseline <- op_sql(con, "
+    SELECT dataset, baseline, count(*) AS pairs, count(*) FILTER (substrate_in_op AND product_in_op) AS both_in_op,
+           count(*) FILTER (same_reaction) AS same_reaction FROM compared GROUP BY ALL ORDER BY ALL
+") |> mutate(share_same_reaction = same_reaction / both_in_op)
+filter(reaction_pairs, pairs >= settings$smallest_term)
+reaction_baseline
+```
+
+ChEMBL is also a source of OP, so agreement there is partly circular. The high
+agreement of EAWAG-BBD may have a similar reason (its reactions are old and widely
+reused, for example by reaction databases that are in OP); this was not checked.
+
+```{r plot, fig.width = 10, fig.height = 7.5}
+steps <- c("Only one or none in OP", "Both in OP, not linked to one reaction", "Both in one reaction")
+reaction_plot <- reaction_pairs |>
+    filter(pairs >= settings$smallest_term, (dataset == "mite" & field %in% c("all", "type")) |
+               (dataset == "transformations" & field %in% c("all", "system", "source"))) |>
+    mutate(`Only one or none in OP` = pairs - both_in_op, `Both in OP, not linked to one reaction` = both_in_op - same_reaction,
+           `Both in one reaction` = same_reaction,
+           panel = paste0(datasets$title[match(dataset, datasets$dataset)], "\n", field), panel = factor(panel, unique(panel)),
+           label = reorder(paste(term, panel, sep = "___"), pairs)) |>
+    tidyr::pivot_longer(all_of(steps), names_to = "step", values_to = "n") |>
+    mutate(step = factor(step, steps)) |>
+    ggplot(aes(n / pairs, label, fill = step)) + geom_col(width = 0.7) +
+    geom_text(data = \(d) distinct(d, panel, label, pairs), inherit.aes = FALSE,
+              aes(1.01, label, label = scales::label_comma()(pairs)), hjust = 0, size = 2.8) +
+    facet_grid(panel ~ ., scales = "free_y", space = "free_y", switch = "y") +
+    scale_y_discrete(labels = \(x) sub("___.*$", "", x)) +
+    scale_x_continuous(labels = scales::percent, breaks = seq(0, 1, 0.25), expand = expansion(c(0, 0.1))) +
+    scale_fill_manual(values = setNames(c("#d9d9d9", "#9cc5d3", "#006384"), steps), breaks = rev(steps)) +
+    labs(x = "Share of the pairs", y = NULL, fill = NULL) +
+    theme_bw() + theme(legend.position = "top", legend.location = "plot", strip.clip = "off", strip.placement = "outside", strip.text.y.left = element_text(angle = 0))
+reaction_plot
+ggsave(file.path(settings$paths$figures, "reactions.png"), reaction_plot, width = 10, height = 7.5, dpi = 200)
+```
+
+## Checks
+
+```{r checks}
+all_pairs <- filter(reaction_pairs, field == "all")
+observed <- filter(reaction_baseline, !baseline)
+stopifnot(
+    all(reaction_pairs$same_reaction <= reaction_pairs$both_in_op),
+    all(all_pairs$pairs == observed$pairs[match(all_pairs$dataset, observed$dataset)]),
+    all(all_pairs$same_reaction == observed$same_reaction[match(all_pairs$dataset, observed$dataset)])
+)
+```
+
+## Results
+
+```{r write}
+write_results(settings, reaction_pairs = reaction_pairs, reaction_baseline = reaction_baseline)
+DBI::dbDisconnect(con)
+sessionInfo()
+```

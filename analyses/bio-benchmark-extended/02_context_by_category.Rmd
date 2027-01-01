@@ -1,0 +1,186 @@
+---
+title: "Extended bio-benchmark 02: coverage and agreement by context"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+For each organism, sample type and tissue that a dataset states:
+
+1. **Structure:** how many of the compounds reported there does OmniPath Metabo
+   (OP) hold?
+2. **Context:** for how many of those does OP state the same term? The
+   **baseline** is the same share for the compounds of the dataset that were
+   reported elsewhere, because a common metabolite is linked to many places.
+
+A missing link in OP means "not recorded", not "wrong". The rules are those of
+step 08 of `analyses/bio-benchmark`; a narrower OP term counts as the same.
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(ggplot2)
+library(omnipath.client)
+
+source(here::here("analyses", "bio-benchmark-extended", "R", "setup.R"))
+settings <- extended_settings()
+datasets <- all_datasets(settings)
+con <- open_release(settings)
+create_all_views(con, datasets)
+read_match(con, settings)
+# The rules for context and biospecimens are those of the first benchmark.
+create_partner_table(con, settings$base)
+create_link_table(con)
+```
+
+## The mapping
+
+The reviewed map of the first benchmark, and `config/context_map.tsv` for the
+added datasets (written by hand, **not reviewed yet**).
+
+```{r map}
+read_map <- \(s) readr::read_tsv(file.path(s$paths$analysis, "config", "context_map.tsv"), show_col_types = FALSE)
+new_map <- read_map(settings)
+context_map <- bind_rows(read_map(settings$base), new_map)
+stopifnot(!anyDuplicated(context_map[c("dataset", "field", "term")]))
+DBI::dbWriteTable(con, "context_map", context_map, temporary = TRUE)
+known_terms <- op_sql(con, "
+    SELECT DISTINCT kind AS op_kind, p.identifier AS op_identifier, p.label AS op_label
+    FROM link l JOIN partner p ON p.entity_n = l.partner_n
+    WHERE l.entity_type = 'chemical_entity' AND kind IN ('biospecimen', 'tissue', 'species_metabolite')
+")
+unknown <- anti_join(context_map, known_terms, by = c("op_kind", "op_identifier", "op_label"))
+if (nrow(unknown)) stop("Terms of the map that OP does not use: ", paste(unique(unknown$op_label), collapse = ", "))
+stopifnot(nrow(op_sql(con, "SELECT 1 FROM context_map ANTI JOIN stated_context USING (dataset, field, term)")) == 0)
+new_map
+```
+
+Without a counterpart in OP: the stomach (COMA), and "marine" (CMNPD). OP has no
+term for marine organisms, so CMNPD can only be compared by structure.
+
+```{r unmapped}
+op_sql(con, "
+    SELECT dataset, field, term, count(DISTINCT inchikey) AS structures
+    FROM stated_context ANTI JOIN context_map USING (dataset, field, term)
+    WHERE (dataset = 'coma' AND field = 'tissue') OR (dataset = 'cmnpd') OR (dataset = 'mibig' AND field IN ('domain', 'kingdom', 'phylum'))
+    GROUP BY ALL ORDER BY dataset, structures DESC
+")
+```
+
+## Structure coverage of each term
+
+```{r structure}
+term_coverage <- op_sql(con, "
+    WITH stated AS (
+        SELECT DISTINCT c.dataset, t.op_kind, t.op_identifier, t.op_label, m.block1, m.outcome <> 'Not in OP' AS in_op
+        FROM stated_context c JOIN context_map t USING (dataset, field, term)
+        JOIN match m ON m.dataset = c.dataset AND m.key = c.inchikey
+    )
+    SELECT dataset, op_kind, op_identifier, op_label, count(DISTINCT block1) AS compounds,
+           count(DISTINCT block1) FILTER (in_op) AS in_op
+    FROM stated GROUP BY ALL
+") |> mutate(share_in_op = in_op / compounds)
+```
+
+## Does OP state the same?
+
+```{r agreement}
+run <- \(sql) invisible(DBI::dbExecute(con, sql))
+run("
+    CREATE TEMP TABLE op_context AS
+    SELECT DISTINCT e.group_connectivity AS block1, l.kind, l.partner_n, p.identifier
+    FROM link l JOIN entity e ON e.entity_n = l.entity_n JOIN partner p ON p.entity_n = l.partner_n
+    WHERE l.entity_type = 'chemical_entity' AND l.kind IN ('biospecimen', 'tissue', 'species_metabolite')
+      AND e.group_connectivity IN (SELECT block1 FROM match)
+")
+run("
+    CREATE TEMP TABLE narrower AS
+    WITH RECURSIVE term AS (SELECT DISTINCT e.entity_key, c.identifier FROM op_context c JOIN entity e ON e.entity_n = c.partner_n),
+    walk(target_key, below_key) AS (
+        SELECT entity_key, entity_key FROM term
+        UNION
+        SELECT w.target_key, o.child_key FROM walk w JOIN ontology_edge o ON o.parent_key = w.below_key
+        WHERE o.predicate IN ('subclass_of', 'part_of')
+    )
+    SELECT t.identifier AS target, b.identifier AS below
+    FROM walk w JOIN term t ON t.entity_key = w.target_key JOIN term b ON b.entity_key = w.below_key
+")
+agreement <- op_sql(con, "
+    WITH stated AS (
+        SELECT DISTINCT c.dataset, m.block1, t.op_kind, t.op_identifier AS target
+        FROM stated_context c JOIN context_map t USING (dataset, field, term)
+        JOIN match m ON m.dataset = c.dataset AND m.key = c.inchikey
+        WHERE m.outcome <> 'Not in OP'
+    ),
+    pair AS (
+        SELECT u.dataset, u.op_kind, t.target, u.block1, s.block1 IS NOT NULL AS stated
+        FROM (SELECT DISTINCT dataset, op_kind, block1 FROM stated) u
+        JOIN (SELECT DISTINCT dataset, op_kind, target FROM stated) t USING (dataset, op_kind)
+        LEFT JOIN stated s USING (dataset, op_kind, target, block1)
+    ),
+    same AS (SELECT DISTINCT n.target, c.block1 FROM narrower n JOIN op_context c ON c.identifier = n.below),
+    has AS (SELECT DISTINCT kind, block1 FROM op_context)
+    SELECT p.dataset, p.op_kind, p.target AS op_identifier,
+           count(*) FILTER (stated) AS matched, count(s.block1) FILTER (stated) AS same,
+           count(h.block1) FILTER (stated) AS any_of_kind,
+           count(*) FILTER (NOT stated) AS elsewhere, count(s.block1) FILTER (NOT stated) AS same_elsewhere
+    FROM pair p LEFT JOIN same s USING (target, block1)
+    LEFT JOIN has h ON h.kind = p.op_kind AND h.block1 = p.block1 GROUP BY ALL
+") |>
+    mutate(share_same = same / matched, share_any_of_kind = any_of_kind / matched,
+           share_baseline = if_else(elsewhere > 0, same_elsewhere / elsewhere, NA))
+context_by_category <- full_join(term_coverage, agreement, by = c("dataset", "op_kind", "op_identifier")) |>
+    mutate(category = c(species_metabolite = "organism", biospecimen = "sample_type", tissue = "tissue")[op_kind],
+           # structures from RefMet, a source of OP: read the context, not the coverage
+           coverage_is_result = datasets$set[match(dataset, datasets$dataset)] != "names", .before = 1) |>
+    arrange(category, match(dataset, datasets$dataset), desc(compounds))
+filter(context_by_category, dataset %in% filter(datasets, added)$dataset)
+```
+
+```{r plot, fig.width = 10, fig.height = 12}
+plot_data <- context_by_category |> filter(compounds >= settings$smallest_term)
+long <- bind_rows(
+    transmute(plot_data, category, dataset, op_label, measure = "Structure: in OP", share = share_in_op,
+              baseline = NA_real_, hollow = !coverage_is_result),
+    transmute(plot_data, category, dataset, op_label, measure = "Context: OP states the same", share = share_same,
+              baseline = share_baseline, hollow = FALSE)
+) |>
+    mutate(category = factor(category_titles[category], category_titles), measure = factor(measure, unique(measure)),
+           title = factor(datasets$title[match(dataset, datasets$dataset)], datasets$title),
+           op_label = forcats::fct_rev(forcats::fct_infreq(op_label)))
+context_plot <- ggplot(long, aes(share, op_label, colour = title)) +
+    geom_linerange(aes(xmin = baseline, xmax = share), position = position_dodge(width = 0.75), linewidth = 0.4, na.rm = TRUE) +
+    geom_point(aes(x = baseline), shape = 124, size = 2.5, position = position_dodge(width = 0.75), na.rm = TRUE) +
+    geom_point(aes(shape = hollow), size = 2, position = position_dodge(width = 0.75)) +
+    facet_grid(category ~ measure, scales = "free_y", space = "free_y", switch = "y") +
+    scale_shape_manual(values = c(`FALSE` = 16, `TRUE` = 1), guide = "none") +
+    scale_x_continuous(labels = scales::percent, limits = c(0, 1)) +
+    scale_colour_manual(values = c("#006384", "#4a9ab5", "#c8553d", "#e0a458", "#5b8c5a", "#8d6a9f", "#a05a2c", "#444444")) +
+    labs(x = "Share of the compounds", y = NULL, colour = NULL,
+         caption = "Vertical mark: baseline, compounds of the dataset reported elsewhere. Hollow: structures come from RefMet, not a result.") +
+    theme_bw() + theme(strip.placement = "outside", legend.position = "top")
+context_plot
+ggsave(file.path(settings$paths$figures, "context_by_category.png"), context_plot, width = 10, height = 12, dpi = 200)
+```
+
+## Checks
+
+The first datasets have to agree with step 08 of the first benchmark.
+
+```{r checks}
+before <- readr::read_tsv(file.path(settings$base$paths$derived, "context_agreement.tsv"), show_col_types = FALSE)
+compared <- inner_join(before, context_by_category, by = c("dataset", "op_kind", "op_identifier"))
+stopifnot(
+    nrow(compared) == nrow(before), all(compared$compounds_reported == compared$matched),
+    all(compared$same_reported == compared$same), all(coalesce(compared$same_baseline, 0) == compared$same_elsewhere),
+    all(context_by_category$in_op == context_by_category$matched)
+)
+```
+
+## Results
+
+```{r write}
+write_results(settings, context_by_category = context_by_category)
+DBI::dbDisconnect(con)
+sessionInfo()
+```
