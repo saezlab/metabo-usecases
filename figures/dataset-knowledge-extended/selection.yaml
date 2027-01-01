@@ -1,0 +1,6 @@
+# Choices of what the extended knowledge figure shows.
+
+# Superclasses in the heatmap: the largest over the datasets.
+superclasses: 10
+# A share of fewer compounds is not shown.
+smallest: 20

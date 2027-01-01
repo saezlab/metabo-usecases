@@ -1,0 +1,109 @@
+dataset,part,superclass,compounds,share
+MassBank Human,Not in OmniPath,Lipids and lipid-like molecules,25,0.05422993492407809
+MassBank Human,Not in OmniPath,Organoheterocyclic compounds,29,0.06290672451193059
+MassBank Human,Not in OmniPath,Benzenoids,20,0.04338394793926247
+MassBank Human,Not in OmniPath,Organic acids and derivatives,64,0.13882863340563992
+MassBank Human,Not in OmniPath,Phenylpropanoids and polyketides,1,0.0021691973969631237
+MassBank Human,Not in OmniPath,Organic oxygen compounds,50,0.10845986984815618
+MassBank Human,Not in OmniPath,Alkaloids and derivatives,5,0.010845986984815618
+MassBank Human,Not in OmniPath,Other superclass,26,0.05639913232104121
+MassBank Human,Not in OmniPath,No class in the source,241,0.5227765726681128
+MassBank Human,In OmniPath,Lipids and lipid-like molecules,408,0.1933649289099526
+MassBank Human,In OmniPath,Organoheterocyclic compounds,203,0.0962085308056872
+MassBank Human,In OmniPath,Benzenoids,140,0.06635071090047394
+MassBank Human,In OmniPath,Organic acids and derivatives,824,0.390521327014218
+MassBank Human,In OmniPath,Phenylpropanoids and polyketides,55,0.026066350710900472
+MassBank Human,In OmniPath,Organic oxygen compounds,104,0.04928909952606635
+MassBank Human,In OmniPath,Alkaloids and derivatives,16,0.007582938388625593
+MassBank Human,In OmniPath,Other superclass,262,0.12417061611374408
+MassBank Human,In OmniPath,No class in the source,98,0.046445497630331754
+Blood Exposome,Not in OmniPath,Lipids and lipid-like molecules,765,0.04302829180493841
+Blood Exposome,Not in OmniPath,Organoheterocyclic compounds,1894,0.10653017605039654
+Blood Exposome,Not in OmniPath,Benzenoids,1691,0.0951122110354913
+Blood Exposome,Not in OmniPath,Organic acids and derivatives,1041,0.05855222453456325
+Blood Exposome,Not in OmniPath,Phenylpropanoids and polyketides,342,0.019236177512795997
+Blood Exposome,Not in OmniPath,Organic oxygen compounds,449,0.025254513752179537
+Blood Exposome,Not in OmniPath,Alkaloids and derivatives,62,0.0034872602508577537
+Blood Exposome,Not in OmniPath,Other superclass,1045,0.058777209066876654
+Blood Exposome,Not in OmniPath,No class in the source,10490,0.5900219359919006
+Blood Exposome,In OmniPath,Lipids and lipid-like molecules,3930,0.11208396315204061
+Blood Exposome,In OmniPath,Organoheterocyclic compounds,7275,0.20748367224709807
+Blood Exposome,In OmniPath,Benzenoids,5719,0.16310640846476343
+Blood Exposome,In OmniPath,Organic acids and derivatives,4986,0.14220118073182558
+Blood Exposome,In OmniPath,Phenylpropanoids and polyketides,2067,0.05895103100134044
+Blood Exposome,In OmniPath,Organic oxygen compounds,2103,0.05997775432792402
+Blood Exposome,In OmniPath,Alkaloids and derivatives,387,0.011037275760773464
+Blood Exposome,In OmniPath,Other superclass,2777,0.07920029660896101
+Blood Exposome,In OmniPath,No class in the source,5819,0.16595841770527336
+MassSpecGym,Not in OmniPath,Lipids and lipid-like molecules,933,0.07680908866386763
+MassSpecGym,Not in OmniPath,Organoheterocyclic compounds,4466,0.36766279739853464
+MassSpecGym,Not in OmniPath,Benzenoids,2107,0.17345846711122087
+MassSpecGym,Not in OmniPath,Organic acids and derivatives,1683,0.1385527290689059
+MassSpecGym,Not in OmniPath,Phenylpropanoids and polyketides,1228,0.10109492055651602
+MassSpecGym,Not in OmniPath,Organic oxygen compounds,364,0.029966246809911914
+MassSpecGym,Not in OmniPath,Alkaloids and derivatives,289,0.023791882769408083
+MassSpecGym,Not in OmniPath,Other superclass,424,0.03490573804231498
+MassSpecGym,Not in OmniPath,No class in the source,653,0.053758129579319996
+MassSpecGym,In OmniPath,Lipids and lipid-like molecules,2284,0.13614687649022414
+MassSpecGym,In OmniPath,Organoheterocyclic compounds,4560,0.2718168812589413
+MassSpecGym,In OmniPath,Benzenoids,2787,0.1661301859799714
+MassSpecGym,In OmniPath,Organic acids and derivatives,2192,0.1306628516928946
+MassSpecGym,In OmniPath,Phenylpropanoids and polyketides,1946,0.11599904625655699
+MassSpecGym,In OmniPath,Organic oxygen compounds,678,0.04041487839771102
+MassSpecGym,In OmniPath,Alkaloids and derivatives,433,0.025810681926561756
+MassSpecGym,In OmniPath,Other superclass,679,0.04047448736289938
+MassSpecGym,In OmniPath,No class in the source,1217,0.07254411063423939
+LOTUS,Not in OmniPath,Lipids and lipid-like molecules,40003,0.44468035438366366
+LOTUS,Not in OmniPath,Organoheterocyclic compounds,13136,0.14602207672384085
+LOTUS,Not in OmniPath,Benzenoids,6502,0.07227737080225435
+LOTUS,Not in OmniPath,Organic acids and derivatives,4656,0.05175691148189731
+LOTUS,Not in OmniPath,Phenylpropanoids and polyketides,11108,0.12347847352682889
+LOTUS,Not in OmniPath,Organic oxygen compounds,6152,0.0683867095009949
+LOTUS,Not in OmniPath,Alkaloids and derivatives,2818,0.031325381562711904
+LOTUS,Not in OmniPath,Other superclass,2613,0.029046565657688504
+LOTUS,Not in OmniPath,No class in the source,2971,0.03302615636011961
+LOTUS,In OmniPath,Lipids and lipid-like molecules,16128,0.26043987985660305
+LOTUS,In OmniPath,Organoheterocyclic compounds,11116,0.1795045699706101
+LOTUS,In OmniPath,Benzenoids,5612,0.09062429351161064
+LOTUS,In OmniPath,Organic acids and derivatives,7403,0.11954590963407939
+LOTUS,In OmniPath,Phenylpropanoids and polyketides,10854,0.1752737137874237
+LOTUS,In OmniPath,Organic oxygen compounds,4512,0.0728611568646449
+LOTUS,In OmniPath,Alkaloids and derivatives,1184,0.019119594354552207
+LOTUS,In OmniPath,Other superclass,2307,0.037254142040499955
+LOTUS,In OmniPath,No class in the source,2810,0.0453767399799761
+CMNPD,Not in OmniPath,Lipids and lipid-like molecules,8847,0.49092725153987016
+CMNPD,Not in OmniPath,Organoheterocyclic compounds,3480,0.1931080406192775
+CMNPD,Not in OmniPath,Benzenoids,994,0.055157871372287885
+CMNPD,Not in OmniPath,Organic acids and derivatives,1620,0.08989512235724988
+CMNPD,Not in OmniPath,Phenylpropanoids and polyketides,748,0.041507130569890686
+CMNPD,Not in OmniPath,Organic oxygen compounds,1112,0.06170578769213695
+CMNPD,Not in OmniPath,Alkaloids and derivatives,135,0.00749126019643749
+CMNPD,Not in OmniPath,Other superclass,434,0.02408301426113978
+CMNPD,Not in OmniPath,No class in the source,651,0.03612452139170967
+CMNPD,In OmniPath,Lipids and lipid-like molecules,2557,0.27757273122014764
+CMNPD,In OmniPath,Organoheterocyclic compounds,2408,0.2613981762917933
+CMNPD,In OmniPath,Benzenoids,1031,0.11191923577941815
+CMNPD,In OmniPath,Organic acids and derivatives,1528,0.16587060356057318
+CMNPD,In OmniPath,Phenylpropanoids and polyketides,696,0.0755536257056014
+CMNPD,In OmniPath,Organic oxygen compounds,543,0.0589448545375597
+CMNPD,In OmniPath,Alkaloids and derivatives,67,0.007273122014763352
+CMNPD,In OmniPath,Other superclass,128,0.013894919669995658
+CMNPD,In OmniPath,No class in the source,254,0.027572731220147632
+MSnLib,Not in OmniPath,Lipids and lipid-like molecules,1339,0.03766208196214103
+MSnLib,Not in OmniPath,Organoheterocyclic compounds,18014,0.5066801676370489
+MSnLib,Not in OmniPath,Benzenoids,9340,0.2627063820212078
+MSnLib,Not in OmniPath,Organic acids and derivatives,3807,0.10707957134419037
+MSnLib,Not in OmniPath,Phenylpropanoids and polyketides,512,0.014401035074395972
+MSnLib,Not in OmniPath,Organic oxygen compounds,683,0.01921075577307119
+MSnLib,Not in OmniPath,Alkaloids and derivatives,115,0.003234607487413158
+MSnLib,Not in OmniPath,Other superclass,1512,0.042528056704075605
+MSnLib,Not in OmniPath,No class in the source,231,0.006497341996455995
+MSnLib,In OmniPath,Lipids and lipid-like molecules,1038,0.09142152545358465
+MSnLib,In OmniPath,Organoheterocyclic compounds,3851,0.3391756209265457
+MSnLib,In OmniPath,Benzenoids,2407,0.21199577241500792
+MSnLib,In OmniPath,Organic acids and derivatives,1057,0.09309494451294698
+MSnLib,In OmniPath,Phenylpropanoids and polyketides,1271,0.11194292760260702
+MSnLib,In OmniPath,Organic oxygen compounds,585,0.05152369209089308
+MSnLib,In OmniPath,Alkaloids and derivatives,168,0.014796547472256474
+MSnLib,In OmniPath,Other superclass,481,0.04236392460806764
+MSnLib,In OmniPath,No class in the source,496,0.04368504491809054

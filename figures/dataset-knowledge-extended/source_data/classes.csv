@@ -1,0 +1,67 @@
+superclass,dataset,compounds,in_omnipath,share_in_omnipath
+Lipids and lipid-like molecules,MassBank Human,433,408,0.9422632794457276
+Lipids and lipid-like molecules,Blood Exposome,4695,3930,0.8370607028753994
+Lipids and lipid-like molecules,MassSpecGym,3217,2284,0.7099782405968293
+Lipids and lipid-like molecules,LOTUS,56131,16128,0.28732785804635586
+Lipids and lipid-like molecules,CMNPD,11404,2557,0.22421957207997195
+Lipids and lipid-like molecules,MSnLib,2377,1038,0.436684896928902
+Organoheterocyclic compounds,MassBank Human,232,203,0.875
+Organoheterocyclic compounds,Blood Exposome,9169,7275,0.7934343985167412
+Organoheterocyclic compounds,MassSpecGym,9026,4560,0.5052071792599158
+Organoheterocyclic compounds,LOTUS,24252,11116,0.45835395018967506
+Organoheterocyclic compounds,CMNPD,5888,2408,0.40896739130434784
+Organoheterocyclic compounds,MSnLib,21865,3851,0.1761262291333181
+Benzenoids,MassBank Human,160,140,0.875
+Benzenoids,Blood Exposome,7410,5719,0.7717948717948718
+Benzenoids,MassSpecGym,4894,2787,0.5694728238659583
+Benzenoids,LOTUS,12114,5612,0.4632656430576193
+Benzenoids,CMNPD,2025,1031,0.5091358024691358
+Benzenoids,MSnLib,11747,2407,0.20490337958627736
+Organic acids and derivatives,MassBank Human,888,824,0.927927927927928
+Organic acids and derivatives,Blood Exposome,6027,4986,0.8272772523643603
+Organic acids and derivatives,MassSpecGym,3875,2192,0.5656774193548387
+Organic acids and derivatives,LOTUS,12059,7403,0.613898333195124
+Organic acids and derivatives,CMNPD,3148,1528,0.48538754764930114
+Organic acids and derivatives,MSnLib,4864,1057,0.21731085526315788
+Phenylpropanoids and polyketides,MassBank Human,56,55,0.9821428571428572
+Phenylpropanoids and polyketides,Blood Exposome,2409,2067,0.8580323785803238
+Phenylpropanoids and polyketides,MassSpecGym,3174,1946,0.6131064902331443
+Phenylpropanoids and polyketides,LOTUS,21962,10854,0.49421728440032786
+Phenylpropanoids and polyketides,CMNPD,1444,696,0.481994459833795
+Phenylpropanoids and polyketides,MSnLib,1783,1271,0.7128435221536736
+Organic oxygen compounds,MassBank Human,154,104,0.6753246753246753
+Organic oxygen compounds,Blood Exposome,2552,2103,0.8240595611285266
+Organic oxygen compounds,MassSpecGym,1042,678,0.65067178502879075
+Organic oxygen compounds,LOTUS,10664,4512,0.423105776444111
+Organic oxygen compounds,CMNPD,1655,543,0.32809667673716014
+Organic oxygen compounds,MSnLib,1268,585,0.4613564668769716
+Alkaloids and derivatives,MassBank Human,21,16,0.7619047619047619
+Alkaloids and derivatives,Blood Exposome,449,387,0.8619153674832962
+Alkaloids and derivatives,MassSpecGym,722,433,0.5997229916897507
+Alkaloids and derivatives,LOTUS,4002,1184,0.2958520739630185
+Alkaloids and derivatives,CMNPD,202,67,0.3316831683168317
+Alkaloids and derivatives,MSnLib,283,168,0.5936395759717314
+Organic nitrogen compounds,MassBank Human,85,63,0.7411764705882353
+Organic nitrogen compounds,Blood Exposome,944,694,0.7351694915254238
+Organic nitrogen compounds,MassSpecGym,437,235,0.5377574370709383
+Organic nitrogen compounds,LOTUS,409,243,0.5941320293398533
+Organic nitrogen compounds,CMNPD,141,38,0.2695035460992908
+Organic nitrogen compounds,MSnLib,1247,124,0.09943865276663992
+"Lignans, neolignans and related compounds",MassBank Human,2,2,NA
+"Lignans, neolignans and related compounds",Blood Exposome,163,128,0.7852760736196319
+"Lignans, neolignans and related compounds",MassSpecGym,150,92,0.6133333333333333
+"Lignans, neolignans and related compounds",LOTUS,2060,633,0.30728155339805824
+"Lignans, neolignans and related compounds",CMNPD,57,19,0.3333333333333333
+"Lignans, neolignans and related compounds",MSnLib,118,80,0.6779661016949152
+"Nucleosides, nucleotides, and analogues",MassBank Human,53,51,0.9622641509433962
+"Nucleosides, nucleotides, and analogues",Blood Exposome,762,610,0.800524934383202
+"Nucleosides, nucleotides, and analogues",MassSpecGym,265,242,0.9132075471698112
+"Nucleosides, nucleotides, and analogues",LOTUS,332,281,0.8463855421686747
+"Nucleosides, nucleotides, and analogues",CMNPD,51,21,0.4117647058823529
+"Nucleosides, nucleotides, and analogues",MSnLib,190,178,0.936842105263158
+No class in the source,MassBank Human,339,98,0.2890855457227139
+No class in the source,Blood Exposome,16309,5819,0.3567968606291005
+No class in the source,MassSpecGym,1870,1217,0.6508021390374331
+No class in the source,LOTUS,5781,2810,0.4860750735166926
+No class in the source,CMNPD,905,254,0.28066298342541435
+No class in the source,MSnLib,727,496,0.6822558459422283

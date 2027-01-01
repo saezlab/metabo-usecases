@@ -1,0 +1,22 @@
+# Choices of what the extended coverage figure names. The analysis covers
+# everything; change these lists to show something else.
+
+# Labelled in the plot "species": familiar organisms and clear gaps.
+species:
+  - Homo sapiens
+  - Caenorhabditis elegans
+  - Sinularia flexibilis        # soft coral
+  - Aplysia dactylomela         # sea hare
+  - Escherichia coli
+  - Streptomyces coelicolor
+  - Saccharomyces cerevisiae
+  - Aspergillus fumigatus
+  - Arabidopsis thaliana
+  - Panax ginseng
+  - Tripterygium wilfordii      # thunder god vine
+  - Taxus wallichiana           # Himalayan yew
+
+# A share of fewer compounds is not shown.
+smallest: 20
+# UpSet plot: combinations of several datasets, next to one column per dataset.
+combinations: 10

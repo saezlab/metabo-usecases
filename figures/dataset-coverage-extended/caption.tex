@@ -1,0 +1,13 @@
+% figures/dataset-coverage-extended/caption.tex
+%
+% Caption source of the extended dataset coverage figure. Edit by hand.
+% Sub-letters (a)-(d) must match the four panels built by build.R.
+
+\textbf{Coverage of published datasets by OmniPath Metabo.}\space
+Compounds are compared by the first block of the InChIKey, which describes the molecular skeleton without stereochemistry.
+\figpanel{a}{Share of the compounds of each dataset that OmniPath Metabo contains, by level of the match. Same stereochemistry: the stereochemistry agrees too. Skeleton only: the skeleton agrees, but the dataset or OmniPath Metabo gives no stereochemistry, or the two differ (this includes a few compounds that differ in isotopes).}
+\figpanel{b}{Coverage by the organisms that a dataset names; none was looked up elsewhere. A compound counts in every group for which the dataset reports it. MassBank Human and the Blood Exposome cover human samples and human blood, CMNPD marine organisms; MassSpecGym and MSnLib name no organisms.}
+\figpanel{c}{Coverage per species in LOTUS, for species with at least 20 compounds (points); boxes: median and quartiles. Diamonds: all compounds of the group, each counted once. They lie below the boxes where many compounds are known from few species.}
+\figpanel{d}{Compounds shared by the datasets. Every compound counts once, in the column of all datasets that contain it (dots); in brackets: compounds of the dataset. Left: compounds that only one dataset has; right: the ten largest combinations of several.}
+
+Release 2026.12.01 of OmniPath Metabo.

@@ -1,0 +1,31 @@
+dataset,link_type,compounds,total,share
+MassBank Human,Enzyme regulators,854,2110,0.404739336492891
+MassBank Human,Transporters,394,2110,0.18672985781990523
+MassBank Human,Receptors and signalling,191,2110,0.090521327014218
+MassBank Human,Drug targets and assays,588,2110,0.2786729857819905
+MassBank Human,Networks and other links,788,2110,0.37345971563981045
+Blood Exposome,Enzyme regulators,9242,35063,0.2635826940079286
+Blood Exposome,Transporters,1297,35063,0.03699055984941391
+Blood Exposome,Receptors and signalling,1243,35063,0.03545047485953855
+Blood Exposome,Drug targets and assays,14561,35063,0.41528106551065225
+Blood Exposome,Networks and other links,11485,35063,0.3275532612725665
+MassSpecGym,Enzyme regulators,4426,16776,0.26382927992370053
+MassSpecGym,Transporters,794,16776,0.04732951835956128
+MassSpecGym,Receptors and signalling,923,16776,0.05501907486886028
+MassSpecGym,Drug targets and assays,8536,16776,0.508822126847878
+MassSpecGym,Networks and other links,5410,16776,0.322484501669051
+LOTUS,Enzyme regulators,5815,61926,0.09390239963827794
+LOTUS,Transporters,1011,61926,0.01632593740916578
+LOTUS,Receptors and signalling,600,61926,0.00968898362561767
+LOTUS,Drug targets and assays,6347,61926,0.10249329845299228
+LOTUS,Networks and other links,4704,61926,0.07596163162484255
+CMNPD,Enzyme regulators,449,9212,0.04874077290490664
+CMNPD,Transporters,26,9212,0.00282240555796786
+CMNPD,Receptors and signalling,21,9212,0.00227963525835866
+CMNPD,Drug targets and assays,747,9212,0.08108988276161529
+CMNPD,Networks and other links,208,9212,0.02257924446374294
+MSnLib,Enzyme regulators,3250,11354,0.28624273383829485
+MSnLib,Transporters,530,11354,0.04667958428747578
+MSnLib,Receptors and signalling,795,11354,0.07001937643121367
+MSnLib,Drug targets and assays,7526,11354,0.662850096882156
+MSnLib,Networks and other links,4129,11354,0.3636603840056368

@@ -1,0 +1,13 @@
+% figures/chemical-space/caption.tex
+%
+% Caption source of the chemical space figure. Edit by hand.
+% Sub-letters (a)-(e) must match the five panels built by build.R.
+
+\textbf{Chemical space of OmniPath Metabo and of published datasets.}\space
+All compounds with a structure, counted by the first block of the InChIKey and placed by the similarity of their substructures. Directions, areas and distances between far parts of such maps have no meaning.
+\figpanel{a}{Tree that links every compound to its most similar ones (TMAP), divided into small cells. Colour: of the compounds in a cell that come from the published datasets, the share that OmniPath Metabo has too, from coral (none) over amber (half) to teal (all); grey: cells with compounds only in OmniPath Metabo; white: no compounds. Colours show where compounds are, not how many. Names: the most frequent chemical class of an area, among the compounds with a known class; in capitals: the kind of database that most compounds of the area come from. Line at the top: small groups of compounds that are not linked to the main tree.}
+\figpanel{b}{The same compounds on a UMAP, divided into a grid. Height: number of datasets that contain a compound, as the mean over all compounds of the cell; compounds only in OmniPath Metabo count as 0. Colours and names as in a. High coral and amber bars are areas that the datasets cover and OmniPath Metabo mostly lacks.}
+\figpanel{c}{The UMAP of b by ClassyFire superclass; each cell has the colour of the most frequent class among its classified compounds, light grey: none classified. Classes from Gin\'e \emph{et al.}\ 2026. Most compounds that only OmniPath Metabo has are not classified there.}
+\figpanel{d}{The UMAP of b by the organisms that LOTUS reports for a compound; each cell has the colour of the most frequent group of a cell, light grey: none reported; compounds from several of the four groups are left out.}
+
+Release 2026.12.01 of OmniPath Metabo.
