@@ -113,15 +113,22 @@ only_here
 ## Checks
 
 The first eight datasets have to give exactly the numbers of the first
-benchmark, and a count on another column of the release has to agree.
+benchmark, and a count on another column of the release has to agree. A few
+entries of OP have an InChIKey that is not in their skeleton column, which is
+empty or shows a second key; these keys are added to that count.
 
 ```{r checks}
 before <- readr::read_tsv(file.path(settings$base$paths$derived, "match_levels.tsv"), show_col_types = FALSE)
 compared <- full_join(before, filter(match_levels, !added), by = c("dataset", "unit", "outcome"), suffix = c("_before", "_now"))
 independent <- op_sql(con, "
+    WITH skeleton AS (
+        SELECT group_connectivity AS block1 FROM entity WHERE entity_type = 'chemical_entity'
+        UNION
+        SELECT left(id, 14) FROM entity_identifier JOIN entity USING (entity_n)
+        WHERE ns = 'inchikey' AND entity_type = 'chemical_entity' AND coalesce(group_connectivity, '') <> left(id, 14)
+    )
     SELECT dataset, count(*) AS in_op FROM (SELECT DISTINCT dataset, block1 FROM dataset_key) d
-    WHERE EXISTS (SELECT 1 FROM entity e WHERE e.group_connectivity = d.block1 AND e.entity_type = 'chemical_entity')
-    GROUP BY dataset
+    WHERE block1 IN (SELECT block1 FROM skeleton) GROUP BY dataset
 ")
 by_block <- filter(coverage, unit == "first block")
 stopifnot(

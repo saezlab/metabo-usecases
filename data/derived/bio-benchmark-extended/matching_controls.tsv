@@ -1,0 +1,7 @@
+kind	control	compounds	share
+must be found	FooDB	47804	0.9998956659641508
+must be found	ChEBI NPs	13618	0.9977997799779978
+must not be the same	double bond removed	11383	0
+must not be the same	methyl group moved on a ring	2638	0.0018953752843062926
+must not be the same	alcohol to ketone or aldehyde	10585	0
+must not be the same	double bond moved	7223	0.003322719091790115

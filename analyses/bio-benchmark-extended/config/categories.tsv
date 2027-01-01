@@ -17,4 +17,7 @@ transformations	reaction	True
 bloodexposome	exposure	True
 msnlib	structure_only	True
 massspecgym	structure_only	True
+coconut	structure_only	True
+unii	structure_only	True
+pdbligands	structure_only	True
 gnpssynthesis	control	True

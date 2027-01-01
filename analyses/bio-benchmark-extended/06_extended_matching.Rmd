@@ -1,0 +1,288 @@
+---
+title: "Extended bio-benchmark 06: matching in levels, and reasons for misses"
+output:
+  html_document:
+    toc: true
+    df_print: paged
+---
+
+Steps 01 to 05 ask if the first InChIKey block of a structure is in OmniPath
+Metabo (OP). This step asks three things of each compound: is it in OP, if not
+why not, and how well known is it?
+
+| Level | Rule | In OP? |
+|---|---|---|
+| Exact | the same full InChIKey | yes |
+| Same skeleton | the same first block | yes |
+| Without salt or charge | the same first block after salt partners, solvents and charges are removed on both sides | yes |
+| Tautomer | the same compound with its hydrogens on other N, O or S atoms | yes |
+| Not found | none of these | no |
+
+The unit is the **compound**: the main part of a structure, without salt partners,
+charge, stereochemistry and isotopes (`normalise_structures.py`). A drug and its
+salts are one compound, which takes its best level. Mixtures are not one compound
+and are left out; the table below says how many.
+
+```{r setup, message = FALSE}
+library(dplyr)
+library(ggplot2)
+library(omnipath.client)
+
+source(here::here("analyses", "bio-benchmark-extended", "R", "setup.R"))
+settings <- extended_settings()
+ids <- names(settings$matching_datasets)
+datasets <- filter(all_datasets(settings), dataset %in% ids) |> arrange(match(dataset, ids))
+stopifnot(setequal(datasets$dataset, ids))
+titles <- setNames(datasets$title, datasets$dataset)
+con <- open_release(settings)
+run <- \(sql) invisible(DBI::dbExecute(con, sql))
+create_all_views(con, datasets)
+read_match(con, settings)
+if (!all(ids %in% op_sql(con, "SELECT DISTINCT dataset FROM match")$dataset)) stop("match.parquet lacks a dataset: run step 01 first")
+forms <- file.path(settings$paths$build, "forms")
+ordered_dataset <- \(x) factor(titles[x], rev(titles))
+```
+
+## Compounds
+
+```{r compounds}
+run(paste("CREATE TEMP TABLE form AS", paste(sprintf(
+    "SELECT '%s' AS dataset, * FROM read_parquet('%s/%s.parquet')", ids, forms, ids), collapse = " UNION ALL ")))
+run(sprintf("CREATE TEMP TABLE op_form AS SELECT * FROM read_parquet('%s/op.parquet')", forms))
+# A structure that RDKit cannot read keeps its own first block as the compound.
+run("CREATE TEMP TABLE compound AS
+    SELECT DISTINCT m.dataset, m.block1, coalesce(f.main, m.block1) AS compound, f.tautomer, coalesce(f.removed, false) AS removed
+    FROM match m LEFT JOIN form f USING (dataset, block1)
+    WHERE m.dataset IN (SELECT dataset FROM form) AND coalesce(f.status, '') <> 'mixture'")
+sizes <- op_sql(con, "
+    SELECT m.dataset, count(DISTINCT m.block1) AS skeletons, count(DISTINCT m.block1) FILTER (f.status = 'mixture') AS mixtures,
+           count(DISTINCT m.block1) FILTER (coalesce(f.status, 'not readable') = 'not readable') AS not_readable,
+           count(DISTINCT m.block1) FILTER (f.removed AND f.status = 'compound') AS with_salt_or_solvent
+    FROM match m LEFT JOIN form f USING (dataset, block1) WHERE m.dataset IN (SELECT dataset FROM form) GROUP BY m.dataset
+") |>
+    left_join(op_sql(con, "SELECT dataset, count(DISTINCT compound) AS compounds FROM compound GROUP BY dataset"), by = "dataset") |>
+    arrange(match(dataset, ids))
+sizes
+```
+
+## Levels
+
+`hit` has every skeleton of OP that a compound matches, with the level.
+
+```{r levels}
+run("CREATE TEMP TABLE op_block AS SELECT DISTINCT left(id, 14) AS block1 FROM entity_identifier JOIN entity USING (entity_n)
+    WHERE ns = 'inchikey' AND entity_type = 'chemical_entity'")
+run("CREATE TEMP TABLE hit AS
+    WITH exact AS (SELECT DISTINCT dataset, block1 FROM match WHERE outcome = 'Exact'),
+    one AS (SELECT DISTINCT dataset, compound, tautomer FROM compound),
+    every AS (
+        SELECT c.dataset, c.compound, c.block1 AS op_block1, CASE WHEN e.block1 IS NULL THEN 2 ELSE 1 END AS level
+        FROM compound c JOIN op_block o USING (block1) LEFT JOIN exact e USING (dataset, block1)
+        UNION ALL
+        SELECT one.dataset, one.compound, o.block1, 3 FROM one JOIN op_block o ON o.block1 = one.compound
+        UNION ALL
+        SELECT one.dataset, one.compound, o.block1, 3 FROM one JOIN op_form o ON o.main = one.compound
+        UNION ALL
+        SELECT one.dataset, one.compound, o.block1, 4 FROM one JOIN op_form o USING (tautomer)
+    )
+    SELECT dataset, compound, op_block1, min(level) AS level FROM every GROUP BY ALL")
+run("CREATE TEMP TABLE result AS
+    SELECT c.dataset, c.compound, coalesce(min(h.level), 5) AS level
+    FROM (SELECT DISTINCT dataset, compound FROM compound) c LEFT JOIN hit h USING (dataset, compound) GROUP BY ALL")
+level_names <- c("Exact", "Same skeleton", "Without salt or charge", "Tautomer", "Not found")
+matching_levels <- op_sql(con, "SELECT dataset, level, count(*) AS compounds FROM result GROUP BY ALL") |>
+    mutate(share = compounds / sum(compounds), .by = dataset) |>
+    mutate(level = level_names[level]) |>
+    arrange(match(dataset, ids), match(level, level_names))
+before <- op_sql(con, "
+    SELECT dataset, avg(found::int) AS first_block_only
+    FROM (SELECT dataset, block1, bool_or(outcome <> 'Not in OP') AS found FROM match GROUP BY ALL)
+    WHERE dataset IN (SELECT dataset FROM form) GROUP BY dataset")
+# The same rules counted per first block as registered: a drug with five salts counts six times.
+registered <- op_sql(con, "
+    SELECT dataset, avg((level < 5)::int) AS in_op_per_first_block
+    FROM (SELECT DISTINCT dataset, block1, compound FROM compound) JOIN result USING (dataset, compound) GROUP BY dataset")
+matching_coverage <- summarise(matching_levels, compounds = sum(compounds), in_op = sum(share[level != "Not found"]), .by = dataset) |>
+    left_join(before, by = "dataset") |> left_join(registered, by = "dataset") |>
+    mutate(gain = in_op - first_block_only)
+matching_coverage
+```
+
+```{r level-plot, fig.width = 8, fig.height = 4}
+level_plot <- matching_levels |>
+    mutate(level = factor(level, rev(level_names))) |>
+    ggplot(aes(share, ordered_dataset(dataset), fill = level)) +
+    geom_col(width = 0.7) +
+    geom_text(data = matching_coverage, inherit.aes = FALSE, hjust = 0, size = 3,
+              aes(1.01, ordered_dataset(dataset), label = scales::label_comma()(compounds))) +
+    scale_x_continuous(labels = scales::percent, expand = expansion(c(0, 0.15))) +
+    scale_fill_manual(values = c(Exact = "#006384", "Same skeleton" = "#4a9ab5", "Without salt or charge" = "#e0a458",
+                                 Tautomer = "#8d6a9f", "Not found" = "#d9d9d9"), breaks = level_names) +
+    labs(x = "Share of the compounds", y = NULL, fill = NULL) + theme_bw()
+level_plot
+ggsave(file.path(settings$paths$figures, "matching_levels.png"), level_plot, width = 8, height = 4, dpi = 200)
+```
+
+## How widely is a compound reported?
+
+Datasets that share sources are one group (`matching_datasets` in `config.yml`),
+so COCONUT, which contains LOTUS, does not count as a second report. LOTUS also
+names the organisms of each compound.
+
+```{r reports}
+groups <- tibble(dataset = ids, grp = unlist(settings$matching_datasets))
+DBI::dbWriteTable(con, "dataset_group", groups, temporary = TRUE)
+run("CREATE TEMP TABLE reported AS
+    WITH g AS (SELECT DISTINCT compound, grp FROM compound JOIN dataset_group USING (dataset))
+    SELECT r.dataset, r.compound, r.level, count(g.grp) FILTER (g.grp <> d.grp) AS other_groups
+    FROM result r JOIN dataset_group d USING (dataset) LEFT JOIN g USING (compound) GROUP BY ALL")
+run("CREATE TEMP TABLE organisms AS
+    SELECT c.compound, count(DISTINCT s.term) AS organisms
+    FROM stated_context s JOIN compound c ON c.dataset = s.dataset AND c.block1 = left(s.inchikey, 14)
+    WHERE s.dataset = 'lotus' AND s.field = 'organism' GROUP BY c.compound")
+by_group <- op_sql(con, "SELECT dataset, other_groups::varchar AS reports, other_groups AS position, count(*) AS compounds,
+    avg((level < 5)::int) AS in_op FROM reported GROUP BY ALL") |> mutate(measure = "other groups of datasets")
+by_organism <- op_sql(con, "
+    SELECT 'lotus' AS dataset,
+           CASE WHEN organisms = 1 THEN '1' WHEN organisms = 2 THEN '2' WHEN organisms <= 5 THEN '3-5' WHEN organisms <= 20 THEN '6-20'
+                WHEN organisms <= 100 THEN '21-100' ELSE '>100' END AS reports,
+           min(organisms) AS position, count(*) AS compounds, avg((level < 5)::int) AS in_op
+    FROM result JOIN organisms USING (compound) WHERE dataset = 'lotus' GROUP BY reports") |>
+    mutate(measure = "organisms in LOTUS")
+matching_by_reports <- bind_rows(by_group, by_organism) |> arrange(measure, match(dataset, ids), position)
+matching_by_reports
+```
+
+```{r report-plot, fig.width = 9, fig.height = 3.8}
+report_plot <- matching_by_reports |>
+    mutate(panel = ifelse(measure == "organisms in LOTUS", "LOTUS: organisms of the compound", "Other groups of datasets that have the compound")) |>
+    filter(compounds >= settings$smallest_term) |>
+    ggplot(aes(reorder(reports, position), in_op, colour = titles[dataset], group = dataset)) +
+    geom_line() + geom_point(aes(size = compounds)) +
+    facet_wrap(~panel, scales = "free_x") +
+    scale_y_continuous(labels = scales::percent, limits = c(0, 1)) +
+    scale_size_area(max_size = 5, labels = scales::label_comma()) +
+    labs(x = NULL, y = "Found in OP", colour = NULL, size = "Compounds") + theme_bw()
+report_plot
+ggsave(file.path(settings$paths$figures, "matching_by_reports.png"), report_plot, width = 9, height = 3.8, dpi = 200)
+```
+
+Well-studied compounds are reported more often and are also more often in
+databases, so this is a measure of attention as much as of importance.
+
+## Why is a compound not found?
+
+One reason for each, the first that applies:
+
+1. **In ChEMBL, not imported:** OP takes the compounds of ChEMBL with a potency
+   (pChEMBL) above 5 and a few others. Checked against the full ChEMBL 36, the
+   version that the import names.
+2. **Only in this kind of dataset:** no other group of datasets has it.
+3. **Also in other datasets:** reported elsewhere too, but in no source of OP.
+
+BindingDB has the same potency limit; its full list was not checked.
+
+```{r reasons}
+run(sprintf("CREATE TEMP TABLE chembl AS SELECT DISTINCT left(standard_inchi_key, 14) AS block1
+    FROM read_csv('%s', delim = '\\t', header = true, quote = '')", here::here(settings$matching_chembl)))
+reason_names <- c("In ChEMBL, not imported", "Only in this kind of dataset", "Also in other datasets")
+matching_reasons <- op_sql(con, "
+    SELECT dataset, CASE WHEN compound IN (SELECT block1 FROM chembl) OR chembl_block THEN 1 WHEN other_groups = 0 THEN 2 ELSE 3 END AS reason,
+           count(*) AS compounds
+    FROM reported JOIN (SELECT dataset, compound, bool_or(block1 IN (SELECT block1 FROM chembl)) AS chembl_block
+                        FROM compound GROUP BY ALL) USING (dataset, compound)
+    WHERE level = 5 GROUP BY ALL") |>
+    left_join(select(matching_coverage, dataset, total = compounds), by = "dataset") |>
+    mutate(share_of_missing = compounds / sum(compounds), .by = dataset) |>
+    mutate(share_of_dataset = compounds / total, reason = reason_names[reason]) |> select(-total) |>
+    arrange(match(dataset, ids), match(reason, reason_names))
+matching_reasons
+```
+
+## Which sources, and is anything known?
+
+Share of all compounds of a dataset. "Other sources" leaves out the compounds that
+OP has only from ChEMBL or BindingDB. "With a relation": at least one of the
+entries has a relation in OP, for example to a protein, reaction or pathway.
+
+```{r sources}
+matching_sources <- op_sql(con, "
+    WITH e AS (
+        SELECT group_connectivity AS op_block1, bool_or(len(list_filter(resources, x -> x NOT IN ('chembl', 'bindingdb'))) > 0) AS other,
+               bool_or(relation_count > 0) AS relation
+        FROM entity WHERE entity_type = 'chemical_entity' AND coalesce(group_connectivity, '') <> '' GROUP BY ALL
+    ),
+    c AS (SELECT dataset, compound, coalesce(bool_or(other), false) AS other, coalesce(bool_or(relation), false) AS relation
+          FROM hit LEFT JOIN e USING (op_block1) GROUP BY ALL)
+    SELECT r.dataset, avg((level < 5)::int) AS in_op, avg(coalesce(other, false)::int) AS in_op_from_other_sources,
+           avg(coalesce(relation, false)::int) AS in_op_with_relation
+    FROM result r LEFT JOIN c USING (dataset, compound) GROUP BY r.dataset") |> arrange(match(dataset, ids))
+matching_sources
+```
+
+## Controls
+
+**Must be found:** compounds that COCONUT takes from sources of OP.
+**Must not be seen as the same:** real compounds changed into other compounds.
+
+```{r controls}
+positive <- op_sql(con, sprintf("
+    SELECT s.term AS control, count(DISTINCT c.compound) AS compounds, avg((r.level < 5)::int) AS share
+    FROM (SELECT DISTINCT left(inchikey, 14) AS block1, term FROM stated_context
+          WHERE dataset = 'coconut' AND field = 'collection' AND term IN (%s)) s
+    JOIN compound c ON c.dataset = 'coconut' AND c.block1 = s.block1
+    JOIN result r ON r.dataset = c.dataset AND r.compound = c.compound GROUP BY s.term",
+    paste0("'", unlist(settings$matching_controls), "'", collapse = ", "))) |> mutate(kind = "must be found")
+negative <- op_sql(con, sprintf("
+    SELECT alteration AS control, count(*) AS compounds, avg((same_main OR same_tautomer)::int) AS share
+    FROM read_parquet('%s/controls.parquet') GROUP BY alteration", forms)) |> mutate(kind = "must not be the same")
+matching_controls <- bind_rows(positive, negative) |> relocate(kind)
+matching_controls
+```
+
+Pairs of levels 3 and 4, 50 of each at random, go to `output/06_for_review.tsv`.
+
+```{r review}
+op_structure <- "(SELECT group_connectivity AS op_block1, any_value(label) AS op_label, min(id) AS op_smiles
+    FROM entity JOIN entity_identifier USING (entity_n) WHERE ns = 'smiles' AND entity_type = 'chemical_entity' GROUP BY 1)"
+review <- op_sql(con, sprintf("
+    WITH pick AS (
+        SELECT h.dataset, h.compound, h.op_block1, h.level, row_number() OVER (PARTITION BY h.level ORDER BY md5(h.compound || h.dataset)) AS i
+        FROM hit h JOIN result r USING (dataset, compound, level) WHERE h.level IN (3, 4)
+    )
+    SELECT p.level, p.dataset, any_value(rec.name) AS name, min(t.smiles) AS smiles, any_value(o.op_label) AS op_label, any_value(o.op_smiles) AS op_smiles
+    FROM pick p JOIN compound c USING (dataset, compound) JOIN structure t ON t.dataset = p.dataset AND left(t.key, 14) = c.block1
+    JOIN record rec ON rec.dataset = t.dataset AND rec.s = t.s LEFT JOIN %s o ON o.op_block1 = p.op_block1
+    WHERE p.i <= 50 GROUP BY p.level, p.dataset, p.compound, p.op_block1 ORDER BY p.level, p.dataset", op_structure))
+readr::write_tsv(review, file.path(settings$paths$analysis, "output", "06_for_review.tsv"))
+count(review, level)
+```
+
+## Checks
+
+Every compound has one level. Nothing that the first block finds is lost. The
+controls hold.
+
+```{r checks}
+lost <- op_sql(con, "
+    SELECT count(*) AS n FROM (SELECT DISTINCT dataset, block1 FROM match WHERE outcome <> 'Not in OP') m
+    JOIN compound c USING (dataset, block1) JOIN result r USING (dataset, compound) WHERE r.level = 5")$n
+stopifnot(
+    lost == 0,
+    all(abs(summarise(matching_levels, s = sum(share), .by = dataset)$s - 1) < 1e-9),
+    identical(as.numeric(matching_coverage$compounds), as.numeric(sizes$compounds)),
+    all(positive$share >= settings$matching_control_share),
+    all(negative$share <= 0.01),
+    all(summarise(matching_reasons, n = sum(compounds), .by = dataset)$n ==
+            filter(matching_levels, level == "Not found")$compounds)
+)
+```
+
+## Results
+
+```{r write}
+write_results(settings, matching_sizes = sizes, matching_levels = matching_levels, matching_coverage = matching_coverage,
+              matching_by_reports = matching_by_reports, matching_reasons = matching_reasons,
+              matching_sources = matching_sources, matching_controls = matching_controls)
+DBI::dbDisconnect(con, shutdown = TRUE)
+```

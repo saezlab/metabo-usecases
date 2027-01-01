@@ -1,0 +1,81 @@
+name	smiles
+acetic acid	CC(=O)O
+formic acid	OC=O
+propionic acid	CCC(=O)O
+oxalic acid	OC(=O)C(=O)O
+malonic acid	OC(=O)CC(=O)O
+succinic acid	OC(=O)CCC(=O)O
+maleic or fumaric acid	OC(=O)C=CC(=O)O
+adipic acid	OC(=O)CCCCC(=O)O
+lactic acid	CC(O)C(=O)O
+malic acid	OC(=O)CC(O)C(=O)O
+tartaric acid	OC(=O)C(O)C(O)C(=O)O
+citric acid	OC(=O)CC(O)(CC(=O)O)C(=O)O
+gluconic acid	OCC(O)C(O)C(O)C(O)C(=O)O
+glucaric or galactaric acid	OC(=O)C(O)C(O)C(O)C(O)C(=O)O
+carbonic acid	OC(=O)O
+trifluoroacetic acid	OC(=O)C(F)(F)F
+benzoic acid	OC(=O)c1ccccc1
+salicylic acid	OC(=O)c1ccccc1O
+mandelic acid	OC(=O)C(O)c1ccccc1
+pamoic acid	OC(=O)c1cc2ccccc2c(Cc2c(O)c(C(=O)O)cc3ccccc23)c1O
+pyroglutamic acid	OC(=O)C1CCC(=O)N1
+dibenzoyltartaric acid	O=C(OC(C(=O)O)C(OC(=O)c1ccccc1)C(=O)O)c1ccccc1
+ditoluoyltartaric acid	Cc1ccc(C(=O)OC(C(=O)O)C(OC(=O)c2ccc(C)cc2)C(=O)O)cc1
+methanesulfonic acid	CS(=O)(=O)O
+ethanesulfonic acid	CCS(=O)(=O)O
+2-hydroxyethanesulfonic acid	OCCS(=O)(=O)O
+1,2-ethanedisulfonic acid	OS(=O)(=O)CCS(=O)(=O)O
+trifluoromethanesulfonic acid	OS(=O)(=O)C(F)(F)F
+benzenesulfonic acid	OS(=O)(=O)c1ccccc1
+toluenesulfonic acid	Cc1ccc(S(=O)(=O)O)cc1
+naphthalenesulfonic acid	OS(=O)(=O)c1ccc2ccccc2c1
+naphthalenedisulfonic acid	OS(=O)(=O)c1cccc2c(S(=O)(=O)O)cccc12
+camphorsulfonic acid	CC1(C)C2CCC1(CS(=O)(=O)O)C(=O)C2
+cyclamic acid	OS(=O)(=O)NC1CCCCC1
+bis(trifluoromethylsulfonyl)imide	O=S(=O)(NS(=O)(=O)C(F)(F)F)C(F)(F)F
+methyl sulfate	COS(=O)(=O)O
+ethyl sulfate	CCOS(=O)(=O)O
+dodecyl sulfate	CCCCCCCCCCCCOS(=O)(=O)O
+picric acid	O=[N+]([O-])c1cc([N+](=O)[O-])c(O)c([N+](=O)[O-])c1
+thiocyanic acid	N#CS
+hydrogen cyanide	C#N
+ethanolamine	NCCO
+diethanolamine	OCCNCCO
+triethanolamine	OCCN(CCO)CCO
+dimethylethanolamine	CN(C)CCO
+tromethamine	NC(CO)(CO)CO
+2-amino-2-methylpropanol	CC(C)(N)CO
+meglumine	CNCC(O)C(O)C(O)C(O)CO
+choline	C[N+](C)(C)CCO
+ethylenediamine	NCCN
+benzathine	c1ccc(CNCCNCc2ccccc2)cc1
+piperazine	C1CNCCN1
+morpholine	C1COCCN1
+methylamine	CN
+dimethylamine	CNC
+diethylamine	CCNCC
+triethylamine	CCN(CC)CC
+tert-butylamine	CC(C)(C)N
+isopropylamine	CC(C)N
+cyclohexylamine	NC1CCCCC1
+dicyclohexylamine	C1CCC(NC2CCCCC2)CC1
+pyridine	c1ccncc1
+lysine	NCCCCC(N)C(=O)O
+arginine	N=C(N)NCCCC(N)C(=O)O
+methanol	CO
+ethanol	CCO
+2-propanol	CC(C)O
+propylene glycol	CC(O)CO
+acetone	CC(C)=O
+acetonitrile	CC#N
+ethyl acetate	CCOC(C)=O
+dimethyl sulfoxide	CS(C)=O
+dimethylformamide	CN(C)C=O
+tetrahydrofuran	C1CCOC1
+dioxane	C1COCCO1
+dichloromethane	ClCCl
+chloroform	ClC(Cl)Cl
+toluene	Cc1ccccc1
+benzene	c1ccccc1
+hexane	CCCCCC

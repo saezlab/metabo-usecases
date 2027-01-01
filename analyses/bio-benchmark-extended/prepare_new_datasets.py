@@ -13,6 +13,7 @@ reaction, as record ids, with what the dataset states about the reaction.
 """
 
 import argparse
+import csv
 import json
 import logging
 import re
@@ -42,6 +43,11 @@ base.RAW = REPO_ROOT / 'data' / 'raw' / 'bio-benchmark-extended'
 base.BUILD = REPO_ROOT / 'build' / 'bio-benchmark-extended'
 
 TAXONOMY = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi'
+# Elements that are not metals, by atomic number; 0 is an open position.
+NON_METALS = {
+    0, 1, 2, 5, 6, 7, 8, 9, 10, 14, 15, 16, 17, 18, 33, 34, 35, 36, 52, 53, 54,
+    85,
+}
 RANKS = ('domain', 'kingdom', 'phylum', 'class', 'genus', 'species')
 
 log = logging.getLogger('bio-benchmark-extended')
@@ -459,9 +465,158 @@ def coma(folder: Path) -> base.Tables:
     ]), left_out
 
 
+# ---- Structures only ----------------------------------------------------
+
+
+def coconut(folder: Path) -> base.Tables:
+    """
+    One row for each compound. Compounds that only vendors or general
+    collections list stay in the table, but are not main records.
+    """
+
+    frame = pd.read_csv(
+        folder / 'coconut_csv-01-2027.zip',
+        dtype = str,
+        usecols = [
+            'identifier',
+            'name',
+            'canonical_smiles',
+            'standard_inchi',
+            'standard_inchi_key',
+            'collections',
+        ],
+    )
+    general = set((HERE / 'config' / 'coconut_general_collections.txt')
+                  .read_text().splitlines())
+    collections = frame['collections'].fillna('').map(
+        lambda text: {c.strip() for c in text.split('|')} - {''},
+    )
+    main = collections.map(lambda names: bool(names - general))
+    records = base.table({
+        'record': frame['identifier'],
+        'name': frame['name'],
+        'database_id': frame['identifier'],
+        'inchikey': frame['standard_inchi_key'],
+        'inchi': frame['standard_inchi'],
+        'smiles': frame['canonical_smiles'],
+        'main': main,
+    })
+    stated = pd.DataFrame({
+        'record': frame['identifier'],
+        'field': 'collection',
+        'term': collections.map(sorted),
+    }).explode('term').dropna(subset = 'term')
+
+    return records, stated, {
+        'only in vendor or general collections (kept, not main)': int(
+            (~main).sum(),
+        ),
+    }
+
+
+def unii(folder: Path) -> base.Tables:
+    """
+    One row for each registered substance with a structure.
+    """
+
+    with (
+        zipfile.ZipFile(folder / 'UNII_Data.zip') as archive,
+        archive.open('UNII_Records_4Aug2026.txt') as handle,
+    ):
+
+        frame = pd.read_csv(
+            handle,
+            sep = '\t',
+            dtype = str,
+            quoting = csv.QUOTE_NONE,
+            encoding_errors = 'replace',
+        )
+
+    written = frame['SMILES'].notna()
+    substance = frame['INGREDIENT_TYPE'] == 'INGREDIENT SUBSTANCE'
+    left_out = {
+        'no structure': int((~written).sum()),
+        'ionic moiety or fragment': int((written & ~substance).sum()),
+    }
+    frame = frame[written & substance].reset_index(drop = True)
+    records = base.table({
+        'record': frame['UNII'],
+        'name': frame['DISPLAY_NAME'],
+        'database_id': 'UNII:' + frame['UNII'],
+        'inchikey': frame['INCHIKEY'],
+        'smiles': frame['SMILES'],
+    })
+
+    return records, base.context(
+        records['record'],
+        pubchem = frame['PUBCHEM'],
+    ), left_out
+
+
+def pdbligands(folder: Path) -> base.Tables:
+    """
+    One row for each organic component of the PDB without metals and with at
+    least six heavy atoms. Ions, solvents and metal clusters are left out.
+    """
+
+    from rdkit import Chem, RDLogger
+
+    RDLogger.DisableLog('rdApp.*')
+    frame = pd.read_csv(
+        folder / 'Components-smiles-stereo-oe.smi',
+        sep = '\t',
+        header = None,
+        names = ['smiles', 'id', 'name'],
+        dtype = str,
+        quoting = csv.QUOTE_NONE,
+        keep_default_na = False,
+    )
+
+    def reason(smiles: str) -> str | None:
+
+        mol = Chem.MolFromSmiles(smiles)
+
+        if mol is None:
+
+            return 'SMILES not readable'
+
+        elements = {a.GetAtomicNum() for a in mol.GetAtoms()}
+
+        return (
+            'metal' if elements - NON_METALS else
+            'no carbon or fewer than six heavy atoms'
+            if 6 not in elements or mol.GetNumHeavyAtoms() < 6 else
+            None
+        )
+
+    why = frame['smiles'].map(reason)
+    frame = frame[why.isna()].reset_index(drop = True)
+    records = base.table({
+        'record': frame['id'],
+        'name': frame['name'],
+        'database_id': 'PDB:' + frame['id'],
+        'smiles': frame['smiles'],
+    })
+
+    return records, base.context(
+        records['record'],
+        component = frame['id'],
+    ), {str(k): int(n) for k, n in why.value_counts().items()}
+
+
 READERS = {
     f.__name__: f
-    for f in (mite, transformations, mibig, cmnpd, brainatlas, coma)
+    for f in (
+        mite,
+        transformations,
+        mibig,
+        cmnpd,
+        brainatlas,
+        coma,
+        coconut,
+        unii,
+        pdbligands,
+    )
 }
 
 

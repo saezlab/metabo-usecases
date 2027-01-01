@@ -7,14 +7,16 @@
 #   Rscript analyses/bio-benchmark-extended/run_analysis.R 02     # one step
 #
 # Step 01 also reads the tables of the first benchmark (build/bio-benchmark/),
-# and steps 02 to 05 need match.parquet, written by step 01.
+# and steps 02 to 06 need match.parquet, written by step 01. Step 06 also needs
+# the tables of normalise_structures.py.
 
 steps <- c(
     "01" = "01_structure_coverage.Rmd",
     "02" = "02_context_by_category.Rmd",
     "03" = "03_reactions.Rmd",
     "04" = "04_origins_overlap.Rmd",
-    "05" = "05_classes_and_knowledge.Rmd"
+    "05" = "05_classes_and_knowledge.Rmd",
+    "06" = "06_extended_matching.Rmd"
 )
 
 analysis_dir <- here::here("analyses", "bio-benchmark-extended")

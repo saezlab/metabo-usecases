@@ -1,0 +1,10 @@
+dataset	skeletons	mixtures	not_readable	with_salt_or_solvent	compounds
+massbankhuman	2571	0	0	0	2571
+bloodexposome	52842	0	8	0	52835
+massspecgym	28923	0	0	0	28923
+lotus	151885	8	0	19	151864
+cmnpd	27233	20	0	1079	27158
+msnlib	46907	0	0	0	46907
+coconut	311630	230	5	2539	310085
+unii	113860	2389	84	19365	94198
+pdbligands	48130	0	1	1	48064

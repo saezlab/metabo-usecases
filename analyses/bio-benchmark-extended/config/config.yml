@@ -25,3 +25,24 @@ figure_datasets:
   lotus: {title: LOTUS, origin: stated}
   cmnpd: {title: CMNPD, origin: Marine organisms}
   msnlib: {title: MSnLib, origin: Not given}
+
+# Step 06, extended matching: its datasets, in plot order, and the group of each.
+# Datasets of one group share sources, so "also in another dataset" counts the
+# other groups, not the other datasets.
+matching_datasets:
+  massbankhuman: spectra
+  bloodexposome: exposure
+  massspecgym: spectra
+  lotus: natural products
+  cmnpd: natural products
+  msnlib: spectra
+  coconut: natural products
+  unii: registry
+  pdbligands: protein ligands
+
+# Compounds that COCONUT takes from sources of OP: nearly all must be found.
+matching_controls: [ChEBI NPs, FooDB]
+matching_control_share: 0.99
+
+# The full ChEMBL of the version that OP imports in part.
+matching_chembl: "data/raw/bio-benchmark-extended/chembl/chembl_36_chemreps.txt.gz"

@@ -1,0 +1,52 @@
+dataset	reports	position	compounds	in_op	measure
+lotus	1	1	102843	0.36803671615958305	organisms in LOTUS
+lotus	2	2	25206	0.41513925255891454	organisms in LOTUS
+lotus	3-5	3	15237	0.4991139988186651	organisms in LOTUS
+lotus	6-20	6	6534	0.726660544842363	organisms in LOTUS
+lotus	21-100	21	1678	0.9421930870083433	organisms in LOTUS
+lotus	>100	101	366	0.9781420765027322	organisms in LOTUS
+massbankhuman	0	0	717	0.5983263598326359	other groups of datasets
+massbankhuman	1	1	504	0.7222222222222222	other groups of datasets
+massbankhuman	2	2	415	0.9301204819277108	other groups of datasets
+massbankhuman	3	3	400	0.9975	other groups of datasets
+massbankhuman	4	4	535	1	other groups of datasets
+bloodexposome	0	0	21974	0.4153545098753072	other groups of datasets
+bloodexposome	1	1	14309	0.7161227199664547	other groups of datasets
+bloodexposome	2	2	8837	0.927577232092339	other groups of datasets
+bloodexposome	3	3	5359	0.9901100951670088	other groups of datasets
+bloodexposome	4	4	2356	0.9991511035653651	other groups of datasets
+massspecgym	0	0	12810	0.25269320843091336	other groups of datasets
+massspecgym	1	1	6776	0.6735537190082644	other groups of datasets
+massspecgym	2	2	3545	0.9331452750352609	other groups of datasets
+massspecgym	3	3	3710	0.9932614555256065	other groups of datasets
+massspecgym	4	4	2082	0.9995196926032661	other groups of datasets
+lotus	0	0	133101	0.35600784366759075	other groups of datasets
+lotus	1	1	10937	0.7082380908841547	other groups of datasets
+lotus	2	2	3989	0.9200300827275006	other groups of datasets
+lotus	3	3	2474	0.9874696847210994	other groups of datasets
+lotus	4	4	1363	0.9992663242846662	other groups of datasets
+cmnpd	0	0	26076	0.32723577235772355	other groups of datasets
+cmnpd	1	1	782	0.7698209718670077	other groups of datasets
+cmnpd	2	2	170	0.9411764705882353	other groups of datasets
+cmnpd	3	3	77	0.974025974025974	other groups of datasets
+cmnpd	4	4	53	1	other groups of datasets
+msnlib	0	0	36234	0.06584975437434454	other groups of datasets
+msnlib	1	1	3939	0.6468646864686468	other groups of datasets
+msnlib	2	2	2437	0.9277800574476815	other groups of datasets
+msnlib	3	3	2743	0.991250455705432	other groups of datasets
+msnlib	4	4	1554	0.9987129987129987	other groups of datasets
+coconut	0	0	274583	0.3468313770335381	other groups of datasets
+coconut	1	1	20630	0.6955404750363549	other groups of datasets
+coconut	2	2	7827	0.9184872875942252	other groups of datasets
+coconut	3	3	4724	0.9892040643522438	other groups of datasets
+coconut	4	4	2321	0.999138302455838	other groups of datasets
+unii	0	0	58308	0.17212046374425466	other groups of datasets
+unii	1	1	19440	0.6760802469135803	other groups of datasets
+unii	2	2	8752	0.9205895795246801	other groups of datasets
+unii	3	3	5342	0.989891426432048	other groups of datasets
+unii	4	4	2356	0.9991511035653651	other groups of datasets
+pdbligands	0	0	35541	0.4311077347289046	other groups of datasets
+pdbligands	1	1	5311	0.7861043118056863	other groups of datasets
+pdbligands	2	2	2534	0.9226519337016574	other groups of datasets
+pdbligands	3	3	2322	0.9883720930232558	other groups of datasets
+pdbligands	4	4	2356	0.9991511035653651	other groups of datasets

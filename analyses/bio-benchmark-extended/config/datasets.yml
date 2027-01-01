@@ -90,3 +90,45 @@ coma:
     - name: complete_data_set.xlsx
       url: https://coma.metabolomics.fgu.cas.cz/download/download_xlsx/complete_data_set.xlsx
       sha256: 590db051923a51afc26b6d6029c00a9c9a9d5a7afcc84df4fe4322d99d7cc73a
+
+coconut:
+  title: COCONUT
+  set: structure
+  category: structure_only
+  tests: Natural products of 63 collections
+  source: https://coconut.naturalproducts.net/download
+  version: "2027-01"
+  license: CC0 1.0 (single collections may be stricter)
+  main: compounds that not only vendors or general collections list
+  files:
+    - name: coconut_csv-01-2027.zip
+      url: https://coconut.s3.uni-jena.de/prod/downloads/2027-01/coconut_csv-01-2027.zip
+      sha256: 05951829f9b6bffc6d2e25621f67f0dd7f8eb39e3ed53faefc1cc88bfe636d8f
+
+unii:
+  title: FDA registry
+  set: structure
+  category: structure_only
+  tests: Drugs and other registered substances
+  source: https://precision.fda.gov/uniisearch/archive
+  version: 4 August 2026
+  license: not stated in the file (the openFDA copy is CC0 1.0)
+  main: registered substances with a structure
+  files:
+    - name: UNII_Data.zip
+      url: https://precision.fda.gov/uniisearch/archive/latest/UNII_Data.zip
+      sha256: e768525350d17e0eedfa179e62563226e9da0a3d5bda006d27b7b94600a76ee9
+
+pdbligands:
+  title: PDB small molecules
+  set: structure
+  category: structure_only
+  tests: Small molecules in protein structures
+  source: https://www.wwpdb.org/data/ccd
+  version: fetched 2027-01-01, file of 26 December 2026
+  license: CC0 1.0 (PDB archive)
+  main: organic components without metals, six or more heavy atoms
+  files:
+    - name: Components-smiles-stereo-oe.smi
+      url: https://files.wwpdb.org/pub/pdb/data/monomers/Components-smiles-stereo-oe.smi
+      sha256: 1b7913bae8d880aebee69ed9c4c85e2378a3bfd34ed671e9ad416183e14df305

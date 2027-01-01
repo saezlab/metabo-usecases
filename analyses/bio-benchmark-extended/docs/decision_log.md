@@ -53,6 +53,14 @@ Every plot is described in [`figures.md`](figures.md).
 | X39 | 2027-01-01 | Groups of fewer than 20 compounds are not drawn, and columns below 1% have no number | A share of very few compounds says little; the rule of D11 | `selection.yaml`, `source_data/` |
 | X40 | 2027-01-01 | Exception to the rule on source data: the maps have no CSV of their own | Their values are the large tables `space_tree_*`, `space_umap_*`, which are tracked already | `figures/chemical-space/README.md` |
 | X41 | 2027-01-01 | The main figure 3 is one figure of 180 x 276 mm, with the tree map about as large as the landscape | Size asked for by the maintainer. It fits on an A4 page without its caption; splitting it is still possible | `figures/chemical-space/build.R` |
+| X42 | 2027-01-02 | Crystallography Open Database and ECBD are not used | Maintainer: mainly synthetic, outside the scope of OP | `docs/structural_dataset_candidates.md` |
+| X43 | 2027-01-02 | Step 06 matches in levels: exact, same skeleton, without salt or charge, tautomer. Steps 01 to 05 and the figures keep the first block | Approved by the maintainer; results are to be seen before any figure changes | `06_extended_matching.Rmd`, `normalise_structures.py` |
+| X44 | 2027-01-02 | Ignoring bond orders, and matching by name or identifier, are not used | In a test, 65 to 90% of the extra pairs without bond orders had other formulas; PubChem ids found 0.1% of the FDA compounds missed by structure | step 06 |
+| X45 | 2027-01-02 | The unit of step 06 is the compound, so a drug and its salts count once | Counted per registered structure, salts weigh a drug several times | step 06 |
+| X46 | 2027-01-02 | Proposed: salt partners and solvents are a fixed list, made from the most common ones in the FDA registry | The largest part is not always the compound (pamoates) | `config/salt_partners.tsv` |
+| X47 | 2027-01-02 | Proposed: COCONUT without compounds that only vendors or general collections list | No organism or source documented for most; 291,206 of 738,793 records | `config/coconut_general_collections.txt` |
+| X48 | 2027-01-02 | Proposed: reports are counted in groups of datasets that share sources | COCONUT contains LOTUS and CMNPD | `matching_datasets` in `config/config.yml` |
+| X49 | 2027-01-02 | The check of step 01 allows for OP keys that are not in the skeleton column | One COCONUT compound matches the second key of an entry | `01_structure_coverage.Rmd` |
 
 ### Removed panel: coverage per study
 
@@ -126,6 +134,21 @@ Shares are of compounds (first InChIKey blocks), release `2026.12.01`.
 
 The version with eleven datasets had nearly the same overlap (32, 56, 92, 98%)
 and the same similarities.
+
+## Results of the extended matching (step 06)
+
+- **The rules change little:** every dataset gains less than one point, the FDA
+  registry 3.3 (38.0 to 41.3%). The misses are not caused by the matching.
+- **Rare compounds are missing:** compounds that two other groups of datasets have
+  are 92 to 94% in OP, with three 97 to 100%; those in no other group 7 to 60%.
+  In LOTUS 37% for one organism, 98% for more than 100.
+- **Reasons:** 7 to 21% of the missing compounds are in ChEMBL 36 but not imported
+  (potency limit, pChEMBL above 5); most others are in no other group of datasets.
+- **Without ChEMBL and BindingDB** the PDB small molecules fall from 55 to 37%.
+- **Controls:** FooDB 99.99% and ChEBI 99.8% found; altered compounds seen as the
+  same in at most 0.3%.
+- **Pairs checked:** 100 at random from the two new levels; formulas agree for 88 of
+  the 90 that could be compared, the other two differ in charge only.
 
 ## Checks
 

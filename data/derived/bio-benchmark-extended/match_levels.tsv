@@ -73,6 +73,27 @@ massspecgym	first block	Skeleton: dataset is flat	1295	28923	0.04477405525014694
 massspecgym	first block	Skeleton: OP is flat	157	28923	0.005428205926079591	structure	structure_only	FALSE
 massspecgym	first block	Skeleton: other stereochemistry	572	28923	0.019776648342149847	structure	structure_only	FALSE
 massspecgym	first block	Not in OP	12147	28923	0.41997718079037444	structure	structure_only	FALSE
+coconut	first block	Exact	109535	311630	0.3514905496903379	structure	structure_only	TRUE
+coconut	first block	Same stereochemistry	687	311630	0.0022045374322112762	structure	structure_only	TRUE
+coconut	first block	Skeleton: dataset is flat	1628	311630	0.00522414401694317	structure	structure_only	TRUE
+coconut	first block	Skeleton: OP is flat	4922	311630	0.015794371530340467	structure	structure_only	TRUE
+coconut	first block	Skeleton: other stereochemistry	6511	311630	0.020893367134101337	structure	structure_only	TRUE
+coconut	first block	Skeleton: isotopes differ	4	311630	1.2835734685364054e-5	structure	structure_only	TRUE
+coconut	first block	Not in OP	188343	311630	0.6043801944613805	structure	structure_only	TRUE
+unii	first block	Exact	40268	113860	0.3536623924117337	structure	structure_only	TRUE
+unii	first block	Same stereochemistry	131	113860	0.0011505357456525558	structure	structure_only	TRUE
+unii	first block	Skeleton: dataset is flat	153	113860	0.0013437554891972598	structure	structure_only	TRUE
+unii	first block	Skeleton: OP is flat	1315	113860	0.0115492710346039	structure	structure_only	TRUE
+unii	first block	Skeleton: other stereochemistry	1378	113860	0.012102582118391006	structure	structure_only	TRUE
+unii	first block	Skeleton: isotopes differ	17	113860	1.493061654663622e-4	structure	structure_only	TRUE
+unii	first block	Not in OP	70598	113860	0.6200421570349552	structure	structure_only	TRUE
+pdbligands	first block	Exact	22895	48130	0.4756908373156036	structure	structure_only	TRUE
+pdbligands	first block	Same stereochemistry	351	48130	0.007292748805318928	structure	structure_only	TRUE
+pdbligands	first block	Skeleton: dataset is flat	84	48130	0.001745273218366923	structure	structure_only	TRUE
+pdbligands	first block	Skeleton: OP is flat	1634	48130	0.03394971950966134	structure	structure_only	TRUE
+pdbligands	first block	Skeleton: other stereochemistry	1359	48130	0.028236027425722003	structure	structure_only	TRUE
+pdbligands	first block	Skeleton: isotopes differ	2	48130	4.15541242468315e-5	structure	structure_only	TRUE
+pdbligands	first block	Not in OP	21805	48130	0.4530438396010804	structure	structure_only	TRUE
 gnpssynthesis	first block	Exact	978	82999	0.0117832744972831	control	control	FALSE
 gnpssynthesis	first block	Same stereochemistry	28	82999	3.373534620899047e-4	control	control	FALSE
 gnpssynthesis	first block	Skeleton: dataset is flat	1147	82999	0.013819443607754311	control	control	FALSE
@@ -151,6 +172,27 @@ massspecgym	structure	Skeleton: dataset is flat	1477	31588	0.046758262631379006	
 massspecgym	structure	Skeleton: OP is flat	208	31588	0.006584779030011397	structure	structure_only	FALSE
 massspecgym	structure	Skeleton: other stereochemistry	1118	31588	0.03539318728631126	structure	structure_only	FALSE
 massspecgym	structure	Not in OP	12251	31588	0.3878371533493732	structure	structure_only	FALSE
+coconut	structure	Exact	135154	442193	0.3056448202481722	structure	structure_only	TRUE
+coconut	structure	Same stereochemistry	829	442193	0.001874746999613291	structure	structure_only	TRUE
+coconut	structure	Skeleton: dataset is flat	1846	442193	0.004174647721696182	structure	structure_only	TRUE
+coconut	structure	Skeleton: OP is flat	8803	442193	0.01990759690904198	structure	structure_only	TRUE
+coconut	structure	Skeleton: other stereochemistry	57776	442193	0.13065788015640228	structure	structure_only	TRUE
+coconut	structure	Skeleton: isotopes differ	85	442193	1.9222375749955336e-4	structure	structure_only	TRUE
+coconut	structure	Not in OP	237700	442193	0.5375480842075745	structure	structure_only	TRUE
+unii	structure	Exact	43633	127528	0.3421444702339878	structure	structure_only	TRUE
+unii	structure	Same stereochemistry	163	127528	0.001278150680634841	structure	structure_only	TRUE
+unii	structure	Skeleton: dataset is flat	300	127528	0.0023524245655855967	structure	structure_only	TRUE
+unii	structure	Skeleton: OP is flat	3253	127528	0.02550812370616649	structure	structure_only	TRUE
+unii	structure	Skeleton: other stereochemistry	4102	127528	0.032165485226773725	structure	structure_only	TRUE
+unii	structure	Skeleton: isotopes differ	398	127528	0.0031208832570102252	structure	structure_only	TRUE
+unii	structure	Not in OP	75679	127528	0.5934304623298413	structure	structure_only	TRUE
+pdbligands	structure	Exact	23777	50461	0.4711955767820693	structure	structure_only	TRUE
+pdbligands	structure	Same stereochemistry	415	50461	0.008224173123798577	structure	structure_only	TRUE
+pdbligands	structure	Skeleton: dataset is flat	90	50461	0.00178355561720933	structure	structure_only	TRUE
+pdbligands	structure	Skeleton: OP is flat	1758	50461	0.03483878638948891	structure	structure_only	TRUE
+pdbligands	structure	Skeleton: other stereochemistry	1894	50461	0.03753393709993857	structure	structure_only	TRUE
+pdbligands	structure	Skeleton: isotopes differ	3	50461	5.945185390697766e-5	structure	structure_only	TRUE
+pdbligands	structure	Not in OP	22524	50461	0.4463645191335883	structure	structure_only	TRUE
 gnpssynthesis	structure	Exact	978	83041	0.011777314820389928	control	control	FALSE
 gnpssynthesis	structure	Same stereochemistry	28	83041	3.371828373935767e-4	control	control	FALSE
 gnpssynthesis	structure	Skeleton: dataset is flat	1149	83041	0.013836538577329272	control	control	FALSE
