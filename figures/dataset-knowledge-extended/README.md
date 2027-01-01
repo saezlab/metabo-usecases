@@ -1,16 +1,17 @@
 # dataset-knowledge-extended
 
 What does OmniPath Metabo know about the compounds it shares with the
-published datasets? The figure `dataset-knowledge` with CMNPD added.
+published datasets? The figure `dataset-knowledge` with more datasets and the
+extended matching.
 
-**Status (2027-01-01): draft, builds.** The older figure stays in `figures/dataset-knowledge/`. The
+**Status (2027-01-02): draft, builds** with nine datasets, counted per compound (X50, X51). The older figure stays in `figures/dataset-knowledge/`. The
 classes come from Giné et al. 2026, a source that is open to change (D9).
 
 ## Panels
 
 Each plot is saved on its own in `out/` (PDF, PNG, SVG) with its values in
-`source_data/`. Main figure: `out/dataset-knowledge-extended.*` (180 x 243 mm for
-six datasets); supplementary figure: `out/dataset-knowledge-extended-supplement.*`.
+`source_data/`. Main figure: `out/dataset-knowledge-extended.*` (180 x 257 mm for
+nine datasets); supplementary figure: `out/dataset-knowledge-extended-supplement.*`.
 Inputs are in `data/derived/bio-benchmark-extended/`. The datasets are those listed
 as `figure_datasets` in `analyses/bio-benchmark-extended/config/config.yml`; sizes
 and rows of the plots follow that list.

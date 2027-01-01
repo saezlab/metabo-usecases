@@ -111,6 +111,16 @@ read_match <- function(con, settings) {
     invisible(DBI::dbExecute(con, sprintf("CREATE TEMP VIEW match AS SELECT * FROM read_parquet('%s')", file)))
 }
 
+# The tables of step 06: `compounds` (compound and level of every first block of a
+# dataset) and `members` (entries of OP behind every compound that is found).
+read_compounds <- function(con, settings) {
+    for (name in c("compounds", "members")) {
+        file <- file.path(settings$paths$build, paste0(name, ".parquet"))
+        if (!file.exists(file)) stop("Run step 06 first")
+        DBI::dbExecute(con, sprintf("CREATE TEMP VIEW %s AS SELECT * FROM read_parquet('%s')", name, file))
+    }
+}
+
 write_results <- function(settings, ...) {
     purrr::iwalk(list(...), \(table, name) {
         readr::write_tsv(table, file.path(settings$paths$derived, paste0(name, ".tsv")))

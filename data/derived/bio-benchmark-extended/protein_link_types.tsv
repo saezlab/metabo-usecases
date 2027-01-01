@@ -1,31 +1,46 @@
 dataset	total	link_type	compounds	share
-lotus	61926	Drug targets and binding assays	6347	0.10249329845299228
-lotus	61926	Enzyme regulators	5815	0.09390239963827794
-lotus	61926	Networks and other links	4704	0.07596163162484255
-lotus	61926	Transporters	1011	0.01632593740916578
-lotus	61926	Receptors and signalling	600	0.009688983625617672
-cmnpd	9212	Drug targets and binding assays	747	0.08108988276161529
-cmnpd	9212	Enzyme regulators	449	0.048740772904906644
-cmnpd	9212	Networks and other links	208	0.022579244463742945
-cmnpd	9212	Transporters	26	0.002822405557967868
-cmnpd	9212	Receptors and signalling	21	0.0022796352583586625
-massbankhuman	2110	Enzyme regulators	854	0.404739336492891
-massbankhuman	2110	Networks and other links	788	0.37345971563981045
-massbankhuman	2110	Drug targets and binding assays	588	0.2786729857819905
-massbankhuman	2110	Transporters	394	0.18672985781990523
-massbankhuman	2110	Receptors and signalling	191	0.09052132701421801
-bloodexposome	35063	Drug targets and binding assays	14561	0.41528106551065225
-bloodexposome	35063	Networks and other links	11485	0.3275532612725665
-bloodexposome	35063	Enzyme regulators	9242	0.2635826940079286
-bloodexposome	35063	Transporters	1297	0.03699055984941391
-bloodexposome	35063	Receptors and signalling	1243	0.03545047485953855
-msnlib	11354	Drug targets and binding assays	7526	0.662850096882156
-msnlib	11354	Networks and other links	4129	0.36366038400563677
-msnlib	11354	Enzyme regulators	3250	0.28624273383829485
-msnlib	11354	Receptors and signalling	795	0.07001937643121367
-msnlib	11354	Transporters	530	0.04667958428747578
-massspecgym	16776	Drug targets and binding assays	8536	0.508822126847878
-massspecgym	16776	Networks and other links	5410	0.322484501669051
-massspecgym	16776	Enzyme regulators	4426	0.26382927992370053
-massspecgym	16776	Receptors and signalling	923	0.05501907486886028
-massspecgym	16776	Transporters	794	0.04732951835956128
+lotus	62606	Drug targets and binding assays	6443	0.10291345877391943
+lotus	62606	Enzyme regulators	5897	0.09419224994409482
+lotus	62606	Networks and other links	4727	0.07550394530875634
+lotus	62606	Transporters	1017	0.016244449413794205
+lotus	62606	Receptors and signalling	599	0.009567773056895506
+cmnpd	9423	Drug targets and binding assays	763	0.08097208956807811
+cmnpd	9423	Enzyme regulators	452	0.04796773851215112
+cmnpd	9423	Networks and other links	210	0.022285896211397645
+cmnpd	9423	Transporters	26	0.002759206197601613
+cmnpd	9423	Receptors and signalling	21	0.002228589621139764
+massbankhuman	2113	Enzyme regulators	861	0.40747752011358257
+massbankhuman	2113	Networks and other links	791	0.3743492664458116
+massbankhuman	2113	Drug targets and binding assays	593	0.2806436346426881
+massbankhuman	2113	Transporters	395	0.1869380028395646
+massbankhuman	2113	Receptors and signalling	191	0.09039280643634642
+bloodexposome	35231	Drug targets and binding assays	14717	0.41772870483381114
+bloodexposome	35231	Networks and other links	11597	0.32917033294541737
+bloodexposome	35231	Enzyme regulators	9380	0.2662427975362607
+bloodexposome	35231	Transporters	1309	0.03715477846214981
+bloodexposome	35231	Receptors and signalling	1258	0.03570718969089722
+msnlib	11466	Drug targets and binding assays	7638	0.6661433804290947
+msnlib	11466	Networks and other links	4189	0.3653410081981511
+msnlib	11466	Enzyme regulators	3307	0.28841793127507415
+msnlib	11466	Receptors and signalling	811	0.07073085644514215
+msnlib	11466	Transporters	542	0.04727019012733298
+massspecgym	16875	Drug targets and binding assays	8639	0.5119407407407407
+massspecgym	16875	Networks and other links	5458	0.323437037037037
+massspecgym	16875	Enzyme regulators	4466	0.26465185185185186
+massspecgym	16875	Receptors and signalling	940	0.05570370370370371
+massspecgym	16875	Transporters	801	0.047466666666666664
+coconut	123764	Drug targets and binding assays	13109	0.10591933033838596
+coconut	123764	Networks and other links	10722	0.08663262337998126
+coconut	123764	Enzyme regulators	9865	0.07970815422901652
+coconut	123764	Transporters	1425	0.01151384893830193
+coconut	123764	Receptors and signalling	1001	0.00808797388578262
+unii	38878	Drug targets and binding assays	16712	0.4298575029579711
+unii	38878	Networks and other links	11305	0.2907814187972632
+unii	38878	Enzyme regulators	9544	0.24548587890323575
+unii	38878	Receptors and signalling	1235	0.03176603734760019
+unii	38878	Transporters	1220	0.03138021503163743
+pdbligands	26484	Drug targets and binding assays	17517	0.6614182147711826
+pdbligands	26484	Networks and other links	11005	0.41553390726476364
+pdbligands	26484	Enzyme regulators	7769	0.2933469264461562
+pdbligands	26484	Receptors and signalling	873	0.03296329859537834
+pdbligands	26484	Transporters	866	0.03269898806826763

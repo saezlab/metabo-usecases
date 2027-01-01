@@ -4,7 +4,7 @@ What each plot of the benchmark asks, how to read it, what it shows now, and wha
 happens when a source changes. OP is OmniPath Metabo.
 
 **Status (2027-01-01):** drafts; 12 main and 7 supplementary plots. Numbers are
-for release `2026.12.01` and the six datasets of decision X28. They change with
+for release `2026.12.01` and the nine datasets of decision X50. They change with
 the sources; the plots and the questions do not.
 
 - [What all plots share](#what-all-plots-share)
@@ -15,9 +15,11 @@ the sources; the plots and the questions do not.
 
 ## What all plots share
 
-- **One compound** is one first block of the InChIKey: the molecular skeleton,
-  without stereochemistry (D5).
-- **A compound is in OP** if any chemical entry of the release has that skeleton.
+- **One compound** is a molecular skeleton without salt partners, charge and
+  stereochemistry, so a drug and its salts count once (X45, X51).
+- **A compound is in OP** if a chemical entry of the release has that skeleton, also as
+  a salt, in another charge, or as another tautomer. Why others are missing:
+  [`matching_report.md`](matching_report.md).
 - **Every dataset stays separate.** Shares of several datasets are never averaged
   or added (D2). Where datasets are looked at together, every compound counts once.
 - **Missing knowledge means "not recorded in OP"**, not that it does not exist.
@@ -35,8 +37,8 @@ Folder `figures/dataset-coverage-extended/`.
 - **Question:** which part of each dataset does OP have, and how exact is the match?
 - **Reading:** one bar per dataset, 100% is all of its compounds. Teal: the
   stereochemistry agrees too. Light blue, lime and amber: only the skeleton
-  agrees, because the dataset or OP gives no stereochemistry, or the two differ.
-  Grey: not in OP. On the right: the total share and the size of the dataset.
+  agrees, because the dataset or OP gives no stereochemistry, or the two differ. Purple: found
+  only as another salt, charge or tautomer. Grey: not in OP. On the right: the total share and the size of the dataset.
 - **Now:** from 82% (MassBank Human) to 24% (MSnLib). Most matches include the
   stereochemistry. In MassBank Human 25% of the compounds match by skeleton only,
   because the dataset gives no stereochemistry, not because OP lacks it.
@@ -48,9 +50,10 @@ Folder `figures/dataset-coverage-extended/`.
 - **Question:** for compounds of which organisms is OP strong or weak?
 - **Reading:** one block per group of organisms, one bar per dataset that names it.
   A compound counts in every group for which the dataset reports it.
-- **Now:** human compounds 66 to 99%, bacteria 81%, fungi 79%, marine organisms and
-  other animals 34%, plants 28%.
-- **Explains:** the largest gap is in plants, both in share and in number (98,854
+- **Now:** human compounds 67 to 99%, bacteria 82%, fungi 79%, marine organisms and
+  other animals 35%, plants 28%. COCONUT names organisms for 185,962 compounds, without
+  their group: 38%.
+- **Explains:** the largest gap is in plants, both in share and in number (98,845
   compounds). Organisms come only from the dataset itself (D13); datasets that
   name none stand under "Not given in the dataset".
 
@@ -60,8 +63,8 @@ Folder `figures/dataset-coverage-extended/`.
 - **Reading:** one point per species with at least 20 compounds; the box gives the
   median and quartiles; the diamond is the share of all compounds of the group,
   each counted once.
-- **Now:** of a typical species OP has 82% of the compounds for bacteria and fungi,
-  67% for plants and 38% for animals. For plants the diamond (28%) is far below
+- **Now:** of a typical species OP has 84% of the compounds for bacteria, 83% for
+  fungi, 67% for plants and 38% for animals. For plants the diamond (28%) is far below
   the box.
 - **Explains:** common plant compounds are in OP, those known from few species
   mostly are not. The two numbers for plants do not contradict each other.
@@ -72,16 +75,19 @@ Folder `figures/dataset-coverage-extended/`.
 - **Reading:** an UpSet plot. The dots below a column say in exactly which datasets
   its compounds are. First one column per dataset for what only it has, then the
   ten largest shared combinations. The row in the middle gives the share in OP.
-- **Now:** most compounds are in one dataset only. OP has 35% of those found only
-  in LOTUS and 5% of those found only in MSnLib, but 83 to 97% of every
-  combination with the Blood Exposome that is shown.
+- **Now:** 59% of the compounds are in one dataset only. OP has 36% of those found only
+  in COCONUT and 4% of those found only in MSnLib, but 68 to 92% of the combinations
+  with the Blood Exposome that are shown. LOTUS and CMNPD have few compounds of their
+  own, because COCONUT contains both.
 - **Explains:** what each dataset adds to the benchmark, and that OP has the
   compounds that several sources agree on.
 
 ### Supplement: number of datasets (`overlap-number`)
 
 - **Question:** the same as D, in one line: is a widely reported compound in OP?
-- **Now:** 33% of the compounds in one dataset, 55% in two, 92% in three, 98% in four.
+- **Now:** 30% of the compounds in one dataset, 37% in two, 64% in three, 90% in four,
+  99% in five or more. Two are often COCONUT and LOTUS, which is one report; counted in
+  independent groups, the rise is steeper (`matching_report.md`).
 
 ## Figure 2: what does OP know about the matched compounds?
 
@@ -92,12 +98,14 @@ use all compounds of a dataset, the others only those that OP has.
 
 - **Question:** which chemistry does OP cover in each dataset?
 - **Reading:** rows are ClassyFire superclasses, columns are datasets, the number is
-  the share in OP in per cent. Darker is more. Under each name: the size of the dataset.
+  the share in OP in per cent. Darker is more. Next to each name: the size of the dataset.
 - **Now:** the same class is covered differently: lipids 84% in the Blood Exposome,
-  but 29% in LOTUS and 22% in CMNPD, where they include many terpenoids and steroids
+  but 29% in LOTUS and 23% in CMNPD, where they include many terpenoids and steroids
   of plants and marine organisms.
 - **Explains:** gaps follow the origin of the compounds, not only their class.
   The classes are from Giné et al. 2026, a source that is open to change (D9).
+- **Limit:** two thirds of the PDB small molecules and 29% of the FDA registry have no
+  class there, so their columns rest on the better-known compounds.
 
 ### B. Resources per compound (`resources-per-compound`)
 
@@ -114,8 +122,9 @@ use all compounds of a dataset, the others only those that OP has.
   genes, biospecimens, diseases, cell compartments, reactions, pathways, foods,
   organisms, tissues, cell types. Grey: none of these. A compound can have several
   kinds, so the columns do not add up to 100%.
-- **Now:** links to proteins are the most frequent kind in every dataset. None of the
-  ten kinds: 14 to 26% for four datasets, 64% for LOTUS, 83% for CMNPD.
+- **Now:** links to proteins are the most frequent kind in every dataset but COCONUT
+  (foods, 36%), highest in the PDB small molecules (89%). None of the ten kinds: 8 to 26%
+  for six datasets, 39% for COCONUT, 64% for LOTUS, 83% for CMNPD.
 - **Explains:** being in OP is not the same as being described by it. For natural
   products OP often has the structure only.
 
@@ -124,8 +133,8 @@ use all compounds of a dataset, the others only those that OP has.
 - **Question:** what does "linked to a protein" mean?
 - **Reading:** as C, for five types of links: enzyme regulators, transporters,
   receptors and signalling, drug targets and assays, networks and others.
-- **Now:** enzyme regulators lead in MassBank Human (40%), drug targets and assays
-  in the other five (66% in MSnLib).
+- **Now:** enzyme regulators lead in MassBank Human (41%), drug targets and assays
+  in the other eight (67% in MSnLib, 66% in the PDB small molecules).
 - **Explains:** whether the knowledge is about metabolism or about drug testing.
 
 ### Supplement A: class composition (`class-composition`)
@@ -133,13 +142,14 @@ use all compounds of a dataset, the others only those that OP has.
 - **Question:** do the missing compounds differ from the found ones?
 - **Reading:** two bars per dataset, "In" and "Not in" OP, each split by superclass.
 - **Now:** in LOTUS and CMNPD lipids make up a larger part of the missing compounds
-  than of the found ones.
+  than of the found ones, in COCONUT a smaller one. Missing compounds of the Blood
+  Exposome, the FDA registry and the PDB often have no class.
 
 ### Supplement B: entries per compound (`entries`)
 
-- **Question:** how many separate entries of OP does one skeleton have?
-- **Now:** two or more for 56% of MassBank Human and 19% of all of OP. They are
-  stereoisomers, isotopes and charge states.
+- **Question:** how many separate entries of OP does one compound have?
+- **Now:** two or more for 59% of MassBank Human and 20% of all of OP. They are
+  stereoisomers, isotopes, salts and charge states.
 - **Explains:** knowledge can be spread over several entries, which matters to
   anyone who looks up a single one.
 
@@ -147,8 +157,8 @@ use all compounds of a dataset, the others only those that OP has.
 
 Folder `figures/chemical-space/`. Compounds lie close together if they share
 substructures; nothing else decides the position. Directions, areas and distances
-between far parts have no meaning. All 2.6 million compounds are on the map: 2.35
-million only in OP, 95,000 in both, 158,000 only in the datasets.
+between far parts have no meaning. The map has 2.7 million compounds: 2.24
+million only in OP, 176,000 in both, 312,000 only in the datasets.
 
 ### A. Tree map (`tree`)
 
@@ -161,7 +171,8 @@ million only in OP, 95,000 in both, 158,000 only in the datasets.
   area, capitals the main kind of database. The line at the top holds small
   groups without a link to the main tree.
 - **Now:** the gaps gather in a few areas: prenol lipids, steroids and flavonoids.
-  The lipids in the centre are almost only in OP.
+  The lipids in the centre are only in OP or, for
+  glycerolipids, also in COCONUT.
 
 ### B. Landscape (`landscape-datasets`)
 
@@ -177,9 +188,9 @@ million only in OP, 95,000 in both, 158,000 only in the datasets.
 - **Question:** what do the areas of B stand for?
 - **Reading:** each cell has the colour of the most frequent superclass among its
   classified compounds; light grey: none classified.
-- **Now:** lipids, peptides and heterocyclic compounds form areas of their own. 79%
+- **Now:** lipids, peptides and heterocyclic compounds form areas of their own. 78%
   of the classified compounds have the superclass of their cell.
-- **Limit:** a class is known for 91% of the dataset compounds, but for 12% of those
+- **Limit:** a class is known for 81% of the dataset compounds, but for 10% of those
   that only OP has.
 
 ### D. UMAP by organism (`umap-origin`)
@@ -195,8 +206,9 @@ million only in OP, 95,000 in both, 158,000 only in the datasets.
 - **Question:** which part of chemical space does each dataset test?
 - **Reading:** the tree of A once per dataset. Colour: the share of the compounds of
   this dataset that OP has. Light grey: no compound of this dataset.
-- **Now:** LOTUS and CMNPD fill the same few areas, MSnLib is spread over the area
-  of synthetic compounds, MassBank Human covers a small part.
+- **Now:** LOTUS, COCONUT and CMNPD fill the same few areas. MSnLib, the FDA registry
+  and the PDB small molecules are spread over the area of synthetic compounds. MassBank
+  Human covers a small part.
 
 ### Supplement, views: three more maps
 
@@ -213,7 +225,7 @@ The plots are fixed, the sources are not. What to change for each of them:
 
 | Source | Where | Then run | Plots that change |
 |---|---|---|---|
-| **Datasets**, among the 14 prepared ones | `figure_datasets` in `config/config.yml`: id, name, organisms | steps 04 and 05, the map, the three builds | all except 1C and the UMAP by organism |
+| **Datasets**, among the 17 prepared ones | `figure_datasets` in `config/config.yml`: id, name, organisms, group | `normalise_structures.py forms`, steps 06, 04 and 05, the map, the three builds | all except 1C and the UMAP by organism |
 | **A new dataset** | a reader in `prepare_new_datasets.py`, an entry in `config/datasets.yml` and `config/categories.tsv` | `prepare`, step 01, then as above | the same |
 | **Release of OP** | `release` and `release_sha256` in `analyses/bio-benchmark/config/config.yml` | both analyses, the map, the builds | all |
 | **Chemical classes** | the table `classes/gine2026.parquet` in `build/bio-benchmark/`, read in step 05 and in `describe` of the map | step 05, `describe`, `export`, the builds | 2A, class composition, UMAP by class, names on the maps |
@@ -225,12 +237,12 @@ the figure. What does not: captions and the "Now" lines of this page.
 
 **What was tested:** MIBiG was added to the list with one line. Steps 04 and 05 and
 figures 1 and 2 came out complete with seven datasets, and the results for six were
-the same again after removing it. Not tested: figure 3 with another set (the map
-has to be calculated again, about 25 minutes), and a change of release or classes.
+the same again after removing it. Since then all three figures were built with nine
+datasets; the map took about 25 minutes. Not tested: a change of release or classes.
 
 **Limits:**
 
-- Up to about eight datasets fit; then 1D and 2C get crowded.
+- Nine datasets fit; with more, 1D, 2A and 2C get crowded.
 - A dataset without organisms appears in 1B only as "Not given in the dataset".
 - A dataset without structures or InChIKeys cannot be used; one with keys only
   (COMA) is missing from figure 3.

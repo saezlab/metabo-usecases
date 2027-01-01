@@ -5,13 +5,13 @@ compounds of the published datasets that it lacks? After figures 5 and 6 of the
 DreaMS paper (doi:10.1038/s41587-025-02663-3), with compounds placed by their
 structure instead of spectra.
 
-**Status (2027-01-01): draft, builds.** No number in `manuscript.yaml` yet.
+**Status (2027-01-02): draft, builds** with nine datasets, counted per compound (X50, X51). No number in `manuscript.yaml` yet.
 
 ## Panels
 
 Each plot is saved on its own in `out/` (PDF, PNG, SVG). Main figure:
 `out/chemical-space.*` (180 x 276 mm). Supplementary figures:
-`out/chemical-space-supplement-datasets.*` (180 x 160 mm for six datasets) and
+`out/chemical-space-supplement-datasets.*` (180 x 225 mm for nine datasets) and
 `out/chemical-space-supplement-views.*` (180 x 202 mm). Inputs are in `data/derived/bio-benchmark-extended/`. The
 datasets are those of the last run of `map_chemical_space.py`.
 

@@ -4,10 +4,10 @@
 % Sub-letters (a)-(d) must match the four panels built by build.R.
 
 \textbf{Coverage of published datasets by OmniPath Metabo.}\space
-Compounds are compared by the first block of the InChIKey, which describes the molecular skeleton without stereochemistry.
-\figpanel{a}{Share of the compounds of each dataset that OmniPath Metabo contains, by level of the match. Same stereochemistry: the stereochemistry agrees too. Skeleton only: the skeleton agrees, but the dataset or OmniPath Metabo gives no stereochemistry, or the two differ (this includes a few compounds that differ in isotopes).}
-\figpanel{b}{Coverage by the organisms that a dataset names; none was looked up elsewhere. A compound counts in every group for which the dataset reports it. MassBank Human and the Blood Exposome cover human samples and human blood, CMNPD marine organisms; MassSpecGym and MSnLib name no organisms.}
+Compounds are counted without salt partners, charge and stereochemistry, so that a drug and its salts count once.
+\figpanel{a}{Share of the compounds of each dataset that OmniPath Metabo contains, by level of the match. Same stereochemistry: the stereochemistry agrees too. Skeleton only: the skeleton agrees, but the dataset or OmniPath Metabo gives no stereochemistry, or the two differ (this includes a few compounds that differ in isotopes). Other salt, charge or tautomer: found only after these are evened out on both sides.}
+\figpanel{b}{Coverage by the organisms that a dataset names; none was looked up elsewhere. A compound counts in every group for which the dataset reports it. MassBank Human and the Blood Exposome cover human samples and human blood, CMNPD marine organisms. COCONUT names the organisms of a part of its compounds, but not their group; MassSpecGym, MSnLib, the FDA registry and the PDB small molecules name none.}
 \figpanel{c}{Coverage per species in LOTUS, for species with at least 20 compounds (points); boxes: median and quartiles. Diamonds: all compounds of the group, each counted once. They lie below the boxes where many compounds are known from few species.}
-\figpanel{d}{Compounds shared by the datasets. Every compound counts once, in the column of all datasets that contain it (dots); in brackets: compounds of the dataset. Left: compounds that only one dataset has; right: the ten largest combinations of several.}
+\figpanel{d}{Compounds shared by the datasets. Every compound counts once, in the column of all datasets that contain it (dots); in brackets: compounds of the dataset. Left: compounds that only one dataset has; right: the ten largest combinations of several. COCONUT collects other databases, among them LOTUS and CMNPD. COCONUT is shown without compounds that only vendors or general collections list.}
 
 Release 2026.12.01 of OmniPath Metabo.

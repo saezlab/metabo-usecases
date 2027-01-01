@@ -6,9 +6,9 @@
 # data/derived/bio-benchmark-extended/ (analyses/bio-benchmark-extended/).
 #
 # Main figure, each panel also saved on its own:
-#   coverage           coverage per dataset, by level of the match (step 01)
+#   coverage           coverage per dataset, by level of the match (step 04)
 #   origin             coverage by the organisms that a dataset names (step 04)
-#   species            the spread over all LOTUS species (step 09 of the first benchmark)
+#   species            the spread over all LOTUS species (step 04)
 #   overlap            UpSet plot: compounds shared by the datasets (step 04)
 # Supplementary figure:
 #   overlap-number     coverage by the number of datasets that share a compound (step 04)
@@ -42,7 +42,8 @@ n_sets <- length(datasets) - 1L
 
 # ---- Coverage per dataset ------------------------------------------------
 #
-# Unit: first InChIKey block. The datasets are chosen in the analysis
+# Unit of all panels: the compound, without salt partners, charge and
+# stereochemistry (step 06 of the analysis). The datasets are chosen in the analysis
 # (figure_datasets in its config.yml).
 
 match_colours <- c(
@@ -50,25 +51,21 @@ match_colours <- c(
     "Skeleton only: dataset gives no stereochemistry" = lead[["sky"]],
     "Skeleton only: OmniPath Metabo has no stereochemistry" = lead[["lime"]],
     "Skeleton only: stereochemistry differs" = lead[["amber"]],
+    "Other salt, charge or tautomer" = lead[["magenta"]],
     "Not in OmniPath Metabo" = lead[["unknown"]]
 )
-match_parts <- c("Exact" = 1, "Same stereochemistry" = 1, "Skeleton: dataset is flat" = 2, "Skeleton: OP is flat" = 3,
-                 "Skeleton: other stereochemistry" = 4, "Skeleton: isotopes differ" = 4, "Not in OP" = 5)
-coverage_data <- read_derived("match_levels") |>
-    filter(unit == "first block", dataset %in% names(datasets)) |>
-    mutate(part = names(match_colours)[match_parts[outcome]]) |>
-    summarise(compounds = sum(n), .by = c(dataset, part, total)) |>
-    mutate(share = compounds / total,
-           in_op = 1 - sum(share[part == "Not in OmniPath Metabo"]), .by = dataset) |>
+coverage_data <- read_derived("compound_levels") |>
+    rename(part = match) |>
+    mutate(in_op = 1 - sum(share[part == "Not in OmniPath Metabo"]), .by = dataset) |>
     mutate(row = dataset_factor(dataset), part = factor(part, names(match_colours)),
            note = paste0(scales::percent(in_op, 1), " of ", with_commas(total)))
 stopifnot(!anyNA(coverage_data$part), setequal(coverage_data$dataset, setdiff(names(datasets), "op")))
 
 coverage_panel <- plot_share_bars(
     coverage_data, match_colours, x_title = "Compounds of the dataset",
-    note_title = "In OmniPath", legend_rows = 5L
+    note_title = "In OmniPath", legend_rows = 6L
 )
-coverage_height <- 30 + 6 * n_sets
+coverage_height <- 34 + 5.5 * n_sets
 save_panel(coverage_panel, "coverage",
            coverage_data |> arrange(row, part) |>
                select(dataset = row, match = part, compounds, total, share, share_in_omnipath = in_op),
@@ -80,8 +77,9 @@ save_panel(coverage_panel, "coverage",
 # group for which the dataset reports it. Groups of fewer than 20 compounds are
 # not shown.
 
-origin_levels <- c("Human", "Other animals", "Marine organisms", "Plants and algae", "Fungi", "Bacteria", "Other or unspecified", "Not given")
-origin_titles <- c("Other or unspecified" = "Other or\nunspecified", "Not given" = "Not given in\nthe dataset")
+origin_levels <- c("Human", "Other animals", "Marine organisms", "Plants and algae", "Fungi", "Bacteria", "Other or unspecified",
+                   "Organism named, group not given", "Not given")
+origin_titles <- c("Other or unspecified" = "Other or\nunspecified", "Organism named, group not given" = "Named, group\nnot given", "Not given" = "Not given in\nthe dataset")
 found_colours <- c("In OmniPath Metabo" = lead[["teal"]], "Not in OmniPath Metabo" = lead[["unknown"]])
 origin_data <- read_derived("origin_coverage") |>
     filter(compounds >= selection$smallest) |>
@@ -108,7 +106,7 @@ origin_panel <- origin_data |>
 origin_height <- 20 + 4 * nrow(origin_data) + 2.5 * n_distinct(origin_data$origin)
 save_panel(origin_panel, "origin",
            select(origin_data, origin, dataset = row, compounds, in_omnipath = in_op, share_in_omnipath = share_in_op) |>
-               mutate(origin = sub("\n", " ", origin)) |> arrange(origin, dataset),
+               mutate(origin = gsub("\n", " ", origin)) |> arrange(origin, dataset),
            width_mm = 90, height_mm = origin_height)
 
 # ---- Coverage per species -------------------------------------------------
@@ -117,21 +115,21 @@ save_panel(origin_panel, "origin",
 # of all compounds of the group (kingdom or domain), each counted once: it is
 # below the box where many compounds are known from few species. Species
 # outside the four groups (brown algae, protists) are left out. Species are
-# named by LOTUS only; the numbers are those of the first benchmark.
+# named with their group by LOTUS only.
 
-terms <- readr::read_tsv("data/derived/bio-benchmark/coverage_by_term.tsv", show_col_types = FALSE)
+terms <- read_derived("species_coverage")
 group_rows <- c("Bacteria" = "Bacteria", "Fungi" = "Fungi",
                 "Plants and algae" = "Archaeplastida", "All animals" = "Metazoa")
 group_colours <- c("Bacteria" = lead[["teal"]], "Fungi" = lead[["amber"]],
                    "Plants and algae" = lead[["green"]], "All animals" = lead[["coral"]])
 pooled <- terms |>
-    filter(dataset == "lotus", (field == "domain" & term == "Bacteria") | field == "kingdom") |>
+    filter((field == "domain" & term == "Bacteria") | field == "kingdom") |>
     mutate(group = names(group_rows)[match(term, group_rows)]) |>
     transmute(group, compounds, share_in_op)
 stopifnot(nrow(pooled) == 4, !anyNA(pooled$group))
 species_data <- terms |>
     mutate(group = sub("^Animals$", "All animals", group)) |>
-    filter(dataset == "lotus", field == "species", group %in% names(group_rows)) |>
+    filter(field == "species", group %in% names(group_rows)) |>
     mutate(label = ifelse(term %in% selection$species, term, NA)) |>
     # fixed vertical spread, the same in every run
     arrange(group, term) |>
@@ -191,8 +189,8 @@ overlap_bars <- overlap_data |>
     mutate(part = factor(ifelse(part == "in_op", names(found_colours)[1], names(found_colours)[2]), names(found_colours)))
 overlap_top <- ggplot(overlap_bars, aes(x = position, y = n)) +
     geom_col(aes(fill = part), position = position_stack(reverse = TRUE), width = 0.7) +
-    # the first label is wider than its column and would touch the axis
-    geom_text(data = overlap_data, aes(x = position + 0.1 * (position == 1), y = compounds, label = with_commas(compounds)), vjust = -0.4, size = text_mm) +
+    # the first label of each part is wider than its column and would touch the line
+    geom_text(data = overlap_data, aes(x = position + 0.1 * (position == 1) + 0.16 * (position == sum(!shared) + 1), y = compounds, label = with_commas(compounds)), vjust = -0.4, size = text_mm) +
     scale_fill_manual(values = found_colours, name = NULL) +
     scale_x_continuous(limits = c(0.5, nrow(overlap_data) + 0.5), expand = c(0, 0)) +
     scale_y_continuous(labels = with_commas, expand = expansion(c(0, 0.1))) +
@@ -255,6 +253,5 @@ if (nzchar(Sys.which("kpsewhich")) && length(suppressWarnings(system2("kpsewhich
 } else {
     message("Captioned PDFs skipped: LaTeX class standalone not found")
 }
-inputs <- c(file.path(derived_dir, paste0(c("match_levels", "origin_coverage", "dataset_overlap", "overlap_by_number"), ".tsv")),
-            "data/derived/bio-benchmark/coverage_by_term.tsv")
+inputs <- file.path(derived_dir, paste0(c("compound_levels", "origin_coverage", "species_coverage", "dataset_overlap", "overlap_by_number"), ".tsv"))
 write_derived_provenance("dataset-coverage-extended", figure_dir, inputs, file.path(derived_dir, "release_identity.json"))

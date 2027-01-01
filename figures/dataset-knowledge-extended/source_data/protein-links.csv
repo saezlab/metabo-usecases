@@ -1,31 +1,46 @@
 dataset,link_type,compounds,total,share
-MassBank Human,Enzyme regulators,854,2110,0.404739336492891
-MassBank Human,Transporters,394,2110,0.18672985781990523
-MassBank Human,Receptors and signalling,191,2110,0.090521327014218
-MassBank Human,Drug targets and assays,588,2110,0.2786729857819905
-MassBank Human,Networks and other links,788,2110,0.37345971563981045
-Blood Exposome,Enzyme regulators,9242,35063,0.2635826940079286
-Blood Exposome,Transporters,1297,35063,0.03699055984941391
-Blood Exposome,Receptors and signalling,1243,35063,0.03545047485953855
-Blood Exposome,Drug targets and assays,14561,35063,0.41528106551065225
-Blood Exposome,Networks and other links,11485,35063,0.3275532612725665
-MassSpecGym,Enzyme regulators,4426,16776,0.26382927992370053
-MassSpecGym,Transporters,794,16776,0.04732951835956128
-MassSpecGym,Receptors and signalling,923,16776,0.05501907486886028
-MassSpecGym,Drug targets and assays,8536,16776,0.508822126847878
-MassSpecGym,Networks and other links,5410,16776,0.322484501669051
-LOTUS,Enzyme regulators,5815,61926,0.09390239963827794
-LOTUS,Transporters,1011,61926,0.01632593740916578
-LOTUS,Receptors and signalling,600,61926,0.00968898362561767
-LOTUS,Drug targets and assays,6347,61926,0.10249329845299228
-LOTUS,Networks and other links,4704,61926,0.07596163162484255
-CMNPD,Enzyme regulators,449,9212,0.04874077290490664
-CMNPD,Transporters,26,9212,0.00282240555796786
-CMNPD,Receptors and signalling,21,9212,0.00227963525835866
-CMNPD,Drug targets and assays,747,9212,0.08108988276161529
-CMNPD,Networks and other links,208,9212,0.02257924446374294
-MSnLib,Enzyme regulators,3250,11354,0.28624273383829485
-MSnLib,Transporters,530,11354,0.04667958428747578
-MSnLib,Receptors and signalling,795,11354,0.07001937643121367
-MSnLib,Drug targets and assays,7526,11354,0.662850096882156
-MSnLib,Networks and other links,4129,11354,0.3636603840056368
+MassBank Human,Enzyme regulators,861,2113,0.40747752011358257
+MassBank Human,Transporters,395,2113,0.1869380028395646
+MassBank Human,Receptors and signalling,191,2113,0.09039280643634642
+MassBank Human,Drug targets and assays,593,2113,0.2806436346426881
+MassBank Human,Networks and other links,791,2113,0.3743492664458116
+Blood Exposome,Enzyme regulators,9380,35231,0.2662427975362607
+Blood Exposome,Transporters,1309,35231,0.03715477846214981
+Blood Exposome,Receptors and signalling,1258,35231,0.03570718969089722
+Blood Exposome,Drug targets and assays,14717,35231,0.41772870483381114
+Blood Exposome,Networks and other links,11597,35231,0.32917033294541737
+MassSpecGym,Enzyme regulators,4466,16875,0.26465185185185186
+MassSpecGym,Transporters,801,16875,0.04746666666666666
+MassSpecGym,Receptors and signalling,940,16875,0.05570370370370371
+MassSpecGym,Drug targets and assays,8639,16875,0.5119407407407407
+MassSpecGym,Networks and other links,5458,16875,0.323437037037037
+PDB small molecules,Enzyme regulators,7769,26484,0.2933469264461562
+PDB small molecules,Transporters,866,26484,0.03269898806826763
+PDB small molecules,Receptors and signalling,873,26484,0.03296329859537834
+PDB small molecules,Drug targets and assays,17517,26484,0.6614182147711826
+PDB small molecules,Networks and other links,11005,26484,0.4155339072647637
+FDA registry,Enzyme regulators,9544,38878,0.24548587890323575
+FDA registry,Transporters,1220,38878,0.03138021503163743
+FDA registry,Receptors and signalling,1235,38878,0.03176603734760019
+FDA registry,Drug targets and assays,16712,38878,0.4298575029579711
+FDA registry,Networks and other links,11305,38878,0.2907814187972632
+LOTUS,Enzyme regulators,5897,62606,0.09419224994409482
+LOTUS,Transporters,1017,62606,0.0162444494137942
+LOTUS,Receptors and signalling,599,62606,0.0095677730568955
+LOTUS,Drug targets and assays,6443,62606,0.10291345877391944
+LOTUS,Networks and other links,4727,62606,0.07550394530875634
+COCONUT,Enzyme regulators,9865,123764,0.07970815422901652
+COCONUT,Transporters,1425,123764,0.01151384893830193
+COCONUT,Receptors and signalling,1001,123764,0.00808797388578262
+COCONUT,Drug targets and assays,13109,123764,0.10591933033838596
+COCONUT,Networks and other links,10722,123764,0.08663262337998126
+CMNPD,Enzyme regulators,452,9423,0.04796773851215112
+CMNPD,Transporters,26,9423,0.00275920619760161
+CMNPD,Receptors and signalling,21,9423,0.00222858962113976
+CMNPD,Drug targets and assays,763,9423,0.08097208956807811
+CMNPD,Networks and other links,210,9423,0.02228589621139764
+MSnLib,Enzyme regulators,3307,11466,0.28841793127507415
+MSnLib,Transporters,542,11466,0.04727019012733298
+MSnLib,Receptors and signalling,811,11466,0.07073085644514215
+MSnLib,Drug targets and assays,7638,11466,0.6661433804290947
+MSnLib,Networks and other links,4189,11466,0.3653410081981511

@@ -1,10 +1,10 @@
 level,group,name,compounds,share_in_omnipath
-species,All animals,Acanthaster planci,53,0.3018867924528302
+species,All animals,Acanthaster planci,53,0.32075471698113206
 species,All animals,Acanthella cavernosa,67,0.16417910447761194
 species,All animals,Agelas conifera,36,0.6111111111111112
 species,All animals,Agelas dispar,25,0.32
-species,All animals,Agelas mauritiana,27,0.25925925925925924
-species,All animals,Agelas nakamurai,41,0.14634146341463414
+species,All animals,Agelas mauritiana,27,0.3333333333333333
+species,All animals,Agelas nakamurai,41,0.1951219512195122
 species,All animals,Agelenopsis aperta,30,0.03333333333333333
 species,All animals,Amathia convoluta,32,0.03125
 species,All animals,Amphilectus fucorum,34,0.7647058823529411
@@ -25,24 +25,24 @@ species,All animals,Aplysina cavernicola,22,0.5454545454545454
 species,All animals,Aplysina fistularis,83,0.7951807228915663
 species,All animals,Aplysina lacunosa,65,0.7846153846153846
 species,All animals,Arbacia punctulata,22,0.9545454545454546
-species,All animals,Artemia salina,53,0.981132075471698
+species,All animals,Artemia salina,51,0.9803921568627452
 species,All animals,Asterias amurensis,35,0.42857142857142855
 species,All animals,Axinella aruensis,24,0.625
 species,All animals,Axinella cannabina,79,0.4936708860759494
 species,All animals,Axinella polypoides,24,0.3333333333333333
 species,All animals,Axinella verrucosa,33,0.3939393939393939
-species,All animals,Bombyx mori,57,0.8771929824561403
+species,All animals,Bombyx mori,57,0.8947368421052632
 species,All animals,Briareum asbestinum,90,0.02222222222222222
 species,All animals,Briareum stechei,126,0.03174603174603174
 species,All animals,Briareum violaceum,39,0.1282051282051282
 species,All animals,Bufo bufo,60,0.3333333333333333
 species,All animals,Bufo gargarizans,61,0.32786885245901637
-species,All animals,Bugula neritina,33,0.6060606060606061
+species,All animals,Bugula neritina,32,0.59375
 species,All animals,Cacia confusa,29,0.8275862068965517
 species,All animals,Cacospongia mycofijiensis,20,0.75
 species,All animals,Cacospongia scalaris,22,0.4090909090909091
 species,All animals,Cadlina luteomarginata,28,0.25
-species,All animals,Caenorhabditis elegans,701,0.8502139800285307
+species,All animals,Caenorhabditis elegans,699,0.8497854077253219
 species,All animals,Callyspongia fallax,33,0.9696969696969696
 species,All animals,Callyspongia siphonella,30,0.4666666666666667
 species,All animals,Capnella imbricata,24,0.04166666666666666
@@ -58,8 +58,8 @@ species,All animals,Coptotermes formosanus,30,0.5333333333333333
 species,All animals,Corbicula japonica,46,0.9130434782608696
 species,All animals,Corbicula sandai,33,1
 species,All animals,Cucumaria frondosa,20,0.35
-species,All animals,Cystodytes dellechiajei,25,0.44
-species,All animals,Dactylospongia elegans,37,0.32432432432432434
+species,All animals,Cystodytes dellechiajei,25,0.48
+species,All animals,Dactylospongia elegans,37,0.35135135135135137
 species,All animals,Dactylospongia metachromia,26,0.38461538461538464
 species,All animals,Daphnia magna,55,0.9818181818181818
 species,All animals,Delia coronariae,28,0.3928571428571429
@@ -77,28 +77,28 @@ species,All animals,Eunicea succinea,23,0.21739130434782608
 species,All animals,Eunicella cavolini,25,0.56
 species,All animals,Euphoria longana,24,0.875
 species,All animals,Fasciospongia cavernosa,22,0.2272727272727273
-species,All animals,Flustra foliacea,32,0.0625
-species,All animals,Garveia annulata,25,0.36
+species,All animals,Flustra foliacea,32,0.09375
+species,All animals,Garveia annulata,25,0.4
 species,All animals,Gymnothorax unicolor,36,0.9722222222222222
 species,All animals,Haliclona oculata,36,0.3888888888888889
 species,All animals,Halocynthia roretzi,24,0.75
 species,All animals,Haminoea templadoi,31,1
 species,All animals,Hippasteria phrygiana,23,0.30434782608695654
-species,All animals,Homo sapiens,1372,0.9927113702623906
+species,All animals,Homo sapiens,1365,0.9934065934065934
 species,All animals,Hyattella cavernosa,20,0.2
 species,All animals,Hymeniacidon perlevis,22,0.6363636363636364
-species,All animals,Hyrtios erectus,77,0.5194805194805194
+species,All animals,Hyrtios erectus,77,0.5324675324675324
 species,All animals,Ianthella basta,34,0.38235294117647056
 species,All animals,Isis hippuris,61,0.3442622950819672
 species,All animals,Jaspis stellifera,24,0.7083333333333334
 species,All animals,Junceella fragilis,53,0.24528301886792453
 species,All animals,Junceella juncea,61,0.2459016393442623
 species,All animals,Klyxum simplex,21,0.09523809523809525
-species,All animals,Lamellodysidea chlorea,23,0.04347826086956521
+species,All animals,Lamellodysidea chlorea,23,0.17391304347826086
 species,All animals,Lamellodysidea herbacea,87,0.22988505747126436
 species,All animals,Lemnalia africana,22,0.13636363636363635
 species,All animals,Leucetta chagosensis,31,0.2258064516129032
-species,All animals,Linckia laevigata,28,0.6785714285714286
+species,All animals,Linckia laevigata,28,0.7142857142857143
 species,All animals,Lissoclinum bistratum,24,0.3333333333333333
 species,All animals,Lissoclinum patella,40,0.25
 species,All animals,Litophyton chabrolii,48,0.16666666666666666
@@ -108,12 +108,12 @@ species,All animals,Lobophytum crassum,87,0.25287356321839083
 species,All animals,Lobophytum durum,22,0.13636363636363635
 species,All animals,Lobophytum pauciflorum,35,0.2857142857142857
 species,All animals,Luffariella geometrica,29,0.10344827586206896
-species,All animals,Luidia maculata,26,0.3076923076923077
+species,All animals,Luidia maculata,26,0.38461538461538464
 species,All animals,Lumbricus terrestris,28,0.9642857142857144
 species,All animals,Magallana gigas,31,0.7419354838709677
 species,All animals,Megaselia flavescens,97,0.5979381443298969
 species,All animals,Mephitis mephitis,22,0.4545454545454546
-species,All animals,Mizuhopecten yessoensis,30,0.5
+species,All animals,Mizuhopecten yessoensis,30,0.5333333333333333
 species,All animals,Montana elegans,20,0.25
 species,All animals,Mus musculus,83,1
 species,All animals,Mycale laevis,26,0.9615384615384616
@@ -127,7 +127,7 @@ species,All animals,Oecophylla smaragdina,29,1
 species,All animals,Ovabunda biseriata,20,0.2
 species,All animals,Ovatus malisuctus,32,0.65625
 species,All animals,Pandaros acanthifolium,29,0.3793103448275862
-species,All animals,Patiria pectinifera,42,0.7857142857142857
+species,All animals,Patiria pectinifera,42,0.8095238095238095
 species,All animals,Penepodium complanatum,26,0.3076923076923077
 species,All animals,Petrosia corticata,24,0.5416666666666666
 species,All animals,Petrosia durissima,21,0.380952380952381
@@ -139,8 +139,8 @@ species,All animals,Plakortis angulospiculatus,31,0.5161290322580645
 species,All animals,Plakortis halichondrioides,41,0.2926829268292683
 species,All animals,Plakortis lita,33,0.42424242424242425
 species,All animals,Plakortis simplex,74,0.21621621621621623
-species,All animals,Protoreaster nodosus,21,0.5238095238095238
-species,All animals,Pseudoceratina purpurea,78,0.34615384615384615
+species,All animals,Protoreaster nodosus,21,0.5714285714285714
+species,All animals,Pseudoceratina purpurea,78,0.358974358974359
 species,All animals,Ptilocaulis spiculifer,21,0.3333333333333333
 species,All animals,Rhabdastrella globostellata,60,0.3
 species,All animals,Rhinella marina,22,0.7272727272727273
@@ -159,28 +159,28 @@ species,All animals,Sinularia gibberosa,59,0.11864406779661016
 species,All animals,Sinularia leptoclados,27,0.2962962962962963
 species,All animals,Sinularia maxima,26,0.19230769230769232
 species,All animals,Sinularia mayi,32,0.125
-species,All animals,Smenospongia aurea,74,0.7432432432432432
+species,All animals,Smenospongia aurea,74,0.7567567567567568
 species,All animals,Spongia officinalis,44,0.3409090909090909
 species,All animals,Stelletta clavosa,25,0.36
 species,All animals,Stylissa caribica,20,0.3
 species,All animals,Stylissa carteri,37,0.40540540540540543
-species,All animals,Stylissa massa,36,0.4444444444444444
+species,All animals,Stylissa massa,36,0.4722222222222222
 species,All animals,Subergorgia suberosa,33,0.30303030303030304
 species,All animals,Suberites massa,44,0.9090909090909092
 species,All animals,Theonella swinhoei,131,0.32061068702290074
-species,All animals,Trididemnum solidum,21,0.5714285714285714
+species,All animals,Trididemnum solidum,21,0.6190476190476191
 species,All animals,Tripneustes ventricosus,37,0.972972972972973
 species,All animals,Trogopterus xanthipes,47,0.425531914893617
 species,All animals,Verongula gigantea,26,0.7307692307692307
-species,All animals,Verongula rigida,21,0.47619047619047616
+species,All animals,Verongula rigida,21,0.5714285714285714
 species,All animals,Xenia danae,35,0.05714285714285714
 species,All animals,Xenia florida,35,0.05714285714285714
 species,All animals,Xenia umbellata,24,0
 species,All animals,Xestospongia muta,27,0.7037037037037037
 species,All animals,Xestospongia testudinaria,47,0.5106382978723404
 species,All animals,Zootermopsis angusticollis,32,0.75
-species,All animals,Zyzzya fuliginosa,56,0.32142857142857145
-species,Bacteria,Actinoalloteichus cyanogriseus,44,0.8409090909090909
+species,All animals,Zyzzya fuliginosa,56,0.5357142857142857
+species,Bacteria,Actinoalloteichus cyanogriseus,44,0.8863636363636364
 species,Bacteria,Actinomadura verrucosospora,22,0.9090909090909092
 species,Bacteria,Agrobacterium rhizogenes,42,0.7857142857142857
 species,Bacteria,Amycolatopsis mediterranei,44,0.7045454545454546
@@ -193,140 +193,140 @@ species,Bacteria,Bacillus circulans,26,0.8846153846153846
 species,Bacteria,Bacillus licheniformis,26,0.7692307692307693
 species,Bacteria,Bacillus pumilus,40,0.85
 species,Bacteria,Bacillus subtilis,126,0.7301587301587301
-species,Bacteria,Burkholderia cepacia,37,0.7027027027027027
+species,Bacteria,Burkholderia cepacia,37,0.7297297297297297
 species,Bacteria,Burkholderia thailandensis,27,0.9629629629629628
 species,Bacteria,Chondromyces crocatus,34,0.8529411764705882
 species,Bacteria,Chromobacterium violaceum,25,0.76
 species,Bacteria,Corynebacterium glutamicum,32,0.84375
 species,Bacteria,Cystobacter fuscus,23,0.8260869565217391
-species,Bacteria,Escherichia coli,745,0.94496644295302
+species,Bacteria,Escherichia coli,743,0.9475100942126514
 species,Bacteria,Fischerella ambigua,38,0.6578947368421053
 species,Bacteria,Hapalosiphon pumilus,26,0.7307692307692307
 species,Bacteria,Hapalosiphon welwitschii,24,0.7083333333333334
 species,Bacteria,Kitasatospora albolonga,23,0.8260869565217391
-species,Bacteria,Kitasatospora aureofaciens,43,0.7906976744186046
+species,Bacteria,Kitasatospora aureofaciens,43,0.9069767441860463
 species,Bacteria,Lentzea aerocolonigenes,44,0.9545454545454546
 species,Bacteria,Leptolyngbya tenuis,29,1
 species,Bacteria,Lyngbya confervoides,25,0.88
 species,Bacteria,Lyngbya majuscula,236,0.8771186440677966
-species,Bacteria,Microcystis aeruginosa,303,0.8217821782178217
-species,Bacteria,Micromonospora chalcea,22,0.7727272727272727
-species,Bacteria,Micromonospora cinerea,72,0.9722222222222222
-species,Bacteria,Micromonospora echinospora,49,0.8367346938775511
+species,Bacteria,Microcystis aeruginosa,303,0.8250825082508251
+species,Bacteria,Micromonospora chalcea,22,0.9090909090909092
+species,Bacteria,Micromonospora cinerea,72,1
+species,Bacteria,Micromonospora echinospora,49,0.8979591836734694
 species,Bacteria,Micromonospora griseorubida,25,0.76
-species,Bacteria,Micromonospora harpali,24,0.5
+species,Bacteria,Micromonospora harpali,24,0.875
 species,Bacteria,Moorea producens,76,0.9342105263157896
 species,Bacteria,Mycobacterium tuberculosis,36,0.9444444444444444
-species,Bacteria,Myxococcus fulvus,21,0.8095238095238095
+species,Bacteria,Myxococcus fulvus,21,0.9047619047619048
 species,Bacteria,Myxococcus virescens,22,0.2727272727272727
-species,Bacteria,Myxococcus xanthus,59,0.9661016949152542
-species,Bacteria,Nocardia brasiliensis,32,0.78125
+species,Bacteria,Myxococcus xanthus,59,0.9830508474576272
+species,Bacteria,Nocardia brasiliensis,31,0.8064516129032258
 species,Bacteria,Nodularia spumigena,79,0.9620253164556962
-species,Bacteria,Nostoc commune,79,0.7088607594936709
+species,Bacteria,Nostoc commune,79,0.7215189873417721
 species,Bacteria,Nostoc edaphicum,39,0.5384615384615384
-species,Bacteria,Nostoc punctiforme,24,0.5416666666666666
+species,Bacteria,Nostoc punctiforme,24,0.5833333333333334
 species,Bacteria,Paenibacillus polymyxa,37,0.945945945945946
-species,Bacteria,Pantoea agglomerans,39,0.8461538461538461
+species,Bacteria,Pantoea agglomerans,39,0.9487179487179488
 species,Bacteria,Pantoea ananatis,20,0.95
 species,Bacteria,Paraburkholderia rhizoxinica,21,0.9523809523809524
-species,Bacteria,Photorhabdus luminescens,35,0.9428571428571428
+species,Bacteria,Photorhabdus luminescens,35,0.9714285714285714
 species,Bacteria,Planktothrix agardhii,70,0.8714285714285714
 species,Bacteria,Planktothrix rubescens,34,0.9411764705882352
-species,Bacteria,Pseudomonas aeruginosa,132,0.803030303030303
+species,Bacteria,Pseudomonas aeruginosa,132,0.8181818181818182
 species,Bacteria,Pseudomonas cichorii,29,0.9310344827586208
-species,Bacteria,Pseudomonas fluorescens,111,0.6936936936936937
+species,Bacteria,Pseudomonas fluorescens,111,0.7207207207207207
 species,Bacteria,Pseudomonas putida,54,0.3703703703703703
 species,Bacteria,Pseudomonas syringae,74,0.6891891891891891
 species,Bacteria,Ralstonia solanacearum,23,0.8695652173913043
-species,Bacteria,Rhodobacter sphaeroides,28,0.8571428571428571
+species,Bacteria,Rhodobacter sphaeroides,28,0.8928571428571429
 species,Bacteria,Rhodomicrobium vannielii,22,0.9090909090909092
 species,Bacteria,Rhodospirillum rubrum,39,0.8974358974358975
-species,Bacteria,Saccharopolyspora erythraea,25,0.56
+species,Bacteria,Saccharopolyspora erythraea,25,0.72
 species,Bacteria,Saccharopolyspora pogona,28,0
 species,Bacteria,Salinispora arenicola,49,0.9387755102040816
-species,Bacteria,Salinispora pacifica,37,0.7837837837837838
-species,Bacteria,Salinispora tropica,35,0.9142857142857144
+species,Bacteria,Salinispora pacifica,37,1
+species,Bacteria,Salinispora tropica,35,0.9714285714285714
 species,Bacteria,Scytonema mirabile,26,0.6538461538461539
-species,Bacteria,Serratia marcescens,22,0.6363636363636364
-species,Bacteria,Serratia plymuthica,26,0.5
+species,Bacteria,Serratia marcescens,22,0.6818181818181818
+species,Bacteria,Serratia plymuthica,26,0.5769230769230769
 species,Bacteria,Sinorhizobium meliloti,28,0.9285714285714286
 species,Bacteria,Sorangium cellulosum,148,0.9324324324324323
 species,Bacteria,Staphylococcus aureus,31,0.8709677419354839
 species,Bacteria,Stigmatella aurantiaca,38,1
 species,Bacteria,Streptomyces abikoensis,31,0.7741935483870968
-species,Bacteria,Streptomyces albidoflavus,302,0.7748344370860927
+species,Bacteria,Streptomyces albidoflavus,302,0.8112582781456954
 species,Bacteria,Streptomyces alboniger,25,0.8
 species,Bacteria,Streptomyces albospinus,21,0.9523809523809524
-species,Bacteria,Streptomyces albulus,24,0.5833333333333334
-species,Bacteria,Streptomyces albus,143,0.7412587412587412
-species,Bacteria,Streptomyces ambofaciens,41,0.7560975609756098
-species,Bacteria,Streptomyces anthocyanicus,29,0.7931034482758621
-species,Bacteria,Streptomyces antibioticus,74,0.8108108108108109
+species,Bacteria,Streptomyces albulus,24,0.8333333333333334
+species,Bacteria,Streptomyces albus,143,0.7762237762237763
+species,Bacteria,Streptomyces ambofaciens,41,0.8048780487804879
+species,Bacteria,Streptomyces anthocyanicus,29,0.8620689655172413
+species,Bacteria,Streptomyces antibioticus,74,0.8378378378378378
 species,Bacteria,Streptomyces antioxidans,24,0.9166666666666666
 species,Bacteria,Streptomyces anulatus,29,0.6551724137931034
 species,Bacteria,Streptomyces argillaceus,52,0.6538461538461539
 species,Bacteria,Streptomyces atratus,37,0.945945945945946
-species,Bacteria,Streptomyces avermitilis,101,0.8316831683168316
-species,Bacteria,Streptomyces bingchenggensis,33,0.696969696969697
+species,Bacteria,Streptomyces avermitilis,101,0.8415841584158416
+species,Bacteria,Streptomyces bingchenggensis,33,0.7272727272727273
 species,Bacteria,Streptomyces blastmyceticus,25,0.8
-species,Bacteria,Streptomyces canus,25,0.88
+species,Bacteria,Streptomyces canus,25,0.92
 species,Bacteria,Streptomyces cattleya,28,0.8571428571428571
-species,Bacteria,Streptomyces chartreusis,35,0.5428571428571428
-species,Bacteria,Streptomyces chattanoogensis,31,0.4516129032258064
+species,Bacteria,Streptomyces chartreusis,35,0.6285714285714286
+species,Bacteria,Streptomyces chattanoogensis,31,0.5483870967741935
 species,Bacteria,Streptomyces chrestomyceticus,20,0.95
 species,Bacteria,Streptomyces cinnamonensis,24,0.7083333333333334
 species,Bacteria,Streptomyces clavuligerus,45,0.8
 species,Bacteria,Streptomyces coelicoflavus,20,0.85
-species,Bacteria,Streptomyces coelicolor,206,0.6893203883495146
+species,Bacteria,Streptomyces coelicolor,206,0.7427184466019418
 species,Bacteria,Streptomyces coeruleorubidus,37,0.5675675675675675
 species,Bacteria,Streptomyces collinus,24,1
 species,Bacteria,Streptomyces cyanogenus,24,1
-species,Bacteria,Streptomyces diastaticus,33,0.5757575757575758
-species,Bacteria,Streptomyces diastatochromogenes,22,0.8181818181818182
+species,Bacteria,Streptomyces diastaticus,33,0.6060606060606061
+species,Bacteria,Streptomyces diastatochromogenes,22,0.8636363636363636
 species,Bacteria,Streptomyces filamentosus,50,0.66
-species,Bacteria,Streptomyces fradiae,102,0.8137254901960784
+species,Bacteria,Streptomyces fradiae,102,0.8333333333333334
 species,Bacteria,Streptomyces galilaeus,57,0.7719298245614035
-species,Bacteria,Streptomyces globisporus,38,0.8421052631578947
+species,Bacteria,Streptomyces globisporus,38,0.868421052631579
 species,Bacteria,Streptomyces griseochromogenes,21,0.6190476190476191
 species,Bacteria,Streptomyces griseoflavus,23,0.9565217391304348
-species,Bacteria,Streptomyces griseoviridis,38,0.6842105263157895
-species,Bacteria,Streptomyces griseus,227,0.8237885462555066
+species,Bacteria,Streptomyces griseoviridis,38,0.7105263157894737
+species,Bacteria,Streptomyces griseus,227,0.8370044052863436
 species,Bacteria,Streptomyces halstedii,38,0.7894736842105263
-species,Bacteria,Streptomyces hygroscopicus,258,0.8488372093023255
-species,Bacteria,Streptomyces lavendulae,50,0.72
+species,Bacteria,Streptomyces hygroscopicus,257,0.8599221789883269
+species,Bacteria,Streptomyces lavendulae,50,0.74
 species,Bacteria,Streptomyces lincolnensis,30,0.7333333333333333
-species,Bacteria,Streptomyces lividans,79,0.8860759493670886
-species,Bacteria,Streptomyces longisporoflavus,20,0.95
-species,Bacteria,Streptomyces lusitanus,26,0.8846153846153846
-species,Bacteria,Streptomyces lydicus,25,0.76
+species,Bacteria,Streptomyces lividans,79,0.9240506329113924
+species,Bacteria,Streptomyces longisporoflavus,20,1
+species,Bacteria,Streptomyces lusitanus,26,0.9230769230769232
+species,Bacteria,Streptomyces lydicus,25,0.84
 species,Bacteria,Streptomyces mobaraensis,24,0.9166666666666666
-species,Bacteria,Streptomyces murayamaensis,32,0.5
+species,Bacteria,Streptomyces murayamaensis,32,0.75
 species,Bacteria,Streptomyces nigra,40,0.975
 species,Bacteria,Streptomyces nitrosporeus,31,0.7741935483870968
 species,Bacteria,Streptomyces nodosus,21,0.8095238095238095
-species,Bacteria,Streptomyces olivaceus,104,0.8173076923076923
+species,Bacteria,Streptomyces olivaceus,104,0.8365384615384616
 species,Bacteria,Streptomyces pactum,35,0.7142857142857143
-species,Bacteria,Streptomyces parvulus,24,0.7083333333333334
-species,Bacteria,Streptomyces paulus,32,0.40625
+species,Bacteria,Streptomyces parvulus,24,0.75
+species,Bacteria,Streptomyces paulus,32,0.8125
 species,Bacteria,Streptomyces peucetius,26,0.7692307692307693
-species,Bacteria,Streptomyces platensis,122,0.8114754098360656
+species,Bacteria,Streptomyces platensis,122,0.8524590163934426
 species,Bacteria,Streptomyces purpurascens,24,0.9166666666666666
-species,Bacteria,Streptomyces rimosus,30,0.8
+species,Bacteria,Streptomyces rimosus,30,0.9333333333333332
 species,Bacteria,Streptomyces rochei,58,0.7241379310344828
-species,Bacteria,Streptomyces scabiei,28,0.8928571428571429
+species,Bacteria,Streptomyces scabiei,28,0.9285714285714286
 species,Bacteria,Streptomyces seoulensis,23,0.6086956521739131
-species,Bacteria,Streptomyces spectabilis,34,0.7647058823529411
+species,Bacteria,Streptomyces spectabilis,34,0.8235294117647058
 species,Bacteria,Streptomyces spinoverrucosus,27,0.8518518518518519
 species,Bacteria,Streptomyces tendae,44,0.75
 species,Bacteria,Streptomyces thioluteus,23,0.8260869565217391
-species,Bacteria,Streptomyces venezuelae,118,0.7372881355932204
-species,Bacteria,Streptomyces violaceoruber,23,0.6521739130434783
+species,Bacteria,Streptomyces venezuelae,118,0.7627118644067796
+species,Bacteria,Streptomyces violaceoruber,23,0.8260869565217391
 species,Bacteria,Streptomyces violaceus,65,0.8307692307692308
 species,Bacteria,Streptomyces violaceusniger,24,0.9583333333333334
 species,Bacteria,Streptomyces violascens,23,0.9565217391304348
-species,Bacteria,Streptomyces viridochromogenes,40,0.875
+species,Bacteria,Streptomyces viridochromogenes,40,0.9
 species,Bacteria,Streptomyces xanthophaeus,26,0.9230769230769232
-species,Bacteria,Streptomyces xiamenensis,26,0.7692307692307693
+species,Bacteria,Streptomyces xiamenensis,26,0.8461538461538461
 species,Bacteria,Streptomyces xinghaiensis,23,0.6956521739130435
 species,Bacteria,Thermus thermophilus,24,0.9583333333333334
 species,Bacteria,Trichodesmium thiebautii,20,0.75
@@ -336,18 +336,18 @@ species,Fungi,Agaricus bisporus,29,0.9310344827586208
 species,Fungi,Agaricus blazei,34,0.9411764705882352
 species,Fungi,Agaricus campestris,29,0.9655172413793104
 species,Fungi,Albatrellus confluens,30,0.8333333333333334
-species,Fungi,Alternaria alternata,145,0.7931034482758621
+species,Fungi,Alternaria alternata,145,0.8
 species,Fungi,Alternaria brassicicola,36,0.8888888888888888
-species,Fungi,Alternaria citri,22,0.2272727272727273
+species,Fungi,Alternaria citri,22,0.2727272727272727
 species,Fungi,Alternaria porri,28,0.8214285714285714
 species,Fungi,Alternaria raphani,20,0.85
 species,Fungi,Alternaria solani,28,0.75
 species,Fungi,Amanita muscaria,46,0.6739130434782609
 species,Fungi,Amanita pantherina,34,0.8529411764705882
-species,Fungi,Amanita phalloides,32,0.375
+species,Fungi,Amanita phalloides,32,0.40625
 species,Fungi,Amanita virgineoides,24,0.5
 species,Fungi,Annulohypoxylon truncatum,30,0.9
-species,Fungi,Antrodia cinnamomea,70,0.7571428571428571
+species,Fungi,Antrodia cinnamomea,70,0.7714285714285715
 species,Fungi,Antrodiella albocinnamomea,23,0.34782608695652173
 species,Fungi,Armillaria mellea,70,0.8714285714285714
 species,Fungi,Armillaria tabescens,21,0.6190476190476191
@@ -360,18 +360,18 @@ species,Fungi,Aspergillus clavatus,32,0.9375
 species,Fungi,Aspergillus cristatus,27,0.7407407407407407
 species,Fungi,Aspergillus duricaulis,33,0.5757575757575758
 species,Fungi,Aspergillus falconensis,31,0.8387096774193549
-species,Fungi,Aspergillus fischeri,84,0.9404761904761904
+species,Fungi,Aspergillus fischeri,84,0.9642857142857144
 species,Fungi,Aspergillus flavipes,143,0.8391608391608392
-species,Fungi,Aspergillus flavus,198,0.8282828282828283
+species,Fungi,Aspergillus flavus,198,0.8333333333333334
 species,Fungi,Aspergillus flocculosus,30,0.8666666666666667
-species,Fungi,Aspergillus fumigatus,368,0.7336956521739131
+species,Fungi,Aspergillus fumigatus,367,0.7547683923705722
 species,Fungi,Aspergillus glaucus,30,0.7333333333333333
 species,Fungi,Aspergillus insuetus,42,0.5238095238095238
 species,Fungi,Aspergillus nidulans,145,0.8206896551724138
-species,Fungi,Aspergillus niger,208,0.8125
+species,Fungi,Aspergillus niger,208,0.8365384615384616
 species,Fungi,Aspergillus ochraceopetaliformis,26,0.7692307692307693
-species,Fungi,Aspergillus ochraceus,105,0.8380952380952381
-species,Fungi,Aspergillus parasiticus,47,0.9361702127659576
+species,Fungi,Aspergillus ochraceus,105,0.8476190476190476
+species,Fungi,Aspergillus parasiticus,47,0.9787234042553192
 species,Fungi,Aspergillus puniceus,33,0.30303030303030304
 species,Fungi,Aspergillus ruber,74,0.7702702702702703
 species,Fungi,Aspergillus sclerotiorum,66,0.803030303030303
@@ -380,14 +380,14 @@ species,Fungi,Aspergillus striatus,22,0.6363636363636364
 species,Fungi,Aspergillus sulphureus,28,0.8214285714285714
 species,Fungi,Aspergillus sydowii,84,0.8214285714285714
 species,Fungi,Aspergillus taichungensis,38,0.8947368421052632
-species,Fungi,Aspergillus terreus,371,0.7412398921832885
-species,Fungi,Aspergillus tubingensis,37,0.8378378378378378
+species,Fungi,Aspergillus terreus,371,0.7493261455525606
+species,Fungi,Aspergillus tubingensis,37,0.8648648648648649
 species,Fungi,Aspergillus unguis,60,0.7833333333333333
 species,Fungi,Aspergillus ustus,135,0.7925925925925926
-species,Fungi,Aspergillus versicolor,379,0.841688654353562
+species,Fungi,Aspergillus versicolor,379,0.8443271767810027
 species,Fungi,Aspergillus wentii,45,0.8444444444444444
 species,Fungi,Aureobasidium pullulans,38,0.7105263157894737
-species,Fungi,Beauveria bassiana,74,0.7702702702702703
+species,Fungi,Beauveria bassiana,74,0.8108108108108109
 species,Fungi,Beauveria felina,70,0.8
 species,Fungi,Bipolaris sorokiniana,34,0.8529411764705882
 species,Fungi,Biscogniauxia macula,33,0.7575757575757576
@@ -397,38 +397,38 @@ species,Fungi,Botryotinia fuckeliana,80,1
 species,Fungi,Botrytis cinerea,184,0.9130434782608696
 species,Fungi,Ceratocystis fimbriata,25,0.68
 species,Fungi,Cerrena albocinnamomea,23,0.34782608695652173
-species,Fungi,Chaetomium brasiliense,25,0.64
+species,Fungi,Chaetomium brasiliense,25,0.68
 species,Fungi,Chaetomium cochliodes,32,0.84375
 species,Fungi,Chaetomium elatum,22,0.9545454545454546
-species,Fungi,Chaetomium globosum,213,0.8309859154929577
+species,Fungi,Chaetomium globosum,213,0.8356807511737089
 species,Fungi,Cladonia rangiferina,32,0.78125
-species,Fungi,Cladosporium cladosporioides,42,0.9047619047619048
-species,Fungi,Cladosporium herbarum,23,0.8695652173913043
-species,Fungi,Claviceps purpurea,80,0.75
-species,Fungi,Clonostachys rosea,43,0.8372093023255814
+species,Fungi,Cladosporium cladosporioides,42,0.9285714285714286
+species,Fungi,Cladosporium herbarum,23,0.9130434782608696
+species,Fungi,Claviceps purpurea,80,0.7625
+species,Fungi,Clonostachys rosea,43,0.8604651162790697
 species,Fungi,Colletotrichum gloeosporioides,79,0.7088607594936709
-species,Fungi,Coniothyrium cereale,23,0.8260869565217391
-species,Fungi,Coniothyrium cerealis,23,0.8260869565217391
+species,Fungi,Coniothyrium cereale,23,1
+species,Fungi,Coniothyrium cerealis,23,1
 species,Fungi,Conocybe siliginea,22,1
 species,Fungi,Conoideocrella luteorostrata,29,0.9655172413793104
 species,Fungi,Conoideocrella tenuis,28,1
 species,Fungi,Cordyceps polyarthra,41,0.7560975609756098
 species,Fungi,Corynespora cassiicola,27,0.8518518518518519
 species,Fungi,Cryptoporus volvatus,27,0.6296296296296297
-species,Fungi,Curvularia lunata,58,0.7758620689655172
+species,Fungi,Curvularia lunata,58,0.7931034482758621
 species,Fungi,Cyathus africanus,26,0.6923076923076923
 species,Fungi,Cyathus stercoreus,22,0.3181818181818182
-species,Fungi,Cytospora rhizophorae,32,0.21875
-species,Fungi,Daldinia concentrica,55,0.7272727272727273
+species,Fungi,Cytospora rhizophorae,32,0.25
+species,Fungi,Daldinia concentrica,55,0.7454545454545455
 species,Fungi,Daldinia eschscholtzii,29,0.896551724137931
 species,Fungi,Desarmillaria tabescens,21,0.6190476190476191
 species,Fungi,Dichomitus squalens,24,0.9166666666666666
 species,Fungi,Dichotomomyces cejpii,36,0.9722222222222222
-species,Fungi,Dolichousnea longissima,44,0.8181818181818182
+species,Fungi,Dolichousnea longissima,44,0.8863636363636364
 species,Fungi,Drechslera dematioidea,20,0.9
 species,Fungi,Drechslera gigantea,20,0.7
 species,Fungi,Epichloe typhina,34,0.4411764705882353
-species,Fungi,Epicoccum nigrum,82,0.8536585365853658
+species,Fungi,Epicoccum nigrum,82,0.8658536585365854
 species,Fungi,Eutypa lata,27,0.7037037037037037
 species,Fungi,Evernia prunastri,57,0.9298245614035088
 species,Fungi,Flammulina velutipes,78,0.97435897435897445
@@ -437,11 +437,11 @@ species,Fungi,Fomitopsis officinalis,39,0.7692307692307693
 species,Fungi,Fomitopsis pinicola,83,0.6867469879518072
 species,Fungi,Fusarium chlamydosporum,28,0.8214285714285714
 species,Fungi,Fusarium culmorum,37,0.6756756756756757
-species,Fungi,Fusarium fujikuroi,195,0.5794871794871795
-species,Fungi,Fusarium neocosmosporiellum,20,0.75
-species,Fungi,Fusarium oxysporum,90,0.7555555555555555
-species,Fungi,Fusarium roseum,36,0.8055555555555556
-species,Fungi,Fusarium solani,100,0.6
+species,Fungi,Fusarium fujikuroi,195,0.6
+species,Fungi,Fusarium neocosmosporiellum,20,0.8
+species,Fungi,Fusarium oxysporum,90,0.7777777777777778
+species,Fungi,Fusarium roseum,36,0.8333333333333334
+species,Fungi,Fusarium solani,100,0.63
 species,Fungi,Fusarium sporotrichioides,47,0.7659574468085106
 species,Fungi,Ganoderma applanatum,158,0.8670886075949367
 species,Fungi,Ganoderma australe,35,0.9142857142857144
@@ -453,15 +453,15 @@ species,Fungi,Ganoderma orbiforme,25,1
 species,Fungi,Ganoderma resinaceum,42,0.9285714285714286
 species,Fungi,Ganoderma sinense,59,0.8305084745762712
 species,Fungi,Ganoderma theaecola,26,1
-species,Fungi,Gibberella fujikuroi,155,0.5290322580645161
+species,Fungi,Gibberella fujikuroi,155,0.535483870967742
 species,Fungi,Gibberella intricans,23,0.6086956521739131
-species,Fungi,Gibberella pulicaris,27,0.7777777777777778
+species,Fungi,Gibberella pulicaris,27,0.8148148148148148
 species,Fungi,Gibberella tricincta,37,0.7567567567567568
 species,Fungi,Gibberella zeae,49,0.8163265306122449
 species,Fungi,Grifola frondosa,41,0.6585365853658537
 species,Fungi,Guignardia laricina,20,1
 species,Fungi,Gymnascella dankaliensis,29,0.896551724137931
-species,Fungi,Gymnopilus spectabilis,29,0.6896551724137931
+species,Fungi,Gymnopilus spectabilis,29,0.7241379310344828
 species,Fungi,Gyromitra esculenta,27,0.9629629629629628
 species,Fungi,Halorosellinia oceanica,25,0.72
 species,Fungi,Hansfordia sinuosae,29,1
@@ -470,14 +470,14 @@ species,Fungi,Humicola fuscoatra,20,0.95
 species,Fungi,Hydnellum scabrosum,36,0.8611111111111112
 species,Fungi,Hypholoma fasciculare,52,0.9615384615384616
 species,Fungi,Hypocrea pachybasioides,31,1
-species,Fungi,Hypomyces aurantius,23,0.8260869565217391
+species,Fungi,Hypomyces aurantius,23,0.8695652173913043
 species,Fungi,Hypoxylon fendleri,20,1
 species,Fungi,Hypoxylon rickii,20,1
 species,Fungi,Hypsizygus marmoreus,23,0.9130434782608696
 species,Fungi,Inonotus obliquus,68,0.8382352941176471
 species,Fungi,Irpex lacteus,66,0.7727272727272727
 species,Fungi,Isaria cicadae,21,0.7142857142857143
-species,Fungi,Isaria farinosa,36,0.8333333333333334
+species,Fungi,Isaria farinosa,36,0.9166666666666666
 species,Fungi,Khuskia oryzae,56,0.9821428571428572
 species,Fungi,Lachnum papyraceum,33,0.7272727272727273
 species,Fungi,Lactarius deliciosus,27,0.925925925925926
@@ -489,14 +489,14 @@ species,Fungi,Lactarius vellereus,33,0.5454545454545454
 species,Fungi,Laetiporus sulphureus,47,0.9361702127659576
 species,Fungi,Lasiodiplodia theobromae,71,0.8450704225352113
 species,Fungi,Lentinula edodes,45,0.9333333333333332
-species,Fungi,Leptosphaeria maculans,80,0.7625
-species,Fungi,Magnaporthe grisea,22,0.5454545454545454
+species,Fungi,Leptosphaeria maculans,80,0.775
+species,Fungi,Magnaporthe grisea,22,0.5909090909090909
 species,Fungi,Marasmius oreades,25,0.96
 species,Fungi,Mariannaea elegans,35,0.8
 species,Fungi,Metacordyceps chlamydosporia,35,0.9428571428571428
 species,Fungi,Metarhizium anisopliae,52,0.6923076923076923
-species,Fungi,Monascus pilosus,43,0.9069767441860463
-species,Fungi,Monascus purpureus,126,0.8015873015873016
+species,Fungi,Monascus pilosus,43,0.9302325581395348
+species,Fungi,Monascus purpureus,126,0.8095238095238095
 species,Fungi,Morchella esculenta,29,1
 species,Fungi,Mortierella alpina,31,0.935483870967742
 species,Fungi,Mucor irregularis,26,0.6538461538461539
@@ -516,34 +516,34 @@ species,Fungi,Paralepistopsis acromelalga,21,0.6190476190476191
 species,Fungi,Parastagonospora nodorum,27,0.7407407407407407
 species,Fungi,Penicillium aculeatum,36,0.8333333333333334
 species,Fungi,Penicillium aurantiogriseum,63,0.8412698412698413
-species,Fungi,Penicillium brasilianum,30,0.9
+species,Fungi,Penicillium brasilianum,30,0.9333333333333332
 species,Fungi,Penicillium brevicompactum,50,0.86
-species,Fungi,Penicillium brocae,27,0.925925925925926
-species,Fungi,Penicillium canescens,43,0.7441860465116279
-species,Fungi,Penicillium chermesinum,31,0.8064516129032258
-species,Fungi,Penicillium chrysogenum,189,0.8359788359788359
-species,Fungi,Penicillium citreonigrum,71,0.8873239436619719
-species,Fungi,Penicillium citrinum,186,0.7956989247311828
+species,Fungi,Penicillium brocae,27,1
+species,Fungi,Penicillium canescens,43,0.7674418604651163
+species,Fungi,Penicillium chermesinum,31,0.8387096774193549
+species,Fungi,Penicillium chrysogenum,189,0.8783068783068783
+species,Fungi,Penicillium citreonigrum,71,0.9014084507042254
+species,Fungi,Penicillium citrinum,186,0.8118279569892473
 species,Fungi,Penicillium commune,59,0.9152542372881356
 species,Fungi,Penicillium concentricum,26,0.7692307692307693
 species,Fungi,Penicillium dierckxii,27,0.7407407407407407
 species,Fungi,Penicillium dodgei,21,0.6190476190476191
-species,Fungi,Penicillium expansum,35,0.6857142857142857
+species,Fungi,Penicillium expansum,35,0.7428571428571429
 species,Fungi,Penicillium griseofulvum,82,0.7317073170731707
 species,Fungi,Penicillium herquei,41,0.7317073170731707
-species,Fungi,Penicillium ianthinellum,76,0.8157894736842105
-species,Fungi,Penicillium janthinellum,76,0.8157894736842105
+species,Fungi,Penicillium ianthinellum,76,0.8289473684210527
+species,Fungi,Penicillium janthinellum,76,0.8289473684210527
 species,Fungi,Penicillium javanicum,35,0.7142857142857143
 species,Fungi,Penicillium miczynskii,24,0.9166666666666666
-species,Fungi,Penicillium notatum,23,0.7391304347826086
+species,Fungi,Penicillium notatum,23,0.9565217391304348
 species,Fungi,Penicillium oxalicum,76,0.7105263157894737
-species,Fungi,Penicillium purpurogenum,118,0.8898305084745762
+species,Fungi,Penicillium purpurogenum,118,0.9067796610169492
 species,Fungi,Penicillium raistrickii,29,0.9310344827586208
 species,Fungi,Penicillium restrictum,36,0.8055555555555556
-species,Fungi,Penicillium roqueforti,45,0.6666666666666666
+species,Fungi,Penicillium roqueforti,45,0.6888888888888889
 species,Fungi,Penicillium rubrum,33,0.8181818181818182
-species,Fungi,Penicillium sclerotiorum,45,0.7111111111111111
-species,Fungi,Penicillium simplicissimum,156,0.7884615384615384
+species,Fungi,Penicillium sclerotiorum,45,0.7333333333333333
+species,Fungi,Penicillium simplicissimum,156,0.8012820512820513
 species,Fungi,Penicillium solitum,115,0.8869565217391304
 species,Fungi,Penicillium thomii,79,0.8607594936708861
 species,Fungi,Peroneutypa scoparia,52,0.7115384615384616
@@ -562,7 +562,7 @@ species,Fungi,Phomopsis amygdali,39,0.6923076923076923
 species,Fungi,Phomopsis asparagi,24,0.4166666666666667
 species,Fungi,Phomopsis lithocarpi,20,0.55
 species,Fungi,Phomopsis lithocarpus,20,0.55
-species,Fungi,Phycomyces blakesleeanus,85,0.9411764705882352
+species,Fungi,Phycomyces blakesleeanus,84,0.9404761904761904
 species,Fungi,Phyllosticta capitalensis,45,0.7555555555555555
 species,Fungi,Pisolithus arhizus,25,0.8
 species,Fungi,Pisolithus tinctorius,24,0.8333333333333334
@@ -577,30 +577,30 @@ species,Fungi,Polyporus umbellatus,39,0.9230769230769232
 species,Fungi,Porodaedalea pini,23,0.782608695652174
 species,Fungi,Pseudallescheria boydii,63,0.9206349206349206
 species,Fungi,Pseudomerulius curtisii,24,0.7916666666666666
-species,Fungi,Pyricularia oryzae,33,0.7272727272727273
+species,Fungi,Pyricularia oryzae,33,0.7575757575757576
 species,Fungi,Ramalina fraxinea,26,1
 species,Fungi,Rhizopus arrhizus,33,0.42424242424242425
 species,Fungi,Saccharomyces cerevisiae,88,0.9318181818181818
 species,Fungi,Sagenomella striatispora,41,0.7560975609756098
 species,Fungi,Sarcodon scabrosus,36,0.8611111111111112
 species,Fungi,Sarcomyxa serotina,27,0.925925925925926
-species,Fungi,Sarocladium strictum,32,0.875
+species,Fungi,Sarocladium strictum,32,0.9375
 species,Fungi,Setophoma terrestris,22,0.7272727272727273
 species,Fungi,Sphaeria macula,33,0.7575757575757576
 species,Fungi,Stachybotrys chartarum,160,0.88125
 species,Fungi,Stemphylium globuliferum,23,0.8695652173913043
-species,Fungi,Stereocaulon alpinum,25,0.84
+species,Fungi,Stereocaulon alpinum,25,0.92
 species,Fungi,Stereum hirsutum,84,0.6666666666666666
 species,Fungi,Suillus cavipes,21,0.7619047619047619
-species,Fungi,Taiwanofungus camphoratus,169,0.7633136094674556
+species,Fungi,Taiwanofungus camphoratus,169,0.7692307692307693
 species,Fungi,Talaromyces amestolkiae,22,0.7272727272727273
 species,Fungi,Talaromyces flavus,58,0.7931034482758621
 species,Fungi,Talaromyces funiculosus,27,0.8518518518518519
-species,Fungi,Talaromyces islandicus,39,0.7948717948717948
+species,Fungi,Talaromyces islandicus,39,0.8205128205128205
 species,Fungi,Talaromyces pinophilus,39,0.8717948717948718
 species,Fungi,Talaromyces ruber,32,0.8125
 species,Fungi,Talaromyces rugulosus,21,1
-species,Fungi,Talaromyces stipitatus,32,0.875
+species,Fungi,Talaromyces stipitatus,32,0.90625
 species,Fungi,Talaromyces verruculosus,34,0.9411764705882352
 species,Fungi,Talaromyces wortmannii,31,0.9032258064516128
 species,Fungi,Tapinella atrotomentosa,32,0.5
@@ -611,25 +611,25 @@ species,Fungi,Trichobotrys effusa,21,1
 species,Fungi,Trichoderma asperellum,56,0.9821428571428572
 species,Fungi,Trichoderma atroviride,35,0.7428571428571429
 species,Fungi,Trichoderma brevicompactum,25,0.52
-species,Fungi,Trichoderma harzianum,147,0.7482993197278912
+species,Fungi,Trichoderma harzianum,147,0.7687074829931972
 species,Fungi,Trichoderma koningii,41,0.8292682926829268
-species,Fungi,Trichoderma longibrachiatum,59,0.3728813559322034
+species,Fungi,Trichoderma longibrachiatum,59,0.4406779661016949
 species,Fungi,Trichoderma polysporum,26,0.8846153846153846
-species,Fungi,Trichoderma reesei,43,0.7209302325581395
+species,Fungi,Trichoderma reesei,43,0.7906976744186046
 species,Fungi,Trichoderma virens,96,0.8333333333333334
 species,Fungi,Tricholoma matsutake,53,0.981132075471698
 species,Fungi,Tricholoma saponaceum,21,0.6666666666666666
 species,Fungi,Trichothecium roseum,23,0.7391304347826086
 species,Fungi,Truncatella angustata,22,0.9545454545454546
 species,Fungi,Tuber borchii,25,0.92
-species,Fungi,Ustilaginoidea virens,26,0.7692307692307693
-species,Fungi,Verticillium dahliae,24,0.7083333333333334
+species,Fungi,Ustilaginoidea virens,26,0.8846153846153846
+species,Fungi,Verticillium dahliae,24,0.7916666666666666
 species,Fungi,Volvariella volvacea,22,0.9545454545454546
 species,Fungi,Wolfiporia extensa,112,0.8214285714285714
 species,Fungi,Xylaria curta,24,1
 species,Fungi,Xylaria feejeensis,22,0.7272727272727273
 species,Fungi,Xylaria longipes,35,0.8285714285714286
-species,Plants and algae,Abelmoschus esculentus,31,1
+species,Plants and algae,Abelmoschus esculentus,30,1
 species,Plants and algae,Abies alba,47,0.8723404255319149
 species,Plants and algae,Abies balsamea,51,0.9019607843137256
 species,Plants and algae,Abies chensiensis,42,0.4047619047619048
@@ -748,7 +748,7 @@ species,Plants and algae,Aframomum angustifolium,22,1
 species,Plants and algae,Aframomum melegueta,47,0.8936170212765957
 species,Plants and algae,Aframomum sceptrum,21,0.5238095238095238
 species,Plants and algae,Afrocarpus gracilior,22,0.6818181818181818
-species,Plants and algae,Agastache foeniculum,43,0.8837209302325582
+species,Plants and algae,Agastache foeniculum,43,0.9302325581395348
 species,Plants and algae,Agastache rugosa,68,0.6911764705882353
 species,Plants and algae,Agathosma betulina,66,0.9393939393939394
 species,Plants and algae,Agave americana,32,0.5625
@@ -782,9 +782,9 @@ species,Plants and algae,Aglaia rubiginosa,44,0.5
 species,Plants and algae,Aglaia spectabilis,30,0.16666666666666666
 species,Plants and algae,Aglaomorpha fortunei,26,0.6153846153846154
 species,Plants and algae,Agrimonia pilosa,45,0.7333333333333333
-species,Plants and algae,Ailanthus altissima,119,0.48739495798319327
+species,Plants and algae,Ailanthus altissima,119,0.4957983193277311
 species,Plants and algae,Ailanthus integrifolia,28,0.6071428571428571
-species,Plants and algae,Ailanthus triphysa,30,0.5666666666666667
+species,Plants and algae,Ailanthus triphysa,30,0.6
 species,Plants and algae,Ajania fastigiata,27,0.7407407407407407
 species,Plants and algae,Ajania fruticulosa,35,0.5142857142857142
 species,Plants and algae,Ajuga chamaepitys,37,0.8378378378378378
@@ -793,14 +793,14 @@ species,Plants and algae,Ajuga decumbens,46,0.5869565217391305
 species,Plants and algae,Ajuga integrifolia,55,0.5636363636363636
 species,Plants and algae,Ajuga parviflora,29,0.3448275862068966
 species,Plants and algae,Ajuga reptans,63,0.492063492063492
-species,Plants and algae,Ajuga taiwanensis,28,0.6428571428571429
+species,Plants and algae,Ajuga taiwanensis,28,0.7142857142857143
 species,Plants and algae,Akebia quinata,46,0.5434782608695652
 species,Plants and algae,Akebia trifoliata,71,0.5352112676056338
 species,Plants and algae,Alangium chinense,35,0.6285714285714286
-species,Plants and algae,Alangium lamarckii,70,0.3857142857142858
+species,Plants and algae,Alangium lamarckii,70,0.4
 species,Plants and algae,Alangium platanifolium,48,0.5
 species,Plants and algae,Alangium premnifolium,60,0.31666666666666665
-species,Plants and algae,Alangium salviifolium,81,0.382716049382716
+species,Plants and algae,Alangium salviifolium,81,0.3950617283950617
 species,Plants and algae,Albizia julibrissin,85,0.5647058823529412
 species,Plants and algae,Aleuritopteris farinosa,21,0.42857142857142855
 species,Plants and algae,Alhagi maurorum,29,0.896551724137931
@@ -873,8 +873,8 @@ species,Plants and algae,Althaea armeniaca,35,0.9714285714285714
 species,Plants and algae,Althaea broussonetiifolia,24,1
 species,Plants and algae,Althaea officinalis,45,0.9333333333333332
 species,Plants and algae,Amaranthus caudatus,44,0.7045454545454546
-species,Plants and algae,Amaranthus hybridus,38,0.8947368421052632
-species,Plants and algae,Amaranthus hypochondriacus,22,0.8636363636363636
+species,Plants and algae,Amaranthus hybridus,38,0.9210526315789472
+species,Plants and algae,Amaranthus hypochondriacus,22,0.9090909090909092
 species,Plants and algae,Amaranthus retroflexus,37,0.6756756756756757
 species,Plants and algae,Amaranthus tricolor,33,0.9696969696969696
 species,Plants and algae,Amberboa ramosa,20,0.4
@@ -903,7 +903,7 @@ species,Plants and algae,Anastatica hierochuntica,55,0.7818181818181819
 species,Plants and algae,Anaxagorea luzonensis,24,0.5833333333333334
 species,Plants and algae,Anchusa strigosa,21,0.6190476190476191
 species,Plants and algae,Ancistrocladus abbreviatus,23,0.43478260869565216
-species,Plants and algae,Ancistrocladus korupensis,21,0.42857142857142855
+species,Plants and algae,Ancistrocladus korupensis,21,0.5238095238095238
 species,Plants and algae,Ancistrocladus tectorius,26,0.34615384615384615
 species,Plants and algae,Andira inermis,26,0.6923076923076923
 species,Plants and algae,Andrographis paniculata,99,0.5252525252525253
@@ -916,7 +916,7 @@ species,Plants and algae,Angelica acutiloba,25,0.92
 species,Plants and algae,Angelica archangelica,105,0.9047619047619048
 species,Plants and algae,Angelica dahurica,66,0.6666666666666666
 species,Plants and algae,Angelica decursiva,24,0.7083333333333334
-species,Plants and algae,Angelica gigas,123,0.8048780487804879
+species,Plants and algae,Angelica gigas,122,0.8032786885245902
 species,Plants and algae,Angelica japonica,37,0.7567567567567568
 species,Plants and algae,Angelica keiskei,67,0.6865671641791045
 species,Plants and algae,Angelica pubescens,49,0.7551020408163265
@@ -939,7 +939,7 @@ species,Plants and algae,Annona muricata,221,0.8144796380090498
 species,Plants and algae,Annona purpurea,61,0.7213114754098361
 species,Plants and algae,Annona reticulata,104,0.9230769230769232
 species,Plants and algae,Annona senegalensis,29,0.5517241379310345
-species,Plants and algae,Annona squamosa,238,0.7184873949579832
+species,Plants and algae,Annona squamosa,238,0.7226890756302521
 species,Plants and algae,Anodendron affine,62,0.0967741935483871
 species,Plants and algae,Anthemis aciphylla,88,0.9431818181818182
 species,Plants and algae,Anthemis carpatica,32,0.125
@@ -952,13 +952,13 @@ species,Plants and algae,Antirrhinum majus,63,0.873015873015873
 species,Plants and algae,Aphanamixis grandifolia,41,0.4390243902439024
 species,Plants and algae,Aphanamixis polystachya,72,0.3888888888888889
 species,Plants and algae,Aphyllocladus denticulatus,24,0.4166666666666667
-species,Plants and algae,Apium graveolens,322,0.8850931677018633
+species,Plants and algae,Apium graveolens,321,0.8847352024922118
 species,Plants and algae,Apocynum cannabinum,34,0.7352941176470589
 species,Plants and algae,Apocynum venetum,29,0.8275862068965517
 species,Plants and algae,Apuleia leiocarpa,31,0.5161290322580645
 species,Plants and algae,Aquilaria malaccensis,37,0.4594594594594595
 species,Plants and algae,Aquilaria sinensis,54,0.5185185185185185
-species,Plants and algae,Arabidopsis thaliana,845,0.9088757396449704
+species,Plants and algae,Arabidopsis thaliana,843,0.9110320284697508
 species,Plants and algae,Arachis hypogaea,85,0.9176470588235294
 species,Plants and algae,Aralia armata,20,0.55
 species,Plants and algae,Aralia bipinnata,32,0.6875
@@ -994,13 +994,13 @@ species,Plants and algae,Aristolochia didyma,26,0.9230769230769232
 species,Plants and algae,Aristolochia elegans,103,0.5533980582524272
 species,Plants and algae,Aristolochia gigantea,39,0.9487179487179488
 species,Plants and algae,Aristolochia heterophylla,84,0.5952380952380952
-species,Plants and algae,Aristolochia indica,30,0.6
-species,Plants and algae,Aristolochia kaempferi,121,0.5619834710743802
+species,Plants and algae,Aristolochia indica,30,0.6333333333333333
+species,Plants and algae,Aristolochia kaempferi,121,0.5702479338842975
 species,Plants and algae,Aristolochia kankauensis,24,0.4583333333333333
 species,Plants and algae,Aristolochia littoralis,103,0.5533980582524272
 species,Plants and algae,Aristolochia macroura,24,0.9583333333333334
 species,Plants and algae,Aristolochia manshuriensis,35,0.6
-species,Plants and algae,Aristolochia mollissima,39,0.5897435897435898
+species,Plants and algae,Aristolochia mollissima,39,0.6153846153846154
 species,Plants and algae,Aristolochia pubescens,29,0.7931034482758621
 species,Plants and algae,Aristolochia triangularis,47,0.9148936170212766
 species,Plants and algae,Aristolochia trilobata,22,1
@@ -1016,7 +1016,7 @@ species,Plants and algae,Arnica mollis,26,0.9230769230769232
 species,Plants and algae,Arnica montana,122,0.860655737704918
 species,Plants and algae,Arnica sachalinensis,26,0.6153846153846154
 species,Plants and algae,Arnica viscosa,21,0.5714285714285714
-species,Plants and algae,Aronia melanocarpa,75,0.96
+species,Plants and algae,Aronia melanocarpa,75,0.9866666666666668
 species,Plants and algae,Artabotrys hexapetalus,83,0.5903614457831325
 species,Plants and algae,Artemisia abrotanum,32,0.78125
 species,Plants and algae,Artemisia absinthium,113,0.8849557522123894
@@ -1034,7 +1034,7 @@ species,Plants and algae,Artemisia barrelieri,34,0.4411764705882353
 species,Plants and algae,Artemisia biennis,50,0.74
 species,Plants and algae,Artemisia campestris,70,0.7285714285714285
 species,Plants and algae,Artemisia cana,39,0.4358974358974359
-species,Plants and algae,Artemisia capillaris,183,0.8032786885245902
+species,Plants and algae,Artemisia capillaris,183,0.8087431693989071
 species,Plants and algae,Artemisia carvifolia,100,0.79
 species,Plants and algae,Artemisia chamaemelifolia,35,0.5142857142857142
 species,Plants and algae,Artemisia diffusa,21,0.7619047619047619
@@ -1149,7 +1149,7 @@ species,Plants and algae,Astragalus mongholicus,111,0.6936936936936937
 species,Plants and algae,Astragalus onobrychis,27,0.8518518518518519
 species,Plants and algae,Astragalus sieversianus,39,0.3076923076923077
 species,Plants and algae,Atalantia buxifolia,99,0.6262626262626263
-species,Plants and algae,Atalantia monophylla,24,0.4583333333333333
+species,Plants and algae,Atalantia monophylla,24,0.5
 species,Plants and algae,Ateleia herbert-smithii,22,0.6363636363636364
 species,Plants and algae,Athamanta macedonica,27,0.9629629629629628
 species,Plants and algae,Atherosperma moschatum,50,0.84
@@ -1204,7 +1204,7 @@ species,Plants and algae,Baptisia calycosa,20,0.95
 species,Plants and algae,Baptisia nuttalliana,20,0.95
 species,Plants and algae,Baptisia simplicifolia,20,0.95
 species,Plants and algae,Barleria lupulina,24,0.4583333333333333
-species,Plants and algae,Basella alba,89,0.8539325842696629
+species,Plants and algae,Basella alba,89,0.8876404494382022
 species,Plants and algae,Bauhinia glauca,35,0.7428571428571429
 species,Plants and algae,Bauhinia purpurea,67,0.6567164179104478
 species,Plants and algae,Bazzania japonica,34,0.6764705882352942
@@ -1232,7 +1232,7 @@ species,Plants and algae,Berchemia floribunda,46,0.8043478260869565
 species,Plants and algae,Berchemia racemosa,35,0.8857142857142857
 species,Plants and algae,Bergera koenigii,136,0.7132352941176471
 species,Plants and algae,Bergia capensis,31,0.2258064516129032
-species,Plants and algae,Beta vulgaris,198,0.8232323232323232
+species,Plants and algae,Beta vulgaris,198,0.8636363636363636
 species,Plants and algae,Betonica officinalis,53,0.6792452830188679
 species,Plants and algae,Betula alnoides,23,0.9565217391304348
 species,Plants and algae,Betula davurica,32,0.75
@@ -1281,10 +1281,10 @@ species,Plants and algae,Bowdichia virgilioides,23,0.8260869565217391
 species,Plants and algae,Brachystemma calycinum,30,0.7333333333333333
 species,Plants and algae,Brainea insignis,22,0.6363636363636364
 species,Plants and algae,Brassica carinata,26,1
-species,Plants and algae,Brassica juncea,61,0.9508196721311476
-species,Plants and algae,Brassica napus,194,0.845360824742268
+species,Plants and algae,Brassica juncea,61,0.9672131147540984
+species,Plants and algae,Brassica napus,194,0.8556701030927835
 species,Plants and algae,Brassica nigra,30,1
-species,Plants and algae,Brassica oleracea,221,0.8914027149321267
+species,Plants and algae,Brassica oleracea,221,0.9004524886877828
 species,Plants and algae,Brassica rapa,206,0.8446601941747572
 species,Plants and algae,Breynia fruticosa,60,0.5833333333333334
 species,Plants and algae,Breynia vitis-idaea,22,0.4545454545454546
@@ -1292,7 +1292,7 @@ species,Plants and algae,Brickellia secundiflora,29,0.3448275862068966
 species,Plants and algae,Brickellia vernicosa,27,0.7407407407407407
 species,Plants and algae,Brickellia veronicaefolia,32,0.59375
 species,Plants and algae,Bridelia ferruginea,24,1
-species,Plants and algae,Brosimum acutifolium,47,0.7021276595744681
+species,Plants and algae,Brosimum acutifolium,47,0.723404255319149
 species,Plants and algae,Broussonetia kazinoki,57,0.5263157894736842
 species,Plants and algae,Broussonetia papyrifera,188,0.5904255319148937
 species,Plants and algae,Brucea antidysenterica,30,0.4
@@ -1373,11 +1373,11 @@ species,Plants and algae,Calophyllum thwaitesii,28,0.3928571428571429
 species,Plants and algae,Calotropis procera,49,0.6938775510204082
 species,Plants and algae,Caltha palustris,21,0.7142857142857143
 species,Plants and algae,Calypogeia muelleriana,30,0.7666666666666667
-species,Plants and algae,Camellia japonica,116,0.7155172413793104
-species,Plants and algae,Camellia oleifera,91,0.7252747252747253
+species,Plants and algae,Camellia japonica,116,0.7241379310344828
+species,Plants and algae,Camellia oleifera,91,0.7362637362637363
 species,Plants and algae,Camellia reticulata,31,0.6129032258064516
-species,Plants and algae,Camellia sasanqua,57,0.7894736842105263
-species,Plants and algae,Camellia sinensis,546,0.8278388278388278
+species,Plants and algae,Camellia sasanqua,57,0.8070175438596491
+species,Plants and algae,Camellia sinensis,546,0.8315018315018315
 species,Plants and algae,Campanula medium,55,0.6363636363636364
 species,Plants and algae,Campanula persicifolia,25,0.96
 species,Plants and algae,Campsis grandiflora,28,0.5
@@ -1389,7 +1389,7 @@ species,Plants and algae,Canarium album,64,0.9375
 species,Plants and algae,Canavalia ensiformis,37,1
 species,Plants and algae,Canavalia gladiata,30,0.9666666666666668
 species,Plants and algae,Canella winterana,71,0.7464788732394366
-species,Plants and algae,Cannabis sativa,425,0.8
+species,Plants and algae,Cannabis sativa,424,0.7995283018867925
 species,Plants and algae,Canscora alata,26,0.34615384615384615
 species,Plants and algae,Cantinoa mutabilis,48,0.9583333333333334
 species,Plants and algae,Capillipedium parviflorum,29,0.9310344827586208
@@ -1412,7 +1412,7 @@ species,Plants and algae,Carpesium cernuum,22,0.6363636363636364
 species,Plants and algae,Carpesium faberi,21,0.6666666666666666
 species,Plants and algae,Carpesium macrocephalum,29,0.6551724137931034
 species,Plants and algae,Carthamus lanatus,27,0.6296296296296297
-species,Plants and algae,Carthamus tinctorius,141,0.7872340425531915
+species,Plants and algae,Carthamus tinctorius,141,0.8368794326241135
 species,Plants and algae,Carum carvi,61,0.7868852459016393
 species,Plants and algae,Carya illinoinensis,39,0.7692307692307693
 species,Plants and algae,Caryocar coriaceum,26,0.6923076923076923
@@ -1442,7 +1442,7 @@ species,Plants and algae,Castela tortuosa,26,0.5384615384615384
 species,Plants and algae,Casuarina equisetifolia,24,0.75
 species,Plants and algae,Catalpa bignonioides,22,0.7272727272727273
 species,Plants and algae,Catalpa ovata,63,0.47619047619047616
-species,Plants and algae,Catha edulis,58,0.7413793103448276
+species,Plants and algae,Catha edulis,57,0.7368421052631579
 species,Plants and algae,Catharanthus roseus,248,0.7258064516129032
 species,Plants and algae,Catharanthus trichophyllus,29,0.5517241379310345
 species,Plants and algae,Catunaregam spinosa,30,0.6
@@ -1491,7 +1491,7 @@ species,Plants and algae,Centipeda minima,45,0.6444444444444445
 species,Plants and algae,Centromadia fitchii,31,0.8064516129032258
 species,Plants and algae,Centrosema pubescens,20,0.85
 species,Plants and algae,Cephalanthus occidentalis,25,0.68
-species,Plants and algae,Cephalaria procera,20,0.9
+species,Plants and algae,Cephalaria procera,20,0.95
 species,Plants and algae,Cephalotaxus fortunei,26,0.38461538461538464
 species,Plants and algae,Cephalotaxus harringtonia,76,0.35526315789473684
 species,Plants and algae,Ceratocapnos heterocarpa,26,0.4230769230769231
@@ -1558,7 +1558,7 @@ species,Plants and algae,Chrysopogon zizanioides,44,0.6363636363636364
 species,Plants and algae,Chrysothamnus stylosus,20,0.05
 species,Plants and algae,Chrysothamnus viscidiflorus,44,0.6136363636363636
 species,Plants and algae,Chukrasia tabularis,55,0.03636363636363636
-species,Plants and algae,Cicer arietinum,86,0.8604651162790697
+species,Plants and algae,Cicer arietinum,86,0.872093023255814
 species,Plants and algae,Cichorium endivia,109,0.8348623853211009
 species,Plants and algae,Cichorium intybus,104,0.8173076923076923
 species,Plants and algae,Cichorium pumilum,21,0.6666666666666666
@@ -1670,7 +1670,7 @@ species,Plants and algae,Colchicum schimperi,21,0.7619047619047619
 species,Plants and algae,Colchicum speciosum,31,0.7419354838709677
 species,Plants and algae,Colchicum trigynum,20,0.9
 species,Plants and algae,Coleogyne ramosissima,30,0.9
-species,Plants and algae,Coleus grandidentatus,23,0.17391304347826086
+species,Plants and algae,Coleus grandidentatus,23,0.2608695652173913
 species,Plants and algae,Colocasia esculenta,23,0.9130434782608696
 species,Plants and algae,Colophospermum mopane,36,0.3611111111111111
 species,Plants and algae,Colubrina faralaotra,26,0.9615384615384616
@@ -1741,7 +1741,7 @@ species,Plants and algae,Cota altissima,21,0.7142857142857143
 species,Plants and algae,Cota palaestina,22,0.6818181818181818
 species,Plants and algae,Cotinus coggygria,33,0.8787878787878788
 species,Plants and algae,Cotula cinerea,63,0.4126984126984127
-species,Plants and algae,Couroupita guianensis,43,0.9767441860465116
+species,Plants and algae,Couroupita guianensis,43,1
 species,Plants and algae,Crataegus laevigata,39,1
 species,Plants and algae,Crataegus monogyna,83,0.963855421686747
 species,Plants and algae,Crataegus pinnatifida,56,0.6607142857142857
@@ -1752,9 +1752,9 @@ species,Plants and algae,Cratystylis conocephala,20,0.25
 species,Plants and algae,Crepidiastrum sonchifolium,20,0.4
 species,Plants and algae,Crescentia cujete,36,0.25
 species,Plants and algae,Crinum amabile,25,0.56
-species,Plants and algae,Crinum asiaticum,76,0.5789473684210527
+species,Plants and algae,Crinum asiaticum,76,0.6973684210526315
 species,Plants and algae,Crinum bulbispermum,35,0.5714285714285714
-species,Plants and algae,Crinum kirkii,22,0.5909090909090909
+species,Plants and algae,Crinum kirkii,22,0.6363636363636364
 species,Plants and algae,Crinum latifolium,35,0.6
 species,Plants and algae,Crithmum maritimum,28,1
 species,Plants and algae,Crocus sativus,116,0.7758620689655172
@@ -1778,7 +1778,7 @@ species,Plants and algae,Croton zehntneri,29,0.896551724137931
 species,Plants and algae,Cryptocarya agathophylla,57,0.8947368421052632
 species,Plants and algae,Cryptocarya chinensis,48,0.5625
 species,Plants and algae,Cryptocarya obovata,21,0.6666666666666666
-species,Plants and algae,Cryptolepis sanguinolenta,24,0.3333333333333333
+species,Plants and algae,Cryptolepis sanguinolenta,24,0.4583333333333333
 species,Plants and algae,Cryptomeria japonica,323,0.5696594427244582
 species,Plants and algae,Cryptostegia grandiflora,26,0.6153846153846154
 species,Plants and algae,Cucumis melo,119,0.8067226890756303
@@ -1824,7 +1824,7 @@ species,Plants and algae,Cyclolepis genistoides,22,0.5909090909090909
 species,Plants and algae,Cyclopia intermedia,37,0.6486486486486487
 species,Plants and algae,Cyclotrichium niveum,36,0.9722222222222222
 species,Plants and algae,Cydonia oblonga,80,0.625
-species,Plants and algae,Cymbopogon citratus,100,0.87
+species,Plants and algae,Cymbopogon citratus,100,0.89
 species,Plants and algae,Cymbopogon flexuosus,43,1
 species,Plants and algae,Cymbopogon martinii,56,0.9821428571428572
 species,Plants and algae,Cymbopogon schoenanthus,52,0.8461538461538461
@@ -1881,7 +1881,7 @@ species,Plants and algae,Datura inoxia,60,0.5833333333333334
 species,Plants and algae,Datura metel,67,0.40298507462686567
 species,Plants and algae,Datura quercifolia,24,0.5833333333333334
 species,Plants and algae,Datura stramonium,95,0.4421052631578947
-species,Plants and algae,Daucus carota,329,0.8358662613981763
+species,Plants and algae,Daucus carota,329,0.8419452887537994
 species,Plants and algae,Daucus littoralis,23,0.34782608695652173
 species,Plants and algae,Davallia mariesii,36,0.6111111111111112
 species,Plants and algae,Davallia trichomanoides,37,0.6216216216216216
@@ -1932,7 +1932,7 @@ species,Plants and algae,Dichrostachys cinerea,31,0.5161290322580645
 species,Plants and algae,Dicranopteris linearis,25,0.44
 species,Plants and algae,Dicranopteris pedata,33,0.3636363636363637
 species,Plants and algae,Dictamnus albus,71,0.8169014084507042
-species,Plants and algae,Dictamnus dasycarpus,65,0.4
+species,Plants and algae,Dictamnus dasycarpus,65,0.4153846153846154
 species,Plants and algae,Digitalis grandiflora,20,0.8
 species,Plants and algae,Digitalis lanata,84,0.5595238095238095
 species,Plants and algae,Digitalis purpurea,125,0.624
@@ -1954,7 +1954,7 @@ species,Plants and algae,Diospyros discolor,34,0.7352941176470589
 species,Plants and algae,Diospyros ebenum,26,0.6153846153846154
 species,Plants and algae,Diospyros glaucifolia,20,0.85
 species,Plants and algae,Diospyros ismailii,23,0.6956521739130435
-species,Plants and algae,Diospyros kaki,127,0.8031496062992126
+species,Plants and algae,Diospyros kaki,127,0.8188976377952756
 species,Plants and algae,Diospyros lotus,47,0.7659574468085106
 species,Plants and algae,Diospyros maingayi,26,0.6538461538461539
 species,Plants and algae,Diospyros maritima,100,0.51
@@ -1990,9 +1990,9 @@ species,Plants and algae,Dolomiaea souliei,25,0.4
 species,Plants and algae,Dorstenia brasiliensis,25,0.68
 species,Plants and algae,Dorstenia gigas,21,0.380952380952381
 species,Plants and algae,Dorstenia mannii,24,0.75
-species,Plants and algae,Dorstenia psilurus,26,0.8461538461538461
+species,Plants and algae,Dorstenia psilurus,26,0.8846153846153846
 species,Plants and algae,Doryopteris decipiens,20,0.45
-species,Plants and algae,Doryphora sassafras,37,0.8378378378378378
+species,Plants and algae,Doryphora sassafras,37,0.8648648648648649
 species,Plants and algae,Dracaena angustifolia,35,0.3142857142857143
 species,Plants and algae,Dracaena cambodiana,28,0.5714285714285714
 species,Plants and algae,Dracaena cinnabari,41,0.5121951219512195
@@ -2000,13 +2000,13 @@ species,Plants and algae,Dracaena cochinchinensis,53,0.4339622641509434
 species,Plants and algae,Dracaena draco,57,0.6666666666666666
 species,Plants and algae,Dracocephalum ruyschiana,29,0.6206896551724138
 species,Plants and algae,Dracocephalum tanguticum,20,0.65
-species,Plants and algae,Drimia maritima,73,0.136986301369863
+species,Plants and algae,Drimia maritima,73,0.1506849315068493
 species,Plants and algae,Dryopteris carthusiana,22,0.9545454545454546
-species,Plants and algae,Dryopteris crassirhizoma,63,0.6349206349206349
-species,Plants and algae,Dryopteris dilatata,24,0.4583333333333333
-species,Plants and algae,Dryopteris expansa,37,0.6486486486486487
-species,Plants and algae,Dryopteris filix-mas,33,0.8787878787878788
-species,Plants and algae,Duboisia myoporoides,38,0.7105263157894737
+species,Plants and algae,Dryopteris crassirhizoma,63,0.6666666666666666
+species,Plants and algae,Dryopteris dilatata,24,0.5416666666666666
+species,Plants and algae,Dryopteris expansa,37,0.7027027027027027
+species,Plants and algae,Dryopteris filix-mas,33,0.9090909090909092
+species,Plants and algae,Duboisia myoporoides,38,0.7631578947368421
 species,Plants and algae,Duguetia confinis,35,0.7714285714285715
 species,Plants and algae,Duhaldea cappa,72,0.7083333333333334
 species,Plants and algae,Dumortiera hirsuta,46,0.6956521739130435
@@ -2116,7 +2116,7 @@ species,Plants and algae,Erythrina senegalensis,47,0.6382978723404256
 species,Plants and algae,Erythrina sigmoidea,80,0.7375
 species,Plants and algae,Erythrina suberosa,37,0.7837837837837838
 species,Plants and algae,Erythrina subumbrans,24,0.625
-species,Plants and algae,Erythrina variegata,118,0.4661016949152542
+species,Plants and algae,Erythrina variegata,118,0.4745762711864407
 species,Plants and algae,Erythrina vogelii,31,0.5806451612903226
 species,Plants and algae,Erythrophleum fordii,45,0.4666666666666667
 species,Plants and algae,Erythroxylum coca,20,0.8
@@ -2188,7 +2188,7 @@ species,Plants and algae,Eucalyptus tereticornis,42,0.9047619047619048
 species,Plants and algae,Eucalyptus tetraptera,50,0.96
 species,Plants and algae,Eucalyptus viminalis,32,0.875
 species,Plants and algae,Eucalyptus viridis,65,0.9692307692307692
-species,Plants and algae,Euchresta formosana,64,0.71875
+species,Plants and algae,Euchresta formosana,64,0.734375
 species,Plants and algae,Euchresta horsfieldii,26,0.9615384615384616
 species,Plants and algae,Euchresta japonica,46,0.7608695652173914
 species,Plants and algae,Euclea natalensis,21,0.47619047619047616
@@ -2258,8 +2258,8 @@ species,Plants and algae,Euphorbia watanabei,42,0.7142857142857143
 species,Plants and algae,Euphrasia nemorosa,23,0.6521739130434783
 species,Plants and algae,Eupomatia laurina,23,0.43478260869565216
 species,Plants and algae,Euptelea polyandra,35,0.5142857142857142
-species,Plants and algae,Eurycoma harmandiana,20,0.55
-species,Plants and algae,Eurycoma longifolia,154,0.4025974025974026
+species,Plants and algae,Eurycoma harmandiana,20,0.6
+species,Plants and algae,Eurycoma longifolia,154,0.4090909090909091
 species,Plants and algae,Euryops jacksonii,23,0
 species,Plants and algae,Euscaphis japonica,31,0.7096774193548387
 species,Plants and algae,Euthamia graminifolia,22,0.9090909090909092
@@ -2359,29 +2359,29 @@ species,Plants and algae,Garcia parviflora,20,0.55
 species,Plants and algae,Garcinia acuminata,39,0.28205128205128205
 species,Plants and algae,Garcinia anomala,26,0.19230769230769232
 species,Plants and algae,Garcinia atroviridis,21,0.8095238095238095
-species,Plants and algae,Garcinia brasiliensis,32,0.5
+species,Plants and algae,Garcinia brasiliensis,32,0.5625
 species,Plants and algae,Garcinia celebica,44,0.5
 species,Plants and algae,Garcinia cowa,103,0.5436893203883495
-species,Plants and algae,Garcinia dulcis,244,0.6844262295081968
+species,Plants and algae,Garcinia dulcis,244,0.6885245901639344
 species,Plants and algae,Garcinia elliptica,39,0.28205128205128205
 species,Plants and algae,Garcinia hanburyi,66,0.6060606060606061
 species,Plants and algae,Garcinia hombroniana,23,0.4782608695652174
-species,Plants and algae,Garcinia kola,44,0.6818181818181818
+species,Plants and algae,Garcinia kola,44,0.7045454545454546
 species,Plants and algae,Garcinia linii,30,0.36666666666666664
-species,Plants and algae,Garcinia livingstonei,29,0.8620689655172413
-species,Plants and algae,Garcinia macrophylla,35,0.5142857142857142
+species,Plants and algae,Garcinia livingstonei,29,0.896551724137931
+species,Plants and algae,Garcinia macrophylla,35,0.5714285714285714
 species,Plants and algae,Garcinia mangostana,168,0.7142857142857143
 species,Plants and algae,Garcinia multiflora,49,0.673469387755102
 species,Plants and algae,Garcinia nigrolineata,49,0.22448979591836735
-species,Plants and algae,Garcinia oblongifolia,32,0.28125
+species,Plants and algae,Garcinia oblongifolia,32,0.3125
 species,Plants and algae,Garcinia ovalifolia,37,0.3783783783783784
 species,Plants and algae,Garcinia parvifolia,29,0.10344827586206896
 species,Plants and algae,Garcinia paucinervis,27,0.4074074074074074
-species,Plants and algae,Garcinia pyrifera,23,0.7391304347826086
+species,Plants and algae,Garcinia pyrifera,23,0.782608695652174
 species,Plants and algae,Garcinia scortechinii,33,0.30303030303030304
-species,Plants and algae,Garcinia subelliptica,91,0.25274725274725274
-species,Plants and algae,Garcinia xanthochymus,68,0.4705882352941176
-species,Plants and algae,Garcinia xipshuanbannaensis,21,0.5238095238095238
+species,Plants and algae,Garcinia subelliptica,91,0.27472527472527475
+species,Plants and algae,Garcinia xanthochymus,68,0.4852941176470588
+species,Plants and algae,Garcinia xipshuanbannaensis,21,0.5714285714285714
 species,Plants and algae,Gardenia jasminoides,134,0.4328358208955224
 species,Plants and algae,Gastrodia elata,63,0.5555555555555556
 species,Plants and algae,Geigeria aspera,22,0.5
@@ -2418,7 +2418,7 @@ species,Plants and algae,Gerbera jamesonii,25,0.44
 species,Plants and algae,Geum heterocarpum,24,1
 species,Plants and algae,Geum japonicum,47,0.6595744680851063
 species,Plants and algae,Geum macrophyllum,47,0.6595744680851063
-species,Plants and algae,Ginkgo biloba,237,0.7974683544303798
+species,Plants and algae,Ginkgo biloba,237,0.8059071729957806
 species,Plants and algae,Gladiolus italicus,25,0.68
 species,Plants and algae,Glaucium corniculatum,29,0.6896551724137931
 species,Plants and algae,Glaucium fimbrilligerum,37,0.5945945945945946
@@ -2458,7 +2458,7 @@ species,Plants and algae,Gmelina arborea,39,0.28205128205128205
 species,Plants and algae,Gnetum africanum,39,0.3333333333333333
 species,Plants and algae,Gnetum gnemon,46,0.32608695652173914
 species,Plants and algae,Gnetum hainanense,27,0.2222222222222222
-species,Plants and algae,Gnetum montanum,57,0.5964912280701754
+species,Plants and algae,Gnetum montanum,57,0.6842105263157895
 species,Plants and algae,Gnetum parvifolium,32,0.53125
 species,Plants and algae,Gomphocarpus sinaicus,21,0.42857142857142855
 species,Plants and algae,Goniophlebium formosanum,40,0.5
@@ -2532,20 +2532,20 @@ species,Plants and algae,Hansenia weberbaueriana,31,0.9032258064516128
 species,Plants and algae,Haplopappus foliosus,32,0.90625
 species,Plants and algae,Haplopappus glutinosus,26,0.4615384615384616
 species,Plants and algae,Haplopappus parvifolius,30,0.06666666666666667
-species,Plants and algae,Haplophyllum acutifolium,72,0.4722222222222222
-species,Plants and algae,Haplophyllum bucharicum,26,0.8076923076923077
-species,Plants and algae,Haplophyllum cappadocicum,21,0.6190476190476191
+species,Plants and algae,Haplophyllum acutifolium,72,0.4861111111111111
+species,Plants and algae,Haplophyllum bucharicum,26,0.8461538461538461
+species,Plants and algae,Haplophyllum cappadocicum,21,0.6666666666666666
 species,Plants and algae,Haplophyllum dauricum,24,0.625
 species,Plants and algae,Haplophyllum griffithianum,27,0.48148148148148145
-species,Plants and algae,Haplophyllum obtusifolium,40,0.5
-species,Plants and algae,Haplophyllum patavinum,22,0.6818181818181818
+species,Plants and algae,Haplophyllum obtusifolium,40,0.525
+species,Plants and algae,Haplophyllum patavinum,22,0.7272727272727273
 species,Plants and algae,Haplophyllum tuberculatum,39,0.5897435897435898
-species,Plants and algae,Haplophyllum vulcanicum,20,0.6
+species,Plants and algae,Haplophyllum vulcanicum,20,0.65
 species,Plants and algae,Haplopteris anguste-elongata,34,0.5588235294117647
 species,Plants and algae,Harpagophytum procumbens,21,0.47619047619047616
 species,Plants and algae,Harrisonia abyssinica,39,0.3076923076923077
 species,Plants and algae,Harrisonia perforata,64,0.296875
-species,Plants and algae,Harungana madagascariensis,39,0.38461538461538464
+species,Plants and algae,Harungana madagascariensis,39,0.41025641025641024
 species,Plants and algae,Hedeoma mandoniana,27,0.9629629629629628
 species,Plants and algae,Hedera canariensis,28,0.42857142857142855
 species,Plants and algae,Hedera colchica,27,0.48148148148148145
@@ -2574,7 +2574,7 @@ species,Plants and algae,Helichrysum bracteiferum,38,1
 species,Plants and algae,Helichrysum cephaloideum,26,0.38461538461538464
 species,Plants and algae,Helichrysum chionosphaerum,20,0.5
 species,Plants and algae,Helichrysum forskahlii,25,0.76
-species,Plants and algae,Helichrysum italicum,96,0.6666666666666666
+species,Plants and algae,Helichrysum italicum,96,0.6770833333333334
 species,Plants and algae,Helichrysum nudifolium,32,0.46875
 species,Plants and algae,Helichrysum odoratissimum,63,0.9365079365079364
 species,Plants and algae,Helichrysum oocephalum,24,0.875
@@ -2584,7 +2584,7 @@ species,Plants and algae,Helicteres angustifolia,45,0.6666666666666666
 species,Plants and algae,Helicteres isora,21,0.5714285714285714
 species,Plants and algae,Heliopsis helianthoides,46,0.43478260869565216
 species,Plants and algae,Heliotropium indicum,20,0.95
-species,Plants and algae,Helminthostachys zeylanica,31,0.5483870967741935
+species,Plants and algae,Helminthostachys zeylanica,31,0.6129032258064516
 species,Plants and algae,Helminthotheca echioides,20,0.85
 species,Plants and algae,Hemerocallis fulva,53,0.4716981132075472
 species,Plants and algae,Hemidesmus indicus,20,0.4
@@ -2606,7 +2606,7 @@ species,Plants and algae,Hesperocyparis bakeri,40,0.7
 species,Plants and algae,Hesperocyparis macrocarpa,25,0.68
 species,Plants and algae,Heteranthemis viscidihirta,32,0.96875
 species,Plants and algae,Heteroplexis microcephala,25,0.64
-species,Plants and algae,Heteroscyphus planus,23,0.30434782608695654
+species,Plants and algae,Heteroscyphus planus,23,0.34782608695652173
 species,Plants and algae,Hexalobus crispiflorus,58,0.5344827586206896
 species,Plants and algae,Heynea trijuga,37,0.4864864864864865
 species,Plants and algae,Hibiscus cannabinus,69,0.8115942028985508
@@ -2648,7 +2648,7 @@ species,Plants and algae,Hoya pseudolanceolata,21,1
 species,Plants and algae,Hoya shepherdii,21,1
 species,Plants and algae,Hoya tsangii,21,1
 species,Plants and algae,Huberantha cerasoides,21,0.7619047619047619
-species,Plants and algae,Humulus lupulus,363,0.8071625344352618
+species,Plants and algae,Humulus lupulus,363,0.8126721763085399
 species,Plants and algae,Hunteria umbellata,29,0.5517241379310345
 species,Plants and algae,Hunteria zeylanica,46,0.391304347826087
 species,Plants and algae,Huperzia lucidula,39,0.358974358974359
@@ -2683,7 +2683,7 @@ species,Plants and algae,Hypericum henryi,59,0.3898305084745763
 species,Plants and algae,Hypericum hirsutum,21,1
 species,Plants and algae,Hypericum humifusum,25,0.68
 species,Plants and algae,Hypericum hyssopifolium,22,0.9545454545454546
-species,Plants and algae,Hypericum japonicum,142,0.4084507042253521
+species,Plants and algae,Hypericum japonicum,142,0.4154929577464789
 species,Plants and algae,Hypericum maculatum,47,0.9574468085106383
 species,Plants and algae,Hypericum monogynum,37,0.4864864864864865
 species,Plants and algae,Hypericum mysorense,22,0.3636363636363637
@@ -2694,8 +2694,8 @@ species,Plants and algae,Hypericum perfoliatum,26,1
 species,Plants and algae,Hypericum perforatum,207,0.8260869565217391
 species,Plants and algae,Hypericum roeperianum,21,0.380952380952381
 species,Plants and algae,Hypericum rumeliacum,28,0.9642857142857144
-species,Plants and algae,Hypericum sampsonii,70,0.37142857142857144
-species,Plants and algae,Hypericum scabrum,51,0.6274509803921569
+species,Plants and algae,Hypericum sampsonii,70,0.3857142857142858
+species,Plants and algae,Hypericum scabrum,51,0.6470588235294118
 species,Plants and algae,Hypericum sikokumontanum,32,0.59375
 species,Plants and algae,Hypericum tomentosum,23,1
 species,Plants and algae,Hypericum triquetrifolium,24,1
@@ -2722,7 +2722,7 @@ species,Plants and algae,Illicium oligandrum,25,0.32
 species,Plants and algae,Illicium simonsii,21,0.6666666666666666
 species,Plants and algae,Illicium verum,103,0.8252427184466019
 species,Plants and algae,Illigera luzonensis,24,0.6666666666666666
-species,Plants and algae,Impatiens balsamina,45,0.37777777777777777
+species,Plants and algae,Impatiens balsamina,45,0.4
 species,Plants and algae,Impatiens siculifer,27,0.4074074074074074
 species,Plants and algae,Imperata cylindrica,29,0.6896551724137931
 species,Plants and algae,Incarvillea arguta,28,0.6428571428571429
@@ -2754,7 +2754,7 @@ species,Plants and algae,Ipomoea nil,89,0.5842696629213483
 species,Plants and algae,Ipomoea orizabensis,29,0.1724137931034483
 species,Plants and algae,Ipomoea pes-caprae,50,0.44
 species,Plants and algae,Ipomoea purga,22,0.18181818181818185
-species,Plants and algae,Ipomoea purpurea,43,0.6744186046511628
+species,Plants and algae,Ipomoea purpurea,43,0.6976744186046512
 species,Plants and algae,Iris domestica,82,0.5487804878048781
 species,Plants and algae,Iris missouriensis,24,0.4583333333333333
 species,Plants and algae,Iris pseudacorus,55,0.43636363636363634
@@ -2768,7 +2768,7 @@ species,Plants and algae,Iryanthera juruensis,23,0.5217391304347826
 species,Plants and algae,Iryanthera laevis,21,0.42857142857142855
 species,Plants and algae,Iryanthera lancifolia,25,0.48
 species,Plants and algae,Isatis quadrialata,28,0.8214285714285714
-species,Plants and algae,Isatis tinctoria,137,0.8540145985401459
+species,Plants and algae,Isatis tinctoria,137,0.8686131386861314
 species,Plants and algae,Isertia haenkeana,21,0.42857142857142855
 species,Plants and algae,Isodon adenanthus,25,0.36
 species,Plants and algae,Isodon adenolomus,37,0.972972972972973
@@ -2782,7 +2782,7 @@ species,Plants and algae,Isodon henryi,28,0.3928571428571429
 species,Plants and algae,Isodon inflexus,29,0.4482758620689655
 species,Plants and algae,Isodon japonicus,90,0.5888888888888889
 species,Plants and algae,Isodon longitubus,38,0.3157894736842105
-species,Plants and algae,Isodon lophanthoides,42,0.2619047619047619
+species,Plants and algae,Isodon lophanthoides,42,0.30952380952380953
 species,Plants and algae,Isodon melissoides,36,0.3333333333333333
 species,Plants and algae,Isodon nervosus,49,0.30612244897959184
 species,Plants and algae,Isodon oresbius,38,0.6052631578947368
@@ -2794,7 +2794,7 @@ species,Plants and algae,Isodon rubescens,187,0.3315508021390374
 species,Plants and algae,Isodon rugosus,42,0.8809523809523809
 species,Plants and algae,Isodon scoparius,37,0.5405405405405406
 species,Plants and algae,Isodon sculponeatus,63,0.4126984126984127
-species,Plants and algae,Isodon serra,35,0.5142857142857142
+species,Plants and algae,Isodon serra,35,0.5428571428571428
 species,Plants and algae,Isodon shikokianus,20,0.3
 species,Plants and algae,Isodon tenuifolius,23,0.43478260869565216
 species,Plants and algae,Isodon ternifolius,31,0.25806451612903225
@@ -2832,7 +2832,7 @@ species,Plants and algae,Juncus effusus,75,0.3466666666666667
 species,Plants and algae,Jungermannia exsertifolia,33,0.09090909090909093
 species,Plants and algae,Jungermannia infusca,36,0.3333333333333333
 species,Plants and algae,Juniperus brevifolia,34,0.5
-species,Plants and algae,Juniperus chinensis,119,0.44537815126050423
+species,Plants and algae,Juniperus chinensis,119,0.453781512605042
 species,Plants and algae,Juniperus communis,159,0.7295597484276729
 species,Plants and algae,Juniperus drupacea,30,1
 species,Plants and algae,Juniperus durangensis,33,0.9696969696969696
@@ -2898,7 +2898,7 @@ species,Plants and algae,Lablab purpureus,20,0.95
 species,Plants and algae,Laburnum anagyroides,25,0.84
 species,Plants and algae,Lactuca indica,43,0.6511627906976745
 species,Plants and algae,Lactuca saligna,25,0.84
-species,Plants and algae,Lactuca sativa,76,0.7631578947368421
+species,Plants and algae,Lactuca sativa,76,0.7894736842105263
 species,Plants and algae,Lactuca serriola,41,0.7560975609756098
 species,Plants and algae,Lactuca tatarica,33,0.5151515151515151
 species,Plants and algae,Lactuca virosa,29,0.6206896551724138
@@ -2963,7 +2963,7 @@ species,Plants and algae,Leonurus persicus,41,0.2682926829268293
 species,Plants and algae,Leonurus sibiricus,28,0.42857142857142855
 species,Plants and algae,Lepechinia chamaedryoides,58,0.9655172413793104
 species,Plants and algae,Lepechinia floribunda,31,0.967741935483871
-species,Plants and algae,Lepidium meyenii,78,0.8717948717948718
+species,Plants and algae,Lepidium meyenii,78,0.8974358974358975
 species,Plants and algae,Lepidium sativum,32,0.875
 species,Plants and algae,Lepidothamnus intermedius,23,0.5217391304347826
 species,Plants and algae,Lepidozia fauriana,26,0.7692307692307693
@@ -3055,9 +3055,9 @@ species,Plants and algae,Lonchocarpus heptaphyllus,23,0.7391304347826086
 species,Plants and algae,Lonchocarpus sericeus,20,0.45
 species,Plants and algae,Lonchocarpus subglaucescens,24,0.4583333333333333
 species,Plants and algae,Lonicera caerulea,27,0.6666666666666666
-species,Plants and algae,Lonicera japonica,174,0.6781609195402298
+species,Plants and algae,Lonicera japonica,174,0.6839080459770115
 species,Plants and algae,Lophira lanceolata,21,0.3333333333333333
-species,Plants and algae,Lophocolea heterophylla,22,0.5909090909090909
+species,Plants and algae,Lophocolea heterophylla,22,0.6363636363636364
 species,Plants and algae,Loropetalum chinense,25,0.68
 species,Plants and algae,Lotus corniculatus,95,0.6526315789473685
 species,Plants and algae,Lotus japonicus,98,0.5204081632653061
@@ -3100,7 +3100,7 @@ species,Plants and algae,Machilus thunbergii,50,0.84
 species,Plants and algae,Machilus wangchiana,22,0.5909090909090909
 species,Plants and algae,Machilus zuihoensis,22,0.6363636363636364
 species,Plants and algae,Maclura cochinchinensis,86,0.6046511627906976
-species,Plants and algae,Maclura pomifera,79,0.8481012658227848
+species,Plants and algae,Maclura pomifera,78,0.8461538461538461
 species,Plants and algae,Maclura tinctoria,28,0.8571428571428571
 species,Plants and algae,Maclura tricuspidata,130,0.6461538461538462
 species,Plants and algae,Macrothelypteris torresiana,21,0.5238095238095238
@@ -3115,7 +3115,7 @@ species,Plants and algae,Magnolia kachirachirai,42,0.6428571428571429
 species,Plants and algae,Magnolia kobus,40,0.675
 species,Plants and algae,Magnolia liliiflora,59,0.9152542372881356
 species,Plants and algae,Magnolia obovata,150,0.8133333333333334
-species,Plants and algae,Magnolia officinalis,201,0.6716417910447762
+species,Plants and algae,Magnolia officinalis,201,0.6766169154228856
 species,Plants and algae,Magnolia ovata,27,0.5185185185185185
 species,Plants and algae,Magnolia salicifolia,26,1
 species,Plants and algae,Mallotus apelta,25,0.52
@@ -3181,8 +3181,8 @@ species,Plants and algae,Melampodium leucanthum,31,0.2903225806451613
 species,Plants and algae,Melastoma malabathricum,32,0.5625
 species,Plants and algae,Melia azedarach,277,0.3140794223826715
 species,Plants and algae,Melia volkensii,30,0.23333333333333336
-species,Plants and algae,Melicope frutescens,24,0.375
-species,Plants and algae,Melicope semecarpifolia,74,0.5135135135135135
+species,Plants and algae,Melicope frutescens,24,0.4166666666666667
+species,Plants and algae,Melicope semecarpifolia,74,0.527027027027027
 species,Plants and algae,Melicope triphylla,46,0.6956521739130435
 species,Plants and algae,Melilotus albus,30,1
 species,Plants and algae,Melilotus indicus,21,1
@@ -3207,7 +3207,7 @@ species,Plants and algae,Menyanthes trifoliata,29,0.896551724137931
 species,Plants and algae,Meryta lanceolata,26,0.3076923076923077
 species,Plants and algae,Mesosphaerum pectinatum,35,0.7714285714285715
 species,Plants and algae,Mesosphaerum suaveolens,77,0.8961038961038961
-species,Plants and algae,Mesua ferrea,47,0.6382978723404256
+species,Plants and algae,Mesua ferrea,47,0.6595744680851063
 species,Plants and algae,Metadina trichotoma,24,0.4166666666666667
 species,Plants and algae,Metagentiana rhodantha,27,0.3333333333333333
 species,Plants and algae,Metasequoia glyptostroboides,67,0.8656716417910447
@@ -3229,7 +3229,7 @@ species,Plants and algae,Mikania goyazensis,27,0.5185185185185185
 species,Plants and algae,Mikania haenkeana,21,0.7142857142857143
 species,Plants and algae,Mikania hirsutissima,87,0.8390804597701149
 species,Plants and algae,Mikania micrantha,26,0.5384615384615384
-species,Plants and algae,Mikania microptera,25,0.36
+species,Plants and algae,Mikania microptera,25,0.44
 species,Plants and algae,Mikania minima,21,0.42857142857142855
 species,Plants and algae,Mikania parviflora,54,0.9814814814814816
 species,Plants and algae,Mikania pohlii,25,0.56
@@ -3309,7 +3309,7 @@ species,Plants and algae,Murraya alata,36,0.25
 species,Plants and algae,Murraya euchrestifolia,106,0.2641509433962264
 species,Plants and algae,Murraya exotica,91,0.3736263736263736
 species,Plants and algae,Murraya gleniei,40,0.825
-species,Plants and algae,Murraya paniculata,332,0.6174698795180723
+species,Plants and algae,Murraya paniculata,331,0.6163141993957704
 species,Plants and algae,Murraya siamensis,29,0.4482758620689655
 species,Plants and algae,Musa acuminata,53,0.8113207547169812
 species,Plants and algae,Musanga cecropioides,38,0.5263157894736842
@@ -3377,7 +3377,7 @@ species,Plants and algae,Nierembergia hippomanica,22,0.9090909090909092
 species,Plants and algae,Nierembergia linariifolia,22,0.9090909090909092
 species,Plants and algae,Nigella sativa,106,0.7452830188679245
 species,Plants and algae,Niphogeton ternata,28,0.4642857142857143
-species,Plants and algae,Nitraria komarovii,34,0.2352941176470588
+species,Plants and algae,Nitraria komarovii,34,0.2647058823529412
 species,Plants and algae,Nothapodytes nimmoniana,22,0.7727272727272727
 species,Plants and algae,Nuphar japonica,28,0.42857142857142855
 species,Plants and algae,Nuphar japonicum,23,0.30434782608695654
@@ -3405,7 +3405,7 @@ species,Plants and algae,Oenothera laciniata,25,0.6
 species,Plants and algae,Oenothera speciosa,25,0.88
 species,Plants and algae,Oenothera x erythrosepala,25,0.76
 species,Plants and algae,Oldenlandia herbacea,23,0.5652173913043478
-species,Plants and algae,Olea europaea,207,0.893719806763285
+species,Plants and algae,Olea europaea,207,0.9082125603864736
 species,Plants and algae,Oleandra wallichii,22,0.7727272727272727
 species,Plants and algae,Olearia teretifolia,42,0.16666666666666666
 species,Plants and algae,Oligochaeta divaricata,28,0.5714285714285714
@@ -3417,7 +3417,7 @@ species,Plants and algae,Ononis viscosa,28,0.2857142857142857
 species,Plants and algae,Ophiopogon japonicus,67,0.2835820895522388
 species,Plants and algae,Ophiorrhiza kuroiwae,24,0.7916666666666666
 species,Plants and algae,Ophiorrhiza liukiuensis,24,0.7916666666666666
-species,Plants and algae,Ophiorrhiza pumila,35,0.5714285714285714
+species,Plants and algae,Ophiorrhiza pumila,35,0.6285714285714286
 species,Plants and algae,Ophryosporus charua,30,0.6333333333333333
 species,Plants and algae,Ophryosporus floribundus,31,0.41935483870967744
 species,Plants and algae,Ophrys sphegodes,45,0.8888888888888888
@@ -3436,7 +3436,7 @@ species,Plants and algae,Origanum minutiflorum,45,1
 species,Plants and algae,Origanum onites,38,1
 species,Plants and algae,Origanum sipyleum,48,0.9583333333333334
 species,Plants and algae,Origanum syriacum,58,0.8620689655172413
-species,Plants and algae,Origanum vulgare,160,0.91875
+species,Plants and algae,Origanum vulgare,160,0.93125
 species,Plants and algae,Orixa japonica,36,0.4444444444444444
 species,Plants and algae,Ormosia henryi,24,0.8333333333333334
 species,Plants and algae,Ornithogalum saundersiae,33,0.3333333333333333
@@ -3482,7 +3482,7 @@ species,Plants and algae,Palhinhaea cernua,47,0.4893617021276595
 species,Plants and algae,Paliurus hemsleyanus,21,0.7142857142857143
 species,Plants and algae,Paliurus ramosissimus,21,0.09523809523809525
 species,Plants and algae,Pallenis spinosa,28,0.5
-species,Plants and algae,Panax ginseng,489,0.7014314928425358
+species,Plants and algae,Panax ginseng,488,0.7008196721311475
 species,Plants and algae,Panax japonicus,110,0.6
 species,Plants and algae,Panax notoginseng,143,0.5734265734265734
 species,Plants and algae,Panax pseudoginseng,57,0.8596491228070176
@@ -3500,7 +3500,7 @@ species,Plants and algae,Papaver nudicaule,35,0.6
 species,Plants and algae,Papaver orientale,51,0.4901960784313726
 species,Plants and algae,Papaver pseudo-orientale,27,0.5185185185185185
 species,Plants and algae,Papaver rhoeas,57,0.8245614035087719
-species,Plants and algae,Papaver somniferum,94,0.851063829787234
+species,Plants and algae,Papaver somniferum,94,0.8617021276595744
 species,Plants and algae,Parasenecio hastatus,22,0.7272727272727273
 species,Plants and algae,Parentucellia latifolia,22,0.18181818181818185
 species,Plants and algae,Parinari sprucei,24,0.20833333333333337
@@ -3525,7 +3525,7 @@ species,Plants and algae,Paulownia tomentosa,108,0.3333333333333333
 species,Plants and algae,Pectis elongata,24,1
 species,Plants and algae,Pedalium murex,24,0.8333333333333334
 species,Plants and algae,Pedicularis artselaeri,25,0.56
-species,Plants and algae,Peganum harmala,55,0.6181818181818182
+species,Plants and algae,Peganum harmala,54,0.6296296296296297
 species,Plants and algae,Peganum nigellastrum,30,0.43333333333333335
 species,Plants and algae,Pegolettia senegalensis,27,0.2222222222222222
 species,Plants and algae,Pelargonium citronellum,33,0.9393939393939394
@@ -3550,7 +3550,7 @@ species,Plants and algae,Peperomia heyneana,72,0.4027777777777778
 species,Plants and algae,Peperomia humilis,60,0.5166666666666667
 species,Plants and algae,Peperomia leptostachya,60,0.5166666666666667
 species,Plants and algae,Pergularia tomentosa,23,0.6956521739130435
-species,Plants and algae,Perilla frutescens,342,0.847953216374269
+species,Plants and algae,Perilla frutescens,342,0.8538011695906432
 species,Plants and algae,Periploca forrestii,30,0.23333333333333336
 species,Plants and algae,Periploca sepium,82,0.2804878048780488
 species,Plants and algae,Peristeria elata,20,0.85
@@ -3560,12 +3560,12 @@ species,Plants and algae,Persea americana,127,0.952755905511811
 species,Plants and algae,Persea obovatifolia,25,0.32
 species,Plants and algae,Persea tolimanensis,45,0.9111111111111112
 species,Plants and algae,Persicaria amphibia,37,0.8648648648648649
-species,Plants and algae,Persicaria decipiens,40,0.6
+species,Plants and algae,Persicaria decipiens,40,0.65
 species,Plants and algae,Persicaria hydropiper,60,0.8333333333333334
 species,Plants and algae,Persicaria hydropiperoides,124,0.9032258064516128
-species,Plants and algae,Persicaria lapathifolia,47,0.6595744680851063
+species,Plants and algae,Persicaria lapathifolia,47,0.7021276595744681
 species,Plants and algae,Persicaria minor,113,0.8938053097345132
-species,Plants and algae,Persicaria salicifolia,36,0.5555555555555556
+species,Plants and algae,Persicaria salicifolia,36,0.6111111111111112
 species,Plants and algae,Petasites albus,90,0.8777777777777778
 species,Plants and algae,Petasites formosanus,69,0.4057971014492754
 species,Plants and algae,Petasites hybridus,125,0.728
@@ -3580,10 +3580,10 @@ species,Plants and algae,Peucedanum zenkeri,22,1
 species,Plants and algae,Phanera guianensis,43,0.8604651162790697
 species,Plants and algae,Phaseolus coccineus,80,0.8625
 species,Plants and algae,Phaseolus lunatus,51,1
-species,Plants and algae,Phaseolus vulgaris,566,0.9381625441696112
+species,Plants and algae,Phaseolus vulgaris,566,0.941696113074205
 species,Plants and algae,Phelline comosa,20,0
 species,Plants and algae,Phellodendron amurense,176,0.7159090909090909
-species,Plants and algae,Phellodendron chinense,84,0.7261904761904762
+species,Plants and algae,Phellodendron chinense,84,0.7380952380952381
 species,Plants and algae,Phillyrea latifolia,20,0.95
 species,Plants and algae,Phlebodium aureum,21,0.9047619047619048
 species,Plants and algae,Phlegmariurus phlegmaria,26,0.38461538461538464
@@ -3614,8 +3614,8 @@ species,Plants and algae,Physalis longifolia,24,1
 species,Plants and algae,Physalis minima,75,0.7066666666666667
 species,Plants and algae,Physalis peruviana,72,0.8194444444444444
 species,Plants and algae,Physalis philadelphica,20,0.7
-species,Plants and algae,Phytolacca acinosa,61,0.5245901639344263
-species,Plants and algae,Phytolacca americana,108,0.4537037037037037
+species,Plants and algae,Phytolacca acinosa,61,0.5409836065573771
+species,Plants and algae,Phytolacca americana,108,0.46296296296296297
 species,Plants and algae,Phytolacca dodecandra,34,0.38235294117647056
 species,Plants and algae,Picea abies,273,0.8241758241758241
 species,Plants and algae,Picea glauca,94,0.8191489361702128
@@ -3630,8 +3630,8 @@ species,Plants and algae,Picea pungens,37,0.8648648648648649
 species,Plants and algae,Picea rubens,20,1
 species,Plants and algae,Picea sitchensis,29,0.7586206896551724
 species,Plants and algae,Picradeniopsis multiflora,21,0.42857142857142855
-species,Plants and algae,Picrasma javanica,51,0.09803921568627452
-species,Plants and algae,Picrasma quassioides,151,0.2781456953642384
+species,Plants and algae,Picrasma javanica,51,0.1176470588235294
+species,Plants and algae,Picrasma quassioides,151,0.2913907284768212
 species,Plants and algae,Picris hieracioides,71,0.5352112676056338
 species,Plants and algae,Picrodendron baccatum,34,0.08823529411764706
 species,Plants and algae,Picrorhiza kurrooa,52,0.40384615384615385
@@ -3660,7 +3660,7 @@ species,Plants and algae,Pinus massoniana,59,0.5932203389830508
 species,Plants and algae,Pinus merkusii,26,0.9615384615384616
 species,Plants and algae,Pinus monticola,33,0.696969696969697
 species,Plants and algae,Pinus mugo,31,0.7096774193548387
-species,Plants and algae,Pinus nigra,29,0.5862068965517241
+species,Plants and algae,Pinus nigra,29,0.6551724137931034
 species,Plants and algae,Pinus pinaster,32,0.96875
 species,Plants and algae,Pinus ponderosa,74,0.7837837837837838
 species,Plants and algae,Pinus pumila,75,0.8666666666666667
@@ -3715,7 +3715,7 @@ species,Plants and algae,Pisonia umbellifera,27,0.5185185185185185
 species,Plants and algae,Pistacia atlantica,20,0.9
 species,Plants and algae,Pistacia lentiscus,45,0.7111111111111111
 species,Plants and algae,Pistacia vera,75,0.9466666666666668
-species,Plants and algae,Pisum sativum,331,0.83987915407855
+species,Plants and algae,Pisum sativum,331,0.8429003021148036
 species,Plants and algae,Pithecellobium dulce,20,1
 species,Plants and algae,Pittocaulon praecox,28,0.32142857142857145
 species,Plants and algae,Pittosporum tobira,57,0.6491228070175439
@@ -3739,7 +3739,7 @@ species,Plants and algae,Plectranthus barbatus,33,0.30303030303030304
 species,Plants and algae,Plectranthus edulis,29,0.03448275862068965
 species,Plants and algae,Plectranthus fruticosus,36,0.5277777777777778
 species,Plants and algae,Plectranthus glabratus,32,0.84375
-species,Plants and algae,Plectranthus grandidentatus,23,0.17391304347826086
+species,Plants and algae,Plectranthus grandidentatus,23,0.2608695652173913
 species,Plants and algae,Pleione bulbocodioides,37,0.2702702702702703
 species,Plants and algae,Pleiotaxis rugosa,27,0.5925925925925926
 species,Plants and algae,Plenckia populnea,31,0.5483870967741935
@@ -3801,12 +3801,12 @@ species,Plants and algae,Porcelia macrocarpa,41,0.6097560975609756
 species,Plants and algae,Porella swartziana,21,0.14285714285714285
 species,Plants and algae,Porophyllum ruderale,31,0.8064516129032258
 species,Plants and algae,Portieria hornemannii,65,0.1076923076923077
-species,Plants and algae,Portulaca grandiflora,34,0.6470588235294118
-species,Plants and algae,Portulaca oleracea,109,0.7889908256880734
-species,Plants and algae,Portulaca pilosa,20,0.75
+species,Plants and algae,Portulaca grandiflora,34,0.7058823529411765
+species,Plants and algae,Portulaca oleracea,109,0.7981651376146789
+species,Plants and algae,Portulaca pilosa,20,0.8
 species,Plants and algae,Potentilla anserina,28,0.7857142857142857
 species,Plants and algae,Potentilla erecta,35,0.8571428571428571
-species,Plants and algae,Prangos pabularia,35,0.4857142857142857
+species,Plants and algae,Prangos pabularia,35,0.5142857142857142
 species,Plants and algae,Prangos tschimganica,33,0.6666666666666666
 species,Plants and algae,Prangos uloptera,58,0.7931034482758621
 species,Plants and algae,Premna latifolia,26,0.5769230769230769
@@ -3854,7 +3854,7 @@ species,Plants and algae,Pterocarpus santalinus,52,0.8076923076923077
 species,Plants and algae,Pterocaulon polystachyum,23,0.43478260869565216
 species,Plants and algae,Pterocaulon virgatum,27,0.5925925925925926
 species,Plants and algae,Pterodon emarginatus,45,0.6222222222222222
-species,Plants and algae,Pterogyne nitens,29,0.5862068965517241
+species,Plants and algae,Pterogyne nitens,29,0.6206896551724138
 species,Plants and algae,Pteronia eenii,20,0.2
 species,Plants and algae,Pteronia incana,21,0.5238095238095238
 species,Plants and algae,Ptychanthus striatus,29,0.13793103448275862
@@ -3874,7 +3874,7 @@ species,Plants and algae,Pycnanthemum floridanum,30,0.9666666666666668
 species,Plants and algae,Pycnanthus angolensis,22,0.5
 species,Plants and algae,Pyracantha coccinea,50,0.9
 species,Plants and algae,Pyrola japonica,22,0.5
-species,Plants and algae,Pyropia tenera,35,0.9428571428571428
+species,Plants and algae,Pyropia tenera,35,0.9714285714285714
 species,Plants and algae,Pyrrosia lingua,21,0.380952380952381
 species,Plants and algae,Pyrus communis,75,0.9466666666666668
 species,Plants and algae,Pyrus pyrifolia,27,0.7407407407407407
@@ -3910,7 +3910,7 @@ species,Plants and algae,Reissantia buchananii,24,0.375
 species,Plants and algae,Relhania calycina,38,0.42105263157894735
 species,Plants and algae,Relhania corymbosa,22,0.4090909090909091
 species,Plants and algae,Renealmia floribunda,25,1
-species,Plants and algae,Reseda luteola,23,0.5652173913043478
+species,Plants and algae,Reseda luteola,23,0.6086956521739131
 species,Plants and algae,Retama raetam,33,0.8787878787878788
 species,Plants and algae,Retama sphaerocarpa,27,0.8518518518518519
 species,Plants and algae,Reynoutria japonica,33,0.8787878787878788
@@ -3932,7 +3932,7 @@ species,Plants and algae,Rheum rhabarbarum,39,0.8974358974358975
 species,Plants and algae,Rheum rhaponticum,30,0.8666666666666667
 species,Plants and algae,Rheum undulatum,21,0.8095238095238095
 species,Plants and algae,Rheum webbianum,33,0.696969696969697
-species,Plants and algae,Rhinacanthus nasutus,57,0.5789473684210527
+species,Plants and algae,Rhinacanthus nasutus,57,0.6491228070175439
 species,Plants and algae,Rhizophora apiculata,45,0.9777777777777776
 species,Plants and algae,Rhizophora mucronata,42,0.8095238095238095
 species,Plants and algae,Rhodanthe moschata,21,0
@@ -3958,9 +3958,9 @@ species,Plants and algae,Rhus chinensis,45,0.6222222222222222
 species,Plants and algae,Rhus coriaria,33,0.9696969696969696
 species,Plants and algae,Rhynchospora colorata,25,0.76
 species,Plants and algae,Ribes alpinum,20,0.95
-species,Plants and algae,Ribes nigrum,122,0.9016393442622952
-species,Plants and algae,Ribes rubrum,80,0.9125
-species,Plants and algae,Ribes uva-crispa,56,0.9107142857142856
+species,Plants and algae,Ribes nigrum,122,0.918032786885246
+species,Plants and algae,Ribes rubrum,80,0.9375
+species,Plants and algae,Ribes uva-crispa,56,0.9464285714285714
 species,Plants and algae,Ricciocarpos natans,21,0.42857142857142855
 species,Plants and algae,Ricinus communis,30,0.8
 species,Plants and algae,Robinia pseudoacacia,51,0.6274509803921569
@@ -4003,7 +4003,7 @@ species,Plants and algae,Ruscus aculeatus,49,0.4693877551020408
 species,Plants and algae,Ruscus colchicus,23,0.13043478260869565
 species,Plants and algae,Ruta angustifolia,39,0.8205128205128205
 species,Plants and algae,Ruta chalepensis,51,0.6862745098039216
-species,Plants and algae,Ruta graveolens,176,0.8125
+species,Plants and algae,Ruta graveolens,175,0.8114285714285714
 species,Plants and algae,Ruta montana,31,0.6774193548387096
 species,Plants and algae,Ruta pinnata,25,0.72
 species,Plants and algae,Rydingia limbata,23,0.391304347826087
@@ -4020,66 +4020,66 @@ species,Plants and algae,Salix purpurea,22,0.9090909090909092
 species,Plants and algae,Salsola collina,46,0.9347826086956522
 species,Plants and algae,Salvadora persica,20,0.85
 species,Plants and algae,Salvia abrotanoides,51,0.803921568627451
-species,Plants and algae,Salvia absconditiflora,64,0.921875
+species,Plants and algae,Salvia absconditiflora,64,0.953125
 species,Plants and algae,Salvia aegyptiaca,26,0.7307692307692307
-species,Plants and algae,Salvia aethiopis,20,0.55
+species,Plants and algae,Salvia aethiopis,20,0.6
 species,Plants and algae,Salvia apiana,28,0.4642857142857143
 species,Plants and algae,Salvia argentea,31,0.25806451612903225
 species,Plants and algae,Salvia bucharica,21,0.5714285714285714
 species,Plants and algae,Salvia caespitosa,58,0.9655172413793104
 species,Plants and algae,Salvia canariensis,35,0.6285714285714286
-species,Plants and algae,Salvia candidissima,58,0.5862068965517241
+species,Plants and algae,Salvia candidissima,58,0.6206896551724138
 species,Plants and algae,Salvia cinnabarina,20,0.95
 species,Plants and algae,Salvia columbariae,39,0.97435897435897445
 species,Plants and algae,Salvia cyanescens,20,0.85
-species,Plants and algae,Salvia deserta,30,0.7
-species,Plants and algae,Salvia deserti,30,0.7
+species,Plants and algae,Salvia deserta,30,0.7666666666666667
+species,Plants and algae,Salvia deserti,30,0.7666666666666667
 species,Plants and algae,Salvia divinorum,44,0.5227272727272727
 species,Plants and algae,Salvia dorisiana,51,0.9215686274509804
 species,Plants and algae,Salvia dorrii,24,0.9583333333333334
 species,Plants and algae,Salvia dorystaechas,52,0.9615384615384616
-species,Plants and algae,Salvia fruticosa,116,0.9224137931034484
+species,Plants and algae,Salvia fruticosa,116,0.9310344827586208
 species,Plants and algae,Salvia glutinosa,39,0.6410256410256411
 species,Plants and algae,Salvia greggii,26,0.38461538461538464
-species,Plants and algae,Salvia hispanica,52,0.9807692307692308
+species,Plants and algae,Salvia hispanica,52,1
 species,Plants and algae,Salvia hydrangea,39,0.9487179487179488
-species,Plants and algae,Salvia kronenburgii,26,0.15384615384615383
+species,Plants and algae,Salvia kronenburgii,26,0.19230769230769232
 species,Plants and algae,Salvia lanata,29,0.5862068965517241
-species,Plants and algae,Salvia lanigera,26,0.5
+species,Plants and algae,Salvia lanigera,26,0.6153846153846154
 species,Plants and algae,Salvia limbata,34,0.6764705882352942
 species,Plants and algae,Salvia lutea,40,0.875
 species,Plants and algae,Salvia melissodora,23,0.17391304347826086
 species,Plants and algae,Salvia mellifera,58,0.7413793103448276
-species,Plants and algae,Salvia miltiorrhiza,140,0.5214285714285715
+species,Plants and algae,Salvia miltiorrhiza,140,0.5357142857142857
 species,Plants and algae,Salvia montbretii,32,0.5
 species,Plants and algae,Salvia moorcroftiana,24,0.75
-species,Plants and algae,Salvia multicaulis,33,0.6363636363636364
-species,Plants and algae,Salvia munzii,47,0.7872340425531915
-species,Plants and algae,Salvia nemorosa,43,0.7209302325581395
-species,Plants and algae,Salvia officinalis,318,0.8050314465408805
-species,Plants and algae,Salvia palaestina,60,0.5833333333333334
+species,Plants and algae,Salvia multicaulis,33,0.6666666666666666
+species,Plants and algae,Salvia munzii,47,0.8085106382978723
+species,Plants and algae,Salvia nemorosa,43,0.7906976744186046
+species,Plants and algae,Salvia officinalis,318,0.8113207547169812
+species,Plants and algae,Salvia palaestina,60,0.6
 species,Plants and algae,Salvia pomifera,41,0.8048780487804879
-species,Plants and algae,Salvia pratensis,21,0.8095238095238095
-species,Plants and algae,Salvia prionitis,60,0.4
-species,Plants and algae,Salvia przewalskii,50,0.66
-species,Plants and algae,Salvia rosmarinus,252,0.8650793650793651
+species,Plants and algae,Salvia pratensis,21,0.9047619047619048
+species,Plants and algae,Salvia prionitis,60,0.4166666666666667
+species,Plants and algae,Salvia przewalskii,50,0.68
+species,Plants and algae,Salvia rosmarinus,252,0.8690476190476191
 species,Plants and algae,Salvia sahendica,36,0.7222222222222222
-species,Plants and algae,Salvia sclarea,115,0.8173913043478261
+species,Plants and algae,Salvia sclarea,115,0.8260869565217391
 species,Plants and algae,Salvia splendens,31,0.41935483870967744
 species,Plants and algae,Salvia syriaca,75,0.9466666666666668
-species,Plants and algae,Salvia tomentosa,75,0.96
+species,Plants and algae,Salvia tomentosa,75,0.9733333333333334
 species,Plants and algae,Salvia trijuga,48,0.625
-species,Plants and algae,Salvia verticillata,26,0.8846153846153846
-species,Plants and algae,Salvia virgata,22,0.7727272727272727
-species,Plants and algae,Salvia x sylvestris,43,0.7209302325581395
+species,Plants and algae,Salvia verticillata,26,0.9230769230769232
+species,Plants and algae,Salvia virgata,22,0.9090909090909092
+species,Plants and algae,Salvia x sylvestris,43,0.7906976744186046
 species,Plants and algae,Salvia xalapensis,28,0.3928571428571429
 species,Plants and algae,Salvia yangii,47,0.9148936170212766
 species,Plants and algae,Salvia yosgadensis,24,0.625
 species,Plants and algae,Salvia yunnanensis,43,0.3953488372093023
-species,Plants and algae,Salvinia molesta,26,0.5
+species,Plants and algae,Salvinia molesta,26,0.5384615384615384
 species,Plants and algae,Samadera indica,31,0.41935483870967744
 species,Plants and algae,Sambucus ebulus,24,0.5416666666666666
-species,Plants and algae,Sambucus nigra,96,0.8958333333333334
+species,Plants and algae,Sambucus nigra,96,0.9166666666666666
 species,Plants and algae,Sandoricum koetjape,30,0.4666666666666667
 species,Plants and algae,Sanguinaria canadensis,25,0.8
 species,Plants and algae,Sanguisorba officinalis,75,0.6533333333333333
@@ -4101,7 +4101,7 @@ species,Plants and algae,Saprosma scortechinii,28,0.17857142857142858
 species,Plants and algae,Sarcandra glabra,86,0.6395348837209303
 species,Plants and algae,Sarcocapnos baetica,26,0.4615384615384616
 species,Plants and algae,Sarcocapnos crassifolia,43,0.3953488372093023
-species,Plants and algae,Sarcocapnos enneaphylla,39,0.41025641025641024
+species,Plants and algae,Sarcocapnos enneaphylla,39,0.4358974358974359
 species,Plants and algae,Sarcocapnos saetabensis,26,0.5
 species,Plants and algae,Sarcocephalus latifolius,27,0.4444444444444444
 species,Plants and algae,Sarcococca hookeriana,27,0.5185185185185185
@@ -4122,7 +4122,7 @@ species,Plants and algae,Saussurea cordifolia,28,0.4642857142857143
 species,Plants and algae,Saussurea costus,45,0.6
 species,Plants and algae,Saussurea involucrata,90,0.7777777777777778
 species,Plants and algae,Saussurea laniceps,25,0.64
-species,Plants and algae,Saussurea medusa,75,0.84
+species,Plants and algae,Saussurea medusa,75,0.8666666666666667
 species,Plants and algae,Saussurea muliensis,25,0.24
 species,Plants and algae,Saxifraga stolonifera,57,0.8947368421052632
 species,Plants and algae,Scandosorbus intermedia,33,0.5454545454545454
@@ -4206,7 +4206,7 @@ species,Plants and algae,Senna garrettiana,24,0.3333333333333333
 species,Plants and algae,Senna italica,23,0.782608695652174
 species,Plants and algae,Senna obtusifolia,117,0.5982905982905983
 species,Plants and algae,Senna occidentalis,35,0.6285714285714286
-species,Plants and algae,Senna siamea,73,0.6575342465753424
+species,Plants and algae,Senna siamea,73,0.6712328767123288
 species,Plants and algae,Senna sophera,61,0.45901639344262296
 species,Plants and algae,Senna spectabilis,34,0.3235294117647059
 species,Plants and algae,Senna tora,72,0.8055555555555556
@@ -4251,7 +4251,7 @@ species,Plants and algae,Sideritis taurica,36,0.9722222222222222
 species,Plants and algae,Sideritis tragoriganum,47,0.9361702127659576
 species,Plants and algae,Silphium perfoliatum,47,0.6170212765957447
 species,Plants and algae,Silybum marianum,51,0.7647058823529411
-species,Plants and algae,Simaba orinocensis,29,0.4827586206896552
+species,Plants and algae,Simaba orinocensis,29,0.5172413793103449
 species,Plants and algae,Simmondsia chinensis,24,0.6666666666666666
 species,Plants and algae,Sinacalia tangutica,28,0.6071428571428571
 species,Plants and algae,Sinapis alba,59,0.8813559322033898
@@ -4281,13 +4281,13 @@ species,Plants and algae,Solanum habrochaites,27,1
 species,Plants and algae,Solanum incanum,37,0.7567567567567568
 species,Plants and algae,Solanum incisum,36,0.9722222222222222
 species,Plants and algae,Solanum lanceolatum,22,0.9545454545454546
-species,Plants and algae,Solanum lycopersicum,708,0.905367231638418
+species,Plants and algae,Solanum lycopersicum,707,0.9052333804809052
 species,Plants and algae,Solanum lyratum,28,0.6071428571428571
 species,Plants and algae,Solanum melongena,113,0.8407079646017699
 species,Plants and algae,Solanum nigrum,56,0.5714285714285714
 species,Plants and algae,Solanum stuckertii,41,0.951219512195122
 species,Plants and algae,Solanum torvum,34,0.7941176470588235
-species,Plants and algae,Solanum tuberosum,403,0.8635235732009926
+species,Plants and algae,Solanum tuberosum,403,0.8660049627791563
 species,Plants and algae,Solanum violaceum,36,0.6388888888888888
 species,Plants and algae,Solanum virginianum,32,0.6875
 species,Plants and algae,Solenostemma argel,48,0.1875
@@ -4335,7 +4335,7 @@ species,Plants and algae,Spermacoce pusilla,23,1
 species,Plants and algae,Sphaeranthus suaveolens,28,0.14285714285714285
 species,Plants and algae,Sphaerococcus coronopifolius,45,0.17777777777777778
 species,Plants and algae,Sphagneticola trilobata,64,0.640625
-species,Plants and algae,Spinacia oleracea,176,0.8977272727272727
+species,Plants and algae,Spinacia oleracea,176,0.9090909090909092
 species,Plants and algae,Spinulum annotinum,45,0.6666666666666666
 species,Plants and algae,Spiraea japonica,39,0.15384615384615383
 species,Plants and algae,Spiranthera odoratissima,26,0.7692307692307693
@@ -4400,7 +4400,7 @@ species,Plants and algae,Strychnos lucida,30,0.7
 species,Plants and algae,Strychnos nux-vomica,59,0.5932203389830508
 species,Plants and algae,Strychnos potatorum,28,0.6071428571428571
 species,Plants and algae,Strychnos spinosa,65,0.6461538461538462
-species,Plants and algae,Strychnos usambarensis,27,0.8518518518518519
+species,Plants and algae,Strychnos usambarensis,27,0.8888888888888888
 species,Plants and algae,Strychnos variabilis,29,0.41379310344827586
 species,Plants and algae,Stryphnodendron adstringens,23,0.391304347826087
 species,Plants and algae,Stylophorum diphyllum,21,0.8571428571428571
@@ -4417,7 +4417,7 @@ species,Plants and algae,Swietenia macrophylla,57,0.17543859649122806
 species,Plants and algae,Swietenia mahagoni,90,0.16666666666666666
 species,Plants and algae,Swinglea glutinosa,39,0.4871794871794872
 species,Plants and algae,Syagrus romanzoffiana,28,0.8571428571428571
-species,Plants and algae,Symphonia globulifera,30,0.2
+species,Plants and algae,Symphonia globulifera,30,0.23333333333333336
 species,Plants and algae,Symphoricarpos albus,42,0.9047619047619048
 species,Plants and algae,Symphyopappus reticulatus,24,0.2916666666666667
 species,Plants and algae,Symphyotrichum undulatum,28,0.42857142857142855
@@ -4438,17 +4438,17 @@ species,Plants and algae,Syzygium samarangense,32,1
 species,Plants and algae,Tabernaemontana africana,29,0.6206896551724138
 species,Plants and algae,Tabernaemontana bovina,53,0.3584905660377358
 species,Plants and algae,Tabernaemontana calcarea,27,0.48148148148148145
-species,Plants and algae,Tabernaemontana catharinensis,39,0.6923076923076923
+species,Plants and algae,Tabernaemontana catharinensis,39,0.717948717948718
 species,Plants and algae,Tabernaemontana coffeoides,34,0.6470588235294118
 species,Plants and algae,Tabernaemontana corymbosa,102,0.4509803921568627
 species,Plants and algae,Tabernaemontana crassa,23,0.6521739130434783
 species,Plants and algae,Tabernaemontana crispa,20,0.6
-species,Plants and algae,Tabernaemontana cymosa,50,0.58
+species,Plants and algae,Tabernaemontana cymosa,50,0.6
 species,Plants and algae,Tabernaemontana dichotoma,31,0.4838709677419355
 species,Plants and algae,Tabernaemontana divaricata,111,0.5585585585585585
 species,Plants and algae,Tabernaemontana eglandulosa,29,0.3793103448275862
 species,Plants and algae,Tabernaemontana elegans,21,0.42857142857142855
-species,Plants and algae,Tabernaemontana heterophylla,20,0.7
+species,Plants and algae,Tabernaemontana heterophylla,20,0.75
 species,Plants and algae,Tabernaemontana hystrix,25,0.68
 species,Plants and algae,Tabernaemontana laeta,22,0.8636363636363636
 species,Plants and algae,Tabernaemontana pachysiphon,37,0.6486486486486487
@@ -4461,7 +4461,7 @@ species,Plants and algae,Tagetes erecta,69,0.7681159420289855
 species,Plants and algae,Tagetes lucida,64,0.953125
 species,Plants and algae,Tagetes minuta,61,0.8852459016393442
 species,Plants and algae,Tagetes patula,30,0.8333333333333334
-species,Plants and algae,Taiwania cryptomerioides,206,0.33980582524271846
+species,Plants and algae,Taiwania cryptomerioides,206,0.35436893203883496
 species,Plants and algae,Talipariti tiliaceum,57,0.631578947368421
 species,Plants and algae,Tamarindus indica,50,0.96
 species,Plants and algae,Tamarix aphylla,60,0.6666666666666666
@@ -4476,8 +4476,8 @@ species,Plants and algae,Tanacetum millefolium,26,0.9615384615384616
 species,Plants and algae,Tanacetum parthenium,145,0.7793103448275862
 species,Plants and algae,Tanacetum sinaicum,38,0.47368421052631576
 species,Plants and algae,Tanacetum vulgare,141,0.8156028368794326
-species,Plants and algae,Taraxacum formosanum,46,0.8043478260869565
-species,Plants and algae,Taraxacum mongolicum,49,0.8163265306122449
+species,Plants and algae,Taraxacum formosanum,46,0.8260869565217391
+species,Plants and algae,Taraxacum mongolicum,49,0.8367346938775511
 species,Plants and algae,Taraxacum officinale,77,0.948051948051948
 species,Plants and algae,Taraxacum platycarpum,58,0.7241379310344828
 species,Plants and algae,Tarenna attenuata,59,0.5084745762711864
@@ -4593,7 +4593,7 @@ species,Plants and algae,Tinospora crispa,69,0.4492753623188406
 species,Plants and algae,Tinospora sinensis,46,0.4130434782608696
 species,Plants and algae,Tithonia diversifolia,73,0.5068493150684932
 species,Plants and algae,Tithonia rotundifolia,28,0.2857142857142857
-species,Plants and algae,Toddalia asiatica,115,0.5826086956521739
+species,Plants and algae,Toddalia asiatica,115,0.591304347826087
 species,Plants and algae,Toona ciliata,103,0.47572815533980584
 species,Plants and algae,Toona sinensis,53,0.5094339622641509
 species,Plants and algae,Tordylium apulum,65,0.953846153846154
@@ -4634,7 +4634,7 @@ species,Plants and algae,Tripterygium doianum,32,0.5
 species,Plants and algae,Tripterygium hypoglaucum,107,0.5887850467289719
 species,Plants and algae,Tripterygium regelii,58,0.5
 species,Plants and algae,Tripterygium wilfordii,499,0.3466933867735471
-species,Plants and algae,Triticum aestivum,241,0.8962655601659751
+species,Plants and algae,Triticum aestivum,240,0.8958333333333334
 species,Plants and algae,Triticum turgidum,46,1
 species,Plants and algae,Tritomaria quinquedentata,23,0.6956521739130435
 species,Plants and algae,Trocholejeunea sandvicensis,32,0.3125
@@ -4671,15 +4671,15 @@ species,Plants and algae,Uvaria narum,37,0.918918918918919
 species,Plants and algae,Uvaria rufa,28,0.5
 species,Plants and algae,Vaccinium angustifolium,55,0.9636363636363636
 species,Plants and algae,Vaccinium ashei,45,0.8888888888888888
-species,Plants and algae,Vaccinium corymbosum,120,0.8833333333333333
+species,Plants and algae,Vaccinium corymbosum,120,0.8916666666666667
 species,Plants and algae,Vaccinium dunalianum,27,0.5185185185185185
-species,Plants and algae,Vaccinium macrocarpon,136,0.9705882352941176
+species,Plants and algae,Vaccinium macrocarpon,136,0.9779411764705882
 species,Plants and algae,Vaccinium myrtillus,78,0.935897435897436
 species,Plants and algae,Vaccinium oxycoccos,29,0.9310344827586208
 species,Plants and algae,Vaccinium padifolium,24,0.9166666666666666
 species,Plants and algae,Vaccinium uliginosum,26,0.9615384615384616
 species,Plants and algae,Vaccinium virgatum,45,0.8888888888888888
-species,Plants and algae,Vaccinium vitis-idaea,124,0.9758064516129032
+species,Plants and algae,Vaccinium vitis-idaea,124,0.9838709677419356
 species,Plants and algae,Vachellia nilotica,34,0.7941176470588235
 species,Plants and algae,Vachellia rigidula,53,0.8867924528301887
 species,Plants and algae,Vahlia capensis,20,0.85
@@ -4699,7 +4699,7 @@ species,Plants and algae,Vellozia nanuzae,29,0.6551724137931034
 species,Plants and algae,Vellozia stipitata,24,0.875
 species,Plants and algae,Ventilago denticulata,49,0.3469387755102041
 species,Plants and algae,Vepris nobilis,26,0.34615384615384615
-species,Plants and algae,Vepris suaveolens,22,0.5
+species,Plants and algae,Vepris suaveolens,22,0.5454545454545454
 species,Plants and algae,Veratrum album,56,0.25
 species,Plants and algae,Veratrum dahuricum,38,0.631578947368421
 species,Plants and algae,Veratrum grandiflorum,23,0.7391304347826086
@@ -4750,7 +4750,7 @@ species,Plants and algae,Virola carinata,26,0.3076923076923077
 species,Plants and algae,Virola elongata,64,0.28125
 species,Plants and algae,Virola sebifera,47,0.3617021276595745
 species,Plants and algae,Virola surinamensis,113,0.6460176991150443
-species,Plants and algae,Viscum album,68,0.7941176470588235
+species,Plants and algae,Viscum album,68,0.8529411764705882
 species,Plants and algae,Viscum articulatum,30,0.5333333333333333
 species,Plants and algae,Viscum coloratum,63,0.8253968253968254
 species,Plants and algae,Vismia baccifera,28,0.35714285714285715
@@ -4764,12 +4764,12 @@ species,Plants and algae,Vitex polygama,34,0.8529411764705882
 species,Plants and algae,Vitex quinata,21,0.9047619047619048
 species,Plants and algae,Vitex rotundifolia,84,0.3928571428571429
 species,Plants and algae,Vitex trifolia,65,0.4
-species,Plants and algae,Vitis aestivalis,44,0.8863636363636364
+species,Plants and algae,Vitis aestivalis,44,0.9090909090909092
 species,Plants and algae,Vitis amurensis,28,0.3928571428571429
 species,Plants and algae,Vitis cinerea,23,0.782608695652174
 species,Plants and algae,Vitis heyneana,24,0.6666666666666666
 species,Plants and algae,Vitis rotundifolia,67,0.9850746268656716
-species,Plants and algae,Vitis vinifera,371,0.8787061994609164
+species,Plants and algae,Vitis vinifera,371,0.8814016172506739
 species,Plants and algae,Voacanga africana,32,0.5
 species,Plants and algae,Volkameria inermis,72,0.5972222222222222
 species,Plants and algae,Wachendorfia thyrsiflora,22,0.18181818181818185
@@ -4828,23 +4828,23 @@ species,Plants and algae,Zanthoxylum gilletii,58,0.8620689655172413
 species,Plants and algae,Zanthoxylum heitzii,21,0.6190476190476191
 species,Plants and algae,Zanthoxylum integrifoliolum,94,0.5425531914893617
 species,Plants and algae,Zanthoxylum leprieurii,31,0.6451612903225806
-species,Plants and algae,Zanthoxylum nitidum,83,0.6385542168674698
+species,Plants and algae,Zanthoxylum nitidum,83,0.6506024096385542
 species,Plants and algae,Zanthoxylum ovalifolium,41,0.902439024390244
 species,Plants and algae,Zanthoxylum piperitum,60,0.6666666666666666
 species,Plants and algae,Zanthoxylum rhetsum,31,0.7741935483870968
-species,Plants and algae,Zanthoxylum rhoifolium,45,0.6666666666666666
+species,Plants and algae,Zanthoxylum rhoifolium,45,0.6888888888888889
 species,Plants and algae,Zanthoxylum rubescens,21,0.42857142857142855
 species,Plants and algae,Zanthoxylum schinifolium,145,0.7517241379310344
-species,Plants and algae,Zanthoxylum simulans,112,0.7767857142857143
+species,Plants and algae,Zanthoxylum simulans,112,0.7946428571428571
 species,Plants and algae,Zanthoxylum wutaiense,58,0.4482758620689655
 species,Plants and algae,Zanthoxylum zanthoxyloides,79,0.8227848101265823
 species,Plants and algae,Zataria multiflora,39,0.8717948717948718
 species,Plants and algae,Zea mays,360,0.8277777777777777
-species,Plants and algae,Zephyranthes candida,25,0.36
+species,Plants and algae,Zephyranthes candida,25,0.4
 species,Plants and algae,Zieria smithii,46,0.8478260869565217
 species,Plants and algae,Zingiber mioga,126,0.8809523809523809
 species,Plants and algae,Zingiber montanum,85,0.5411764705882353
-species,Plants and algae,Zingiber officinale,524,0.7423664122137404
+species,Plants and algae,Zingiber officinale,524,0.7442748091603053
 species,Plants and algae,Zingiber ottensii,48,0.7916666666666666
 species,Plants and algae,Zingiber purpureum,85,0.5411764705882353
 species,Plants and algae,Zingiber zerumbet,64,0.875
@@ -4855,7 +4855,7 @@ species,Plants and algae,Ziziphora clinopodioides,23,0.9130434782608696
 species,Plants and algae,Ziziphus jujuba,113,0.7345132743362832
 species,Plants and algae,Ziziphus mauritiana,43,0.627906976744186
 species,Plants and algae,Ziziphus spina-christi,55,0.8181818181818182
-whole group,Bacteria,Bacteria,17158,0.8082527101060729
-whole group,Plants and algae,Plants and algae,98854,0.27839035345054325
-whole group,Fungi,Fungi,25299,0.786750464445235
-whole group,All animals,All animals,14693,0.38195058871571497
+whole group,Bacteria,Bacteria,17154,0.8237728809607089
+whole group,Plants and algae,Plants and algae,98845,0.2798421771460367
+whole group,Fungi,Fungi,25297,0.7947978021109222
+whole group,All animals,All animals,14683,0.3877273036845331

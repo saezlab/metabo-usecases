@@ -52,6 +52,10 @@ BASE = yaml.safe_load(
 BUILD = ROOT / SETTINGS['build_directory']
 DERIVED = ROOT / SETTINGS['derived_directory']
 SPACE = BUILD / 'space_full'
+# Written by step 06: the compounds of the datasets, and the entries of OmniPath
+# Metabo (OP) behind every compound.
+COMPOUNDS = BUILD / 'compounds.parquet'
+MEMBERS = BUILD / 'members.parquet'
 STARTED = time.time()
 
 
@@ -110,29 +114,41 @@ def prepare(jobs: int) -> None:
     con = connect(BASE)
     structures(con, [folder_of(d) / 'structures.parquet' for d in USED])
     names = ', '.join(f"'{d}'" for d in USED)
+    forms = [str(BUILD / 'forms' / f'{d}.parquet') for d in (*USED, 'op')]
     compounds = con.execute(f"""
         WITH found AS (
-            SELECT block1, string_agg(DISTINCT dataset, '+' ORDER BY dataset)
+            SELECT compound, string_agg(DISTINCT dataset, '+' ORDER BY dataset)
                        AS datasets,
-                   count(DISTINCT dataset) AS n_datasets
-            FROM read_parquet('{BUILD / 'match.parquet'}')
+                   count(DISTINCT dataset) AS n_datasets,
+                   bool_or(level < 5) AS in_op
+            FROM read_parquet('{COMPOUNDS}')
             WHERE dataset IN ({names}) GROUP BY 1
         ),
         resource AS (
-            SELECT block1, count(DISTINCT resource) AS n_resources FROM (
-                SELECT group_connectivity AS block1,
-                       unnest(resources) AS resource
-                FROM entity WHERE entity_type = 'chemical_entity'
-                  AND coalesce(group_connectivity, '') <> ''
+            SELECT compound, count(DISTINCT resource) AS n_resources,
+                   bool_or(dataset = 'op') AS in_op FROM (
+                SELECT m.dataset, m.compound, unnest(e.resources) AS resource
+                FROM read_parquet('{MEMBERS}') m
+                JOIN entity e ON e.group_connectivity = m.op_block1
+                WHERE e.entity_type = 'chemical_entity'
             ) GROUP BY 1
+        ),
+        -- a compound that only occurs as a salt
+        bare AS (
+            SELECT main AS compound, min(smiles) AS structure
+            FROM read_parquet({forms}) WHERE smiles IS NOT NULL GROUP BY 1
         )
-        SELECT block1, datasets, coalesce(n_datasets, 0) AS n_datasets,
+        SELECT compound AS block1, datasets,
+               coalesce(n_datasets, 0) AS n_datasets,
                coalesce(n_resources, 0) AS n_resources,
-               r.block1 IS NOT NULL AS in_op,
-               coalesce(o.structure, g.structure) AS structure
-        FROM found FULL JOIN resource r USING (block1)
-        LEFT JOIN op o USING (block1) LEFT JOIN given g USING (block1)
-        ORDER BY block1
+               coalesce(f.in_op, false) OR coalesce(r.in_op, false) AS in_op,
+               -- a few thousand structures of OP cannot be read
+               coalesce(g.structure, o.structure, b.structure) AS structure
+        FROM found f FULL JOIN resource r USING (compound)
+        LEFT JOIN op o ON o.block1 = compound
+        LEFT JOIN given g ON g.block1 = compound
+        LEFT JOIN bare b USING (compound)
+        ORDER BY 1
     """).df()
     compounds['place'] = np.select(
         [compounds['n_datasets'] == 0, compounds['in_op']],
@@ -440,10 +456,11 @@ def describe() -> None:
     classes = ROOT / BASE['build_directory'] / 'classes' / 'gine2026.parquet'
     found = con.execute(f"""
         WITH r AS (
-            SELECT group_connectivity AS block1,
-                   list_distinct(flatten(list(resources))) AS resources
-            FROM entity WHERE entity_type = 'chemical_entity'
-              AND coalesce(group_connectivity, '') <> '' GROUP BY 1
+            SELECT m.compound AS block1,
+                   list_distinct(flatten(list(e.resources))) AS resources
+            FROM read_parquet('{MEMBERS}') m
+            JOIN entity e ON e.group_connectivity = m.op_block1
+            WHERE e.entity_type = 'chemical_entity' GROUP BY 1
         )
         SELECT block1, resources, superclass, class
         FROM r FULL JOIN (
@@ -477,6 +494,11 @@ def describe() -> None:
         'origin': known['origin'],
     }).drop_duplicates()
     # Only compounds from one group: shared ones do not tell areas apart.
+    lotus = pd.read_parquet(COMPOUNDS).query("dataset == 'lotus'")
+    known['block1'] = known['block1'].map(
+        lotus.set_index('block1')['compound'],
+    )
+    known = known.dropna(subset = 'block1').drop_duplicates()
     known = known[~known['block1'].duplicated(keep = False)]
     about = pd.DataFrame({
         'superclass': found['superclass'],

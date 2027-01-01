@@ -40,8 +40,6 @@ dataset_factor <- function(id) droplevels(factor(datasets[id], levels = datasets
 text_mm <- font_sizes()$body / .pt
 # Heights follow the number of datasets.
 n_sets <- length(matched_sets)
-# Names in narrow columns: a line break at spaces, or inside a long word.
-in_lines <- function(x) ifelse(grepl(" ", x), gsub(" ", "\n", x), ifelse(nchar(x) > 9, sub("([a-z])([A-Z])", "\\1\n\\2", x), x))
 selection <- yaml::read_yaml(file.path(figure_dir, "selection.yaml"))
 
 # ---- Coverage per chemical class -----------------------------------------
@@ -60,12 +58,14 @@ class_cells <- class_data |>
     arrange(row, column)
 # Column headings with the size of each dataset.
 dataset_sizes <- summarise(class_data, n = sum(compounds), .by = dataset)
-size_labels <- setNames(paste0(in_lines(datasets[dataset_sizes$dataset]), "\n", with_commas(dataset_sizes$n)),
+size_labels <- setNames(paste0(datasets[dataset_sizes$dataset], "\n", with_commas(dataset_sizes$n)),
                         datasets[dataset_sizes$dataset])
 classes_panel <- plot_share_heatmap(class_cells, "In OmniPath") +
-    scale_x_discrete(position = "top", expand = c(0, 0), labels = size_labels)
+    scale_x_discrete(position = "top", expand = c(0, 0), labels = size_labels) +
+    # the columns are too narrow for names side by side
+    theme(axis.text.x.top = element_text(angle = 90, hjust = 0, vjust = 0.5, lineheight = 0.95), plot.margin = margin(4, 2, 1, 1, "mm"))
 save_panel(classes_panel, "classes",
-           transmute(class_cells, superclass = row, dataset = column, compounds, in_omnipath = in_op, share_in_omnipath = share), 97, 78)
+           transmute(class_cells, superclass = row, dataset = column, compounds, in_omnipath = in_op, share_in_omnipath = share), 97, 92)
 
 # ---- Class composition ---------------------------------------------------
 
@@ -113,10 +113,10 @@ kind_data <- read_derived("knowledge_by_kind") |>
     arrange(column, part)
 stopifnot(nrow(kind_data) == length(kind_labels) * length(datasets), !anyNA(kind_data$part))
 
-# Columns: one group per dataset, in lines of four.
+# Columns: one group per dataset, in lines.
 column_plot <- function(data, colours, labels, y_title, highest, per_line, legend_rows) {
     lines <- data |> distinct(column, total) |>
-        mutate(line = (row_number() - 1) %/% per_line, axis = paste0(column, "\n", with_commas(total), " compounds"))
+        mutate(line = (row_number() - 1) %/% per_line, axis = paste0(stringr::str_wrap(column, 90 / per_line), "\n", with_commas(total), " compounds"))
     data <- left_join(data, select(lines, column, line), by = "column")
     # empty places fill the last line, so that all columns are equally wide
     empty <- (-nrow(lines)) %% per_line
@@ -139,8 +139,8 @@ column_plot <- function(data, colours, labels, y_title, highest, per_line, legen
               strip.text = element_blank(), strip.background = element_blank(), plot.margin = margin(2, 2, 2, 6, "mm"))
 }
 kind_source <- transmute(kind_data, dataset = column, kind = kind_labels[kind], compounds, total, share)
-kinds_panel <- column_plot(kind_data, kind_colours, kind_labels, "Matched compounds with this knowledge", 0.9, 4, 2)
-kinds_height <- 15 + 40 * ceiling(length(datasets) / 4)
+kinds_panel <- column_plot(kind_data, kind_colours, kind_labels, "Matched compounds with this knowledge", 0.95, 5, 2)
+kinds_height <- 15 + 40 * ceiling(length(datasets) / 5)
 save_panel(kinds_panel, "knowledge-kinds", kind_source, 180, kinds_height)
 
 # ---- Types of protein links ----------------------------------------------
@@ -168,7 +168,7 @@ resource_data <- read_derived("resources_per_compound") |>
     mutate(note = sprintf("%.1f", mean_resources)) |> arrange(row, part)
 resources_panel <- plot_share_bars(resource_data, setNames(ordered_colours, resource_levels), x_title = "Compounds by number of resources",
                                    note_title = "Mean", legend_rows = 2L) + theme(plot.margin = margin(6, 10, 2, 2, "mm"))
-save_panel(resources_panel, "resources-per-compound", select(resource_data, dataset = row, resources = part, compounds, share, mean_resources), 82, 78)
+save_panel(resources_panel, "resources-per-compound", select(resource_data, dataset = row, resources = part, compounds, share, mean_resources), 82, 92)
 
 entry_levels <- c("1 entry", "2", "3", "4", "5 or more")
 entry_data <- read_derived("entries_per_compound") |>
@@ -190,9 +190,9 @@ main <- patchwork::wrap_plots(
     A = wrap(classes_panel), B = wrap(resources_panel), C = wrap(kinds_panel), D = wrap(protein_panel),
     # columns of 2 mm
     design = c(patchwork::area(1, 1, 1, 49), patchwork::area(1, 50, 1, 90), patchwork::area(2, 1, 2, 90), patchwork::area(3, 1, 3, 90)),
-    heights = c(80, kinds_height, 62)
+    heights = c(94, kinds_height, 62)
 )
-main_pdf <- save_figure_panel(tagged(main), "dataset-knowledge-extended", figure_dir, 180, 80 + kinds_height + 62 + 6)
+main_pdf <- save_figure_panel(tagged(main), "dataset-knowledge-extended", figure_dir, 180, 94 + kinds_height + 62 + 6)
 supplement <- patchwork::wrap_plots(wrap(composition_panel), wrap(entries_panel), ncol = 2)
 supplement_pdf <- save_figure_panel(tagged(supplement), "dataset-knowledge-extended-supplement", figure_dir, 180, composition_height + 5)
 

@@ -1,0 +1,55 @@
+dataset	match	compounds	total	share
+lotus	Same stereochemistry	53568	151864	0.3527366591160512
+lotus	Skeleton only: dataset gives no stereochemistry	2550	151864	0.016791339619659694
+lotus	Skeleton only: OmniPath Metabo has no stereochemistry	1957	151864	0.0128865300532055
+lotus	Skeleton only: stereochemistry differs	3835	151864	0.025252857820154875
+lotus	Other salt, charge or tautomer	696	151864	0.0045830479903071165
+lotus	Not in OmniPath Metabo	89258	151864	0.5877495654006216
+cmnpd	Same stereochemistry	7355	27158	0.2708225937108771
+cmnpd	Skeleton only: dataset gives no stereochemistry	250	27158	0.009205390676780322
+cmnpd	Skeleton only: OmniPath Metabo has no stereochemistry	79	27158	0.002908903453862582
+cmnpd	Skeleton only: stereochemistry differs	1522	27158	0.056042418440238606
+cmnpd	Other salt, charge or tautomer	217	27158	0.00799027910744532
+cmnpd	Not in OmniPath Metabo	17735	27158	0.653030414610796
+massbankhuman	Same stereochemistry	1437	2571	0.558926487747958
+massbankhuman	Skeleton only: dataset gives no stereochemistry	654	2571	0.2543757292882147
+massbankhuman	Skeleton only: OmniPath Metabo has no stereochemistry	18	2571	0.007001166861143524
+massbankhuman	Skeleton only: stereochemistry differs	1	2571	3.8895371450797355e-4
+massbankhuman	Other salt, charge or tautomer	3	2571	0.0011668611435239206
+massbankhuman	Not in OmniPath Metabo	458	2571	0.1781408012446519
+bloodexposome	Same stereochemistry	32265	52835	0.6106747421216996
+bloodexposome	Skeleton only: dataset gives no stereochemistry	325	52835	0.006151225513390745
+bloodexposome	Skeleton only: OmniPath Metabo has no stereochemistry	1308	52835	0.024756316835431058
+bloodexposome	Skeleton only: stereochemistry differs	1159	52835	0.021936216523138072
+bloodexposome	Other salt, charge or tautomer	174	52835	0.0032932715056307373
+bloodexposome	Not in OmniPath Metabo	17604	52835	0.33318822750070975
+msnlib	Same stereochemistry	10611	46907	0.22621357153516533
+msnlib	Skeleton only: dataset gives no stereochemistry	164	46907	0.003496279872940073
+msnlib	Skeleton only: OmniPath Metabo has no stereochemistry	172	46907	0.0036668301106444665
+msnlib	Skeleton only: stereochemistry differs	407	46907	0.008676743343211035
+msnlib	Other salt, charge or tautomer	112	46907	0.0023877033278615132
+msnlib	Not in OmniPath Metabo	35441	46907	0.7555588718101776
+massspecgym	Same stereochemistry	14752	28923	0.5100439096912491
+massspecgym	Skeleton only: dataset gives no stereochemistry	1295	28923	0.044774055250146945
+massspecgym	Skeleton only: OmniPath Metabo has no stereochemistry	157	28923	0.005428205926079591
+massspecgym	Skeleton only: stereochemistry differs	572	28923	0.019776648342149847
+massspecgym	Other salt, charge or tautomer	99	28923	0.0034228814438336274
+massspecgym	Not in OmniPath Metabo	12048	28923	0.4165542993465408
+coconut	Same stereochemistry	109691	310085	0.3537449409033007
+coconut	Skeleton only: dataset gives no stereochemistry	1625	310085	0.005240498572971927
+coconut	Skeleton only: OmniPath Metabo has no stereochemistry	4893	310085	0.015779544318493318
+coconut	Skeleton only: stereochemistry differs	6449	310085	0.020797523259751358
+coconut	Other salt, charge or tautomer	1106	310085	0.0035667639518196623
+coconut	Not in OmniPath Metabo	186321	310085	0.600870728993663
+unii	Same stereochemistry	35993	94198	0.38209940763073524
+unii	Skeleton only: dataset gives no stereochemistry	135	94198	0.0014331514469521646
+unii	Skeleton only: OmniPath Metabo has no stereochemistry	1183	94198	0.012558653049958598
+unii	Skeleton only: stereochemistry differs	1208	94198	0.012824051466060851
+unii	Other salt, charge or tautomer	359	94198	0.0038111212552283487
+unii	Not in OmniPath Metabo	55320	94198	0.5872736151510648
+pdbligands	Same stereochemistry	23245	48064	0.4836259986684421
+pdbligands	Skeleton only: dataset gives no stereochemistry	84	48064	0.0017476697736351532
+pdbligands	Skeleton only: OmniPath Metabo has no stereochemistry	1634	48064	0.033996338215712386
+pdbligands	Skeleton only: stereochemistry differs	1361	48064	0.028316411451398137
+pdbligands	Other salt, charge or tautomer	160	48064	0.003328894806924101
+pdbligands	Not in OmniPath Metabo	21580	48064	0.44898468708388817

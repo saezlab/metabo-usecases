@@ -59,8 +59,13 @@ Every plot is described in [`figures.md`](figures.md).
 | X45 | 2027-01-02 | The unit of step 06 is the compound, so a drug and its salts count once | Counted per registered structure, salts weigh a drug several times | step 06 |
 | X46 | 2027-01-02 | Proposed: salt partners and solvents are a fixed list, made from the most common ones in the FDA registry | The largest part is not always the compound (pamoates) | `config/salt_partners.tsv` |
 | X47 | 2027-01-02 | Proposed: COCONUT without compounds that only vendors or general collections list | No organism or source documented for most; 291,206 of 738,793 records | `config/coconut_general_collections.txt` |
-| X48 | 2027-01-02 | Proposed: reports are counted in groups of datasets that share sources | COCONUT contains LOTUS and CMNPD | `matching_datasets` in `config/config.yml` |
+| X48 | 2027-01-02 | Proposed: reports are counted in groups of datasets that share sources | COCONUT contains LOTUS and CMNPD | `group` in `figure_datasets`, `config/config.yml` |
 | X49 | 2027-01-02 | The check of step 01 allows for OP keys that are not in the skeleton column | One COCONUT compound matches the second key of an entry | `01_structure_coverage.Rmd` |
+| X50 | 2027-01-02 | **The figures and the map show nine datasets:** the six of X28, COCONUT, the FDA registry and the PDB small molecules | Chosen by the maintainer. The set of plots stays as it is (X32) | `figure_datasets` in `config/config.yml` |
+| X51 | 2027-01-02 | **All figures use the extended matching and count compounds** (replaces the last part of X43). Knowledge of a compound: all its entries, with stereoisomers and salts; entries of a tautomer only if there is no other | Chosen by the maintainer, so that figures and report give the same numbers. Against the first benchmark, shares change by up to 0.4 points (bacteria: 1.6), and salts are now entries of a compound (up to 5.2) | `compounds.parquet`, `members.parquet` of step 06, steps 04 and 05, the map |
+| X52 | 2027-01-02 | COCONUT is its own group in the plot by organism: "organism named, group not given" | Chosen by the maintainer: it names organisms without saying what they are, and nothing is looked up elsewhere | step 04 |
+| X53 | 2027-01-02 | The map takes the structure of a compound from the datasets first, then from OP | The structure text of a few thousand entries of OP cannot be read; 3,608 more compounds found in both get a place | `prepare()` in `map_chemical_space.py` |
+| X54 | 2027-01-02 | Layout for nine datasets: vertical names in the heatmap of classes, five datasets per line in the kinds of knowledge. Figure 1 is 277 mm high, so its caption does not fit on the same A4 page | The set of plots stays (X32) | the `build.R` of both figures |
 
 ### Removed panel: coverage per study
 
@@ -192,3 +197,27 @@ and the same similarities.
 | X-O3 | EAWAG-BBD | 72% of its pairs are in one OP reaction, far above the other sources. OP does not list it as a source, but its reaction databases may contain it |
 | X-O4 | Chemical classes of the added datasets | Depends on D9 |
 | X-O5 | Map of studies | Solved: Workbench is left out (X15) |
+
+## Results of the figures with nine datasets (2027-01-02)
+
+Release `2026.12.01`, counted per compound. Every plot is described in
+[`figures.md`](figures.md), the matching in [`matching_report.md`](matching_report.md).
+
+- **Coverage:** MassBank Human 82%, Blood Exposome 67%, MassSpecGym 58%, PDB small
+  molecules 55%, FDA registry 41%, LOTUS 41%, COCONUT 40%, CMNPD 35%, MSnLib 24%.
+- **Organisms:** human 67 to 99%, bacteria 82%, fungi 79%, marine organisms and other
+  animals 35%, plants 28%; COCONUT compounds with a named organism 38%.
+- **Overlap:** 59% of the compounds are in one dataset only, and OP has 30% of these. OP
+  has 90% of those in four datasets and 99% of those in five or more. COCONUT contains
+  LOTUS and CMNPD, so two datasets are not always two reports.
+- **Knowledge of the matched compounds:** links to proteins or genes are the most
+  frequent kind, except in COCONUT (foods, 36%); highest in the PDB small molecules (89%).
+  None of the ten kinds: 8 to 26% for six datasets, 39% COCONUT, 64% LOTUS, 83% CMNPD.
+- **Chemical space:** 2.7 million compounds: 2.24 million only in OP, 176,000 in both,
+  312,000 only in the datasets. The gaps are prenol lipids, steroids and flavonoids.
+- **Distance of the missing compounds to the closest one in OP** (median similarity; no
+  figure uses it): from 0.56 (MSnLib) to 0.74 (MassBank Human). 13% of the missing
+  compounds of COCONUT have nothing similar in OP (below 0.4), the highest share.
+- **Limit:** two thirds of the PDB small molecules and 29% of the FDA registry have no
+  chemical class in the table of Giné et al.
+- **Still proposed:** X46 to X48.

@@ -1,6 +1,6 @@
 # Why the datasets match OmniPath Metabo only in part
 
-**Status:** 2027-01-02, release `2026.12.01`. Numbers marked (test) come from
+**Status:** 2027-01-02, release `2026.12.01`. The figures use this matching (X51). Numbers marked (test) come from
 one-off tests whose scripts are not in the repository; all others are written by
 step 06 (`06_extended_matching.Rmd`) to `data/derived/bio-benchmark-extended/matching_*.tsv`.
 

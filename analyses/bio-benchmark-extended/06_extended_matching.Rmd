@@ -30,7 +30,7 @@ library(omnipath.client)
 
 source(here::here("analyses", "bio-benchmark-extended", "R", "setup.R"))
 settings <- extended_settings()
-ids <- names(settings$matching_datasets)
+ids <- names(settings$figure_datasets)
 datasets <- filter(all_datasets(settings), dataset %in% ids) |> arrange(match(dataset, ids))
 stopifnot(setequal(datasets$dataset, ids))
 titles <- setNames(datasets$title, datasets$dataset)
@@ -123,14 +123,37 @@ level_plot
 ggsave(file.path(settings$paths$figures, "matching_levels.png"), level_plot, width = 8, height = 4, dpi = 200)
 ```
 
+## Tables for the figures
+
+Steps 04 and 05 and the map count the same compounds. They read two tables:
+`compounds.parquet` gives the compound and its level for every first block of a
+dataset, `members.parquet` the entries of OP behind every compound that is found.
+These are all entries of the compound, with its stereoisomers and salts. Entries of a
+tautomer count only if OP has no other entry. `op` is all of OP, counted the same way.
+
+```{r tables}
+parquet <- \(sql, name) run(sprintf("COPY (%s) TO '%s' (FORMAT parquet)", sql, file.path(settings$paths$build, paste0(name, ".parquet"))))
+parquet("SELECT DISTINCT dataset, block1, compound, level FROM compound JOIN result USING (dataset, compound) ORDER BY ALL", "compounds")
+run("CREATE TEMP TABLE op_compound AS
+    SELECT DISTINCT 'op' AS dataset, coalesce(f.main, e.group_connectivity) AS compound, e.group_connectivity AS op_block1
+    FROM entity e LEFT JOIN op_form f ON f.block1 = e.group_connectivity
+    WHERE e.entity_type = 'chemical_entity' AND coalesce(e.group_connectivity, '') <> ''")
+parquet("SELECT DISTINCT h.dataset, h.compound, h.op_block1 FROM hit h JOIN result r USING (dataset, compound) WHERE h.level <= 3 OR r.level = 4
+    UNION ALL SELECT * FROM op_compound ORDER BY ALL", "members")
+# A compound is in OP in every dataset or in none, with few exceptions.
+uneven <- op_sql(con, "SELECT count(*) AS n FROM (SELECT compound FROM result GROUP BY 1 HAVING count(DISTINCT level < 5) > 1)")$n
+c(compounds_in_op = op_sql(con, "SELECT count(DISTINCT compound) AS n FROM op_compound")$n, uneven = uneven)
+stopifnot(uneven <= 20)
+```
+
 ## How widely is a compound reported?
 
-Datasets that share sources are one group (`matching_datasets` in `config.yml`),
+Datasets that share sources are one group (`figure_datasets` in `config.yml`),
 so COCONUT, which contains LOTUS, does not count as a second report. LOTUS also
 names the organisms of each compound.
 
 ```{r reports}
-groups <- tibble(dataset = ids, grp = unlist(settings$matching_datasets))
+groups <- tibble(dataset = ids, grp = vapply(settings$figure_datasets, \(x) x$group, ""))
 DBI::dbWriteTable(con, "dataset_group", groups, temporary = TRUE)
 run("CREATE TEMP TABLE reported AS
     WITH g AS (SELECT DISTINCT compound, grp FROM compound JOIN dataset_group USING (dataset))

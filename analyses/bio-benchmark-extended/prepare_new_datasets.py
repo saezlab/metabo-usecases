@@ -484,6 +484,7 @@ def coconut(folder: Path) -> base.Tables:
             'standard_inchi',
             'standard_inchi_key',
             'collections',
+            'organisms',
         ],
     )
     general = set((HERE / 'config' / 'coconut_general_collections.txt')
@@ -501,11 +502,20 @@ def coconut(folder: Path) -> base.Tables:
         'smiles': frame['canonical_smiles'],
         'main': main,
     })
-    stated = pd.DataFrame({
-        'record': frame['identifier'],
-        'field': 'collection',
-        'term': collections.map(sorted),
-    }).explode('term').dropna(subset = 'term')
+    organisms = frame['organisms'].fillna('').map(
+        lambda text: sorted({o.strip() for o in text.split('|')} - {''}),
+    )
+    stated = pd.concat([
+        pd.DataFrame({
+            'record': frame['identifier'],
+            'field': field,
+            'term': terms,
+        }).explode('term').dropna(subset = 'term')
+        for field, terms in (
+            ('collection', collections.map(sorted)),
+            ('organism', organisms),
+        )
+    ])
 
     return records, stated, {
         'only in vendor or general collections (kept, not main)': int(

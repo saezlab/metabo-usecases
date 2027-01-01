@@ -1,67 +1,100 @@
 superclass,dataset,compounds,in_omnipath,share_in_omnipath
 Lipids and lipid-like molecules,MassBank Human,433,408,0.9422632794457276
-Lipids and lipid-like molecules,Blood Exposome,4695,3930,0.8370607028753994
-Lipids and lipid-like molecules,MassSpecGym,3217,2284,0.7099782405968293
-Lipids and lipid-like molecules,LOTUS,56131,16128,0.28732785804635586
-Lipids and lipid-like molecules,CMNPD,11404,2557,0.22421957207997195
-Lipids and lipid-like molecules,MSnLib,2377,1038,0.436684896928902
+Lipids and lipid-like molecules,Blood Exposome,4695,3938,0.8387646432374867
+Lipids and lipid-like molecules,MassSpecGym,3217,2292,0.7124650295306186
+Lipids and lipid-like molecules,PDB small molecules,1213,1105,0.910964550700742
+Lipids and lipid-like molecules,FDA registry,6976,4090,0.586295871559633
+Lipids and lipid-like molecules,LOTUS,56131,16217,0.2889134346439579
+Lipids and lipid-like molecules,COCONUT,124119,55993,0.4511235185588025
+Lipids and lipid-like molecules,CMNPD,11460,2610,0.22774869109947643
+Lipids and lipid-like molecules,MSnLib,2377,1044,0.4392090870845603
 Organoheterocyclic compounds,MassBank Human,232,203,0.875
-Organoheterocyclic compounds,Blood Exposome,9169,7275,0.7934343985167412
-Organoheterocyclic compounds,MassSpecGym,9026,4560,0.5052071792599158
-Organoheterocyclic compounds,LOTUS,24252,11116,0.45835395018967506
-Organoheterocyclic compounds,CMNPD,5888,2408,0.40896739130434784
-Organoheterocyclic compounds,MSnLib,21865,3851,0.1761262291333181
-Benzenoids,MassBank Human,160,140,0.875
-Benzenoids,Blood Exposome,7410,5719,0.7717948717948718
-Benzenoids,MassSpecGym,4894,2787,0.5694728238659583
-Benzenoids,LOTUS,12114,5612,0.4632656430576193
-Benzenoids,CMNPD,2025,1031,0.5091358024691358
-Benzenoids,MSnLib,11747,2407,0.20490337958627736
-Organic acids and derivatives,MassBank Human,888,824,0.927927927927928
-Organic acids and derivatives,Blood Exposome,6027,4986,0.8272772523643603
-Organic acids and derivatives,MassSpecGym,3875,2192,0.5656774193548387
-Organic acids and derivatives,LOTUS,12059,7403,0.613898333195124
-Organic acids and derivatives,CMNPD,3148,1528,0.48538754764930114
-Organic acids and derivatives,MSnLib,4864,1057,0.21731085526315788
+Organoheterocyclic compounds,Blood Exposome,9169,7311,0.797360671828989
+Organoheterocyclic compounds,MassSpecGym,9026,4594,0.5089740748947486
+Organoheterocyclic compounds,PDB small molecules,5341,4095,0.7667103538663171
+Organoheterocyclic compounds,FDA registry,17424,9735,0.5587121212121212
+Organoheterocyclic compounds,LOTUS,24247,11305,0.4662432465872066
+Organoheterocyclic compounds,COCONUT,44713,16154,0.3612819537941986
+Organoheterocyclic compounds,CMNPD,5920,2466,0.4165540540540541
+Organoheterocyclic compounds,MSnLib,21865,3910,0.17882460553395838
+Benzenoids,MassBank Human,160,142,0.8875
+Benzenoids,Blood Exposome,7410,5750,0.7759784075573549
+Benzenoids,MassSpecGym,4894,2813,0.5747854515733551
+Benzenoids,PDB small molecules,3498,2712,0.7753001715265866
+Benzenoids,FDA registry,19649,8224,0.41854547305206374
+Benzenoids,LOTUS,12114,5693,0.4699521215122998
+Benzenoids,COCONUT,25364,8826,0.34797350575618985
+Benzenoids,CMNPD,2048,1046,0.5107421875
+Benzenoids,MSnLib,11747,2431,0.20694645441389292
 Phenylpropanoids and polyketides,MassBank Human,56,55,0.9821428571428572
-Phenylpropanoids and polyketides,Blood Exposome,2409,2067,0.8580323785803238
-Phenylpropanoids and polyketides,MassSpecGym,3174,1946,0.6131064902331443
-Phenylpropanoids and polyketides,LOTUS,21962,10854,0.49421728440032786
-Phenylpropanoids and polyketides,CMNPD,1444,696,0.481994459833795
-Phenylpropanoids and polyketides,MSnLib,1783,1271,0.7128435221536736
+Phenylpropanoids and polyketides,Blood Exposome,2409,2078,0.8625985886259859
+Phenylpropanoids and polyketides,MassSpecGym,3174,1952,0.6149968494013862
+Phenylpropanoids and polyketides,PDB small molecules,620,576,0.9290322580645162
+Phenylpropanoids and polyketides,FDA registry,3151,2342,0.7432561091716915
+Phenylpropanoids and polyketides,LOTUS,21962,10882,0.4954922138238776
+Phenylpropanoids and polyketides,COCONUT,38541,13412,0.3479930463662074
+Phenylpropanoids and polyketides,CMNPD,1450,708,0.4882758620689655
+Phenylpropanoids and polyketides,MSnLib,1783,1274,0.7145260796410544
+Organic acids and derivatives,MassBank Human,888,825,0.929054054054054
+Organic acids and derivatives,Blood Exposome,6027,4996,0.8289364526298324
+Organic acids and derivatives,MassSpecGym,3875,2196,0.5667096774193549
+Organic acids and derivatives,PDB small molecules,2513,2043,0.8129725427775567
+Organic acids and derivatives,FDA registry,7481,3938,0.5264002138751503
+Organic acids and derivatives,LOTUS,12059,7450,0.6177958371340907
+Organic acids and derivatives,COCONUT,22873,11272,0.49280811437065536
+Organic acids and derivatives,CMNPD,3177,1545,0.48630783758262514
+Organic acids and derivatives,MSnLib,4864,1062,0.21833881578947367
 Organic oxygen compounds,MassBank Human,154,104,0.6753246753246753
-Organic oxygen compounds,Blood Exposome,2552,2103,0.8240595611285266
-Organic oxygen compounds,MassSpecGym,1042,678,0.65067178502879075
-Organic oxygen compounds,LOTUS,10664,4512,0.423105776444111
-Organic oxygen compounds,CMNPD,1655,543,0.32809667673716014
-Organic oxygen compounds,MSnLib,1268,585,0.4613564668769716
+Organic oxygen compounds,Blood Exposome,2552,2106,0.8252351097178683
+Organic oxygen compounds,MassSpecGym,1042,682,0.654510556621881
+Organic oxygen compounds,PDB small molecules,1165,974,0.8360515021459227
+Organic oxygen compounds,FDA registry,4742,2396,0.5052720371151412
+Organic oxygen compounds,LOTUS,10664,4569,0.4284508627156789
+Organic oxygen compounds,COCONUT,18482,6392,0.3458500162320095
+Organic oxygen compounds,CMNPD,1660,551,0.33192771084337347
+Organic oxygen compounds,MSnLib,1268,592,0.4668769716088328
 Alkaloids and derivatives,MassBank Human,21,16,0.7619047619047619
-Alkaloids and derivatives,Blood Exposome,449,387,0.8619153674832962
-Alkaloids and derivatives,MassSpecGym,722,433,0.5997229916897507
-Alkaloids and derivatives,LOTUS,4002,1184,0.2958520739630185
+Alkaloids and derivatives,Blood Exposome,449,389,0.8663697104677061
+Alkaloids and derivatives,MassSpecGym,722,441,0.610803324099723
+Alkaloids and derivatives,PDB small molecules,92,86,0.9347826086956522
+Alkaloids and derivatives,FDA registry,722,542,0.7506925207756233
+Alkaloids and derivatives,LOTUS,4001,1196,0.2989252686828293
+Alkaloids and derivatives,COCONUT,6315,1537,0.24338875692794937
 Alkaloids and derivatives,CMNPD,202,67,0.3316831683168317
-Alkaloids and derivatives,MSnLib,283,168,0.5936395759717314
+Alkaloids and derivatives,MSnLib,283,169,0.5971731448763251
 Organic nitrogen compounds,MassBank Human,85,63,0.7411764705882353
-Organic nitrogen compounds,Blood Exposome,944,694,0.7351694915254238
-Organic nitrogen compounds,MassSpecGym,437,235,0.5377574370709383
-Organic nitrogen compounds,LOTUS,409,243,0.5941320293398533
-Organic nitrogen compounds,CMNPD,141,38,0.2695035460992908
-Organic nitrogen compounds,MSnLib,1247,124,0.09943865276663992
+Organic nitrogen compounds,Blood Exposome,944,700,0.7415254237288136
+Organic nitrogen compounds,MassSpecGym,437,238,0.5446224256292906
+Organic nitrogen compounds,PDB small molecules,396,247,0.6237373737373737
+Organic nitrogen compounds,FDA registry,2336,927,0.3968321917808219
+Organic nitrogen compounds,LOTUS,409,247,0.6039119804400978
+Organic nitrogen compounds,COCONUT,1206,609,0.5049751243781094
+Organic nitrogen compounds,CMNPD,144,39,0.2708333333333333
+Organic nitrogen compounds,MSnLib,1247,126,0.10104250200481156
 "Lignans, neolignans and related compounds",MassBank Human,2,2,NA
 "Lignans, neolignans and related compounds",Blood Exposome,163,128,0.7852760736196319
 "Lignans, neolignans and related compounds",MassSpecGym,150,92,0.6133333333333333
-"Lignans, neolignans and related compounds",LOTUS,2060,633,0.30728155339805824
-"Lignans, neolignans and related compounds",CMNPD,57,19,0.3333333333333333
+"Lignans, neolignans and related compounds",PDB small molecules,27,25,0.925925925925926
+"Lignans, neolignans and related compounds",FDA registry,166,129,0.7771084337349398
+"Lignans, neolignans and related compounds",LOTUS,2060,634,0.30776699029126214
+"Lignans, neolignans and related compounds",COCONUT,3116,723,0.23202824133504493
+"Lignans, neolignans and related compounds",CMNPD,63,22,0.3492063492063492
 "Lignans, neolignans and related compounds",MSnLib,118,80,0.6779661016949152
 "Nucleosides, nucleotides, and analogues",MassBank Human,53,51,0.9622641509433962
 "Nucleosides, nucleotides, and analogues",Blood Exposome,762,610,0.800524934383202
 "Nucleosides, nucleotides, and analogues",MassSpecGym,265,242,0.9132075471698112
+"Nucleosides, nucleotides, and analogues",PDB small molecules,690,636,0.9217391304347826
+"Nucleosides, nucleotides, and analogues",FDA registry,513,408,0.7953216374269005
 "Nucleosides, nucleotides, and analogues",LOTUS,332,281,0.8463855421686747
+"Nucleosides, nucleotides, and analogues",COCONUT,946,676,0.7145877378435518
 "Nucleosides, nucleotides, and analogues",CMNPD,51,21,0.4117647058823529
 "Nucleosides, nucleotides, and analogues",MSnLib,190,178,0.936842105263158
 No class in the source,MassBank Human,339,98,0.2890855457227139
-No class in the source,Blood Exposome,16309,5819,0.3567968606291005
-No class in the source,MassSpecGym,1870,1217,0.6508021390374331
-No class in the source,LOTUS,5781,2810,0.4860750735166926
-No class in the source,CMNPD,905,254,0.28066298342541435
-No class in the source,MSnLib,727,496,0.6822558459422283
+No class in the source,Blood Exposome,16303,5876,0.36042446175550513
+No class in the source,MassSpecGym,1870,1219,0.6518716577540107
+No class in the source,PDB small molecules,32306,13835,0.4282486225468954
+No class in the source,FDA registry,27164,4609,0.16967309674569284
+No class in the source,LOTUS,5777,2991,0.517742773065605
+No class in the source,COCONUT,20369,6255,0.3070842947616476
+No class in the source,CMNPD,670,298,0.44477611940298506
+No class in the source,MSnLib,727,498,0.6850068775790922

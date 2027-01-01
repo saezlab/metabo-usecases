@@ -13,32 +13,25 @@ detected_share: 0.5
 # Terms with fewer compounds are in the tables, not in the plots.
 smallest_term: 20
 
-# The datasets of the extended figures and of the map, in plot order. This is
-# the only place to add, remove or rename one (README, "Change the datasets").
+# The datasets of the extended figures, of the map and of the extended matching, in
+# plot order: coverage, highest first. This is the only place to add, remove or
+# rename one (README, "Change the datasets").
 # title:  name in the plots
 # origin: organisms, as the dataset itself states them: one group for all of its
-#         compounds, `stated` if it names them per compound, or `Not given`
+#         compounds, `stated` if it names them per compound, `named` if it names
+#         them without their group, or `Not given`
+# group:  datasets of one group share sources, so "also in another dataset" of step
+#         06 counts the other groups, not the other datasets
 figure_datasets:
-  massbankhuman: {title: MassBank Human, origin: Human}
-  bloodexposome: {title: Blood Exposome, origin: Human}
-  massspecgym: {title: MassSpecGym, origin: Not given}
-  lotus: {title: LOTUS, origin: stated}
-  cmnpd: {title: CMNPD, origin: Marine organisms}
-  msnlib: {title: MSnLib, origin: Not given}
-
-# Step 06, extended matching: its datasets, in plot order, and the group of each.
-# Datasets of one group share sources, so "also in another dataset" counts the
-# other groups, not the other datasets.
-matching_datasets:
-  massbankhuman: spectra
-  bloodexposome: exposure
-  massspecgym: spectra
-  lotus: natural products
-  cmnpd: natural products
-  msnlib: spectra
-  coconut: natural products
-  unii: registry
-  pdbligands: protein ligands
+  massbankhuman: {title: MassBank Human, origin: Human, group: spectra}
+  bloodexposome: {title: Blood Exposome, origin: Human, group: exposure}
+  massspecgym: {title: MassSpecGym, origin: Not given, group: spectra}
+  pdbligands: {title: PDB small molecules, origin: Not given, group: protein ligands}
+  unii: {title: FDA registry, origin: Not given, group: registry}
+  lotus: {title: LOTUS, origin: stated, group: natural products}
+  coconut: {title: COCONUT, origin: named, group: natural products}
+  cmnpd: {title: CMNPD, origin: Marine organisms, group: natural products}
+  msnlib: {title: MSnLib, origin: Not given, group: spectra}
 
 # Compounds that COCONUT takes from sources of OP: nearly all must be found.
 matching_controls: [ChEBI NPs, FooDB]

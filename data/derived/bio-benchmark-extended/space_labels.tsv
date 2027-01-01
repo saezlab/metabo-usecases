@@ -1,101 +1,103 @@
 map	layer	label	x	y	compounds	of_this_kind	share_of_named	share_of_kind	dataset_compounds	share_in_op
-umap	source	Bioactivity databases	0.5773	0.4227	1920919	1623994	0.9939	0.9963	229344	0.3636
-umap	source	Lipid databases	0.1773	0.4136	606285	515151	0.9895	0.9757	15261	0.509
-umap	class	Glycerophospholipids	0.3864	0.8409	71402	70925	0.9989	0.5646	5	0.6
-umap	class	Prenol lipids	0.4045	0.5773	80071	34738	0.6125	0.7591	60135	0.3001
-umap	class	Benzene and substituted derivatives	0.5773	0.4318	676592	26769	0.3192	0.7599	63384	0.3113
-umap	class	Glycerolipids	0.25	0.75	64786	14405	0.8965	0.378	203	0.4877
-umap	class	Steroids and steroid derivatives	0.4045	0.6682	24169	10927	0.8581	0.8084	12291	0.3358
-umap	class	Fatty Acyls	0.3864	0.4864	32235	10250	0.573	0.4534	12332	0.5169
-umap	class	Carboxylic acids and derivatives	0.5955	0.65	149838	7017	0.4746	0.2424	12449	0.5003
-umap	class	Flavonoids	0.4591	0.6045	11584	4496	0.6543	0.4745	6623	0.5348
-umap	class	Organooxygen compounds	0.3955	0.7227	6323	4190	0.796	0.1714	497	0.5372
-umap	class	Diazinanes	0.6227	0.4955	61897	2712	0.5213	0.7457	3594	0.209
-umap	class	Sphingolipids	0.4409	0.7682	9720	1992	0.7679	0.3589	105	0.3238
-umap	class	Azoles	0.5773	0.3955	69750	1655	0.2501	0.2385	3853	0.2736
-umap	class	Peptidomimetics	0.7045	0.7682	7071	1402	0.6718	0.3461	1877	0.7091
-umap	class	Benzopyrans	0.4773	0.45	7845	1364	0.2452	0.2421	5903	0.4696
-umap	class	Saccharolipids	0.5227	0.9955	1404	1251	0.9535	0.623	0	
-umap	class	Tannins	0.4864	0.7409	5847	730	0.7143	0.422	876	0.2317
-umap	class	Imidazopyrimidines	0.5045	0.3682	15165	638	0.4793	0.3714	699	0.4692
-umap	class	Macrolactams	0.7318	0.7318	3463	562	0.8686	0.3145	53	0.3585
-umap	class	Indoles and derivatives	0.5045	0.5227	6371	500	0.4591	0.0715	2263	0.2833
-umap	class	Macrolides and analogues	0.4409	0.6318	1340	490	0.4949	0.2443	1090	0.6844
-umap	class	Piperidines	0.5955	0.5045	17495	424	0.2045	0.1225	2265	0.0552
-umap	class	Polypeptides	0.6136	0.7136	10715	333	0.7367	0.0769	226	0.4425
-umap	class	Organonitrogen compounds	0.5409	0.2955	9790	289	0.6509	0.0615	166	0.6747
-umap	class	Phenols	0.4318	0.4682	1697	282	0.2746	0.0912	904	0.4215
-umap	class	Quinolines and derivatives	0.6955	0.4955	8602	205	0.6269	0.0328	236	0.5847
-umap	class	Diazanaphthalenes	0.6045	0.3591	10128	125	0.3906	0.0359	230	0.4391
-umap	class	Diarylheptanoids	0.4682	0.5227	968	98	0.4579	0.1048	251	0.2869
-umap	class	Isoquinolines and derivatives	0.5318	0.5773	3436	82	0.7593	0.0667	186	0.1774
-umap	class	Naphthalenes	0.4591	0.5136	240	74	0.74	0.0199	104	0.9135
-umap	class	Phenanthrenes and derivatives	0.4682	0.5045	288	58	0.8923	0.0446	60	0.4
-umap	class	Phenol ethers	0.3864	0.4409	1595	54	0.675	0.0172	84	0.2143
-umap	class	Benzofurans	0.6682	0.6136	4710	54	0.3	0.031	204	0.2353
-umap	class	Indanes	0.7227	0.65	6205	38	0.5429	0.056	91	0.5385
-umap	class	Benzimidazoles	0.65	0.5955	1290	26	0.5909	0.0148	6	0.8333
-umap	class	Stilbenes	0.7955	0.5045	5299	21	0.375	0.0135	24	0.7917
-umap	class	Thioethers	0.6591	0.1136	262	19	1.0	0.0143	19	0.9474
-umap	class	Coumarins and derivatives	0.65	0.6136	539	17	0.7727	0.005	57	0.5965
-umap	class	Diazines	0.5409	0.3227	2052	16	0.4324	0.0049	66	0.697
-umap	class	Pyrroles	0.6591	0.6318	3338	15	0.4054	0.02	28	0.7143
-umap	class	Pyrrolidines	0.6864	0.5409	430	13	0.3421	0.0068	3	1.0
-umap	class	Pyridines and derivatives	0.6409	0.3045	1642	7	0.4375	0.0013	9	0.8889
-umap	class	Naphthofurans	0.7591	0.2773	323	5	1.0	0.0041	1	1.0
-umap	class	Tetrahydroisoquinolines	0.7409	0.6136	119	5	1.0	0.0071	2	0.5
-umap	class	Isoindoles and derivatives	0.8136	0.4682	110	2	0.6667	0.002	3	0.6667
-tree	source	Bioactivity databases	0.25	0.5318	1913279	1613063	0.9871	0.9896	223417	0.3664
-tree	source	Lipid databases	0.4955	0.5045	608869	457426	0.9741	0.8664	12092	0.47
-tree	class	Glycerophospholipids	0.5227	0.4136	443639	118453	0.8484	0.943	5168	0.5358
-tree	class	Prenol lipids	0.1136	0.4227	59120	25085	0.6665	0.5481	38172	0.2933
-tree	class	Benzene and substituted derivatives	0.2318	0.4136	709869	25082	0.3745	0.712	50956	0.3608
-tree	class	Glycerolipids	0.4955	0.5227	136273	21330	0.918	0.5598	180	0.6222
-tree	class	Carboxylic acids and derivatives	0.2136	0.2773	98022	11657	0.5093	0.4027	15919	0.5549
-tree	class	Steroids and steroid derivatives	0.0409	0.5045	30451	10734	0.8241	0.7942	12059	0.315
-tree	class	Fatty Acyls	0.2045	0.1773	32268	6962	0.4066	0.3079	15360	0.5093
-tree	class	Organooxygen compounds	0.0955	0.3591	10254	5208	0.726	0.213	1723	0.426
-tree	class	Flavonoids	0.2591	0.1227	16267	5051	0.5849	0.5331	8585	0.4707
-tree	class	Sphingolipids	0.0955	0.3136	24692	3131	0.9499	0.564	200	0.26
-tree	class	Anthracenes	0.7864	0.4773	12787	1335	0.3799	0.6409	4157	0.5283
-tree	class	Azoles	0.6318	0.8773	44264	1137	0.4091	0.1639	1715	0.2017
-tree	class	Peptidomimetics	0.3682	0.2409	7376	952	0.5873	0.235	1432	0.6913
-tree	class	Coumarins and derivatives	0.1682	0.4409	3399	905	0.4986	0.2654	1686	0.3535
-tree	class	Diazinanes	0.2955	0.7682	25131	789	0.3799	0.2169	1669	0.1618
-tree	class	Tannins	0.2955	0.1227	1713	783	0.528	0.4526	1448	0.2376
-tree	class	Isoflavonoids	0.3227	0.6045	4295	766	0.4779	0.2633	1523	0.4636
-tree	class	Benzopyrans	0.3045	0.5591	5031	729	0.4386	0.1294	1747	0.4522
-tree	class	Indoles and derivatives	0.1409	0.5318	16869	667	0.4394	0.0954	757	0.325
-tree	class	Imidazopyrimidines	0.4227	0.8682	14727	655	0.5731	0.3813	747	0.3668
-tree	class	Quinolines and derivatives	0.7864	0.7045	29219	606	0.4131	0.097	1190	0.3723
-tree	class	Macrolactams	0.5136	0.7045	4737	542	0.5748	0.3033	362	0.3536
-tree	class	Diazanaphthalenes	0.8318	0.6045	27256	447	0.3897	0.1282	929	0.3994
-tree	class	Pyrans	0.2409	0.4955	5540	442	0.2895	0.3321	1695	0.6124
-tree	class	Saccharolipids	0.2409	0.9773	1214	349	0.9887	0.1738	9	1.0
-tree	class	Organonitrogen compounds	0.5227	0.9682	4429	299	0.6795	0.0636	334	0.7246
-tree	class	Benzimidazoles	0.5955	0.9227	8993	256	0.3957	0.1462	370	0.273
-tree	class	2-arylbenzofuran flavonoids	0.6682	0.1955	1720	246	0.4271	0.215	974	0.2125
-tree	class	Phenols	0.2045	0.4955	1275	230	0.4283	0.0744	474	0.4599
-tree	class	Benzothiazoles	0.5318	0.6591	5574	230	0.5838	0.2401	235	0.2468
-tree	class	Isoindoles and derivatives	0.3955	0.9227	6161	209	0.3096	0.2141	422	0.4028
-tree	class	Linear 1,3-diarylpropanoids	0.75	0.4136	3135	189	0.4286	0.1412	337	0.5045
-tree	class	Naphthalenes	0.5591	0.6409	2721	188	0.5629	0.0504	211	0.4787
-tree	class	Phenanthrenes and derivatives	0.3318	0.9227	5279	153	0.2931	0.1178	616	0.2597
-tree	class	Diazines	0.3318	0.7045	2781	141	0.4299	0.0433	239	0.1464
-tree	class	Depsides and depsidones	0.3773	0.6227	1274	138	0.3202	0.2051	426	0.4789
-tree	class	Piperidines	0.3864	0.8318	3485	130	0.325	0.0376	377	0.0796
-tree	class	Tetrahydroisoquinolines	0.4591	0.9045	5217	127	0.3248	0.1812	791	0.2592
-tree	class	Pyrrolidines	0.0227	0.55	522	114	0.4286	0.0595	23	0.8261
-tree	class	Pyridines and derivatives	0.1045	0.6409	3025	82	0.4121	0.0156	142	0.4014
-tree	class	Thiophenes	0.2227	0.8682	2196	76	0.2754	0.0827	233	0.3562
-tree	class	Macrolides and analogues	0.6227	0.2045	2483	68	0.5037	0.0339	151	0.6291
-tree	class	Pyrroles	0.9682	0.5682	3545	58	0.5421	0.0773	114	0.2719
-tree	class	Polypeptides	0.3136	0.4591	2039	55	0.514	0.0127	82	0.4878
-tree	class	Benzofurans	0.5227	0.7864	2113	54	0.3253	0.031	162	0.216
-tree	class	Thioethers	0.7136	0.25	273	52	0.5652	0.0391	4	0.75
-tree	class	Tetralins	0.2318	0.7136	3375	50	0.3165	0.0679	147	0.4898
-tree	class	Stilbenes	0.4227	0.7591	1432	46	0.377	0.0295	98	0.3265
-tree	class	Phenol ethers	0.75	0.8955	1542	45	0.4839	0.0143	62	0.4516
-tree	class	Isoquinolines and derivatives	0.8773	0.4955	1618	31	0.5636	0.0252	44	0.3409
-tree	class	Indanes	0.3227	0.3682	112	15	0.5556	0.0221	12	0.5833
-tree	class	Diarylheptanoids	0.3045	0.9227	781	3	0.0882	0.0032	37	0.5946
+umap	source	Bioactivity databases	0.5773	0.4136	2041465	1594461	0.9935	0.9964	418399	0.3023
+umap	source	Lipid databases	0.1682	0.4227	607736	514655	0.9897	0.9751	61079	0.7564
+umap	class	Glycerophospholipids	0.3682	0.85	70718	70587	0.9999	0.5619	40	0.875
+umap	class	Prenol lipids	0.4227	0.5864	92958	41773	0.6397	0.6753	76873	0.2589
+umap	class	Benzene and substituted derivatives	0.5227	0.4318	680440	35392	0.3378	0.7699	120871	0.2855
+umap	class	Steroids and steroid derivatives	0.4227	0.6955	28569	13613	0.869	0.7584	17985	0.2837
+umap	class	Fatty Acyls	0.3773	0.4955	36558	12442	0.559	0.4608	20565	0.4069
+umap	class	Carboxylic acids and derivatives	0.5955	0.6409	143678	8419	0.4856	0.2311	22373	0.3981
+umap	class	Glycerolipids	0.2682	0.6682	54367	7864	0.8342	0.2054	8066	0.9727
+umap	class	Flavonoids	0.4682	0.6409	13649	5551	0.5702	0.4438	10683	0.3803
+umap	class	Organooxygen compounds	0.4682	0.6227	35252	5055	0.4149	0.1595	17435	0.3329
+umap	class	Sphingolipids	0.4409	0.8045	17746	3228	0.7377	0.5747	1127	0.4658
+umap	class	Benzopyrans	0.4773	0.4773	16484	3076	0.2452	0.384	14600	0.4106
+umap	class	Diazinanes	0.6227	0.4864	64040	2940	0.5012	0.7419	5903	0.25
+umap	class	Peptidomimetics	0.6955	0.7773	10480	2539	0.585	0.5077	4402	0.5893
+umap	class	Coumarins and derivatives	0.5227	0.4682	21130	1931	0.3087	0.2956	6786	0.1734
+umap	class	Indoles and derivatives	0.5136	0.5409	17271	1139	0.3919	0.1115	5988	0.2849
+umap	class	Azoles	0.5682	0.3864	54896	1110	0.2151	0.1427	5355	0.3647
+umap	class	Imidazopyrimidines	0.4955	0.3773	13214	1040	0.4721	0.4853	2322	0.3953
+umap	class	Saccharolipids	0.55	0.9955	1201	1019	0.9874	0.5202	2	1.0
+umap	class	Macrolides and analogues	0.4773	0.7318	2470	835	0.4935	0.3363	1944	0.518
+umap	class	Piperidines	0.5955	0.5045	25823	661	0.2389	0.1576	4021	0.1584
+umap	class	Tannins	0.4955	0.6682	6188	654	0.458	0.2902	2006	0.4232
+umap	class	Macrolactams	0.6591	0.7409	3714	605	0.5862	0.2907	497	0.2374
+umap	class	Quinolines and derivatives	0.6682	0.5227	12108	488	0.3852	0.0631	790	0.4532
+umap	class	Polypeptides	0.6227	0.7045	12748	466	0.7082	0.097	628	0.3137
+umap	class	Isoflavonoids	0.85	0.6864	2359	320	0.4946	0.0673	944	0.0794
+umap	class	Anthracenes	0.4591	0.4682	1653	295	0.2504	0.0764	1293	0.478
+umap	class	Organonitrogen compounds	0.5409	0.2773	8114	289	0.7448	0.0459	209	0.5742
+umap	class	Diarylheptanoids	0.5773	0.7136	4322	258	0.8515	0.1178	362	0.1298
+umap	class	Polysaccharides	0.4227	0.7773	424	254	0.6106	0.2933	7	0.8571
+umap	class	Phenols	0.8682	0.7227	919	200	0.3854	0.0388	672	0.0089
+umap	class	Pyridines and derivatives	0.6409	0.5682	1166	125	0.3882	0.0192	42	0.619
+umap	class	Naphthopyrans	0.8773	0.7136	1282	122	0.5674	0.0549	309	0.0906
+umap	class	Diazanaphthalenes	0.6591	0.3318	12271	121	0.5628	0.0286	551	0.4864
+umap	class	Tetrahydroisoquinolines	0.5136	0.4955	5631	113	0.1509	0.1018	972	0.287
+umap	class	Phenanthrenes and derivatives	0.8955	0.5955	5100	101	0.4951	0.0506	382	0.0969
+umap	class	Pyrrolidines	0.6591	0.4318	4891	93	0.3252	0.0411	374	0.238
+umap	class	Stilbenes	0.9227	0.4318	4517	89	0.7672	0.0376	191	0.089
+umap	class	Naphthalenes	0.95	0.5955	1720	74	0.3289	0.0134	366	0.0355
+umap	class	Benzofurans	0.7682	0.75	689	60	0.9375	0.023	138	0.1159
+umap	class	Diazines	0.5682	0.3227	5440	54	0.5455	0.0137	167	0.6467
+umap	class	Tetralins	0.4591	0.2864	1359	29	0.7632	0.029	57	0.6842
+umap	class	Benzimidazoles	0.65	0.2682	2575	28	0.6667	0.0138	36	0.6389
+umap	class	Benzodioxoles	0.4318	0.3955	530	23	0.5111	0.0163	48	0.1667
+umap	class	Cinnamic acids and derivatives	0.5409	0.1773	223	18	0.3913	0.006	8	0.375
+umap	class	Harmala alkaloids	0.5409	0.6045	907	13	0.7647	0.0116	26	0.8462
+umap	class	Thioethers	0.4682	0.3773	1182	4	0.0571	0.0025	41	0.6829
+umap	class	Phenol ethers	0.5045	0.3136	432	3	0.375	0.0007	9	0.6667
+tree	source	Bioactivity databases	0.7136	0.2136	2025423	1589928	0.9903	0.9936	402354	0.3056
+tree	source	Lipid databases	0.4955	0.4773	697293	509538	0.9814	0.9654	78058	0.6432
+tree	class	Glycerophospholipids	0.5136	0.6136	403173	117036	0.8437	0.9316	22666	0.6273
+tree	class	Prenol lipids	0.7409	0.8409	83883	35046	0.6633	0.5666	58502	0.2367
+tree	class	Benzene and substituted derivatives	0.3227	0.5227	695423	29313	0.3886	0.6377	91079	0.3057
+tree	class	Carboxylic acids and derivatives	0.2773	0.65	150109	13839	0.5227	0.3799	27789	0.4677
+tree	class	Steroids and steroid derivatives	0.8682	0.7773	37121	13576	0.7987	0.7563	20123	0.2637
+tree	class	Glycerolipids	0.5955	0.5136	100452	12679	0.9077	0.3311	10381	0.9785
+tree	class	Flavonoids	0.2227	0.85	23205	8761	0.5459	0.7004	17410	0.3321
+tree	class	Organooxygen compounds	0.6955	0.8318	12181	5169	0.7008	0.1631	2485	0.3988
+tree	class	Sphingolipids	0.6955	0.6773	36028	4343	0.6462	0.7732	3054	0.4394
+tree	class	Fatty Acyls	0.6591	0.4955	16253	3627	0.37	0.1343	11314	0.4052
+tree	class	Coumarins and derivatives	0.9045	0.5864	26559	3214	0.5103	0.492	6930	0.2165
+tree	class	Anthracenes	0.9318	0.6682	13831	2042	0.4195	0.5287	6815	0.4104
+tree	class	Benzopyrans	0.9682	0.4864	11594	1222	0.4201	0.1525	3240	0.3074
+tree	class	Indoles and derivatives	0.2136	0.4045	27789	1037	0.3952	0.1015	5139	0.2629
+tree	class	Peptidomimetics	0.1591	0.6227	5765	1007	0.5966	0.2014	1716	0.5524
+tree	class	Diazinanes	0.3955	0.1955	35340	988	0.4011	0.2493	3118	0.2306
+tree	class	Imidazopyrimidines	0.3591	0.2227	12610	918	0.6805	0.4284	1500	0.3213
+tree	class	Linear 1,3-diarylpropanoids	0.7136	0.4227	7536	641	0.2594	0.3709	2557	0.3344
+tree	class	Tannins	0.2227	0.8136	1806	604	0.4374	0.268	1527	0.1604
+tree	class	Macrolactams	0.2591	0.3409	5980	563	0.5585	0.2705	973	0.3905
+tree	class	Azoles	0.1045	0.45	12670	546	0.4133	0.0702	1196	0.2333
+tree	class	Macrolides and analogues	0.0682	0.7318	1754	425	0.5273	0.1712	858	0.4883
+tree	class	Naphthalenes	0.6955	0.3409	6607	414	0.3939	0.0748	1373	0.2258
+tree	class	Phenanthrenes and derivatives	0.1318	0.8136	3186	355	0.341	0.1779	1686	0.2728
+tree	class	Quinolines and derivatives	0.5682	0.15	10236	341	0.5044	0.0441	739	0.4046
+tree	class	Harmala alkaloids	0.0955	0.7591	2692	335	0.5621	0.2996	614	0.2134
+tree	class	Organonitrogen compounds	0.35	0.7409	1778	333	0.3828	0.0528	1449	0.3326
+tree	class	Benzodioxoles	0.3136	0.6409	1971	324	0.3816	0.229	1050	0.22
+tree	class	Polypeptides	0.0591	0.6227	4372	313	0.7579	0.0652	338	0.2988
+tree	class	Tetrahydroisoquinolines	0.1773	0.4136	5209	313	0.4213	0.282	1898	0.1865
+tree	class	Diarylheptanoids	0.6682	0.4409	2277	310	0.3091	0.1415	1172	0.099
+tree	class	Isoflavonoids	0.25	0.8864	1882	299	0.371	0.0629	887	0.2221
+tree	class	Benzimidazoles	0.05	0.4591	11588	297	0.4821	0.1463	730	0.3534
+tree	class	2-arylbenzofuran flavonoids	0.7773	0.4864	2767	291	0.4267	0.1956	954	0.2159
+tree	class	Diazanaphthalenes	0.1409	0.2591	4024	275	0.4885	0.065	756	0.4431
+tree	class	Isoindoles and derivatives	0.0955	0.3045	8634	257	0.2386	0.2071	1258	0.275
+tree	class	Piperidines	0.3318	0.1045	3858	226	0.5499	0.0539	430	0.2093
+tree	class	Phenols	0.6409	0.4409	1384	169	0.2637	0.0328	941	0.0712
+tree	class	Diazines	0.3045	0.4591	3316	160	0.4432	0.0406	451	0.3237
+tree	class	Cinnamic acids and derivatives	0.4318	0.9318	949	141	0.3085	0.047	457	0.4223
+tree	class	Isoquinolines and derivatives	0.1773	0.4318	1339	131	0.5019	0.0791	788	0.1992
+tree	class	Benzothiazoles	0.5318	0.2318	3193	128	0.5039	0.1153	225	0.3067
+tree	class	Pyrrolidines	0.3136	0.0773	1783	114	0.4957	0.0504	26	0.5
+tree	class	Pyridines and derivatives	0.3136	0.1318	2531	102	0.3259	0.0157	183	0.1913
+tree	class	Stilbenes	0.2318	0.5318	2987	94	0.4292	0.0397	270	0.4852
+tree	class	Saccharolipids	0.2682	0.9773	258	80	0.9756	0.0408	47	0.0
+tree	class	Pyrans	0.4682	0.4136	227	71	0.4356	0.0456	179	0.6201
+tree	class	Tetralins	0.4409	0.2955	595	46	0.2949	0.046	229	0.262
+tree	class	Phenol ethers	0.6955	0.0682	1236	44	0.5116	0.0104	68	0.4118
+tree	class	Thioethers	0.4773	0.3773	1092	34	0.3269	0.021	140	0.5286
+tree	class	Pyrroles	0.8045	0.1409	2514	12	0.4138	0.0117	69	0.6667

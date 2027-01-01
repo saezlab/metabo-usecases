@@ -5,8 +5,10 @@ output: html_document
 
 Input of the figure `dataset-knowledge-extended`: the counts of steps 06, 07 and
 10 of the first benchmark, with the same rules, for the datasets of the figures
-(`figure_datasets` in `config/config.yml`).
-The last chunk checks that the first datasets give the same numbers.
+(`figure_datasets` in `config/config.yml`). The unit is the compound of step 06,
+which must run first: what OP knows of a compound is what it knows of all entries
+of the compound, its stereoisomers and salts. The last chunk compares the first
+datasets with the first benchmark, which counts first InChIKey blocks.
 
 ```{r setup, message = FALSE}
 library(dplyr)
@@ -16,21 +18,18 @@ source(here::here("analyses", "bio-benchmark-extended", "R", "setup.R"))
 settings <- extended_settings()
 datasets <- all_datasets(settings) |> filter(dataset %in% names(settings$figure_datasets))
 con <- open_release(settings)
-read_match(con, settings)
 run <- \(sql) invisible(DBI::dbExecute(con, sql))
 from_base <- \(name) readr::read_tsv(file.path(settings$base$paths$derived, paste0(name, ".tsv")), show_col_types = FALSE)
 in_order <- \(data, ...) arrange(data, match(dataset, c(datasets$dataset, "op")), ...)
-run(sprintf("CREATE TEMP TABLE block AS SELECT dataset, block1, bool_or(outcome <> 'Not in OP') AS in_op FROM match
-             WHERE dataset IN ('%s') GROUP BY ALL", paste(datasets$dataset, collapse = "','")))
+read_compounds(con, settings)
+run("CREATE TEMP TABLE block AS SELECT DISTINCT dataset, compound, level < 5 AS in_op FROM compounds")
 # The matched compounds of each dataset, and all of OP as the reference.
 run("
     CREATE TEMP TABLE skeleton AS
-    SELECT dataset, block1 FROM block WHERE in_op
-    UNION ALL
-    SELECT DISTINCT 'op', group_connectivity FROM entity WHERE entity_type = 'chemical_entity' AND coalesce(group_connectivity, '') <> ''")
+    SELECT DISTINCT dataset, compound FROM members")
 run("
-    CREATE TEMP TABLE member AS SELECT entity_n, group_connectivity AS block1, resources FROM entity
-    WHERE entity_type = 'chemical_entity' AND coalesce(group_connectivity, '') <> ''")
+    CREATE TEMP TABLE member AS SELECT m.dataset, m.compound, e.entity_n, e.resources
+    FROM members m JOIN entity e ON e.group_connectivity = m.op_block1 WHERE e.entity_type = 'chemical_entity'")
 totals <- op_sql(con, "SELECT dataset, count(*) AS total FROM skeleton GROUP BY 1")
 ```
 
@@ -39,11 +38,15 @@ totals <- op_sql(con, "SELECT dataset, count(*) AS total FROM skeleton GROUP BY 
 ClassyFire superclasses of Giné et al. 2026 (decision D9, open to change).
 
 ```{r classes}
-run(sprintf("CREATE TEMP TABLE class AS SELECT block1, CASE WHEN implausible THEN NULL ELSE superclass END AS superclass FROM read_parquet('%s')",
+# The class of the compound itself, otherwise of one of its salts.
+run(sprintf("CREATE TEMP TABLE source AS SELECT block1, superclass FROM read_parquet('%s') WHERE NOT implausible",
             file.path(settings$base$paths$build, "classes", "gine2026.parquet")))
+run("CREATE TEMP TABLE class AS
+    SELECT c.dataset, c.compound, coalesce(any_value(own.superclass), min(salt.superclass)) AS superclass
+    FROM compounds c LEFT JOIN source own ON own.block1 = c.compound LEFT JOIN source salt ON salt.block1 = c.block1 GROUP BY ALL")
 class_coverage <- op_sql(con, "
     SELECT dataset, coalesce(superclass, 'unclassified') AS superclass, count(*) AS compounds, count(*) FILTER (in_op) AS in_op
-    FROM block LEFT JOIN class USING (block1) GROUP BY ALL
+    FROM block LEFT JOIN class USING (dataset, compound) GROUP BY ALL
 ") |> mutate(share_in_op = in_op / compounds) |> in_order(desc(compounds))
 class_known <- class_coverage |>
     summarise(compounds = sum(compounds), with_class = sum(compounds[superclass != "unclassified"]) / compounds, .by = dataset)
@@ -56,12 +59,12 @@ class_known
 create_partner_table(con, settings$base)
 create_link_table(con)
 run(sprintf("
-    CREATE TEMP TABLE kind_of AS SELECT DISTINCT m.block1, l.kind FROM link l JOIN member m USING (entity_n)
+    CREATE TEMP TABLE kind_of AS SELECT DISTINCT m.dataset, m.compound, l.kind FROM link l JOIN member m USING (entity_n)
     WHERE l.entity_type = 'chemical_entity' AND l.kind IN ('%s')", paste(biological_kinds, collapse = "','")))
 knowledge <- op_sql(con, "
-    SELECT dataset, kind, count(*) AS compounds FROM skeleton JOIN kind_of USING (block1) GROUP BY ALL
+    SELECT dataset, kind, count(*) AS compounds FROM skeleton JOIN kind_of USING (dataset, compound) GROUP BY ALL
     UNION ALL
-    SELECT dataset, 'none', count(*) FROM skeleton WHERE block1 NOT IN (SELECT block1 FROM kind_of) GROUP BY ALL")
+    SELECT dataset, 'none', count(*) FROM skeleton ANTI JOIN kind_of USING (dataset, compound) GROUP BY ALL")
 knowledge_by_kind <- tidyr::expand_grid(totals, kind = c(biological_kinds, "none")) |>
     left_join(knowledge, by = c("dataset", "kind")) |>
     mutate(compounds = coalesce(compounds, 0), share = compounds / total) |> in_order(desc(share))
@@ -81,13 +84,13 @@ run("
         SELECT object_n, subject_type, object_aspect_qualifier, resources FROM relation WHERE category <> 'ontology'
     ),
     one AS (
-        SELECT m.block1, coalesce(list_contains(aspect, 'transport'), false) AS transport, unnest(ends.resources) AS resource
+        SELECT m.dataset, m.compound, coalesce(list_contains(aspect, 'transport'), false) AS transport, unnest(ends.resources) AS resource
         FROM member m JOIN ends USING (entity_n)
-        WHERE m.block1 IN (SELECT block1 FROM block) AND partner_type IN ('protein', 'gene', 'macromolecular_complex', 'microrna')
+        WHERE m.dataset <> 'op' AND partner_type IN ('protein', 'gene', 'macromolecular_complex', 'microrna')
     )
-    SELECT DISTINCT block1, CASE WHEN transport THEN 'Transporters' ELSE coalesce(t.link_type, 'Networks and other links') END AS link_type
+    SELECT DISTINCT dataset, compound, CASE WHEN transport THEN 'Transporters' ELSE coalesce(t.link_type, 'Networks and other links') END AS link_type
     FROM one LEFT JOIN link_type t USING (resource)")
-counted <- op_sql(con, "SELECT dataset, link_type, count(*) AS compounds FROM skeleton JOIN typed USING (block1) WHERE dataset <> 'op' GROUP BY ALL")
+counted <- op_sql(con, "SELECT dataset, link_type, count(*) AS compounds FROM typed GROUP BY ALL")
 protein_link_types <- tidyr::expand_grid(filter(totals, dataset != "op"), link_type = unique(counted$link_type)) |>
     left_join(counted, by = c("dataset", "link_type")) |>
     mutate(compounds = coalesce(compounds, 0), share = compounds / total) |> in_order(desc(compounds))
@@ -96,13 +99,13 @@ protein_link_types <- tidyr::expand_grid(filter(totals, dataset != "op"), link_t
 ## Resources and entries per compound
 
 ```{r resources}
-run("CREATE TEMP TABLE resource_count AS SELECT block1, count(DISTINCT resource) AS resources FROM (SELECT block1, unnest(resources) AS resource FROM member) GROUP BY 1")
-resources_per_compound <- op_sql(con, "SELECT dataset, resources, count(*) AS compounds FROM skeleton JOIN resource_count USING (block1) GROUP BY ALL") |>
+run("CREATE TEMP TABLE resource_count AS SELECT dataset, compound, count(DISTINCT resource) AS resources FROM (SELECT dataset, compound, unnest(resources) AS resource FROM member) GROUP BY ALL")
+resources_per_compound <- op_sql(con, "SELECT dataset, resources, count(*) AS compounds FROM skeleton JOIN resource_count USING (dataset, compound) GROUP BY ALL") |>
     mutate(share = compounds / sum(compounds), mean_resources = sum(resources * compounds) / sum(compounds), .by = dataset) |> in_order(resources)
 distinct(resources_per_compound, dataset, mean_resources)
 entries_per_compound <- op_sql(con, "
-    WITH n AS (SELECT block1, least(count(*), 5) AS entries FROM member GROUP BY 1)
-    SELECT dataset, entries, count(*) AS compounds FROM skeleton JOIN n USING (block1) GROUP BY ALL
+    WITH n AS (SELECT dataset, compound, least(count(DISTINCT entity_n), 5) AS entries FROM member GROUP BY ALL)
+    SELECT dataset, entries, count(*) AS compounds FROM skeleton JOIN n USING (dataset, compound) GROUP BY ALL
 ") |> mutate(share = compounds / sum(compounds), .by = dataset) |> in_order(entries) |>
     mutate(entries = ifelse(entries == 5, "5 or more", as.character(entries)))
 ```
@@ -110,25 +113,32 @@ entries_per_compound <- op_sql(con, "
 ## Checks
 
 ```{r checks}
-same <- function(now, before, by) {
+# The largest difference to the first benchmark, in shares of the compounds of a dataset.
+differs <- function(now, before, by) {
     both <- inner_join(now, before, by = by, suffix = c("", "_before"))
-    stopifnot(nrow(both) > 20, both$compounds == both$compounds_before)
-    nrow(both)
+    stopifnot(nrow(both) > 20)
+    max(abs(both$share - both$share_before))
 }
-c(
-    kinds = same(knowledge_by_kind, filter(from_base("knowledge_by_kind"), scope == "any stereoisomer"), c("dataset", "kind")),
-    links = same(protein_link_types, from_base("protein_link_types"), c("dataset", "link_type")),
-    resources = same(resources_per_compound, from_base("resources_per_compound"), c("dataset", "resources")),
-    entries = same(entries_per_compound, from_base("entries_per_compound"), c("dataset", "entries")),
-    classes = same(class_coverage, from_base("class_coverage") |> summarise(compounds = sum(first_blocks), .by = c(dataset, superclass)),
-                   c("dataset", "superclass"))
+difference <- c(
+    kinds = differs(knowledge_by_kind, filter(from_base("knowledge_by_kind"), scope == "any stereoisomer"), c("dataset", "kind")),
+    links = differs(protein_link_types, from_base("protein_link_types"), c("dataset", "link_type")),
+    resources = differs(resources_per_compound, from_base("resources_per_compound"), c("dataset", "resources")),
+    entries = differs(entries_per_compound, from_base("entries_per_compound"), c("dataset", "entries")),
+    classes = differs(mutate(class_coverage, share = compounds / sum(compounds), .by = dataset),
+                      from_base("class_coverage") |> summarise(compounds = sum(first_blocks), .by = c(dataset, superclass)) |>
+                          mutate(share = compounds / sum(compounds), .by = dataset),
+                      c("dataset", "superclass"))
 )
-none_before <- from_base("knowledge_per_compound") |> filter(scope == "any stereoisomer", kinds == 0)
-none_now <- filter(knowledge_by_kind, kind == "none", dataset %in% none_before$dataset)
+difference
+found <- op_sql(con, "SELECT dataset, count(*) FILTER (in_op) AS n FROM block GROUP BY 1")
+of_dataset <- \(x) x$n[match(found$dataset, x$dataset)]
 stopifnot(
-    none_now$compounds == none_before$compounds[match(none_now$dataset, none_before$dataset)],
-    summarise(entries_per_compound, n = sum(compounds), .by = dataset)$n == totals$total[match(unique(entries_per_compound$dataset), totals$dataset)],
-    summarise(resources_per_compound, n = sum(compounds), .by = dataset)$n == totals$total[match(unique(resources_per_compound$dataset), totals$dataset)]
+    difference[names(difference) != "entries"] < 0.03,
+    # the salts of a compound are now entries of it
+    difference["entries"] < 0.06,
+    totals$total[match(found$dataset, totals$dataset)] == found$n,
+    of_dataset(summarise(entries_per_compound, n = sum(compounds), .by = dataset)) == found$n,
+    of_dataset(summarise(resources_per_compound, n = sum(compounds), .by = dataset)) == found$n
 )
 ```
 

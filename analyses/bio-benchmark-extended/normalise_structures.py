@@ -11,7 +11,8 @@ Both sides, OmniPath Metabo (OP) and the datasets, get the same treatment:
 2. What is left is neutralised, without stereochemistry and isotopes. Two or
    more different parts are a mixture: not one compound, so it has no main part.
 3. `main` is the first InChIKey block of that compound, `tautomer` the same
-   for all ways to place its hydrogens on N, O and S.
+   for all ways to place its hydrogens on N, O and S; `smiles` is its structure
+   if parts were removed.
 
 forms:    build/.../forms/<dataset>.parquet and op.parquet, one row per first
           block.
@@ -43,7 +44,15 @@ BUILD = ROOT / SETTINGS['build_directory']
 FORMS = BUILD / 'forms'
 STARTED = time.time()
 UNCHARGER = rdMolStandardize.Uncharger()
-COLUMNS = ['block1', 'status', 'main', 'tautomer', 'parts', 'removed']
+COLUMNS = [
+    'block1',
+    'status',
+    'main',
+    'tautomer',
+    'parts',
+    'removed',
+    'smiles',
+]
 # Changes that give another compound, as reactions.
 ALTERED = {
     'double bond removed': '[C:1]=[C:2]>>[C:1][C:2]',
@@ -144,6 +153,8 @@ def forms(text: str) -> dict:
         'status': 'compound',
         'main': block,
         'tautomer': tautomer(compound),
+        # The map needs the structure only where it is not the given one.
+        'smiles': Chem.MolToSmiles(compound) if len(parts) > 1 else None,
         **result,
     }
 
@@ -172,6 +183,8 @@ def write(name: str, rows: Iterable[tuple[str, str]], pool: Pool) -> None:
     table = pd.DataFrame(
         pool.imap(row, rows, chunksize = 500),
     ).reindex(columns = COLUMNS)
+    # A table without salts has no SMILES, but the column needs a type.
+    table['smiles'] = table['smiles'].astype('string')
     table.to_parquet(FORMS / f'{name}.parquet', index = False)
     say(f'{name}: {table["status"].value_counts().to_dict()}')
 
@@ -203,7 +216,7 @@ def make_forms(pool: Pool) -> None:
 
     con = connect(BASE)
 
-    for name in SETTINGS['matching_datasets']:
+    for name in SETTINGS['figure_datasets']:
 
         write(name, dataset_rows(con, name), pool)
 
@@ -272,7 +285,7 @@ def make_controls(pool: Pool, size: int = 4000) -> None:
     con = connect(BASE)
     tables = []
 
-    for name in SETTINGS['matching_datasets']:
+    for name in SETTINGS['figure_datasets']:
 
         sample = pd.DataFrame(
             dataset_rows(con, name),
