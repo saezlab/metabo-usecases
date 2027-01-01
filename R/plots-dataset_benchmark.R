@@ -22,6 +22,33 @@ benchmark_datasets <- function() {
 }
 
 
+#' Labels of the datasets of the extended figures, in plot order
+#'
+#' Used by the figures \code{dataset-coverage-extended},
+#' \code{dataset-knowledge-extended} and \code{chemical-space}. The order is
+#' the coverage by OmniPath Metabo, highest first.
+#'
+#' @param config Path of the settings of the extended benchmark. Its entry
+#'     \code{figure_datasets} lists the datasets.
+#'
+#' @return Named character vector: dataset id to label.
+#'
+#' @examples
+#' \dontrun{
+#' benchmark_datasets_extended()
+#' }
+#'
+#' @export
+benchmark_datasets_extended <- function(
+        config = "analyses/bio-benchmark-extended/config/config.yml") {
+    datasets <- read_yaml(config)$figure_datasets
+    c(
+        vapply(datasets, function(x) x$title, ""),
+        op = "All of OmniPath Metabo"
+    )
+}
+
+
 #' Stacked bars of shares, one bar per row
 #'
 #' @param data Data frame with the columns \code{row} (factor, first level

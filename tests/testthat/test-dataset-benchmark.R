@@ -48,3 +48,18 @@ test_that("the set matrix marks exactly the sets of each combination", {
     expect_setequal(paste(dots$x, dots$y), c("1 3", "1 1", "3 2"))
     expect_error(plot_set_matrix("a+d", sets), "without a label")
 })
+
+test_that("the landscape draws near bars last and flat cells without sides", {
+    cells <- data.frame(
+        x = c(1, 2, 2), y = c(1, 1, 2), height = c(2, 0, 1), fill = "#006384"
+    )
+    faces <- ggplot2::layer_data(plot_landscape(cells), 1)
+
+    # three faces for a bar, one for the flat cell
+    expect_equal(length(unique(faces$group)), 7L)
+    # the nearest cell is drawn last
+    last <- faces[faces$group == max(faces$group), ]
+    expect_equal(min(last$y), 0.54 * 2 * sqrt(0.5) * 0.5 + 0.5)
+    cells$height[1] <- -1
+    expect_error(plot_landscape(cells), "0 or more")
+})
